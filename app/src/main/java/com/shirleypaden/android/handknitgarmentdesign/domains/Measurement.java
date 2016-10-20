@@ -78,4 +78,29 @@ public class Measurement {
         garmNeckDepth = 2.5;
     }
 
+    public double[] getDimensClassicBody() {
+        double[] classicBodyDimens = new double[11];
+
+        // left side of chart
+        classicBodyDimens[0] = garmTotalLength;
+        classicBodyDimens[1] = garmShoulderShapingDepth;
+        classicBodyDimens[2] = garmTotalLength - garmShoulderShapingDepth;
+
+        // top of chart
+        classicBodyDimens[3] = garmNeckWidth;
+        classicBodyDimens[4] = garmHorizontalShoulderByNeck;
+        classicBodyDimens[5] = bodyShoulderWidth[0] + bodyShoulderWidth[1];
+
+        // right side of chart
+        classicBodyDimens[6] = garmArmholeDepth;
+        classicBodyDimens[7] = garmNeckDepth;
+        classicBodyDimens[8] = garmArmholeDepth - garmNeckDepth;
+        classicBodyDimens[9] = garmTotalLength - (garmShoulderShapingDepth + garmArmholeDepth);
+
+        // bottom of chart
+        classicBodyDimens[10] = garmTotalWidth;
+
+        return classicBodyDimens;
+    }
+
 }
