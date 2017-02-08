@@ -6,6 +6,8 @@ package com.shirleypaden.android.handknitgarmentdesign.domains;
 
 public class Measurement {
     // measured in inches
+    // Array values are {body measurement, ease}
+    // Taken from chart on pg 16 of Design Master Class handout
     public double[] bodyShoulderWidth = new double[]{0.0, 0.0};
     public double[] bodyChestBust = new double[]{0.0, 0.0};
     public double[] bodyArmholeDepth = new double[]{0.0, 0.0};
@@ -25,8 +27,9 @@ public class Measurement {
     public double[] bodyLenWaistToHip = new double[]{0.0, 0.0};
     public double[] bodyLenWaistToBottomEdgeOfGarment = new double[]{0.0, 0.0};
     public double[] bodyCircumferenceOfGarment = new double[]{0.0, 0.0};
-    public double[] bodyNeckToWrist = new double[]{0.0, 0.0};
+    public double[] bodyNeckToWrist = new double[]{0.0, 0.0}; // no ease on this one?
 
+    // swatch gives us the following
     public int stsPerInch = 5;
     public int rowsPerInch = 6;
     public int selvedgeSts = 2;
