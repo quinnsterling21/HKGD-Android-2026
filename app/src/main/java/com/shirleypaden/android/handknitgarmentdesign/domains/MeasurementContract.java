@@ -17,7 +17,8 @@ public final class MeasurementContract {
     // make the constructor private and give it an empty constructor.
     private MeasurementContract() {}
 
-    /* Inner class that defines the BodyMeasurements table contents */
+    /* Inner class that defines the BodyMeasurements table contents. These are the measurements
+     * taken of the person the project is for, and will be linked to one project. */
     public static final class BodyMeasurements implements BaseColumns {
         public static final String TABLE_NAME       = "bodyMeasurements";
         // TODO - add all of our column names to the BodyMeasurements table contract
@@ -33,5 +34,44 @@ public final class MeasurementContract {
                 COLUMN_NAME_COL2 + TEXT_TYPE + COMMA_SEP +
                 COLUMN_NAME_COL3 + TEXT_TYPE + " )";
         public static final String SQL_DELETE_BODYMEASUREMENTS = "DROP TABLE IF EXISTS " + TABLE_NAME;
+    }
+
+    /* Inner class that defines the Projects table contents.
+     * This table will hold details on the project, which will contain one
+     * body measurement and one swatch */
+    public static final class Projects implements BaseColumns {
+        public static final String TABLE_NAME       = "projects";
+        // TODO - add all of our column names to the Project table contract
+        public static final String COLUMN_ID = "_id";
+        public static final String COLUMN_NAME_COL2 = "column2";
+        public static final String COLUMN_NAME_COL3 = "column3";
+
+
+        public static final String SQL_CREATE_PROJECTS = "CREATE TABLE " +
+                TABLE_NAME + " (" +
+                _ID + " INTEGER PRIMARY KEY," +
+                COLUMN_ID + TEXT_TYPE + COMMA_SEP +
+                COLUMN_NAME_COL2 + TEXT_TYPE + COMMA_SEP +
+                COLUMN_NAME_COL3 + TEXT_TYPE + " )";
+        public static final String SQL_DELETE_PROJECTS = "DROP TABLE IF EXISTS " + TABLE_NAME;
+    }
+
+    /* Inner class that defines the Swatches table contents.
+     * This table will hold details on the swatch, which will be linked to a single project. */
+    public static final class Swatches implements BaseColumns {
+        public static final String TABLE_NAME       = "swatches";
+        // TODO - add all of our column names to the Swatches table contract
+        public static final String COLUMN_ID = "_id";
+        public static final String COLUMN_NAME_COL2 = "column2";
+        public static final String COLUMN_NAME_COL3 = "column3";
+
+
+        public static final String SQL_CREATE_SWATCHES = "CREATE TABLE " +
+                TABLE_NAME + " (" +
+                _ID + " INTEGER PRIMARY KEY," +
+                COLUMN_ID + TEXT_TYPE + COMMA_SEP +
+                COLUMN_NAME_COL2 + TEXT_TYPE + COMMA_SEP +
+                COLUMN_NAME_COL3 + TEXT_TYPE + " )";
+        public static final String SQL_DELETE_SWATCHES = "DROP TABLE IF EXISTS " + TABLE_NAME;
     }
 }
