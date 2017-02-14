@@ -106,7 +106,9 @@ public class BodyMeasurement {
         return classicBodyDimens;
     }
 
-    public BodyMeasurement() {}
+    public BodyMeasurement() {
+        // TODO - if we need an empty constructor, fill in.  Otherwise remove this.
+    }
 
     // TODO - need to build out parameter constructor
     //public BodyMeasurement() {}
