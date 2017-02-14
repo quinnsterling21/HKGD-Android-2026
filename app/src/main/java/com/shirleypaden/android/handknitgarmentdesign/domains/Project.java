@@ -7,47 +7,47 @@ import java.util.Date;
  */
 
 public class Project {
-    private String name;
-    private String desc;
-    private Date created;
-    private Date modified;
+    private String projName;
+    private String projDetail;
+    private Date projCreated;
+    private Date projModified;
 
-    public Project(String name, String desc, Date created, Date modified) {
-        this.name = name;
-        this.desc = desc;
-        this.created = created;
-        this.modified = modified;
+    public Project(String projName, String projDetail, Date projCreated, Date projModified) {
+        this.projName = projName;
+        this.projDetail = projDetail;
+        this.projCreated = projCreated;
+        this.projModified = projModified;
     }
 
-    public String getName() {
-        return name;
+    public String getProjName() {
+        return projName;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setProjName(String projName) {
+        this.projName = projName;
     }
 
-    public String getDesc() {
-        return desc;
+    public String getProjDetail() {
+        return projDetail;
     }
 
-    public void setDesc(String desc) {
-        this.desc = desc;
+    public void setProjDetail(String projDetail) {
+        this.projDetail = projDetail;
     }
 
-    public Date getCreated() {
-        return created;
+    public Date getProjCreated() {
+        return projCreated;
     }
 
-    public void setCreated(Date created) {
-        this.created = created;
+    public void setProjCreated(Date projCreated) {
+        this.projCreated = projCreated;
     }
 
-    public Date getModified() {
-        return modified;
+    public Date getProjModified() {
+        return projModified;
     }
 
-    public void setModified(Date modified) {
-        this.modified = modified;
+    public void setProjModified(Date projModified) {
+        this.projModified = projModified;
     }
 }
