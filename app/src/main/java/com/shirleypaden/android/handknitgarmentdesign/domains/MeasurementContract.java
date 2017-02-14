@@ -19,7 +19,7 @@ public final class MeasurementContract {
 
     /* Inner class that defines the BodyMeasurements table contents */
     public static final class BodyMeasurements implements BaseColumns {
-        public static final String TABLE_NAME       = "measurements";
+        public static final String TABLE_NAME       = "bodyMeasurements";
         // TODO - add all of our column names to the BodyMeasurements table contract
         public static final String COLUMN_ID = "_id";
         public static final String COLUMN_NAME_COL2 = "column2";
