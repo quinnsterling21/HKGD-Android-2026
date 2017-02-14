@@ -1,7 +1,5 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
-import java.util.Date;
-
 /**
  * Created by johnkennedy on 2/14/17.
  */
@@ -9,10 +7,10 @@ import java.util.Date;
 public class Project {
     private String projName;
     private String projDetail;
-    private Date projCreated;
-    private Date projModified;
+    private Long projCreated; // Unix time
+    private Long projModified; // Unix time
 
-    public Project(String projName, String projDetail, Date projCreated, Date projModified) {
+    public Project(String projName, String projDetail, Long projCreated, Long projModified) {
         this.projName = projName;
         this.projDetail = projDetail;
         this.projCreated = projCreated;
@@ -35,19 +33,19 @@ public class Project {
         this.projDetail = projDetail;
     }
 
-    public Date getProjCreated() {
+    public Long getProjCreated() {
         return projCreated;
     }
 
-    public void setProjCreated(Date projCreated) {
+    public void setProjCreated(Long projCreated) {
         this.projCreated = projCreated;
     }
 
-    public Date getProjModified() {
+    public Long getProjModified() {
         return projModified;
     }
 
-    public void setProjModified(Date projModified) {
+    public void setProjModified(Long projModified) {
         this.projModified = projModified;
     }
 }
