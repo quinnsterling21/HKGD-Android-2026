@@ -17,11 +17,11 @@ public final class MeasurementContract {
     // make the constructor private and give it an empty constructor.
     private MeasurementContract() {}
 
-    /* Inner class that defines the table contents */
+    /* Inner class that defines the BodyMeasurements table contents */
     public static final class BodyMeasurements implements BaseColumns {
-        public static final String TABLE_NAME       = "bodyMeasurements";
-        // TODO - add column names
-        public static final String COLUMN_NAME_COL1 = "column1";
+        public static final String TABLE_NAME       = "measurements";
+        // TODO - add all of our column names to the BodyMeasurements table contract
+        public static final String COLUMN_ID = "_id";
         public static final String COLUMN_NAME_COL2 = "column2";
         public static final String COLUMN_NAME_COL3 = "column3";
 
@@ -29,7 +29,7 @@ public final class MeasurementContract {
         public static final String SQL_CREATE_BODYMEASUREMENTS = "CREATE TABLE " +
                 TABLE_NAME + " (" +
                 _ID + " INTEGER PRIMARY KEY," +
-                COLUMN_NAME_COL1 + TEXT_TYPE + COMMA_SEP +
+                COLUMN_ID + TEXT_TYPE + COMMA_SEP +
                 COLUMN_NAME_COL2 + TEXT_TYPE + COMMA_SEP +
                 COLUMN_NAME_COL3 + TEXT_TYPE + " )";
         public static final String SQL_DELETE_BODYMEASUREMENTS = "DROP TABLE IF EXISTS " + TABLE_NAME;
