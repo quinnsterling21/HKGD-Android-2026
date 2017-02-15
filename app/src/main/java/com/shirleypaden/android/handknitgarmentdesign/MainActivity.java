@@ -49,6 +49,9 @@ public class MainActivity extends AppCompatActivity
         NavigationView navigationView = (NavigationView) findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
 
+        // TODO - use for testing but remove before release
+        this.deleteDatabase("Measurements.db");
+
         projectsDataSource = new ProjectsDataSource(this);
         projectsDataSource.openReadableDb();
         projectsDataSource.createProject("first project name", "first project detail");
