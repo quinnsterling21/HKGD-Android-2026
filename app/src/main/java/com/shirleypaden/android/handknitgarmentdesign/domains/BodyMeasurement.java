@@ -8,37 +8,113 @@ public class BodyMeasurement {
     // measured in inches
     // Array values are {body measurement, ease}
     // Taken from chart on pg 16 of Design Master Class handout
-    private double[] bodyShoulderWidth = new double[]{0.0, 0.0};
-    private double[] bodyChestBust = new double[]{0.0, 0.0};
-    private double[] bodyArmholeDepth = new double[]{0.0, 0.0};
-    private double[] bodyRaglanDepth = new double[]{0.0, 0.0};
-    private double[] bodyWaist = new double[]{0.0, 0.0};
-    private double[] bodyHips = new double[]{0.0, 0.0};
-    private double[] bodyNeckWidth = new double[]{0.0, 0.0};
-    private double[] bodyNeckDepth = new double[]{0.0, 0.0};
-    private double[] bodyLenAtBack = new double[]{0.0, 0.0};
-    private double[] bodyLenAtFront = new double[]{0.0, 0.0};
-    private double[] bodyLenArmholeToLowerFrontEdge = new double[]{0.0, 0.0};
-    private double[] bodySleeveLength = new double[]{0.0, 0.0};
-    private double[] bodyUpperArm = new double[]{0.0, 0.0};
-    private double[] bodyWristBottom = new double[]{0.0, 0.0};
-    private double[] bodyLenWaistToUnderarm = new double[]{0.0, 0.0};
-    private double[] bodyLenShoulderToWaist = new double[]{0.0, 0.0};
-    private double[] bodyLenWaistToHip = new double[]{0.0, 0.0};
-    private double[] bodyLenWaistToBottomEdgeOfGarment = new double[]{0.0, 0.0};
-    private double[] bodyCircumferenceOfGarment = new double[]{0.0, 0.0};
-    private double[] bodyNeckToWrist = new double[]{0.0, 0.0}; // no ease on this one?
+    private double bodyShoulderWidth;
+    private double bodyShoulderWidthEase;
+    private double bodyChestBust;
+    private double bodyChestBustEase;
+    private double bodyArmholeDepth;
+    private double bodyArmholeDepthEase;
+    private double bodyRaglanDepth;
+    private double bodyRaglanDepthEase;
+    private double bodyWaist;
+    private double bodyWaistEase;
+    private double bodyHips;
+    private double bodyHipsEase;
+    private double bodyNeckWidth;
+    private double bodyNeckWidthEase;
+    private double bodyNeckDepth;
+    private double bodyNeckDepthEase;
+    private double bodyLenAtBack;
+    private double bodyLenAtBackEase;
+    private double bodyLenAtFront;
+    private double bodyLenAtFrontEase;
+    private double bodyLenArmholeToLowerFrontEdge;
+    private double bodyLenArmholeToLowerFrontEdgeEase;
+    private double bodySleeveLength;
+    private double bodySleeveLengthEase;
+    private double bodyUpperArm;
+    private double bodyUpperArmEase;
+    private double bodyWristBottom;
+    private double bodyWristBottomEase;
+    private double bodyLenWaistToUnderarm;
+    private double bodyLenWaistToUnderarmEase;
+    private double bodyLenShoulderToWaist;
+    private double bodyLenShoulderToWaistEase;
+    private double bodyLenWaistToHip;
+    private double bodyLenWaistToHipEase;
+    private double bodyLenWaistToBottomEdgeOfGarment;
+    private double bodyLenWaistToBottomEdgeOfGarmentEase;
+    private double bodyCircumferenceOfGarment;
+    private double bodyCircumferenceOfGarmentEase;
+    private double bodyNeckToWrist; // no ease on this one?
 
-    // swatch gives us the following
-    public int stsPerInch = 5;
-    public int rowsPerInch = 6;
-    public int selvedgeSts = 2;
+    public BodyMeasurement(double bodyShoulderWidth, double bodyShoulderWidthEase,
+                           double bodyChestBust, double bodyChestBustEase,
+                           double bodyArmholeDepth, double bodyArmholeDepthEase,
+                           double bodyRaglanDepth, double bodyRaglanDepthEase,
+                           double bodyWaist, double bodyWaistEase,
+                           double bodyHips, double bodyHipsEase,
+                           double bodyNeckWidth, double bodyNeckWidthEase,
+                           double bodyNeckDepth, double bodyNeckDepthEase,
+                           double bodyLenAtBack, double bodyLenAtBackEase,
+                           double bodyLenAtFront, double bodyLenAtFrontEase,
+                           double bodyLenArmholeToLowerFrontEdge,
+                           double bodyLenArmholeToLowerFrontEdgeEase,
+                           double bodySleeveLength, double bodySleeveLengthEase,
+                           double bodyUpperArm, double bodyUpperArmEase,
+                           double bodyWristBottom, double bodyWristBottomEase,
+                           double bodyLenWaistToUnderarm, double bodyLenWaistToUnderarmEase,
+                           double bodyLenShoulderToWaist, double bodyLenShoulderToWaistEase,
+                           double bodyLenWaistToHip, double bodyLenWaistToHipEase,
+                           double bodyLenWaistToBottomEdgeOfGarment, double bodyLenWaistToBottomEdgeOfGarmentEase,
+                           double bodyCircumferenceOfGarment, double bodyCircumferenceOfGarmentEase,
+                           double bodyNeckToWrist) {
+        this.bodyShoulderWidth = bodyShoulderWidth;
+        this.bodyShoulderWidthEase = bodyShoulderWidthEase;
+        this.bodyChestBust = bodyChestBust;
+        this.bodyChestBustEase = bodyChestBustEase;
+        this.bodyArmholeDepth = bodyArmholeDepth;
+        this.bodyArmholeDepthEase = bodyArmholeDepthEase;
+        this.bodyRaglanDepth = bodyRaglanDepth;
+        this.bodyRaglanDepthEase = bodyRaglanDepthEase;
+        this.bodyWaist = bodyWaist;
+        this.bodyWaistEase = bodyWaistEase;
+        this.bodyHips = bodyHips;
+        this.bodyHipsEase = bodyHipsEase;
+        this.bodyNeckWidth = bodyNeckWidth;
+        this.bodyNeckWidthEase = bodyNeckWidthEase;
+        this.bodyNeckDepth = bodyNeckDepth;
+        this.bodyNeckDepthEase = bodyNeckDepthEase;
+        this.bodyLenAtBack = bodyLenAtBack;
+        this.bodyLenAtBackEase = bodyLenAtBackEase;
+        this.bodyLenAtFront = bodyLenAtFront;
+        this.bodyLenAtFrontEase = bodyLenAtFrontEase;
+        this.bodyLenArmholeToLowerFrontEdge = bodyLenArmholeToLowerFrontEdge;
+        this.bodyLenArmholeToLowerFrontEdgeEase = bodyLenArmholeToLowerFrontEdgeEase;
+        this.bodySleeveLength = bodySleeveLength;
+        this.bodySleeveLengthEase = bodySleeveLengthEase;
+        this.bodyUpperArm = bodyUpperArm;
+        this.bodyUpperArmEase = bodyUpperArmEase;
+        this.bodyWristBottom = bodyWristBottom;
+        this.bodyWristBottomEase = bodyWristBottomEase;
+        this.bodyLenWaistToUnderarm = bodyLenWaistToUnderarm;
+        this.bodyLenWaistToUnderarmEase = bodyLenWaistToUnderarmEase;
+        this.bodyLenShoulderToWaist = bodyLenShoulderToWaist;
+        this.bodyLenShoulderToWaistEase = bodyLenShoulderToWaistEase;
+        this.bodyLenWaistToHip = bodyLenWaistToHip;
+        this.bodyLenWaistToHipEase = bodyLenWaistToHipEase;
+        this.bodyLenWaistToBottomEdgeOfGarment = bodyLenWaistToBottomEdgeOfGarment;
+        this.bodyLenWaistToBottomEdgeOfGarmentEase = bodyLenWaistToBottomEdgeOfGarmentEase;
+        this.bodyCircumferenceOfGarment = bodyCircumferenceOfGarment;
+        this.bodyCircumferenceOfGarmentEase = bodyCircumferenceOfGarmentEase;
+        this.bodyNeckToWrist = bodyNeckToWrist;
+    }
 
     // (bust + ease) / 2; divide by 2 for front and back
     private double garmTotalWidth = 0.0;
 
     // shoulder width (crossback measurement)
-    private double garmShoulderWidth = bodyShoulderWidth[0];
+    private double garmShoulderWidth = bodyShoulderWidth;
 
     private double garmNeckWidth = 0.0;
     private double garmHorizontalShoulderByNeck = 0.0;
@@ -53,29 +129,29 @@ public class BodyMeasurement {
 
 
     public void initializeVarsForTesting() {
-        bodyShoulderWidth[0] = 13.5;
-        bodyChestBust[0] = 33.0;
-        bodyChestBust[1] = 2.0;
-        bodyArmholeDepth[0] = 8.25;
-        bodyLenAtBack[0] = 22.25;
-        bodyNeckDepth[0] = 1.0;
-        bodyNeckWidth[0] = 6.75;
+        bodyShoulderWidth = 13.5;
+        bodyChestBust = 33.0;
+        bodyChestBustEase = 2.0;
+        bodyArmholeDepth = 8.25;
+        bodyLenAtBack = 22.25;
+        bodyNeckDepth = 1.0;
+        bodyNeckWidth = 6.75;
 
         // Bottom dimension of basic chart
-        garmTotalWidth = (bodyChestBust[0] + bodyChestBust[1]) / 2;
+        garmTotalWidth = (bodyChestBust + bodyChestBustEase) / 2;
 
         // Shirley's example uses 50% of Shoulder Width
-        garmNeckWidth = 0.50 * bodyShoulderWidth[0];
+        garmNeckWidth = 0.50 * bodyShoulderWidth;
 
-        garmHorizontalShoulderByNeck = ((bodyShoulderWidth[0] + bodyShoulderWidth[1])
+        garmHorizontalShoulderByNeck = ((bodyShoulderWidth + bodyShoulderWidthEase)
                 - garmNeckWidth) / 2;
-        garmTotalLength = bodyLenAtBack[0] + bodyLenAtBack[1];
+        garmTotalLength = bodyLenAtBack + bodyLenAtBackEase;
 
         // Example uses 1"
         // Todo - add formula here once Shirley clarifies
         garmShoulderShapingDepth = 1.0;
 
-        garmArmholeDepth = bodyArmholeDepth[0] + bodyArmholeDepth[1];
+        garmArmholeDepth = bodyArmholeDepth + bodyArmholeDepthEase;
 
         // TODO - is there a formula for this or is it entered by the user?  Need to ask!
         garmNeckDepth = 2.5;
@@ -92,7 +168,7 @@ public class BodyMeasurement {
         // top of chart
         classicBodyDimens[3] = garmNeckWidth;
         classicBodyDimens[4] = garmHorizontalShoulderByNeck;
-        classicBodyDimens[5] = bodyShoulderWidth[0] + bodyShoulderWidth[1];
+        classicBodyDimens[5] = bodyShoulderWidth + bodyShoulderWidthEase;
 
         // right side of chart
         classicBodyDimens[6] = garmArmholeDepth;
@@ -106,170 +182,4 @@ public class BodyMeasurement {
         return classicBodyDimens;
     }
 
-    public BodyMeasurement() {
-        // TODO - if we need an empty constructor, fill in.  Otherwise remove this.
-    }
-
-    // TODO - need to build out parameter constructor
-    //public BodyMeasurement() {}
-
-    public double[] getBodyShoulderWidth() {
-        return bodyShoulderWidth;
-    }
-
-    public void setBodyShoulderWidth(double[] bodyShoulderWidth) {
-        this.bodyShoulderWidth = bodyShoulderWidth;
-    }
-
-    public double[] getBodyChestBust() {
-        return bodyChestBust;
-    }
-
-    public void setBodyChestBust(double[] bodyChestBust) {
-        this.bodyChestBust = bodyChestBust;
-    }
-
-    public double[] getBodyArmholeDepth() {
-        return bodyArmholeDepth;
-    }
-
-    public void setBodyArmholeDepth(double[] bodyArmholeDepth) {
-        this.bodyArmholeDepth = bodyArmholeDepth;
-    }
-
-    public double[] getBodyRaglanDepth() {
-        return bodyRaglanDepth;
-    }
-
-    public void setBodyRaglanDepth(double[] bodyRaglanDepth) {
-        this.bodyRaglanDepth = bodyRaglanDepth;
-    }
-
-    public double[] getBodyWaist() {
-        return bodyWaist;
-    }
-
-    public void setBodyWaist(double[] bodyWaist) {
-        this.bodyWaist = bodyWaist;
-    }
-
-    public double[] getBodyHips() {
-        return bodyHips;
-    }
-
-    public void setBodyHips(double[] bodyHips) {
-        this.bodyHips = bodyHips;
-    }
-
-    public double[] getBodyNeckWidth() {
-        return bodyNeckWidth;
-    }
-
-    public void setBodyNeckWidth(double[] bodyNeckWidth) {
-        this.bodyNeckWidth = bodyNeckWidth;
-    }
-
-    public double[] getBodyNeckDepth() {
-        return bodyNeckDepth;
-    }
-
-    public void setBodyNeckDepth(double[] bodyNeckDepth) {
-        this.bodyNeckDepth = bodyNeckDepth;
-    }
-
-    public double[] getBodyLenAtBack() {
-        return bodyLenAtBack;
-    }
-
-    public void setBodyLenAtBack(double[] bodyLenAtBack) {
-        this.bodyLenAtBack = bodyLenAtBack;
-    }
-
-    public double[] getBodyLenAtFront() {
-        return bodyLenAtFront;
-    }
-
-    public void setBodyLenAtFront(double[] bodyLenAtFront) {
-        this.bodyLenAtFront = bodyLenAtFront;
-    }
-
-    public double[] getBodyLenArmholeToLowerFrontEdge() {
-        return bodyLenArmholeToLowerFrontEdge;
-    }
-
-    public void setBodyLenArmholeToLowerFrontEdge(double[] bodyLenArmholeToLowerFrontEdge) {
-        this.bodyLenArmholeToLowerFrontEdge = bodyLenArmholeToLowerFrontEdge;
-    }
-
-    public double[] getBodySleeveLength() {
-        return bodySleeveLength;
-    }
-
-    public void setBodySleeveLength(double[] bodySleeveLength) {
-        this.bodySleeveLength = bodySleeveLength;
-    }
-
-    public double[] getBodyUpperArm() {
-        return bodyUpperArm;
-    }
-
-    public void setBodyUpperArm(double[] bodyUpperArm) {
-        this.bodyUpperArm = bodyUpperArm;
-    }
-
-    public double[] getBodyWristBottom() {
-        return bodyWristBottom;
-    }
-
-    public void setBodyWristBottom(double[] bodyWristBottom) {
-        this.bodyWristBottom = bodyWristBottom;
-    }
-
-    public double[] getBodyLenWaistToUnderarm() {
-        return bodyLenWaistToUnderarm;
-    }
-
-    public void setBodyLenWaistToUnderarm(double[] bodyLenWaistToUnderarm) {
-        this.bodyLenWaistToUnderarm = bodyLenWaistToUnderarm;
-    }
-
-    public double[] getBodyLenShoulderToWaist() {
-        return bodyLenShoulderToWaist;
-    }
-
-    public void setBodyLenShoulderToWaist(double[] bodyLenShoulderToWaist) {
-        this.bodyLenShoulderToWaist = bodyLenShoulderToWaist;
-    }
-
-    public double[] getBodyLenWaistToHip() {
-        return bodyLenWaistToHip;
-    }
-
-    public void setBodyLenWaistToHip(double[] bodyLenWaistToHip) {
-        this.bodyLenWaistToHip = bodyLenWaistToHip;
-    }
-
-    public double[] getBodyLenWaistToBottomEdgeOfGarment() {
-        return bodyLenWaistToBottomEdgeOfGarment;
-    }
-
-    public void setBodyLenWaistToBottomEdgeOfGarment(double[] bodyLenWaistToBottomEdgeOfGarment) {
-        this.bodyLenWaistToBottomEdgeOfGarment = bodyLenWaistToBottomEdgeOfGarment;
-    }
-
-    public double[] getBodyCircumferenceOfGarment() {
-        return bodyCircumferenceOfGarment;
-    }
-
-    public void setBodyCircumferenceOfGarment(double[] bodyCircumferenceOfGarment) {
-        this.bodyCircumferenceOfGarment = bodyCircumferenceOfGarment;
-    }
-
-    public double[] getBodyNeckToWrist() {
-        return bodyNeckToWrist;
-    }
-
-    public void setBodyNeckToWrist(double[] bodyNeckToWrist) {
-        this.bodyNeckToWrist = bodyNeckToWrist;
-    }
 }
