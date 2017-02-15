@@ -18,7 +18,7 @@ public class MeasurementDbHelper extends SQLiteOpenHelper {
     public void onCreate(SQLiteDatabase db) {
         // TODO - make sure we are creating all tables for database (still need bodyMeasurements and swatches
         //db.execSQL(MeasurementContract.BodyMeasurements.SQL_CREATE_BODYMEASUREMENTS);
-        //db.execSQL(MeasurementContract.Swatches.SQL_CREATE_SWATCHES);
+        db.execSQL(MeasurementContract.Swatches.SQL_CREATE_SWATCHES);
         db.execSQL(MeasurementContract.Projects.SQL_CREATE_PROJECTS);
     }
 

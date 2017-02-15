@@ -7,8 +7,6 @@ import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
 import android.view.View;
 
-import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
-
 
 public class BodyMeasurementActivity extends AppCompatActivity {
 
@@ -28,8 +26,8 @@ public class BodyMeasurementActivity extends AppCompatActivity {
             }
         });
 
-        BodyMeasurement m = new BodyMeasurement();
-        m.initializeVarsForTesting();
+        //BodyMeasurement m = new BodyMeasurement();
+        //m.initializeVarsForTesting();
     }
 
 

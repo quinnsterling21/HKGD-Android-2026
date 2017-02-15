@@ -22,7 +22,7 @@ public class ProjectsDataSource {
     // Database fields
     private SQLiteDatabase database;
     private MeasurementDbHelper dbHelper;
-    private String[] allColumns = {
+    private String[] allProjectColumns = {
             "_id",
             MeasurementContract.Projects.COLUMN_PROJNAME,
             MeasurementContract.Projects.COLUMN_PROJDETAIL,
@@ -31,6 +31,7 @@ public class ProjectsDataSource {
 
     public ProjectsDataSource(Context context) {
         dbHelper = new MeasurementDbHelper(context);
+
     }
 
     public void openReadableDb() throws SQLException {
@@ -54,7 +55,7 @@ public class ProjectsDataSource {
         long insertId = database.insert(MeasurementContract.Projects.TABLE_NAME, null,
                 values);
         Cursor cursor = database.query(MeasurementContract.Projects.TABLE_NAME,
-                allColumns, "_id = " + insertId, null, null, null, null);
+                allProjectColumns, "_id = " + insertId, null, null, null, null);
         cursor.moveToFirst();
         Project newProject = cursorToProject(cursor);
         cursor.close();
@@ -73,7 +74,7 @@ public class ProjectsDataSource {
 
         // TODO - should we add a sort here, to put most recent modified on top?
         Cursor cursor = database.query(MeasurementContract.Projects.TABLE_NAME,
-                allColumns, null, null, null, null, null);
+                allProjectColumns, null, null, null, null, null);
 
         cursor.moveToFirst();
         while (!cursor.isAfterLast()) {
