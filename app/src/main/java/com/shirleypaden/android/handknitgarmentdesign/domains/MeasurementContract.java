@@ -53,7 +53,7 @@ public final class MeasurementContract {
                 COLUMN_PROJNAME + TEXT_TYPE + COMMA_SEP +
                 COLUMN_PROJDETAIL + TEXT_TYPE + COMMA_SEP +
                 COLUMN_PROJCREATED + BIGINT_TYPE + COMMA_SEP +
-                COLUMN_PROJMODIFIED + BIGINT_TYPE + COMMA_SEP +
+                COLUMN_PROJMODIFIED + BIGINT_TYPE +
                 " )";
         public static final String SQL_DELETE_PROJECTS = "DROP TABLE IF EXISTS " + TABLE_NAME;
     }

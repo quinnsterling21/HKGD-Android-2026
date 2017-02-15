@@ -14,8 +14,12 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 
+import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
+
 public class MainActivity extends AppCompatActivity
         implements NavigationView.OnNavigationItemSelectedListener {
+
+    private ProjectsDataSource projectsDataSource;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,6 +48,10 @@ public class MainActivity extends AppCompatActivity
 
         NavigationView navigationView = (NavigationView) findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
+
+        projectsDataSource = new ProjectsDataSource(this);
+        projectsDataSource.openReadableDb();
+        projectsDataSource.createProject("first project name", "first project detail");
     }
 
     public void goToMeasurementActivity() {

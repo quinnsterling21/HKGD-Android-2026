@@ -16,7 +16,9 @@ public class MeasurementDbHelper extends SQLiteOpenHelper {
     }
 
     public void onCreate(SQLiteDatabase db) {
-        db.execSQL(MeasurementContract.BodyMeasurements.SQL_CREATE_BODYMEASUREMENTS);
+        //db.execSQL(MeasurementContract.BodyMeasurements.SQL_CREATE_BODYMEASUREMENTS);
+        //db.execSQL(MeasurementContract.Swatches.SQL_CREATE_SWATCHES);
+        db.execSQL(MeasurementContract.Projects.SQL_CREATE_PROJECTS);
     }
 
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
