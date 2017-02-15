@@ -5,16 +5,26 @@ package com.shirleypaden.android.handknitgarmentdesign.domains;
  */
 
 public class Project {
+    private Long projId;
     private String projName;
     private String projDetail;
     private Long projCreated; // Unix time
     private Long projModified; // Unix time
 
-    public Project(String projName, String projDetail, Long projCreated, Long projModified) {
+    public Project(Long projId, String projName, String projDetail, Long projCreated, Long projModified) {
+        this.projId = projId;
         this.projName = projName;
         this.projDetail = projDetail;
         this.projCreated = projCreated;
         this.projModified = projModified;
+    }
+
+    public Long getProjId() {
+        return projId;
+    }
+
+    public void setProjId(Long projId) {
+        this.projId = projId;
     }
 
     public String getProjName() {
