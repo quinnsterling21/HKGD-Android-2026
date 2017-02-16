@@ -4,8 +4,6 @@ import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
-import com.shirleypaden.android.handknitgarmentdesign.database.MeasurementContract;
-
 /**
  * Created by johnkennedy on 2/9/17.
  */
@@ -18,10 +16,9 @@ public class MeasurementDbHelper extends SQLiteOpenHelper {
     }
 
     public void onCreate(SQLiteDatabase db) {
-        // TODO - make sure we are creating all tables for database (still need bodyMeasurements and swatches
-        //db.execSQL(MeasurementContract.BodyMeasurements.SQL_CREATE_BODYMEASUREMENTS);
-        db.execSQL(MeasurementContract.Swatches.SQL_CREATE_SWATCHES);
         db.execSQL(MeasurementContract.Projects.SQL_CREATE_PROJECTS);
+        db.execSQL(MeasurementContract.BodyMeasurements.SQL_CREATE_BODYMEASUREMENTS);
+        db.execSQL(MeasurementContract.Swatches.SQL_CREATE_SWATCHES);
     }
 
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
