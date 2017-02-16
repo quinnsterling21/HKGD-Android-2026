@@ -9,6 +9,7 @@ import android.database.sqlite.SQLiteDatabase;
 import com.shirleypaden.android.handknitgarmentdesign.domains.MeasurementContract;
 import com.shirleypaden.android.handknitgarmentdesign.domains.MeasurementDbHelper;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
+import com.shirleypaden.android.handknitgarmentdesign.domains.Swatch;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -28,10 +29,15 @@ public class ProjectsDataSource {
             MeasurementContract.Projects.COLUMN_PROJDETAIL,
             MeasurementContract.Projects.COLUMN_PROJCREATED,
             MeasurementContract.Projects.COLUMN_PROJMODIFIED};
+    private String[] allSwatchColumns = {
+            "_id",
+            MeasurementContract.Swatches.COLUMN_STS,
+            MeasurementContract.Swatches.COLUMN_ROWS,
+            MeasurementContract.Swatches.COLUMN_SELV,
+            MeasurementContract.Swatches.COLUMN_PROJID};
 
     public ProjectsDataSource(Context context) {
         dbHelper = new MeasurementDbHelper(context);
-
     }
 
     public void openReadableDb() throws SQLException {
@@ -52,21 +58,40 @@ public class ProjectsDataSource {
         values.put(MeasurementContract.Projects.COLUMN_PROJDETAIL, projDetail);
         values.put(MeasurementContract.Projects.COLUMN_PROJCREATED, getUnixTime());
         values.put(MeasurementContract.Projects.COLUMN_PROJMODIFIED, getUnixTime());
-        long insertId = database.insert(MeasurementContract.Projects.TABLE_NAME, null,
-                values);
+        long insertId = database.insert(MeasurementContract.Projects.TABLE_NAME, null, values);
         Cursor cursor = database.query(MeasurementContract.Projects.TABLE_NAME,
                 allProjectColumns, "_id = " + insertId, null, null, null, null);
         cursor.moveToFirst();
         Project newProject = cursorToProject(cursor);
         cursor.close();
         return newProject;
+        // TODO - do we create child table entries here also?
     }
 
     public void deleteProject(Project project) {
         long id = project.getProjId();
         System.out.println("Project deleted with id: " + id);
         database.delete(MeasurementContract.Projects.TABLE_NAME, "_id = " + id, null);
-        // TODO - we also need to delete the child bodyMeasurements and swatch
+        // TODO - we also need to delete the child bodyMeasurements and swatch, perhaps by putting this and others in a parent method
+    }
+
+    public Swatch createSwatch(int stsPerInch, int rowsPerInch, int selvedgeSts, Long projectId) {
+        ContentValues values = new ContentValues();
+        values.put(MeasurementContract.Swatches.COLUMN_STS, stsPerInch);
+        values.put(MeasurementContract.Swatches.COLUMN_ROWS, rowsPerInch);
+        values.put(MeasurementContract.Swatches.COLUMN_SELV, selvedgeSts);
+        values.put(MeasurementContract.Swatches.COLUMN_PROJID, projectId);
+        long insertId = database.insert(MeasurementContract.Swatches.TABLE_NAME, null, values);
+        Cursor cursor = database.query(MeasurementContract.Swatches.TABLE_NAME, allSwatchColumns,
+                "_id = " + insertId, null, null, null, null);
+        cursor.moveToFirst();
+        Swatch newSwatch = cursorToSwatch(cursor);
+        cursor.close();
+        return newSwatch;
+    }
+
+    public void deleteSwatch(Long projectId) {
+        database.delete(MeasurementContract.Swatches.TABLE_NAME, "_id = " + projectId, null);
     }
 
     public List<Project> getAllProjects() {
@@ -92,6 +117,29 @@ public class ProjectsDataSource {
         //project.setId(cursor.getLong(0));
         //project.setComment(cursor.getString(1));
         return project;
+    }
+
+    public Swatch getProjectSwatch(Long projectId) {
+        Swatch projSwatch;
+        Cursor cursor = database.query(MeasurementContract.Swatches.TABLE_NAME,
+                allSwatchColumns,
+                MeasurementContract.Swatches.COLUMN_PROJID + " = " + projectId,
+                null, null, null, null);
+        if (cursor.moveToFirst()) {
+            projSwatch = cursorToSwatch(cursor);
+        } else {
+            // TODO - should we create a default swatch if there was a problem finding one?
+            projSwatch = new Swatch(0L,1,1,2,0L);
+        }
+        cursor.close();
+
+        return projSwatch;
+    }
+
+    private Swatch cursorToSwatch(Cursor cursor) {
+        Swatch swatch = new Swatch(cursor.getLong(0), cursor.getInt(1), cursor.getInt(2),
+                cursor.getInt(3), cursor.getLong(4));
+        return swatch;
     }
 
     private Long getUnixTime() {
