@@ -6,8 +6,6 @@ import android.database.Cursor;
 import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
 
-import com.shirleypaden.android.handknitgarmentdesign.domains.MeasurementContract;
-import com.shirleypaden.android.handknitgarmentdesign.domains.MeasurementDbHelper;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Swatch;
 

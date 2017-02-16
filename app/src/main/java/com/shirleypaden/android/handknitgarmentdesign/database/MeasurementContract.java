@@ -1,4 +1,4 @@
-package com.shirleypaden.android.handknitgarmentdesign.domains;
+package com.shirleypaden.android.handknitgarmentdesign.database;
 
 import android.provider.BaseColumns;
 

@@ -53,8 +53,14 @@ public class MainActivity extends AppCompatActivity
         this.deleteDatabase("Measurements.db");
 
         projectsDataSource = new ProjectsDataSource(this);
-        projectsDataSource.openReadableDb();
+        projectsDataSource.openWriteableDb();
         projectsDataSource.createProject("first project name", "first project detail");
+        projectsDataSource.createProject("second project name", "second project detail");
+        projectsDataSource.createSwatch(1, 1, 2, 1L);
+        projectsDataSource.createSwatch(2, 2, 4, 2L);
+        projectsDataSource.createSwatch(3, 3, 6, 3L);
+        projectsDataSource.deleteSwatch(1L);
+        projectsDataSource.close();
     }
 
     public void goToMeasurementActivity() {

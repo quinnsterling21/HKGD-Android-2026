@@ -1,8 +1,10 @@
-package com.shirleypaden.android.handknitgarmentdesign.domains;
+package com.shirleypaden.android.handknitgarmentdesign.database;
 
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+
+import com.shirleypaden.android.handknitgarmentdesign.database.MeasurementContract;
 
 /**
  * Created by johnkennedy on 2/9/17.
