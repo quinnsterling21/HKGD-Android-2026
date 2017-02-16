@@ -8,11 +8,13 @@ public class Swatch {
     private int stsPerInch;
     private int rowsPerInch;
     private int selvedgeSts;
+    private Long projectId;
 
-    public Swatch(int stsPerInch, int rowsPerInch, int selvedgeSts) {
+    public Swatch(int stsPerInch, int rowsPerInch, int selvedgeSts, Long projectId) {
         this.stsPerInch = stsPerInch;
         this.rowsPerInch = rowsPerInch;
         this.selvedgeSts = selvedgeSts;
+        this.projectId = projectId;
     }
 
     public int getStsPerInch() {
@@ -37,6 +39,14 @@ public class Swatch {
 
     public void setSelvedgeSts(int selvedgeSts) {
         this.selvedgeSts = selvedgeSts;
+    }
+
+    public Long getProjectId() {
+        return projectId;
+    }
+
+    public void setProjectId(Long projectId) {
+        this.projectId = projectId;
     }
 
     /*private int stsPerInch = 5;
