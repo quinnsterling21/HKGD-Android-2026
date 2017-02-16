@@ -63,16 +63,18 @@ public final class MeasurementContract {
      * This table will hold details on the swatch, which will be linked to a single project. */
     public static final class Swatches implements BaseColumns {
         public static final String TABLE_NAME       = "swatches";
-        public static final String COLUMN_STS = "stsPerInch";
-        public static final String COLUMN_ROWS = "rowsPerInch";
-        public static final String COLUMN_SELV = "selvedgeSts";
+        public static final String COLUMN_STS       = "stsPerInch";
+        public static final String COLUMN_ROWS      = "rowsPerInch";
+        public static final String COLUMN_SELV      = "selvedgeSts";
+        public static final String COLUMN_PROJID    = "projectId";
 
         public static final String SQL_CREATE_SWATCHES = "CREATE TABLE " +
                 TABLE_NAME + " (" +
                 _ID + " INTEGER PRIMARY KEY," +
                 COLUMN_STS + INT_TYPE + COMMA_SEP +
                 COLUMN_ROWS + INT_TYPE + COMMA_SEP +
-                COLUMN_SELV + INT_TYPE +
+                COLUMN_SELV + INT_TYPE + COMMA_SEP +
+                COLUMN_PROJID + INT_TYPE +
                 " )";
         public static final String SQL_DELETE_SWATCHES = "DROP TABLE IF EXISTS " + TABLE_NAME;
     }
