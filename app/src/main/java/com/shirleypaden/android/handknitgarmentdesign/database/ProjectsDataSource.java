@@ -96,6 +96,13 @@ public class ProjectsDataSource {
         dbHelper.close();
     }
 
+    public void deleteWholeProject(Long projectId) {
+        // This method will be the one used to delete all records in all tables related to the project
+        deleteSwatch(projectId);
+        deleteBodyMeasurement(projectId);
+        deleteProject(projectId);
+    }
+
     public Project createProject(String projName, String projDetail) {
         ContentValues values = new ContentValues();
         values.put(MeasurementContract.Projects.COLUMN_PROJNAME, projName);
@@ -112,11 +119,8 @@ public class ProjectsDataSource {
         // TODO - do we create child table entries here also?
     }
 
-    public void deleteProject(Project project) {
-        long id = project.getProjId();
-        System.out.println("Project deleted with id: " + id);
-        database.delete(MeasurementContract.Projects.TABLE_NAME, "_id = " + id, null);
-        // TODO - we also need to delete the child bodyMeasurements and swatch, perhaps by putting this and others in a parent method
+    private void deleteProject(Long projectId) {
+        database.delete(MeasurementContract.Projects.TABLE_NAME, "_id = " + projectId, null);
     }
 
     public Swatch createSwatch(int stsPerInch, int rowsPerInch, int selvedgeSts, Long projectId) {
@@ -134,7 +138,7 @@ public class ProjectsDataSource {
         return newSwatch;
     }
 
-    public void deleteSwatch(Long projectId) {
+    private void deleteSwatch(Long projectId) {
         database.delete(MeasurementContract.Swatches.TABLE_NAME, "projectId = " + projectId, null);
     }
 
@@ -205,7 +209,7 @@ public class ProjectsDataSource {
         return newBodyMeasurement;
     }
 
-    public void deleteBodyMeasurement(Long projectId) {
+    private void deleteBodyMeasurement(Long projectId) {
         database.delete(MeasurementContract.BodyMeasurements.TABLE_NAME, "projectId = " + projectId, null);
     }
 
