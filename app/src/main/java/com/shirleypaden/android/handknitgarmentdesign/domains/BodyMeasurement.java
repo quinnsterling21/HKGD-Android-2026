@@ -8,6 +8,8 @@ public class BodyMeasurement {
     // measured in inches
     // Array values are {body measurement, ease}
     // Taken from chart on pg 16 of Design Master Class handout
+    private Long bodyMeasurementId;
+    private Long projectId;
     private double bodyShoulderWidth;
     private double bodyShoulderWidthEase;
     private double bodyChestBust;
@@ -48,7 +50,8 @@ public class BodyMeasurement {
     private double bodyCircumferenceOfGarmentEase;
     private double bodyNeckToWrist; // no ease on this one?
 
-    public BodyMeasurement(double bodyShoulderWidth, double bodyShoulderWidthEase,
+    public BodyMeasurement(Long bodyMeasurementId, Long projectId,
+                           double bodyShoulderWidth, double bodyShoulderWidthEase,
                            double bodyChestBust, double bodyChestBustEase,
                            double bodyArmholeDepth, double bodyArmholeDepthEase,
                            double bodyRaglanDepth, double bodyRaglanDepthEase,
@@ -69,6 +72,8 @@ public class BodyMeasurement {
                            double bodyLenWaistToBottomEdgeOfGarment, double bodyLenWaistToBottomEdgeOfGarmentEase,
                            double bodyCircumferenceOfGarment, double bodyCircumferenceOfGarmentEase,
                            double bodyNeckToWrist) {
+        this.bodyMeasurementId = bodyMeasurementId;
+        this.projectId = projectId;
         this.bodyShoulderWidth = bodyShoulderWidth;
         this.bodyShoulderWidthEase = bodyShoulderWidthEase;
         this.bodyChestBust = bodyChestBust;
