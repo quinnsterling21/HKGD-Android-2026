@@ -58,8 +58,11 @@ public class MainActivity extends AppCompatActivity
         projectsDataSource.createProject("second project name", "second project detail");
         projectsDataSource.createSwatch(1, 1, 2, 1L);
         projectsDataSource.createSwatch(2, 2, 4, 2L);
-        projectsDataSource.createSwatch(3, 3, 6, 3L);
-        projectsDataSource.deleteSwatch(1L);
+        projectsDataSource.createBodyMeasurement(1L,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,
+                0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d);
+        projectsDataSource.createBodyMeasurement(2L,2d,2d,2d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,
+                0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d);
+        projectsDataSource.deleteWholeProject(1L);
         projectsDataSource.close();
     }
 
