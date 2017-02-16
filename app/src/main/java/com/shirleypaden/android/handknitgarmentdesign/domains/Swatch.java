@@ -5,16 +5,26 @@ package com.shirleypaden.android.handknitgarmentdesign.domains;
  */
 
 public class Swatch {
+    private Long swatchId;
     private int stsPerInch;
     private int rowsPerInch;
     private int selvedgeSts;
     private Long projectId;
 
-    public Swatch(int stsPerInch, int rowsPerInch, int selvedgeSts, Long projectId) {
+    public Swatch(Long swatchId, int stsPerInch, int rowsPerInch, int selvedgeSts, Long projectId) {
+        this.swatchId = swatchId;
         this.stsPerInch = stsPerInch;
         this.rowsPerInch = rowsPerInch;
         this.selvedgeSts = selvedgeSts;
         this.projectId = projectId;
+    }
+
+    public Long getSwatchId() {
+        return swatchId;
+    }
+
+    public void setSwatchId(Long swatchId) {
+        this.swatchId = swatchId;
     }
 
     public int getStsPerInch() {
