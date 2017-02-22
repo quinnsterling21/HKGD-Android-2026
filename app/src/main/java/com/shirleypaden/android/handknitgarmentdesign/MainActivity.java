@@ -63,7 +63,12 @@ public class MainActivity extends AppCompatActivity
         projectsDataSource.createBodyMeasurement(2L,2d,2d,2d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,
                 0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d);
         projectsDataSource.deleteWholeProject(1L);
+    }
+
+    @Override
+    protected void onDestroy() {
         projectsDataSource.close();
+        super.onDestroy();
     }
 
     public void goToMeasurementActivity() {
