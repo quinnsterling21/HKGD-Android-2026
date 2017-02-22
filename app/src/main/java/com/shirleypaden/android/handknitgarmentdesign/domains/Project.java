@@ -19,6 +19,11 @@ public class Project {
         this.projModified = projModified;
     }
 
+    @Override
+    public String toString() {
+        return this.projName;
+    }
+
     public Long getProjId() {
         return projId;
     }

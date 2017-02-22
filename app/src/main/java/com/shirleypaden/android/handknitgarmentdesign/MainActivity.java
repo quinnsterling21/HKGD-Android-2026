@@ -13,8 +13,14 @@ import android.support.v7.widget.Toolbar;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
 
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
+import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity
         implements NavigationView.OnNavigationItemSelectedListener {
@@ -52,23 +58,41 @@ public class MainActivity extends AppCompatActivity
         // TODO - use for testing but remove before release
         this.deleteDatabase("Measurements.db");
 
+        // TODO - move db queries to asynctask
         projectsDataSource = new ProjectsDataSource(this);
         projectsDataSource.openWriteableDb();
-        projectsDataSource.createProject("first project name", "first project detail");
-        projectsDataSource.createProject("second project name", "second project detail");
-        projectsDataSource.createSwatch(1, 1, 2, 1L);
-        projectsDataSource.createSwatch(2, 2, 4, 2L);
-        projectsDataSource.createBodyMeasurement(1L,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,
-                0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d);
-        projectsDataSource.createBodyMeasurement(2L,2d,2d,2d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,
-                0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d);
-        projectsDataSource.deleteWholeProject(1L);
+        setUpDbForTesting();
+        List<Project> allProjects = new ArrayList<Project>();
+        allProjects = projectsDataSource.getAllProjects();
+        //Log.i("proj list", allProjects.toString());
+
+        ListView mainProjectListView = (ListView) findViewById(R.id.mainProjectListView);
+        String[] from = { "projName" };
+        ArrayAdapter arrayAdapter = new ArrayAdapter(this, R.layout.list_item_main_project, R.id.main_project_tv, allProjects);
+        mainProjectListView.setAdapter(arrayAdapter);
+
     }
 
     @Override
     protected void onDestroy() {
         projectsDataSource.close();
         super.onDestroy();
+    }
+
+    private void setUpDbForTesting() {
+        projectsDataSource.createProject("first project name", "first project detail");
+        projectsDataSource.createProject("second project name", "second project detail");
+        projectsDataSource.createProject("third project name", "third project detail");
+        projectsDataSource.createSwatch(1, 1, 2, 1L);
+        projectsDataSource.createSwatch(2, 2, 4, 2L);
+        projectsDataSource.createSwatch(3, 3, 6, 3L);
+        projectsDataSource.createBodyMeasurement(1L,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,
+                0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d);
+        projectsDataSource.createBodyMeasurement(2L,2d,2d,2d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,
+                0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d);
+        projectsDataSource.createBodyMeasurement(3L,3d,3d,3d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,
+                0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d);
+        projectsDataSource.deleteWholeProject(1L);
     }
 
     public void goToMeasurementActivity() {
