@@ -21,7 +21,7 @@ public class Project {
 
     @Override
     public String toString() {
-        return this.projName;
+        return this.projName + " | " + this.projDetail;
     }
 
     public Long getProjId() {

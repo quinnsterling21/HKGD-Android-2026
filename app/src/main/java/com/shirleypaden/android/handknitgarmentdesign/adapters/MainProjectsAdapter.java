@@ -6,13 +6,16 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import com.shirleypaden.android.handknitgarmentdesign.R;
+import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
+
+import java.util.ArrayList;
 
 /**
  * Created by johnkennedy on 2/23/17.
  */
 
 public class MainProjectsAdapter extends RecyclerView.Adapter<MainProjectsAdapter.ViewHolder> {
-    private String[] mDataset;
+    private ArrayList<Project> allProjects;
 
     // Provide a reference to the views for each data item
     // Complex data items may need more than one view per item, and
@@ -27,8 +30,8 @@ public class MainProjectsAdapter extends RecyclerView.Adapter<MainProjectsAdapte
     }
 
     // Provide a suitable constructor (depends on the kind of dataset)
-    public MainProjectsAdapter(String[] myDataset) {
-        mDataset = myDataset;
+    public MainProjectsAdapter(ArrayList<Project> allProjects) {
+        this.allProjects = allProjects;
     }
 
     // Create new views (invoked by the layout manager)
@@ -37,7 +40,7 @@ public class MainProjectsAdapter extends RecyclerView.Adapter<MainProjectsAdapte
                                                    int viewType) {
         // create a new view
         TextView v = (TextView) LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.main_proj_rv_item_view, parent, false);
+                .inflate(R.layout.list_item_main_project, parent, false);
         // set the view's size, margins, paddings and layout parameters
 
         ViewHolder vh = new ViewHolder(v);
@@ -49,13 +52,13 @@ public class MainProjectsAdapter extends RecyclerView.Adapter<MainProjectsAdapte
     public void onBindViewHolder(ViewHolder holder, int position) {
         // - get element from your dataset at this position
         // - replace the contents of the view with that element
-        holder.mTextView.setText(mDataset[position]);
+        holder.mTextView.setText(allProjects.get(position).toString());
 
     }
 
     // Return the size of your dataset (invoked by the layout manager)
     @Override
     public int getItemCount() {
-        return mDataset.length;
+        return allProjects.size();
     }
 }

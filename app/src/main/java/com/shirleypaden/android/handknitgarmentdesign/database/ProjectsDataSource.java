@@ -12,7 +12,6 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.Swatch;
 
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.List;
 
 /**
  * Created by johnkennedy on 2/14/17.
@@ -213,8 +212,8 @@ public class ProjectsDataSource {
         database.delete(MeasurementContract.BodyMeasurements.TABLE_NAME, "projectId = " + projectId, null);
     }
 
-    public List<Project> getAllProjects() {
-        List<Project> projects = new ArrayList<Project>();
+    public ArrayList<Project> getAllProjects() {
+        ArrayList<Project> projects = new ArrayList<Project>();
 
         // TODO - should we add a sort here, to put most recent modified on top?
         Cursor cursor = database.query(MeasurementContract.Projects.TABLE_NAME,

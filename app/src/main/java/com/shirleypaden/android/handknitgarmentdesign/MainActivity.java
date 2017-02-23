@@ -15,14 +15,14 @@ import android.support.v7.widget.Toolbar;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.ArrayAdapter;
+import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.adapters.MainProjectsAdapter;
+import com.shirleypaden.android.handknitgarmentdesign.adapters.RecyclerItemClickListener;
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class MainActivity extends AppCompatActivity
         implements NavigationView.OnNavigationItemSelectedListener {
@@ -61,20 +61,17 @@ public class MainActivity extends AppCompatActivity
         navigationView.setNavigationItemSelectedListener(this);
 
         // TODO - use for testing but remove before release
-        this.deleteDatabase("Measurements.db");
+        //this.deleteDatabase("Measurements.db");
 
         // TODO - move db queries to asynctask
         projectsDataSource = new ProjectsDataSource(this);
         projectsDataSource.openWriteableDb();
-        setUpDbForTesting();
-        List<Project> allProjects = new ArrayList<Project>();
-        allProjects = projectsDataSource.getAllProjects();
-        //Log.i("proj list", allProjects.toString());
 
-        //ListView mainProjectListView = (ListView) findViewById(R.id.mainProjectListView);
-        String[] from = { "projName" };
-        ArrayAdapter arrayAdapter = new ArrayAdapter(this, R.layout.list_item_main_project, R.id.main_project_tv, allProjects);
-        //mainProjectListView.setAdapter(arrayAdapter);
+        // TODO - use for testing but remove before release
+        //setUpDbForTesting();
+
+        ArrayList<Project> allProjects = new ArrayList<Project>();
+        allProjects = projectsDataSource.getAllProjects();
 
         // add recyclerview
         mRecyclerView = (RecyclerView) findViewById(R.id.main_projects_recycler_view);
@@ -87,10 +84,23 @@ public class MainActivity extends AppCompatActivity
         mLayoutManager = new LinearLayoutManager(this);
         mRecyclerView.setLayoutManager(mLayoutManager);
 
-        String[] myDataset = {"first item", "second item", "third"};
-        // specify an adapter (see also next example)
-        mAdapter = new MainProjectsAdapter(myDataset);
+        // specify the adapter
+        mAdapter = new MainProjectsAdapter(allProjects);
         mRecyclerView.setAdapter(mAdapter);
+        mRecyclerView.addOnItemTouchListener(new RecyclerItemClickListener(this, mRecyclerView,
+                new RecyclerItemClickListener.OnItemClickListener() {
+                    @Override
+                    public void onItemClick(View view, int position) {
+                        Toast.makeText(getBaseContext(), "Click on item " + position + "!",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                    @Override
+                    public void onLongItemClick(View view, int position) {
+                        Toast.makeText(getBaseContext(), "Long click on item " + position + "!",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                }
+        ));
     }
 
     @Override
@@ -100,19 +110,21 @@ public class MainActivity extends AppCompatActivity
     }
 
     private void setUpDbForTesting() {
-        projectsDataSource.createProject("first project name", "first project detail");
-        projectsDataSource.createProject("second project name", "second project detail");
-        projectsDataSource.createProject("third project name", "third project detail");
-        projectsDataSource.createSwatch(1, 1, 2, 1L);
-        projectsDataSource.createSwatch(2, 2, 4, 2L);
-        projectsDataSource.createSwatch(3, 3, 6, 3L);
-        projectsDataSource.createBodyMeasurement(1L,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,
-                0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d);
-        projectsDataSource.createBodyMeasurement(2L,2d,2d,2d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,
-                0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d);
-        projectsDataSource.createBodyMeasurement(3L,3d,3d,3d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,
-                0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d,0d);
-        projectsDataSource.deleteWholeProject(1L);
+        for (int i = 1; i < 20; i++) {
+            projectsDataSource.createProject("Project " + i + " name", "Project " + i + " detail");
+            //projectsDataSource.createProject("second project name", "second project detail");
+            //projectsDataSource.createProject("third project name", "third project detail");
+            projectsDataSource.createSwatch(i, i, i * 2, new Long(i));
+            //projectsDataSource.createSwatch(2, 2, 4, 2L);
+            //projectsDataSource.createSwatch(3, 3, 6, 3L);
+            projectsDataSource.createBodyMeasurement(new Long(i), 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
+                    0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
+            //projectsDataSource.createBodyMeasurement(2L, 2d, 2d, 2d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
+            //        0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
+            //projectsDataSource.createBodyMeasurement(3L, 3d, 3d, 3d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
+            //        0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
+            //projectsDataSource.deleteWholeProject(1L);
+        }
     }
 
     public void goToMeasurementActivity() {
