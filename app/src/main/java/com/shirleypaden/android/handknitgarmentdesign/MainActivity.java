@@ -9,13 +9,15 @@ import android.support.v4.view.GravityCompat;
 import android.support.v4.widget.DrawerLayout;
 import android.support.v7.app.ActionBarDrawerToggle;
 import android.support.v7.app.AppCompatActivity;
+import android.support.v7.widget.LinearLayoutManager;
+import android.support.v7.widget.RecyclerView;
 import android.support.v7.widget.Toolbar;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.ArrayAdapter;
-import android.widget.ListView;
 
+import com.shirleypaden.android.handknitgarmentdesign.adapters.MainProjectsAdapter;
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 
@@ -26,6 +28,9 @@ public class MainActivity extends AppCompatActivity
         implements NavigationView.OnNavigationItemSelectedListener {
 
     private ProjectsDataSource projectsDataSource;
+    private RecyclerView mRecyclerView;
+    private RecyclerView.Adapter mAdapter;
+    private RecyclerView.LayoutManager mLayoutManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -66,11 +71,26 @@ public class MainActivity extends AppCompatActivity
         allProjects = projectsDataSource.getAllProjects();
         //Log.i("proj list", allProjects.toString());
 
-        ListView mainProjectListView = (ListView) findViewById(R.id.mainProjectListView);
+        //ListView mainProjectListView = (ListView) findViewById(R.id.mainProjectListView);
         String[] from = { "projName" };
         ArrayAdapter arrayAdapter = new ArrayAdapter(this, R.layout.list_item_main_project, R.id.main_project_tv, allProjects);
-        mainProjectListView.setAdapter(arrayAdapter);
+        //mainProjectListView.setAdapter(arrayAdapter);
 
+        // add recyclerview
+        mRecyclerView = (RecyclerView) findViewById(R.id.main_projects_recycler_view);
+
+        // use this setting to improve performance if you know that changes
+        // in content do not change the layout size of the RecyclerView
+        mRecyclerView.setHasFixedSize(true);
+
+        // use a linear layout manager
+        mLayoutManager = new LinearLayoutManager(this);
+        mRecyclerView.setLayoutManager(mLayoutManager);
+
+        String[] myDataset = {"first item", "second item", "third"};
+        // specify an adapter (see also next example)
+        mAdapter = new MainProjectsAdapter(myDataset);
+        mRecyclerView.setAdapter(mAdapter);
     }
 
     @Override
