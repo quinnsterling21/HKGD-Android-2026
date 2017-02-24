@@ -6,6 +6,28 @@
 
     <string name="action_settings">Settings</string>
     <string name="title_activity_body_measurement">BodyMeasurementActivity</string>
+
+    <string name="label_shoulderwidth">Shoulder Width</string>
+    <string name="label_chestbust">Chest/Bust (Fullest)</string>
+    <string name="label_armholedepth">Armhole Depth</string>
+    <string name="label_raglandepth">Raglan Depth</string>
+    <string name="label_waist">Waist (Narrowest)</string>
+    <string name="label_hips">Hips</string>
+    <string name="label_neckwidth">Neck Width</string>
+    <string name="label_neckdepth">Neck Depth</string>
+    <string name="label_lenatback">Length at Back</string>
+    <string name="label_lenatfront">Length at Front</string>
+    <string name="label_lenarmholetolowerfrontedge">Armhole to Bottom</string>
+    <string name="label_sleevelength">Sleeve Length</string>
+    <string name="label_upperarm">Upper Arm</string>
+    <string name="label_wristbottom">Wrist (Sleeve Bottom)</string>
+    <string name="label_lenwaisttounderarm">Waist to Underarm</string>
+    <string name="label_lenshouldertowaist">Shoulder to Waist</string>
+    <string name="label_lenwaisttohip">Waist to Hip</string>
+    <string name="label_lenwaisttobottomedgeofgarment">Waist to Garment End</string>
+    <string name="label_circumferenceofgarment">Circumference at Garment End</string>
+    <string name="label_necktowrist">Neck to Wrist</string>
+
     <string name="large_text">
         "Material is the metaphor.\n\n"
 
