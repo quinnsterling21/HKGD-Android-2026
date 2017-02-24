@@ -32,6 +32,7 @@ public class MainActivity extends AppCompatActivity
     private RecyclerView mRecyclerView;
     private RecyclerView.Adapter mAdapter;
     private RecyclerView.LayoutManager mLayoutManager;
+    private boolean testFlag = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -62,14 +63,14 @@ public class MainActivity extends AppCompatActivity
         navigationView.setNavigationItemSelectedListener(this);
 
         // TODO - use for testing but remove before release
-        //this.deleteDatabase("Measurements.db");
+        if (testFlag) {this.deleteDatabase("Measurements.db");}
 
         // TODO - move db queries to asynctask
         projectsDataSource = new ProjectsDataSource(this);
         projectsDataSource.openWriteableDb();
 
         // TODO - use for testing but remove before release
-        //setUpDbForTesting();
+        if (testFlag) {setUpDbForTesting();}
 
         //ArrayList<Project> allProjects = new ArrayList<Project>();
         allProjects = projectsDataSource.getAllProjects();

@@ -7,11 +7,379 @@
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
     tools:context="com.shirleypaden.android.handknitgarmentdesign.BodyMeasurementActivity"
     tools:showIn="@layout/activity_body_measurement">
-
+<!--
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/text_margin"
         android:text="@string/large_text" />
+-->
 
+    <GridLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:id="@+id/GridLayout1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:columnCount="3"
+        android:rowCount="20"
+        android:orientation="vertical"
+        tools:context=".GridXMLActivity" >
+
+        <TextView
+            android:id="@+id/ShoulderWidthLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/ShoulderWidth"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/ShoulderWidthEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/ChestBustLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/ChestBust"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/ChestBustEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/ArmholeDepthLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/ArmholeDepth"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/ArmholeDepthEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/RaglanDepthLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/RaglanDepth"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/RaglanDepthEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/WaistLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/Waist"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/WaistEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/HipsLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/Hips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/HipsEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/NeckWidthLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/NeckWidth"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/NeckWidthEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/NeckDepthLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/NeckDepth"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/NeckDepthEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenAtBackLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenAtBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenAtBackEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenAtFrontLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenAtFront"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenAtFrontEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenArmholeToLowerFrontEdgeLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenArmholeToLowerFrontEdge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenArmholeToLowerFrontEdgeEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/SleeveLengthLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/SleeveLength"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/SleeveLengthEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/UpperArmLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/UpperArm"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/UpperArmEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/WristBottomLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/WristBottom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/WristBottomEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenWaistToUnderarmLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenWaistToUnderarm"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenWaistToUnderarmEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenShoulderToWaistLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenShoulderToWaist"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenShoulderToWaistEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenWaistToHipLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenWaistToHip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenWaistToHipEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenWaistToBottomEdgeOfGarmentLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenWaistToBottomEdgeOfGarment"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/LenWaistToBottomEdgeOfGarmentEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/CircumferenceOfGarmentLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/CircumferenceOfGarment"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/CircumferenceOfGarmentEase"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/NeckToWristLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+        <TextView
+            android:id="@+id/NeckToWrist"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="demo text" />
+
+
+    </GridLayout>
 </android.support.v4.widget.NestedScrollView>
