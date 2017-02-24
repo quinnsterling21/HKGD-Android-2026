@@ -27,6 +27,7 @@ import java.util.ArrayList;
 public class MainActivity extends AppCompatActivity
         implements NavigationView.OnNavigationItemSelectedListener {
 
+    private ArrayList<Project> allProjects;
     private ProjectsDataSource projectsDataSource;
     private RecyclerView mRecyclerView;
     private RecyclerView.Adapter mAdapter;
@@ -44,7 +45,7 @@ public class MainActivity extends AppCompatActivity
         fab.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                goToMeasurementActivity();
+                goToMeasurementActivity(true, -1L);
 
                 Snackbar.make(view, "Replace with your own action ", Snackbar.LENGTH_LONG)
                         .setAction("Action", null).show();
@@ -70,7 +71,7 @@ public class MainActivity extends AppCompatActivity
         // TODO - use for testing but remove before release
         //setUpDbForTesting();
 
-        ArrayList<Project> allProjects = new ArrayList<Project>();
+        //ArrayList<Project> allProjects = new ArrayList<Project>();
         allProjects = projectsDataSource.getAllProjects();
 
         // add recyclerview
@@ -93,6 +94,7 @@ public class MainActivity extends AppCompatActivity
                     public void onItemClick(View view, int position) {
                         Toast.makeText(getBaseContext(), "Click on item " + position + "!",
                                 Toast.LENGTH_SHORT).show();
+                        goToMeasurementActivity(false, allProjects.get(position).getProjId());
                     }
                     @Override
                     public void onLongItemClick(View view, int position) {
@@ -127,8 +129,10 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
-    public void goToMeasurementActivity() {
+    public void goToMeasurementActivity(boolean newProject, Long projId) {
         Intent intent = new Intent(this, BodyMeasurementActivity.class);
+        intent.putExtra("newProject", newProject);
+        intent.putExtra("projId", projId);
         startActivity(intent);
     }
 

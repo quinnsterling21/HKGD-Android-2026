@@ -1,11 +1,13 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.support.design.widget.FloatingActionButton;
 import android.support.design.widget.Snackbar;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
 import android.view.View;
+import android.widget.Toast;
 
 
 public class BodyMeasurementActivity extends AppCompatActivity {
@@ -28,6 +30,13 @@ public class BodyMeasurementActivity extends AppCompatActivity {
 
         //BodyMeasurement m = new BodyMeasurement();
         //m.initializeVarsForTesting();
+
+        Intent intent = getIntent();
+        boolean newProject = intent.getBooleanExtra("newProject", true);
+        Long projId = intent.getLongExtra("projId", -1);
+
+        Toast.makeText(this, "New project: " + newProject + " | projId: " + projId,
+                Toast.LENGTH_SHORT).show();
     }
 
 
