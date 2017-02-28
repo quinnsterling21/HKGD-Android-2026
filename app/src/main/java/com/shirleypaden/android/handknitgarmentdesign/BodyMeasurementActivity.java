@@ -88,12 +88,16 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         projectsDataSource.openWriteableDb();
         grabEditTexts();
         if (projId > 0) {
-            bodyMeasurement = projectsDataSource.getProjectBodyMeasurement(projId);
+            if (!newProject) {
+                bodyMeasurement = projectsDataSource.getProjectBodyMeasurement(projId);
+            } else {
+                bodyMeasurement = projectsDataSource.createBodyMeasurement(projId, 0d, 0d, 0d,
+                        0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
+                        0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
+                        0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
+            }
         } else {
-            bodyMeasurement = projectsDataSource.createBodyMeasurement(projId, 0d, 0d, 0d,
-                    0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
-                    0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
-                    0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
+            // TODO - what do we do if there is no projId?
         }
         setEditTexts(bodyMeasurement);
 
@@ -181,5 +185,9 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         etCircumferenceOfGarment.setText(Double.toString(bodyMeasurement.getBodyCircumferenceOfGarment()));
         etCircumferenceOfGarmentEase.setText(Double.toString(bodyMeasurement.getBodyCircumferenceOfGarmentEase()));
         etNeckToWrist.setText(Double.toString(bodyMeasurement.getBodyNeckToWrist()));
+    }
+
+    private void updateBodyMeasurementToDatabase() {
+        // TODO - save measurements to the database here, probably when the user clicks a button
     }
 }
