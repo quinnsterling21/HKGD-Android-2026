@@ -30,355 +30,414 @@
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_shoulderwidth" />
-        <TextView
+            android:text="@string/label_shoulderwidth"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/ShoulderWidth"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/ShoulderWidthEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/ChestBustLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_chestbust" />
-        <TextView
+            android:text="@string/label_chestbust"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/ChestBust"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/ChestBustEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/ArmholeDepthLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_armholedepth" />
-        <TextView
+            android:text="@string/label_armholedepth"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/ArmholeDepth"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/ArmholeDepthEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/RaglanDepthLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_raglandepth" />
-        <TextView
+            android:text="@string/label_raglandepth"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/RaglanDepth"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/RaglanDepthEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/WaistLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_waist" />
-        <TextView
+            android:text="@string/label_waist"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/Waist"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/WaistEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/HipsLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_hips" />
-        <TextView
+            android:text="@string/label_hips"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/Hips"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/HipsEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/NeckWidthLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_neckwidth" />
-        <TextView
+            android:text="@string/label_neckwidth"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/NeckWidth"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/NeckWidthEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/NeckDepthLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_neckdepth" />
-        <TextView
+            android:text="@string/label_neckdepth"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/NeckDepth"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/NeckDepthEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/LenAtBackLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_lenatback" />
-        <TextView
+            android:text="@string/label_lenatback"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/LenAtBack"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/LenAtBackEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/LenAtFrontLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_lenatfront" />
-        <TextView
+            android:text="@string/label_lenatfront"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/LenAtFront"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/LenAtFrontEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/LenArmholeToLowerFrontEdgeLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_lenarmholetolowerfrontedge" />
-        <TextView
+            android:text="@string/label_lenarmholetolowerfrontedge"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/LenArmholeToLowerFrontEdge"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/LenArmholeToLowerFrontEdgeEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/SleeveLengthLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_sleevelength" />
-        <TextView
+            android:text="@string/label_sleevelength"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/SleeveLength"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/SleeveLengthEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/UpperArmLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_upperarm" />
-        <TextView
+            android:text="@string/label_upperarm"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/UpperArm"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/UpperArmEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/WristBottomLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_wristbottom" />
-        <TextView
+            android:text="@string/label_wristbottom"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/WristBottom"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/WristBottomEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/LenWaistToUnderarmLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_lenwaisttounderarm" />
-        <TextView
+            android:text="@string/label_lenwaisttounderarm"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/LenWaistToUnderarm"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/LenWaistToUnderarmEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/LenShoulderToWaistLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_lenshouldertowaist" />
-        <TextView
+            android:text="@string/label_lenshouldertowaist"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/LenShoulderToWaist"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/LenShoulderToWaistEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/LenWaistToHipLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_lenwaisttohip" />
-        <TextView
+            android:text="@string/label_lenwaisttohip"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/LenWaistToHip"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/LenWaistToHipEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/LenWaistToBottomEdgeOfGarmentLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_lenwaisttobottomedgeofgarment" />
-        <TextView
+            android:text="@string/label_lenwaisttobottomedgeofgarment"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/LenWaistToBottomEdgeOfGarment"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/LenWaistToBottomEdgeOfGarmentEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/CircumferenceOfGarmentLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_circumferenceofgarment" />
-        <TextView
+            android:text="@string/label_circumferenceofgarment"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/CircumferenceOfGarment"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
-        <TextView
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/CircumferenceOfGarmentEase"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
         <TextView
             android:id="@+id/NeckToWristLabel"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text="@string/label_necktowrist" />
-        <TextView
+            android:text="@string/label_necktowrist"
+            android:background="@color/blue_semi_transparent" />
+        <EditText
             android:id="@+id/NeckToWrist"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/text_margin"
-            android:text=" " />
+            android:text=" "
+            android:background="@color/blue_semi_transparent" />
 
 
     </GridLayout>
