@@ -90,7 +90,10 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         if (projId > 0) {
             bodyMeasurement = projectsDataSource.getProjectBodyMeasurement(projId);
         } else {
-            // TODO - define what to do if this is a new project
+            bodyMeasurement = projectsDataSource.createBodyMeasurement(projId, 0d, 0d, 0d,
+                    0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
+                    0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
+                    0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
         }
         setEditTexts(bodyMeasurement);
 

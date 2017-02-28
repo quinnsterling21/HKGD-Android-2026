@@ -120,7 +120,8 @@ public class MainActivity extends AppCompatActivity
             projectsDataSource.createSwatch(i, i, i * 2, new Long(i));
             //projectsDataSource.createSwatch(2, 2, 4, 2L);
             //projectsDataSource.createSwatch(3, 3, 6, 3L);
-            projectsDataSource.createBodyMeasurement(new Long(i), 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
+            projectsDataSource.createBodyMeasurement(Long.valueOf(i), Double.valueOf(i), Double.valueOf(i), Double.valueOf(i),
+                    0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
                     0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
             //projectsDataSource.createBodyMeasurement(2L, 2d, 2d, 2d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
             //        0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
