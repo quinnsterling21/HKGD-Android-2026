@@ -10,8 +10,13 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
+import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
+
 
 public class BodyMeasurementActivity extends AppCompatActivity {
+    private ProjectsDataSource projectsDataSource;
+    private BodyMeasurement bodyMeasurement;
     private EditText etShoulderWidth;
     private EditText etShoulderWidthEase;
     private EditText etChestBust;
@@ -78,7 +83,17 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         Toast.makeText(this, "New project: " + newProject + " | projId: " + projId,
                 Toast.LENGTH_SHORT).show();
 
+        // TODO - move db queries to asynctask
+        projectsDataSource = new ProjectsDataSource(this);
+        projectsDataSource.openWriteableDb();
         grabEditTexts();
+        if (projId > 0) {
+            bodyMeasurement = projectsDataSource.getProjectBodyMeasurement(projId);
+        } else {
+            // TODO - define what to do if this is a new project
+        }
+        setEditTexts(bodyMeasurement);
+
     }
 
     private void grabEditTexts() {
@@ -121,48 +136,47 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         etCircumferenceOfGarment = (EditText) findViewById(R.id.CircumferenceOfGarment);
         etCircumferenceOfGarmentEase = (EditText) findViewById(R.id.CircumferenceOfGarmentEase);
         etNeckToWrist = (EditText) findViewById(R.id.NeckToWrist);
-
-        etShoulderWidth.setText("test");
-        etShoulderWidthEase.setText("test");
-        etChestBust.setText("test");
-        etChestBustEase.setText("test");
-        etArmholeDepth.setText("test");
-        etArmholeDepthEase.setText("test");
-        etRaglanDepth.setText("test");
-        etRaglanDepthEase.setText("test");
-        etWaist.setText("test");
-        etWaistEase.setText("test");
-        etHips.setText("test");
-        etHipsEase.setText("test");
-        etNeckWidth.setText("test");
-        etNeckWidthEase.setText("test");
-        etNeckDepth.setText("test");
-        etNeckDepthEase.setText("test");
-        etLenAtBack.setText("test");
-        etLenAtBackEase.setText("test");
-        etLenAtFront.setText("test");
-        etLenAtFrontEase.setText("test");
-        etLenArmholeToLowerFrontEdge.setText("test");
-        etLenArmholeToLowerFrontEdgeEase.setText("test");
-        etSleeveLength.setText("test");
-        etSleeveLengthEase.setText("test");
-        etUpperArm.setText("test");
-        etUpperArmEase.setText("test");
-        etWristBottom.setText("test");
-        etWristBottomEase.setText("test");
-        etLenWaistToUnderarm.setText("test");
-        etLenWaistToUnderarmEase.setText("test");
-        etLenShoulderToWaist.setText("test");
-        etLenShoulderToWaistEase.setText("test");
-        etLenWaistToHip.setText("test");
-        etLenWaistToHipEase.setText("test");
-        etLenWaistToBottomEdgeOfGarment.setText("test");
-        etLenWaistToBottomEdgeOfGarmentEase.setText("test");
-        etCircumferenceOfGarment.setText("test");
-        etCircumferenceOfGarmentEase.setText("test");
-        etNeckToWrist.setText("test");
-
     }
 
-
+    private void setEditTexts(BodyMeasurement bodyMeasurement) {
+        etShoulderWidth.setText(Double.toString(bodyMeasurement.getBodyShoulderWidth()));
+        etShoulderWidthEase.setText(Double.toString(bodyMeasurement.getBodyShoulderWidthEase()));
+        etChestBust.setText(Double.toString(bodyMeasurement.getBodyChestBust()));
+        etChestBustEase.setText(Double.toString(bodyMeasurement.getBodyChestBustEase()));
+        etArmholeDepth.setText(Double.toString(bodyMeasurement.getBodyArmholeDepth()));
+        etArmholeDepthEase.setText(Double.toString(bodyMeasurement.getBodyArmholeDepthEase()));
+        etRaglanDepth.setText(Double.toString(bodyMeasurement.getBodyRaglanDepth()));
+        etRaglanDepthEase.setText(Double.toString(bodyMeasurement.getBodyRaglanDepthEase()));
+        etWaist.setText(Double.toString(bodyMeasurement.getBodyWaist()));
+        etWaistEase.setText(Double.toString(bodyMeasurement.getBodyWaistEase()));
+        etHips.setText(Double.toString(bodyMeasurement.getBodyHips()));
+        etHipsEase.setText(Double.toString(bodyMeasurement.getBodyHipsEase()));
+        etNeckWidth.setText(Double.toString(bodyMeasurement.getBodyNeckWidth()));
+        etNeckWidthEase.setText(Double.toString(bodyMeasurement.getBodyNeckWidthEase()));
+        etNeckDepth.setText(Double.toString(bodyMeasurement.getBodyNeckDepth()));
+        etNeckDepthEase.setText(Double.toString(bodyMeasurement.getBodyNeckDepthEase()));
+        etLenAtBack.setText(Double.toString(bodyMeasurement.getBodyLenAtBack()));
+        etLenAtBackEase.setText(Double.toString(bodyMeasurement.getBodyLenAtBackEase()));
+        etLenAtFront.setText(Double.toString(bodyMeasurement.getBodyLenAtFront()));
+        etLenAtFrontEase.setText(Double.toString(bodyMeasurement.getBodyLenAtFrontEase()));
+        etLenArmholeToLowerFrontEdge.setText(Double.toString(bodyMeasurement.getBodyLenArmholeToLowerFrontEdge()));
+        etLenArmholeToLowerFrontEdgeEase.setText(Double.toString(bodyMeasurement.getBodyLenArmholeToLowerFrontEdgeEase()));
+        etSleeveLength.setText(Double.toString(bodyMeasurement.getBodySleeveLength()));
+        etSleeveLengthEase.setText(Double.toString(bodyMeasurement.getBodySleeveLengthEase()));
+        etUpperArm.setText(Double.toString(bodyMeasurement.getBodyUpperArm()));
+        etUpperArmEase.setText(Double.toString(bodyMeasurement.getBodyUpperArmEase()));
+        etWristBottom.setText(Double.toString(bodyMeasurement.getBodyWristBottom()));
+        etWristBottomEase.setText(Double.toString(bodyMeasurement.getBodyWristBottomEase()));
+        etLenWaistToUnderarm.setText(Double.toString(bodyMeasurement.getBodyLenWaistToUnderarm()));
+        etLenWaistToUnderarmEase.setText(Double.toString(bodyMeasurement.getBodyLenWaistToUnderarmEase()));
+        etLenShoulderToWaist.setText(Double.toString(bodyMeasurement.getBodyLenShoulderToWaist()));
+        etLenShoulderToWaistEase.setText(Double.toString(bodyMeasurement.getBodyLenShoulderToWaistEase()));
+        etLenWaistToHip.setText(Double.toString(bodyMeasurement.getBodyLenWaistToHip()));
+        etLenWaistToHipEase.setText(Double.toString(bodyMeasurement.getBodyLenWaistToHipEase()));
+        etLenWaistToBottomEdgeOfGarment.setText(Double.toString(bodyMeasurement.getBodyLenWaistToBottomEdgeOfGarment()));
+        etLenWaistToBottomEdgeOfGarmentEase.setText(Double.toString(bodyMeasurement.getBodyLenWaistToBottomEdgeOfGarmentEase()));
+        etCircumferenceOfGarment.setText(Double.toString(bodyMeasurement.getBodyCircumferenceOfGarment()));
+        etCircumferenceOfGarmentEase.setText(Double.toString(bodyMeasurement.getBodyCircumferenceOfGarmentEase()));
+        etNeckToWrist.setText(Double.toString(bodyMeasurement.getBodyNeckToWrist()));
+    }
 }

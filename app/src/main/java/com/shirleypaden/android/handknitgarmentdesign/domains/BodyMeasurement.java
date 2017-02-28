@@ -187,4 +187,395 @@ public class BodyMeasurement {
         return classicBodyDimens;
     }
 
+    public Long getBodyMeasurementId() {
+        return bodyMeasurementId;
+    }
+
+    public void setBodyMeasurementId(Long bodyMeasurementId) {
+        this.bodyMeasurementId = bodyMeasurementId;
+    }
+
+    public Long getProjectId() {
+        return projectId;
+    }
+
+    public void setProjectId(Long projectId) {
+        this.projectId = projectId;
+    }
+
+    public double getBodyShoulderWidth() {
+        return bodyShoulderWidth;
+    }
+
+    public void setBodyShoulderWidth(double bodyShoulderWidth) {
+        this.bodyShoulderWidth = bodyShoulderWidth;
+    }
+
+    public double getBodyShoulderWidthEase() {
+        return bodyShoulderWidthEase;
+    }
+
+    public void setBodyShoulderWidthEase(double bodyShoulderWidthEase) {
+        this.bodyShoulderWidthEase = bodyShoulderWidthEase;
+    }
+
+    public double getBodyChestBust() {
+        return bodyChestBust;
+    }
+
+    public void setBodyChestBust(double bodyChestBust) {
+        this.bodyChestBust = bodyChestBust;
+    }
+
+    public double getBodyChestBustEase() {
+        return bodyChestBustEase;
+    }
+
+    public void setBodyChestBustEase(double bodyChestBustEase) {
+        this.bodyChestBustEase = bodyChestBustEase;
+    }
+
+    public double getBodyArmholeDepth() {
+        return bodyArmholeDepth;
+    }
+
+    public void setBodyArmholeDepth(double bodyArmholeDepth) {
+        this.bodyArmholeDepth = bodyArmholeDepth;
+    }
+
+    public double getBodyArmholeDepthEase() {
+        return bodyArmholeDepthEase;
+    }
+
+    public void setBodyArmholeDepthEase(double bodyArmholeDepthEase) {
+        this.bodyArmholeDepthEase = bodyArmholeDepthEase;
+    }
+
+    public double getBodyRaglanDepth() {
+        return bodyRaglanDepth;
+    }
+
+    public void setBodyRaglanDepth(double bodyRaglanDepth) {
+        this.bodyRaglanDepth = bodyRaglanDepth;
+    }
+
+    public double getBodyRaglanDepthEase() {
+        return bodyRaglanDepthEase;
+    }
+
+    public void setBodyRaglanDepthEase(double bodyRaglanDepthEase) {
+        this.bodyRaglanDepthEase = bodyRaglanDepthEase;
+    }
+
+    public double getBodyWaist() {
+        return bodyWaist;
+    }
+
+    public void setBodyWaist(double bodyWaist) {
+        this.bodyWaist = bodyWaist;
+    }
+
+    public double getBodyWaistEase() {
+        return bodyWaistEase;
+    }
+
+    public void setBodyWaistEase(double bodyWaistEase) {
+        this.bodyWaistEase = bodyWaistEase;
+    }
+
+    public double getBodyHips() {
+        return bodyHips;
+    }
+
+    public void setBodyHips(double bodyHips) {
+        this.bodyHips = bodyHips;
+    }
+
+    public double getBodyHipsEase() {
+        return bodyHipsEase;
+    }
+
+    public void setBodyHipsEase(double bodyHipsEase) {
+        this.bodyHipsEase = bodyHipsEase;
+    }
+
+    public double getBodyNeckWidth() {
+        return bodyNeckWidth;
+    }
+
+    public void setBodyNeckWidth(double bodyNeckWidth) {
+        this.bodyNeckWidth = bodyNeckWidth;
+    }
+
+    public double getBodyNeckWidthEase() {
+        return bodyNeckWidthEase;
+    }
+
+    public void setBodyNeckWidthEase(double bodyNeckWidthEase) {
+        this.bodyNeckWidthEase = bodyNeckWidthEase;
+    }
+
+    public double getBodyNeckDepth() {
+        return bodyNeckDepth;
+    }
+
+    public void setBodyNeckDepth(double bodyNeckDepth) {
+        this.bodyNeckDepth = bodyNeckDepth;
+    }
+
+    public double getBodyNeckDepthEase() {
+        return bodyNeckDepthEase;
+    }
+
+    public void setBodyNeckDepthEase(double bodyNeckDepthEase) {
+        this.bodyNeckDepthEase = bodyNeckDepthEase;
+    }
+
+    public double getBodyLenAtBack() {
+        return bodyLenAtBack;
+    }
+
+    public void setBodyLenAtBack(double bodyLenAtBack) {
+        this.bodyLenAtBack = bodyLenAtBack;
+    }
+
+    public double getBodyLenAtBackEase() {
+        return bodyLenAtBackEase;
+    }
+
+    public void setBodyLenAtBackEase(double bodyLenAtBackEase) {
+        this.bodyLenAtBackEase = bodyLenAtBackEase;
+    }
+
+    public double getBodyLenAtFront() {
+        return bodyLenAtFront;
+    }
+
+    public void setBodyLenAtFront(double bodyLenAtFront) {
+        this.bodyLenAtFront = bodyLenAtFront;
+    }
+
+    public double getBodyLenAtFrontEase() {
+        return bodyLenAtFrontEase;
+    }
+
+    public void setBodyLenAtFrontEase(double bodyLenAtFrontEase) {
+        this.bodyLenAtFrontEase = bodyLenAtFrontEase;
+    }
+
+    public double getBodyLenArmholeToLowerFrontEdge() {
+        return bodyLenArmholeToLowerFrontEdge;
+    }
+
+    public void setBodyLenArmholeToLowerFrontEdge(double bodyLenArmholeToLowerFrontEdge) {
+        this.bodyLenArmholeToLowerFrontEdge = bodyLenArmholeToLowerFrontEdge;
+    }
+
+    public double getBodyLenArmholeToLowerFrontEdgeEase() {
+        return bodyLenArmholeToLowerFrontEdgeEase;
+    }
+
+    public void setBodyLenArmholeToLowerFrontEdgeEase(double bodyLenArmholeToLowerFrontEdgeEase) {
+        this.bodyLenArmholeToLowerFrontEdgeEase = bodyLenArmholeToLowerFrontEdgeEase;
+    }
+
+    public double getBodySleeveLength() {
+        return bodySleeveLength;
+    }
+
+    public void setBodySleeveLength(double bodySleeveLength) {
+        this.bodySleeveLength = bodySleeveLength;
+    }
+
+    public double getBodySleeveLengthEase() {
+        return bodySleeveLengthEase;
+    }
+
+    public void setBodySleeveLengthEase(double bodySleeveLengthEase) {
+        this.bodySleeveLengthEase = bodySleeveLengthEase;
+    }
+
+    public double getBodyUpperArm() {
+        return bodyUpperArm;
+    }
+
+    public void setBodyUpperArm(double bodyUpperArm) {
+        this.bodyUpperArm = bodyUpperArm;
+    }
+
+    public double getBodyUpperArmEase() {
+        return bodyUpperArmEase;
+    }
+
+    public void setBodyUpperArmEase(double bodyUpperArmEase) {
+        this.bodyUpperArmEase = bodyUpperArmEase;
+    }
+
+    public double getBodyWristBottom() {
+        return bodyWristBottom;
+    }
+
+    public void setBodyWristBottom(double bodyWristBottom) {
+        this.bodyWristBottom = bodyWristBottom;
+    }
+
+    public double getBodyWristBottomEase() {
+        return bodyWristBottomEase;
+    }
+
+    public void setBodyWristBottomEase(double bodyWristBottomEase) {
+        this.bodyWristBottomEase = bodyWristBottomEase;
+    }
+
+    public double getBodyLenWaistToUnderarm() {
+        return bodyLenWaistToUnderarm;
+    }
+
+    public void setBodyLenWaistToUnderarm(double bodyLenWaistToUnderarm) {
+        this.bodyLenWaistToUnderarm = bodyLenWaistToUnderarm;
+    }
+
+    public double getBodyLenWaistToUnderarmEase() {
+        return bodyLenWaistToUnderarmEase;
+    }
+
+    public void setBodyLenWaistToUnderarmEase(double bodyLenWaistToUnderarmEase) {
+        this.bodyLenWaistToUnderarmEase = bodyLenWaistToUnderarmEase;
+    }
+
+    public double getBodyLenShoulderToWaist() {
+        return bodyLenShoulderToWaist;
+    }
+
+    public void setBodyLenShoulderToWaist(double bodyLenShoulderToWaist) {
+        this.bodyLenShoulderToWaist = bodyLenShoulderToWaist;
+    }
+
+    public double getBodyLenShoulderToWaistEase() {
+        return bodyLenShoulderToWaistEase;
+    }
+
+    public void setBodyLenShoulderToWaistEase(double bodyLenShoulderToWaistEase) {
+        this.bodyLenShoulderToWaistEase = bodyLenShoulderToWaistEase;
+    }
+
+    public double getBodyLenWaistToHip() {
+        return bodyLenWaistToHip;
+    }
+
+    public void setBodyLenWaistToHip(double bodyLenWaistToHip) {
+        this.bodyLenWaistToHip = bodyLenWaistToHip;
+    }
+
+    public double getBodyLenWaistToHipEase() {
+        return bodyLenWaistToHipEase;
+    }
+
+    public void setBodyLenWaistToHipEase(double bodyLenWaistToHipEase) {
+        this.bodyLenWaistToHipEase = bodyLenWaistToHipEase;
+    }
+
+    public double getBodyLenWaistToBottomEdgeOfGarment() {
+        return bodyLenWaistToBottomEdgeOfGarment;
+    }
+
+    public void setBodyLenWaistToBottomEdgeOfGarment(double bodyLenWaistToBottomEdgeOfGarment) {
+        this.bodyLenWaistToBottomEdgeOfGarment = bodyLenWaistToBottomEdgeOfGarment;
+    }
+
+    public double getBodyLenWaistToBottomEdgeOfGarmentEase() {
+        return bodyLenWaistToBottomEdgeOfGarmentEase;
+    }
+
+    public void setBodyLenWaistToBottomEdgeOfGarmentEase(double bodyLenWaistToBottomEdgeOfGarmentEase) {
+        this.bodyLenWaistToBottomEdgeOfGarmentEase = bodyLenWaistToBottomEdgeOfGarmentEase;
+    }
+
+    public double getBodyCircumferenceOfGarment() {
+        return bodyCircumferenceOfGarment;
+    }
+
+    public void setBodyCircumferenceOfGarment(double bodyCircumferenceOfGarment) {
+        this.bodyCircumferenceOfGarment = bodyCircumferenceOfGarment;
+    }
+
+    public double getBodyCircumferenceOfGarmentEase() {
+        return bodyCircumferenceOfGarmentEase;
+    }
+
+    public void setBodyCircumferenceOfGarmentEase(double bodyCircumferenceOfGarmentEase) {
+        this.bodyCircumferenceOfGarmentEase = bodyCircumferenceOfGarmentEase;
+    }
+
+    public double getBodyNeckToWrist() {
+        return bodyNeckToWrist;
+    }
+
+    public void setBodyNeckToWrist(double bodyNeckToWrist) {
+        this.bodyNeckToWrist = bodyNeckToWrist;
+    }
+
+    public double getGarmTotalWidth() {
+        return garmTotalWidth;
+    }
+
+    public void setGarmTotalWidth(double garmTotalWidth) {
+        this.garmTotalWidth = garmTotalWidth;
+    }
+
+    public double getGarmShoulderWidth() {
+        return garmShoulderWidth;
+    }
+
+    public void setGarmShoulderWidth(double garmShoulderWidth) {
+        this.garmShoulderWidth = garmShoulderWidth;
+    }
+
+    public double getGarmNeckWidth() {
+        return garmNeckWidth;
+    }
+
+    public void setGarmNeckWidth(double garmNeckWidth) {
+        this.garmNeckWidth = garmNeckWidth;
+    }
+
+    public double getGarmHorizontalShoulderByNeck() {
+        return garmHorizontalShoulderByNeck;
+    }
+
+    public void setGarmHorizontalShoulderByNeck(double garmHorizontalShoulderByNeck) {
+        this.garmHorizontalShoulderByNeck = garmHorizontalShoulderByNeck;
+    }
+
+    public double getGarmTotalLength() {
+        return garmTotalLength;
+    }
+
+    public void setGarmTotalLength(double garmTotalLength) {
+        this.garmTotalLength = garmTotalLength;
+    }
+
+    public double getGarmShoulderShapingDepth() {
+        return garmShoulderShapingDepth;
+    }
+
+    public void setGarmShoulderShapingDepth(double garmShoulderShapingDepth) {
+        this.garmShoulderShapingDepth = garmShoulderShapingDepth;
+    }
+
+    public double getGarmArmholeDepth() {
+        return garmArmholeDepth;
+    }
+
+    public void setGarmArmholeDepth(double garmArmholeDepth) {
+        this.garmArmholeDepth = garmArmholeDepth;
+    }
+
+    public double getGarmNeckDepth() {
+        return garmNeckDepth;
+    }
+
+    public void setGarmNeckDepth(double garmNeckDepth) {
+        this.garmNeckDepth = garmNeckDepth;
+    }
 }

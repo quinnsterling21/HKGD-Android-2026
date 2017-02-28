@@ -259,7 +259,7 @@ public class ProjectsDataSource {
         return swatch;
     }
 
-    private BodyMeasurement getProjectBodyMeasurement(Long projectId) {
+    public BodyMeasurement getProjectBodyMeasurement(Long projectId) {
         BodyMeasurement projBodyMeasurement;
         Cursor cursor = database.query(MeasurementContract.BodyMeasurements.TABLE_NAME,
                 allBodyMeasurementColumns,
