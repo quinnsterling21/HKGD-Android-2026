@@ -208,6 +208,78 @@ public class ProjectsDataSource {
         return newBodyMeasurement;
     }
 
+    public BodyMeasurement updateBodyMeasurement(
+            Long projectId, double bodyShoulderWidth, double bodyShoulderWidthEase,
+            double bodyChestBust, double bodyChestBustEase, double bodyArmholeDepth,
+            double bodyArmholeDepthEase, double bodyRaglanDepth, double bodyRaglanDepthEase,
+            double bodyWaist, double bodyWaistEase, double bodyHips,
+            double bodyHipsEase, double bodyNeckWidth, double bodyNeckWidthEase,
+            double bodyNeckDepth, double bodyNeckDepthEase, double bodyLenAtBack,
+            double bodyLenAtBackEase, double bodyLenAtFront, double bodyLenAtFrontEase,
+            double bodyLenArmholeToLowerFrontEdge, double bodyLenArmholeToLowerFrontEdgeEase,
+            double bodySleeveLength, double bodySleeveLengthEase, double bodyUpperArm,
+            double bodyUpperArmEase, double bodyWristBottom, double bodyWristBottomEase,
+            double bodyLenWaistToUnderarm, double bodyLenWaistToUnderarmEase,
+            double bodyLenShoulderToWaist, double bodyLenShoulderToWaistEase,
+            double bodyLenWaistToHip, double bodyLenWaistToHipEase,
+            double bodyLenWaistToBottomEdgeOfGarment, double bodyLenWaistToBottomEdgeOfGarmentEase,
+            double bodyCircumferenceOfGarment, double bodyCircumferenceOfGarmentEase,
+            double bodyNeckToWrist) {
+        ContentValues values = new ContentValues();
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYSHOULDERWIDTH, bodyShoulderWidth);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYSHOULDERWIDTHEASE, bodyShoulderWidthEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYCHESTBUST, bodyChestBust);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYCHESTBUSTEASE, bodyChestBustEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYARMHOLEDEPTH, bodyArmholeDepth);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYARMHOLEDEPTHEASE, bodyArmholeDepthEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYRAGLANDEPTH, bodyRaglanDepth);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYRAGLANDEPTHEASE, bodyRaglanDepthEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYWAIST, bodyWaist);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYWAISTEASE, bodyWaistEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYHIPS, bodyHips);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYHIPSEASE, bodyHipsEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYNECKWIDTH, bodyNeckWidth);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYNECKWIDTHEASE, bodyNeckWidthEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYNECKDEPTH, bodyNeckDepth);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYNECKDEPTHEASE, bodyNeckDepthEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYLENATBACK, bodyLenAtBack);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYLENATBACKEASE, bodyLenAtBackEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYLENATFRONT, bodyLenAtFront);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYLENATFRONTEASE, bodyLenAtFrontEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYLENARMHOLETOLOWERFRONTEDGE, bodyLenArmholeToLowerFrontEdge);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYLENARMHOLETOLOWERFRONTEDGEEASE, bodyLenArmholeToLowerFrontEdgeEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYSLEEVELENGTH, bodySleeveLength);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYSLEEVELENGTHEASE, bodySleeveLengthEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYUPPERARM, bodyUpperArm);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYUPPERARMEASE, bodyUpperArmEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYWRISTBOTTOM, bodyWristBottom);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYWRISTBOTTOMEASE, bodyWristBottomEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYLENWAISTTOUNDERARM, bodyLenWaistToUnderarm);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYLENWAISTTOUNDERARMEASE, bodyLenWaistToUnderarmEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYLENSHOULDERTOWAIST, bodyLenShoulderToWaist);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYLENSHOULDERTOWAISTEASE, bodyLenShoulderToWaistEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYLENWAISTTOHIP, bodyLenWaistToHip);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYLENWAISTTOHIPEASE, bodyLenWaistToHipEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYLENWAISTTOBOTTOMEDGEOFGARMENT, bodyLenWaistToBottomEdgeOfGarment);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYLENWAISTTOBOTTOMEDGEOFGARMENTEASE, bodyLenWaistToBottomEdgeOfGarmentEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYCIRCUMFERENCEOFGARMENT, bodyCircumferenceOfGarment);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYCIRCUMFERENCEOFGARMENTEASE, bodyCircumferenceOfGarmentEase);
+        values.put(MeasurementContract.BodyMeasurements.COLUMN_BODYNECKTOWRIST, bodyNeckToWrist);
+
+        int rowsAffected = database.update(MeasurementContract.BodyMeasurements.TABLE_NAME, values,
+                MeasurementContract.BodyMeasurements.COLUMN_PROJECTID + " = " + projectId, null);
+
+        Cursor cursor = database.query(MeasurementContract.BodyMeasurements.TABLE_NAME,
+                allBodyMeasurementColumns,
+                MeasurementContract.BodyMeasurements.COLUMN_PROJECTID + " = " + projectId,
+                null, null, null, null);
+
+        cursor.moveToFirst();
+        BodyMeasurement newBodyMeasurement = cursorToBodyMeasurement(cursor);
+        cursor.close();
+        return newBodyMeasurement;
+    }
+
     private void deleteBodyMeasurement(Long projectId) {
         database.delete(MeasurementContract.BodyMeasurements.TABLE_NAME, "projectId = " + projectId, null);
     }

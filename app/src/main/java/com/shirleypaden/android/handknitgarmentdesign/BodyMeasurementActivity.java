@@ -16,6 +16,7 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
 
 public class BodyMeasurementActivity extends AppCompatActivity {
     private ProjectsDataSource projectsDataSource;
+    Long projId;
     private BodyMeasurement bodyMeasurement;
     private EditText etShoulderWidth;
     private EditText etShoulderWidthEase;
@@ -78,7 +79,7 @@ public class BodyMeasurementActivity extends AppCompatActivity {
 
         Intent intent = getIntent();
         boolean newProject = intent.getBooleanExtra("newProject", true);
-        Long projId = intent.getLongExtra("projId", -1);
+        projId = intent.getLongExtra("projId", -1);
 
         Toast.makeText(this, "New project: " + newProject + " | projId: " + projId,
                 Toast.LENGTH_SHORT).show();
@@ -87,20 +88,23 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         projectsDataSource = new ProjectsDataSource(this);
         projectsDataSource.openWriteableDb();
         grabEditTexts();
-        if (projId > 0) {
-            if (!newProject) {
-                bodyMeasurement = projectsDataSource.getProjectBodyMeasurement(projId);
-            } else {
-                bodyMeasurement = projectsDataSource.createBodyMeasurement(projId, 0d, 0d, 0d,
-                        0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
-                        0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
-                        0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
-            }
+        if (newProject && projId > 0) {
+            bodyMeasurement = projectsDataSource.createBodyMeasurement(projId, 0d, 0d, 0d,
+                    0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
+                    0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
+                    0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
+        } else if (!newProject && projId > 0) {
+            bodyMeasurement = projectsDataSource.getProjectBodyMeasurement(projId);
         } else {
             // TODO - what do we do if there is no projId?
         }
         setEditTexts(bodyMeasurement);
 
+    }
+
+    public void onClickSaveBtn(View v) {
+        //Toast.makeText(this, "Clicked on Button", Toast.LENGTH_SHORT).show();
+        updateBodyMeasurementToDatabase();
     }
 
     private void grabEditTexts() {
@@ -189,5 +193,48 @@ public class BodyMeasurementActivity extends AppCompatActivity {
 
     private void updateBodyMeasurementToDatabase() {
         // TODO - save measurements to the database here, probably when the user clicks a button
+        // TODO - move db queries to asynctask
+        projectsDataSource.updateBodyMeasurement(projId,
+                Double.parseDouble(etShoulderWidth.getText().toString()),
+                Double.parseDouble(etShoulderWidthEase.getText().toString()),
+                Double.parseDouble(etChestBust.getText().toString()),
+                Double.parseDouble(etChestBustEase.getText().toString()),
+                Double.parseDouble(etArmholeDepth.getText().toString()),
+                Double.parseDouble(etArmholeDepthEase.getText().toString()),
+                Double.parseDouble(etRaglanDepth.getText().toString()),
+                Double.parseDouble(etRaglanDepthEase.getText().toString()),
+                Double.parseDouble(etWaist.getText().toString()),
+                Double.parseDouble(etWaistEase.getText().toString()),
+                Double.parseDouble(etHips.getText().toString()),
+                Double.parseDouble(etHipsEase.getText().toString()),
+                Double.parseDouble(etNeckWidth.getText().toString()),
+                Double.parseDouble(etNeckWidthEase.getText().toString()),
+                Double.parseDouble(etNeckDepth.getText().toString()),
+                Double.parseDouble(etNeckDepthEase.getText().toString()),
+                Double.parseDouble(etLenAtBack.getText().toString()),
+                Double.parseDouble(etLenAtBackEase.getText().toString()),
+                Double.parseDouble(etLenAtFront.getText().toString()),
+                Double.parseDouble(etLenAtFrontEase.getText().toString()),
+                Double.parseDouble(etLenArmholeToLowerFrontEdge.getText().toString()),
+                Double.parseDouble(etLenArmholeToLowerFrontEdgeEase.getText().toString()),
+                Double.parseDouble(etSleeveLength.getText().toString()),
+                Double.parseDouble(etSleeveLengthEase.getText().toString()),
+                Double.parseDouble(etUpperArm.getText().toString()),
+                Double.parseDouble(etUpperArmEase.getText().toString()),
+                Double.parseDouble(etWristBottom.getText().toString()),
+                Double.parseDouble(etWristBottomEase.getText().toString()),
+                Double.parseDouble(etLenWaistToUnderarm.getText().toString()),
+                Double.parseDouble(etLenWaistToUnderarmEase.getText().toString()),
+                Double.parseDouble(etLenShoulderToWaist.getText().toString()),
+                Double.parseDouble(etLenShoulderToWaistEase.getText().toString()),
+                Double.parseDouble(etLenWaistToHip.getText().toString()),
+                Double.parseDouble(etLenWaistToHipEase.getText().toString()),
+                Double.parseDouble(etLenWaistToBottomEdgeOfGarment.getText().toString()),
+                Double.parseDouble(etLenWaistToBottomEdgeOfGarmentEase.getText().toString()),
+                Double.parseDouble(etCircumferenceOfGarment.getText().toString()),
+                Double.parseDouble(etCircumferenceOfGarmentEase.getText().toString()),
+                Double.parseDouble(etNeckToWrist.getText().toString())
+                );
+
     }
 }
