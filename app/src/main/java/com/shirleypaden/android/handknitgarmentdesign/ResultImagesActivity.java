@@ -1,25 +1,24 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
+import android.os.Bundle;
 import android.support.design.widget.FloatingActionButton;
 import android.support.design.widget.Snackbar;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.Toolbar;
-
 import android.support.v4.app.Fragment;
 import android.support.v4.app.FragmentManager;
 import android.support.v4.app.FragmentPagerAdapter;
 import android.support.v4.view.ViewPager;
-import android.os.Bundle;
+import android.support.v7.app.AppCompatActivity;
+import android.support.v7.widget.Toolbar;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-
-import android.widget.TextView;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
+import com.shirleypaden.android.handknitgarmentdesign.domains.SweaterOutline;
 
 public class ResultImagesActivity extends AppCompatActivity {
     private BodyMeasurement bodyMeasurement;
@@ -69,6 +68,8 @@ public class ResultImagesActivity extends AppCompatActivity {
 
         Toast.makeText(this, "BodyMeasurement Shoulder Width: " + bodyMeasurement.getBodyShoulderWidth(),
                 Toast.LENGTH_LONG).show();
+
+
     }
 
 
@@ -123,8 +124,22 @@ public class ResultImagesActivity extends AppCompatActivity {
         public View onCreateView(LayoutInflater inflater, ViewGroup container,
                                  Bundle savedInstanceState) {
             View rootView = inflater.inflate(R.layout.fragment_result_images, container, false);
-            TextView textView = (TextView) rootView.findViewById(R.id.section_label);
-            textView.setText(getString(R.string.section_format, getArguments().getInt(ARG_SECTION_NUMBER)));
+            //TextView textView = (TextView) rootView.findViewById(R.id.section_label);
+            //textView.setText(getString(R.string.section_format, getArguments().getInt(ARG_SECTION_NUMBER)));
+
+            LinearLayout leftShoulder_ll = (LinearLayout) rootView.findViewById(R.id.leftShoulder_ll);
+            LinearLayout neck_ll = (LinearLayout) rootView.findViewById(R.id.neck_ll);
+            LinearLayout rightShoulder_ll = (LinearLayout) rootView.findViewById(R.id.rightShoulder_ll);
+            LinearLayout armhole_ll = (LinearLayout) rootView.findViewById(R.id.armhole_ll);
+
+            // Neck and shoulders
+            SweaterOutline.leftShoulderSection(getActivity(), leftShoulder_ll, 6, 18, 27);
+            SweaterOutline.rightShoulderSection(getActivity(), rightShoulder_ll, 6, 18, 27);
+            SweaterOutline.neckSection(getActivity(), neck_ll, 34, 16, 27);
+
+            // Armhole
+            SweaterOutline.armholeDecrease(getActivity(), armhole_ll, 30, 80);
+
             return rootView;
         }
     }
