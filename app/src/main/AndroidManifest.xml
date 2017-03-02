@@ -21,6 +21,10 @@
         <activity
             android:name=".BodyMeasurementActivity"
             android:label="@string/title_activity_body_measurement"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".ResultImagesActivity"
+            android:label="@string/title_activity_result_images"
             android:theme="@style/AppTheme.NoActionBar"></activity>
     </application>
 

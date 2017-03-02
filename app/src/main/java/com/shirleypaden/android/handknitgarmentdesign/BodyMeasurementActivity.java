@@ -105,6 +105,7 @@ public class BodyMeasurementActivity extends AppCompatActivity {
     public void onClickSaveBtn(View v) {
         //Toast.makeText(this, "Clicked on Button", Toast.LENGTH_SHORT).show();
         updateBodyMeasurementToDatabase();
+        gotoResultImagesActivity(bodyMeasurement);
     }
 
     private void grabEditTexts() {
@@ -191,10 +192,10 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         etNeckToWrist.setText(Double.toString(bodyMeasurement.getBodyNeckToWrist()));
     }
 
-    private void updateBodyMeasurementToDatabase() {
+    private boolean updateBodyMeasurementToDatabase() {
         // TODO - save measurements to the database here, probably when the user clicks a button
         // TODO - move db queries to asynctask
-        projectsDataSource.updateBodyMeasurement(projId,
+        bodyMeasurement = projectsDataSource.updateBodyMeasurement(projId,
                 Double.parseDouble(etShoulderWidth.getText().toString()),
                 Double.parseDouble(etShoulderWidthEase.getText().toString()),
                 Double.parseDouble(etChestBust.getText().toString()),
@@ -235,6 +236,15 @@ public class BodyMeasurementActivity extends AppCompatActivity {
                 Double.parseDouble(etCircumferenceOfGarmentEase.getText().toString()),
                 Double.parseDouble(etNeckToWrist.getText().toString())
                 );
+        return true;
+    }
 
+    private void gotoResultImagesActivity(BodyMeasurement bodyMeasurement) {
+        Intent intent = new Intent();
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("BODYMEASUREMENT", bodyMeasurement);
+        intent.putExtras(bundle);
+        intent.setClass(this, ResultImagesActivity.class);
+        startActivity(intent);
     }
 }
