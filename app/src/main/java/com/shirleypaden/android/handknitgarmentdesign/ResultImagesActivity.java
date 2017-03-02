@@ -17,8 +17,12 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import android.widget.TextView;
+import android.widget.Toast;
+
+import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
 
 public class ResultImagesActivity extends AppCompatActivity {
+    private BodyMeasurement bodyMeasurement;
 
     /**
      * The {@link android.support.v4.view.PagerAdapter} that will provide
@@ -60,6 +64,11 @@ public class ResultImagesActivity extends AppCompatActivity {
             }
         });
 
+        Bundle data = getIntent().getExtras();
+        bodyMeasurement = (BodyMeasurement) data.getParcelable("BODYMEASUREMENT");
+
+        Toast.makeText(this, "BodyMeasurement Shoulder Width: " + bodyMeasurement.getBodyShoulderWidth(),
+                Toast.LENGTH_LONG).show();
     }
 
 

@@ -1,10 +1,13 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 /**
  * Created by johnkennedy on 10/19/16.
  */
 
-public class BodyMeasurement {
+public class BodyMeasurement implements Parcelable {
     // measured in inches
     // Array values are {body measurement, ease}
     // Taken from chart on pg 16 of Design Master Class handout
@@ -578,4 +581,122 @@ public class BodyMeasurement {
     public void setGarmNeckDepth(double garmNeckDepth) {
         this.garmNeckDepth = garmNeckDepth;
     }
+
+    // Parcelling part
+    protected BodyMeasurement(Parcel in) {
+        bodyMeasurementId = in.readByte() == 0x00 ? null : in.readLong();
+        projectId = in.readByte() == 0x00 ? null : in.readLong();
+        bodyShoulderWidth = in.readDouble();
+        bodyShoulderWidthEase = in.readDouble();
+        bodyChestBust = in.readDouble();
+        bodyChestBustEase = in.readDouble();
+        bodyArmholeDepth = in.readDouble();
+        bodyArmholeDepthEase = in.readDouble();
+        bodyRaglanDepth = in.readDouble();
+        bodyRaglanDepthEase = in.readDouble();
+        bodyWaist = in.readDouble();
+        bodyWaistEase = in.readDouble();
+        bodyHips = in.readDouble();
+        bodyHipsEase = in.readDouble();
+        bodyNeckWidth = in.readDouble();
+        bodyNeckWidthEase = in.readDouble();
+        bodyNeckDepth = in.readDouble();
+        bodyNeckDepthEase = in.readDouble();
+        bodyLenAtBack = in.readDouble();
+        bodyLenAtBackEase = in.readDouble();
+        bodyLenAtFront = in.readDouble();
+        bodyLenAtFrontEase = in.readDouble();
+        bodyLenArmholeToLowerFrontEdge = in.readDouble();
+        bodyLenArmholeToLowerFrontEdgeEase = in.readDouble();
+        bodySleeveLength = in.readDouble();
+        bodySleeveLengthEase = in.readDouble();
+        bodyUpperArm = in.readDouble();
+        bodyUpperArmEase = in.readDouble();
+        bodyWristBottom = in.readDouble();
+        bodyWristBottomEase = in.readDouble();
+        bodyLenWaistToUnderarm = in.readDouble();
+        bodyLenWaistToUnderarmEase = in.readDouble();
+        bodyLenShoulderToWaist = in.readDouble();
+        bodyLenShoulderToWaistEase = in.readDouble();
+        bodyLenWaistToHip = in.readDouble();
+        bodyLenWaistToHipEase = in.readDouble();
+        bodyLenWaistToBottomEdgeOfGarment = in.readDouble();
+        bodyLenWaistToBottomEdgeOfGarmentEase = in.readDouble();
+        bodyCircumferenceOfGarment = in.readDouble();
+        bodyCircumferenceOfGarmentEase = in.readDouble();
+        bodyNeckToWrist = in.readDouble();
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        if (bodyMeasurementId == null) {
+            dest.writeByte((byte) (0x00));
+        } else {
+            dest.writeByte((byte) (0x01));
+            dest.writeLong(bodyMeasurementId);
+        }
+        if (projectId == null) {
+            dest.writeByte((byte) (0x00));
+        } else {
+            dest.writeByte((byte) (0x01));
+            dest.writeLong(projectId);
+        }
+        dest.writeDouble(bodyShoulderWidth);
+        dest.writeDouble(bodyShoulderWidthEase);
+        dest.writeDouble(bodyChestBust);
+        dest.writeDouble(bodyChestBustEase);
+        dest.writeDouble(bodyArmholeDepth);
+        dest.writeDouble(bodyArmholeDepthEase);
+        dest.writeDouble(bodyRaglanDepth);
+        dest.writeDouble(bodyRaglanDepthEase);
+        dest.writeDouble(bodyWaist);
+        dest.writeDouble(bodyWaistEase);
+        dest.writeDouble(bodyHips);
+        dest.writeDouble(bodyHipsEase);
+        dest.writeDouble(bodyNeckWidth);
+        dest.writeDouble(bodyNeckWidthEase);
+        dest.writeDouble(bodyNeckDepth);
+        dest.writeDouble(bodyNeckDepthEase);
+        dest.writeDouble(bodyLenAtBack);
+        dest.writeDouble(bodyLenAtBackEase);
+        dest.writeDouble(bodyLenAtFront);
+        dest.writeDouble(bodyLenAtFrontEase);
+        dest.writeDouble(bodyLenArmholeToLowerFrontEdge);
+        dest.writeDouble(bodyLenArmholeToLowerFrontEdgeEase);
+        dest.writeDouble(bodySleeveLength);
+        dest.writeDouble(bodySleeveLengthEase);
+        dest.writeDouble(bodyUpperArm);
+        dest.writeDouble(bodyUpperArmEase);
+        dest.writeDouble(bodyWristBottom);
+        dest.writeDouble(bodyWristBottomEase);
+        dest.writeDouble(bodyLenWaistToUnderarm);
+        dest.writeDouble(bodyLenWaistToUnderarmEase);
+        dest.writeDouble(bodyLenShoulderToWaist);
+        dest.writeDouble(bodyLenShoulderToWaistEase);
+        dest.writeDouble(bodyLenWaistToHip);
+        dest.writeDouble(bodyLenWaistToHipEase);
+        dest.writeDouble(bodyLenWaistToBottomEdgeOfGarment);
+        dest.writeDouble(bodyLenWaistToBottomEdgeOfGarmentEase);
+        dest.writeDouble(bodyCircumferenceOfGarment);
+        dest.writeDouble(bodyCircumferenceOfGarmentEase);
+        dest.writeDouble(bodyNeckToWrist);
+    }
+
+    //@SuppressWarnings("unused")
+    public static final Parcelable.Creator<BodyMeasurement> CREATOR = new Parcelable.Creator<BodyMeasurement>() {
+        @Override
+        public BodyMeasurement createFromParcel(Parcel in) {
+            return new BodyMeasurement(in);
+        }
+
+        @Override
+        public BodyMeasurement[] newArray(int size) {
+            return new BodyMeasurement[size];
+        }
+    };
 }
