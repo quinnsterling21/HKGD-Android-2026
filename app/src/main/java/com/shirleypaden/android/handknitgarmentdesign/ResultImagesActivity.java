@@ -15,6 +15,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
@@ -123,22 +124,33 @@ public class ResultImagesActivity extends AppCompatActivity {
         @Override
         public View onCreateView(LayoutInflater inflater, ViewGroup container,
                                  Bundle savedInstanceState) {
+            int pageNumber = getArguments().getInt(ARG_SECTION_NUMBER);
             View rootView = inflater.inflate(R.layout.fragment_result_images, container, false);
-            //TextView textView = (TextView) rootView.findViewById(R.id.section_label);
-            //textView.setText(getString(R.string.section_format, getArguments().getInt(ARG_SECTION_NUMBER)));
+            TextView textView = (TextView) rootView.findViewById(R.id.section_label);
+            textView.setText(getString(R.string.section_format, pageNumber));
+            Toast.makeText(getActivity(), "Page: " + pageNumber, Toast.LENGTH_SHORT).show();
 
-            LinearLayout leftShoulder_ll = (LinearLayout) rootView.findViewById(R.id.leftShoulder_ll);
-            LinearLayout neck_ll = (LinearLayout) rootView.findViewById(R.id.neck_ll);
-            LinearLayout rightShoulder_ll = (LinearLayout) rootView.findViewById(R.id.rightShoulder_ll);
-            LinearLayout armhole_ll = (LinearLayout) rootView.findViewById(R.id.armhole_ll);
-
-            // Neck and shoulders
-            SweaterOutline.leftShoulderSection(getActivity(), leftShoulder_ll, 6, 18, 27);
-            SweaterOutline.rightShoulderSection(getActivity(), rightShoulder_ll, 6, 18, 27);
-            SweaterOutline.neckSection(getActivity(), neck_ll, 34, 16, 27);
-
-            // Armhole
-            SweaterOutline.armholeDecrease(getActivity(), armhole_ll, 30, 80);
+            switch (pageNumber) {
+                case 1:
+                    // Neck and shoulders
+                    LinearLayout leftShoulder_ll = (LinearLayout) rootView.findViewById(R.id.leftShoulder_ll);
+                    LinearLayout neck_ll = (LinearLayout) rootView.findViewById(R.id.neck_ll);
+                    LinearLayout rightShoulder_ll = (LinearLayout) rootView.findViewById(R.id.rightShoulder_ll);
+                    SweaterOutline.leftShoulderSection(getActivity(), leftShoulder_ll, 6, 18, 27);
+                    SweaterOutline.rightShoulderSection(getActivity(), rightShoulder_ll, 6, 18, 27);
+                    SweaterOutline.neckSection(getActivity(), neck_ll, 34, 16, 27);
+                    break;
+                case 2:
+                    // Armhole
+                    LinearLayout armhole_ll = (LinearLayout) rootView.findViewById(R.id.armhole_ll);
+                    SweaterOutline.armholeDecrease(getActivity(), armhole_ll, 30, 80);
+                    break;
+                case 3:
+                    // back neck
+                    break;
+                default:
+                    break;
+            }
 
             return rootView;
         }
