@@ -113,7 +113,8 @@ public class MainActivity extends AppCompatActivity
     }
 
     private void setUpDbForTesting() {
-        for (int i = 1; i < 20; i++) {
+        int i;
+        for (i = 1; i < 20; i++) {
             projectsDataSource.createProject("Project " + i + " name", "Project " + i + " detail");
             //projectsDataSource.createProject("second project name", "second project detail");
             //projectsDataSource.createProject("third project name", "third project detail");
@@ -129,6 +130,14 @@ public class MainActivity extends AppCompatActivity
             //        0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
             //projectsDataSource.deleteWholeProject(1L);
         }
+
+        // Project 20 - classic body values
+        projectsDataSource.createProject("Classic body", "Values for the classic body");
+        projectsDataSource.createSwatch(5, 6, 2, Long.valueOf(i));
+        projectsDataSource.createBodyMeasurement(Long.valueOf(i), 13.5, 0d, 33d,
+                2d, 8.25, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
+                0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
+
     }
 
     public void goToMeasurementActivity(boolean newProject, Long projId) {
