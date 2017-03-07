@@ -2,6 +2,7 @@ package com.shirleypaden.android.handknitgarmentdesign.domains;
 
 import android.content.Context;
 import android.support.v7.app.AppCompatActivity;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -154,6 +155,7 @@ public class SweaterOutline extends AppCompatActivity {
     }
 
     private static ArrayList figureOutStitchDropOrder(int stitchesToDrop) {
+        // TODO - do we need to take number of rows to drop over?
         int stitchesLeft = stitchesToDrop;
         int currentHighestDrop = 0;
         ArrayList stitchDrops = new ArrayList();
@@ -180,26 +182,33 @@ public class SweaterOutline extends AppCompatActivity {
     }
 
     public static void armholeDecrease(Context context, LinearLayout ll,
-                                       int stitchesToDrop, int totalRows) {
+                                       int stitchesToDrop, int stsPerInch, int rowsPerInch) {
         int hiddenSquares;
         int shownSquares;
+
+        // from DMCH: drop stitches over 1.5 inches
+        Double totalRowsCalc = rowsPerInch * 1.5;
+        int totalRows = totalRowsCalc.intValue();
+        //Log.i("SweaterOutline double: ", totalRowsCalc.toString());
+        //Log.i("SweaterOutline int: ", totalRows + "");
         ArrayList stitchDrops = new ArrayList();
         stitchDrops = figureOutStitchDropOrder(stitchesToDrop);
+        Log.i("SweaterOutline stsDr: ", stitchDrops.toString());
 
-        // add two full length columns
-        schematicColumn(context, ll, 0, totalRows);
-        schematicColumn(context, ll, 0, totalRows);
+        // add one full length columns plus 10 squares to allow for padding graphic on top and bottom
+        schematicColumn(context, ll, 0, (stitchDrops.size() * 2) + 5);
 
         // set initial hidden squares to show
-        hiddenSquares = totalRows - (stitchDrops.size() * 2) + 1;
-        shownSquares = totalRows - hiddenSquares;
+        hiddenSquares = 5;
+        shownSquares = stitchDrops.size() * 2;
 
         for (int i = 0; i < stitchDrops.size(); i++) {
             for (int j = 0; j < ((int) stitchDrops.get(i)); j++) {
+                // add 5 to each to allow showing of full length column and the final stitch drop
                 schematicColumn(context, ll, hiddenSquares, shownSquares);
             }
             hiddenSquares = hiddenSquares + 2;
-            shownSquares = totalRows - hiddenSquares;
+            shownSquares = shownSquares - 2;
         }
     }
 

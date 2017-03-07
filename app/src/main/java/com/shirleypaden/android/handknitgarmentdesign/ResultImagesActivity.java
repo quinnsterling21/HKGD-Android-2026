@@ -130,6 +130,7 @@ public class ResultImagesActivity extends AppCompatActivity {
             textView.setText(getString(R.string.section_format, pageNumber));
             Toast.makeText(getActivity(), "Page: " + pageNumber, Toast.LENGTH_SHORT).show();
 
+            // TODO - should we hide unused linear layouts in each case?
             switch (pageNumber) {
                 case 1:
                     // Neck and shoulders
@@ -143,7 +144,8 @@ public class ResultImagesActivity extends AppCompatActivity {
                 case 2:
                     // Armhole
                     LinearLayout armhole_ll = (LinearLayout) rootView.findViewById(R.id.armhole_ll);
-                    SweaterOutline.armholeDecrease(getActivity(), armhole_ll, 30, 80);
+                    SweaterOutline.armholeDecrease(getActivity(), armhole_ll, 10, 5, 6);
+                    //SweaterOutline.armholeDecrease(getActivity(), armhole_ll, 20, 10, 12);
                     break;
                 case 3:
                     // back neck
