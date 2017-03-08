@@ -137,6 +137,8 @@ public class ResultImagesActivity extends AppCompatActivity {
                     LinearLayout leftShoulder_ll = (LinearLayout) rootView.findViewById(R.id.leftShoulder_ll);
                     LinearLayout neck_ll = (LinearLayout) rootView.findViewById(R.id.neck_ll);
                     LinearLayout rightShoulder_ll = (LinearLayout) rootView.findViewById(R.id.rightShoulder_ll);
+
+                    // TODO - initiate calc using passed in values instead of hardcoded numbers below
                     SweaterOutline.leftShoulderSection(getActivity(), leftShoulder_ll, 6, 18, 27);
                     SweaterOutline.rightShoulderSection(getActivity(), rightShoulder_ll, 6, 18, 27);
                     SweaterOutline.neckSection(getActivity(), neck_ll, 34, 16, 27);
@@ -144,8 +146,10 @@ public class ResultImagesActivity extends AppCompatActivity {
                 case 2:
                     // Armhole
                     LinearLayout armhole_ll = (LinearLayout) rootView.findViewById(R.id.armhole_ll);
-                    SweaterOutline.armholeDecrease(getActivity(), armhole_ll, 10, 5, 6);
-                    //SweaterOutline.armholeDecrease(getActivity(), armhole_ll, 20, 10, 12);
+
+                    // TODO - initiate calc using passed in values instead of hardcoded numbers below
+                    //SweaterOutline.armholeDecrease(getActivity(), armhole_ll, 10, 5, 6);
+                    SweaterOutline.armholeDecrease(getActivity(), armhole_ll, 10, 5, 2);
                     break;
                 case 3:
                     // back neck

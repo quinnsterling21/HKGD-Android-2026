@@ -60,8 +60,9 @@ public class SweaterOutline extends AppCompatActivity {
 
     }
 
-    public static void neckSectionCircleApprox(Context context, LinearLayout ll,
+    public void neckSectionCircleApprox(Context context, LinearLayout ll,
                                                int neckWidthStitches, int totalRows) {
+        // Currently not used
         double degrees = 270.0;
         double r = neckWidthStitches / 2.0;
 
@@ -124,8 +125,8 @@ public class SweaterOutline extends AppCompatActivity {
         int leftRightThirds = (int) Math.floor(neckWidthStitches / 3.0);
         int middleThird = neckWidthStitches - (2 * leftRightThirds);
 
-        ArrayList stitchDrops = new ArrayList();
-        stitchDrops = figureOutStitchDropOrder(leftRightThirds);
+        // TODO - update this to use newer version of stitchDrops calc?
+        ArrayList stitchDrops = figureOutStitchDropOrderOriginal(leftRightThirds);
 
         // left third of neck
         for (int i = 0; i < stitchDrops.size(); i++) {
@@ -137,6 +138,7 @@ public class SweaterOutline extends AppCompatActivity {
 
         // middle third of neck
         for (int i = 0; i < middleThird; i++) {
+            // TODO - need to figure out how to calculate the value below (currently 4)
             schematicColumn(context, ll, 4 + (stitchDrops.size() * 2),
                     totalRows - (4 + (stitchDrops.size() * 2)));
         }
@@ -154,8 +156,8 @@ public class SweaterOutline extends AppCompatActivity {
         }
     }
 
-    private static ArrayList figureOutStitchDropOrder(int stitchesToDrop) {
-        // TODO - do we need to take number of rows to drop over?
+    private static ArrayList figureOutStitchDropOrderOriginal(int stitchesToDrop) {
+        // TODO - need to take number of rows to drop over
         int stitchesLeft = stitchesToDrop;
         int currentHighestDrop = 0;
         ArrayList stitchDrops = new ArrayList();
@@ -181,6 +183,118 @@ public class SweaterOutline extends AppCompatActivity {
         return stitchDrops;
     }
 
+    private static ArrayList figureOutStitchDropOrder(int stitchesToDrop, int rowsToDropOver) {
+        int stitchesLeft = stitchesToDrop;
+        int currentHighestDrop = 0;
+        ArrayList<Integer> stitchDrops = new ArrayList<Integer>();
+        int stitchDropItem;
+
+        // Standard (generic) way (should be the way used most)
+        while (stitchesLeft > 0) {
+            stitchDropItem = 1;
+            while (stitchDropItem <= (currentHighestDrop + 1) && stitchesLeft > 0) {
+                if (stitchesLeft >= stitchDropItem) {
+                    stitchDrops.add(stitchDropItem);
+                    stitchesLeft = stitchesLeft - stitchDropItem;
+                } else {
+                    stitchDropItem = 0;
+                }
+                stitchDropItem++;
+            }
+            currentHighestDrop++;
+        }
+
+        double factorAvgStsToDropPerRow = avgStsToDropPerRow(stitchesToDrop, rowsToDropOver);
+        int factorRowsPerStitchDropItem = rowsPerStitchDropItem(stitchDrops.size(), rowsToDropOver);
+        Log.i("stitchDrops: ", "factorRows is " + factorRowsPerStitchDropItem);
+
+        if (factorRowsPerStitchDropItem == 0) {
+            // need to redo stitchDrops to account for less rows
+            stitchDrops.clear();
+            stitchesLeft = stitchesToDrop;
+            int currentUpperStitchDrop = (int) (factorAvgStsToDropPerRow * 2);
+            int currentMidStitchDrop = (int) factorAvgStsToDropPerRow;
+            int currentLowerStitchDrop = (int) (factorAvgStsToDropPerRow * 0.5);
+            if (currentUpperStitchDrop < 1) {
+                currentUpperStitchDrop = 1;
+            }
+            if (currentMidStitchDrop < 1) {
+                currentMidStitchDrop = 1;
+            }
+            if (currentLowerStitchDrop < 1) {
+                currentLowerStitchDrop = 1;
+            }
+
+            while ((stitchesLeft > 0) && (stitchDrops.size() < rowsToDropOver)) {
+                if ((stitchesLeft >= currentUpperStitchDrop) && (stitchDrops.size() < rowsToDropOver)) {
+                    stitchDrops.add(currentUpperStitchDrop);
+                    stitchesLeft = stitchesLeft - currentUpperStitchDrop;
+                    if (currentUpperStitchDrop > 1) {
+                        currentUpperStitchDrop--;
+                    }
+                }
+                if ((stitchesLeft >= currentMidStitchDrop) && (stitchDrops.size() < rowsToDropOver)) {
+                    stitchDrops.add(currentMidStitchDrop);
+                    stitchesLeft = stitchesLeft - currentMidStitchDrop;
+                    if (currentMidStitchDrop > 1) {
+                        currentMidStitchDrop--;
+                    }
+                }
+                if ((stitchesLeft >= currentLowerStitchDrop) && (stitchDrops.size() < rowsToDropOver)) {
+                    stitchDrops.add(currentLowerStitchDrop);
+                    stitchesLeft = stitchesLeft - currentLowerStitchDrop;
+                    if (currentLowerStitchDrop > 1) {
+                        currentLowerStitchDrop--;
+                    }
+                }
+                if ((stitchesLeft < currentLowerStitchDrop) && (stitchesLeft > 0) && (stitchDrops.size() < rowsToDropOver)) {
+                    stitchDrops.add(stitchesLeft);
+                    stitchesLeft = 0;
+                }
+            }
+
+            Collections.sort(stitchDrops);
+            if (stitchesLeft > 0) {
+                int currentItem;
+                int factorAvgStitchesLeft = (int) Math.round((double) stitchesLeft / (double) rowsToDropOver);
+                if (factorAvgStitchesLeft < 1) {
+                    factorAvgStitchesLeft = 1;
+                }
+
+                for (int i = stitchDrops.size() - 1; i >= 0; i--) {
+                    if (stitchesLeft > 0) {
+                        currentItem = stitchDrops.get(i);
+                        if (stitchesLeft > factorAvgStitchesLeft) {
+                            stitchDrops.set(i, currentItem + factorAvgStitchesLeft);
+                            stitchesLeft = stitchesLeft - factorAvgStitchesLeft;
+                        } else {
+                            stitchDrops.set(i, currentItem + stitchesLeft);
+                            stitchesLeft = 0;
+                        }
+                    }
+                }
+            }
+            return stitchDrops;
+        } else if (factorRowsPerStitchDropItem > 1) {
+            // need to account for multiple row drops per stitch drop
+            // TODO - need to finish handling this case
+            return stitchDrops;
+        } else {
+            // factorRowsPerStitchDropItem is 1, which is the standard case above
+            // Sort first
+            Collections.sort(stitchDrops);
+            return stitchDrops;
+        }
+    }
+
+    private static double avgStsToDropPerRow(int stitchesToDrop, int rowsToDropOver) {
+        return ((double) stitchesToDrop) / ((double) rowsToDropOver);
+    }
+
+    private static int rowsPerStitchDropItem(int stitchDropArrayLen, int rowsToDropOver) {
+        return rowsToDropOver / stitchDropArrayLen;
+    }
+
     public static void armholeDecrease(Context context, LinearLayout ll,
                                        int stitchesToDrop, int stsPerInch, int rowsPerInch) {
         int hiddenSquares;
@@ -191,9 +305,10 @@ public class SweaterOutline extends AppCompatActivity {
         int totalRows = totalRowsCalc.intValue();
         //Log.i("SweaterOutline double: ", totalRowsCalc.toString());
         //Log.i("SweaterOutline int: ", totalRows + "");
-        ArrayList stitchDrops = new ArrayList();
-        stitchDrops = figureOutStitchDropOrder(stitchesToDrop);
-        Log.i("SweaterOutline stsDr: ", stitchDrops.toString());
+
+        // TODO - is this the right calc (right vars to pass?)
+        ArrayList stitchDrops = figureOutStitchDropOrder(stitchesToDrop, totalRows);
+        Log.i("StitchDrops array: ", stitchDrops.toString());
 
         // add one full length columns plus 10 squares to allow for padding graphic on top and bottom
         schematicColumn(context, ll, 0, (stitchDrops.size() * 2) + 5);
