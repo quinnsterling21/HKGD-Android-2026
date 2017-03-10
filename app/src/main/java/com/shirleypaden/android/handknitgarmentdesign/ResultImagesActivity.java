@@ -148,8 +148,8 @@ public class ResultImagesActivity extends AppCompatActivity {
                     LinearLayout armhole_ll = (LinearLayout) rootView.findViewById(R.id.armhole_ll);
 
                     // TODO - initiate calc using passed in values instead of hardcoded numbers below
-                    //SweaterOutline.armholeDecrease(getActivity(), armhole_ll, 10, 5, 6);
-                    SweaterOutline.armholeDecrease(getActivity(), armhole_ll, 10, 5, 2);
+                    SweaterOutline.armholeDecrease(getActivity(), armhole_ll, 10, 5, 6);
+                    //SweaterOutline.armholeDecrease(getActivity(), armhole_ll, 10, 5, 2);
                     break;
                 case 3:
                     // back neck

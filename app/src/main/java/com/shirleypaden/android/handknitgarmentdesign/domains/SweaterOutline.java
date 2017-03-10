@@ -209,7 +209,7 @@ public class SweaterOutline extends AppCompatActivity {
         Log.i("stitchDrops: ", "factorRows is " + factorRowsPerStitchDropItem);
 
         if (factorRowsPerStitchDropItem == 0) {
-            // need to redo stitchDrops to account for less rows
+            // need to redo stitchDrops to account for less rows than drops needed
             stitchDrops.clear();
             stitchesLeft = stitchesToDrop;
             int currentUpperStitchDrop = (int) (factorAvgStsToDropPerRow * 2);
@@ -275,10 +275,6 @@ public class SweaterOutline extends AppCompatActivity {
                 }
             }
             return stitchDrops;
-        } else if (factorRowsPerStitchDropItem > 1) {
-            // need to account for multiple row drops per stitch drop
-            // TODO - need to finish handling this case
-            return stitchDrops;
         } else {
             // factorRowsPerStitchDropItem is 1, which is the standard case above
             // Sort first
@@ -302,28 +298,29 @@ public class SweaterOutline extends AppCompatActivity {
 
         // from DMCH: drop stitches over 1.5 inches
         Double totalRowsCalc = rowsPerInch * 1.5;
-        int totalRows = totalRowsCalc.intValue();
+        int rowsToDropOver = totalRowsCalc.intValue();
         //Log.i("SweaterOutline double: ", totalRowsCalc.toString());
         //Log.i("SweaterOutline int: ", totalRows + "");
 
         // TODO - is this the right calc (right vars to pass?)
-        ArrayList stitchDrops = figureOutStitchDropOrder(stitchesToDrop, totalRows);
+        ArrayList<Integer> stitchDrops = figureOutStitchDropOrder(stitchesToDrop, rowsToDropOver);
         Log.i("StitchDrops array: ", stitchDrops.toString());
+        int factorRowsPerStitchDropItem = rowsPerStitchDropItem(stitchDrops.size(), rowsToDropOver);
 
         // add one full length columns plus 10 squares to allow for padding graphic on top and bottom
-        schematicColumn(context, ll, 0, (stitchDrops.size() * 2) + 5);
+        schematicColumn(context, ll, 0, (stitchDrops.size() * 2 * factorRowsPerStitchDropItem) + 5);
 
         // set initial hidden squares to show
         hiddenSquares = 5;
-        shownSquares = stitchDrops.size() * 2;
+        shownSquares = stitchDrops.size() * 2 * factorRowsPerStitchDropItem;
 
         for (int i = 0; i < stitchDrops.size(); i++) {
-            for (int j = 0; j < ((int) stitchDrops.get(i)); j++) {
+            for (int j = 0; j < (stitchDrops.get(i)); j++) {
                 // add 5 to each to allow showing of full length column and the final stitch drop
                 schematicColumn(context, ll, hiddenSquares, shownSquares);
             }
-            hiddenSquares = hiddenSquares + 2;
-            shownSquares = shownSquares - 2;
+            hiddenSquares = hiddenSquares + (2 * factorRowsPerStitchDropItem);
+            shownSquares = shownSquares - (2 * factorRowsPerStitchDropItem);
         }
     }
 
