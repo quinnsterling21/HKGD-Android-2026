@@ -25,6 +25,7 @@ public class ProjectsDataSource {
             "_id",
             MeasurementContract.Projects.COLUMN_PROJNAME,
             MeasurementContract.Projects.COLUMN_PROJDETAIL,
+            MeasurementContract.Projects.COLUMN_PROJTYPE,
             MeasurementContract.Projects.COLUMN_PROJCREATED,
             MeasurementContract.Projects.COLUMN_PROJMODIFIED
     };
@@ -102,10 +103,11 @@ public class ProjectsDataSource {
         deleteProject(projectId);
     }
 
-    public Project createProject(String projName, String projDetail) {
+    public Project createProject(String projName, String projDetail, String projType) {
         ContentValues values = new ContentValues();
         values.put(MeasurementContract.Projects.COLUMN_PROJNAME, projName);
         values.put(MeasurementContract.Projects.COLUMN_PROJDETAIL, projDetail);
+        values.put(MeasurementContract.Projects.COLUMN_PROJTYPE, projType);
         values.put(MeasurementContract.Projects.COLUMN_PROJCREATED, getUnixTime());
         values.put(MeasurementContract.Projects.COLUMN_PROJMODIFIED, getUnixTime());
         long insertId = database.insert(MeasurementContract.Projects.TABLE_NAME, null, values);
@@ -303,7 +305,8 @@ public class ProjectsDataSource {
     }
 
     private Project cursorToProject(Cursor cursor) {
-        Project project = new Project(cursor.getLong(0), cursor.getString(1), cursor.getString(2), cursor.getLong(3), cursor.getLong(4));
+        Project project = new Project(cursor.getLong(0), cursor.getString(1), cursor.getString(2),
+                cursor.getString(3), cursor.getLong(4), cursor.getLong(5));
         //project.setId(cursor.getLong(0));
         //project.setComment(cursor.getString(1));
         return project;

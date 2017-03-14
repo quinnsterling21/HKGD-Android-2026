@@ -27,15 +27,17 @@ public final class MeasurementContract {
         public static final String TABLE_NAME          = "projects";
         public static final String COLUMN_PROJNAME     = "projName";
         public static final String COLUMN_PROJDETAIL   = "projDetail";
+        public static final String COLUMN_PROJTYPE     = "projType";
         public static final String COLUMN_PROJCREATED  = "projCreated";
         public static final String COLUMN_PROJMODIFIED = "projModified";
 
         public static final String SQL_CREATE_PROJECTS = "CREATE TABLE " +
                 TABLE_NAME + " (" +
-                _ID + " INTEGER PRIMARY KEY" + COMMA_SEP +
-                COLUMN_PROJNAME + TEXT_TYPE + COMMA_SEP +
-                COLUMN_PROJDETAIL + TEXT_TYPE + COMMA_SEP +
-                COLUMN_PROJCREATED + BIGINT_TYPE + COMMA_SEP +
+                _ID                 + " INTEGER PRIMARY KEY" + COMMA_SEP +
+                COLUMN_PROJNAME     + TEXT_TYPE              + COMMA_SEP +
+                COLUMN_PROJDETAIL   + TEXT_TYPE              + COMMA_SEP +
+                COLUMN_PROJTYPE     + TEXT_TYPE              + COMMA_SEP +
+                COLUMN_PROJCREATED  + BIGINT_TYPE            + COMMA_SEP +
                 COLUMN_PROJMODIFIED + BIGINT_TYPE +
                 " )";
         public static final String SQL_DELETE_PROJECTS = "DROP TABLE IF EXISTS " + TABLE_NAME;
