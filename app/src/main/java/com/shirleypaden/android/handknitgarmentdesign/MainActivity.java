@@ -115,13 +115,15 @@ public class MainActivity extends AppCompatActivity
     private void setUpDbForTesting() {
         int i;
         for (i = 1; i < 20; i++) {
-            projectsDataSource.createProject("Project " + i + " name", "Project " + i + " detail");
+            projectsDataSource.createProject("Project " + i + " name", "Project " + i + " detail",
+                    "classic_body");
             //projectsDataSource.createProject("second project name", "second project detail");
             //projectsDataSource.createProject("third project name", "third project detail");
-            projectsDataSource.createSwatch(i, i, i * 2, new Long(i));
+            projectsDataSource.createSwatch(i, i, i * 2, Long.valueOf(i));
             //projectsDataSource.createSwatch(2, 2, 4, 2L);
             //projectsDataSource.createSwatch(3, 3, 6, 3L);
-            projectsDataSource.createBodyMeasurement(Long.valueOf(i), Double.valueOf(i), Double.valueOf(i), Double.valueOf(i),
+            projectsDataSource.createBodyMeasurement(Long.valueOf(i), Double.valueOf(i),
+                    Double.valueOf(i), Double.valueOf(i),
                     0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
                     0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
             //projectsDataSource.createBodyMeasurement(2L, 2d, 2d, 2d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
@@ -132,7 +134,8 @@ public class MainActivity extends AppCompatActivity
         }
 
         // Project 20 - classic body values
-        projectsDataSource.createProject("Classic body", "Values for the classic body");
+        projectsDataSource.createProject("Classic body", "Values for the classic body",
+                "classic_body");
         projectsDataSource.createSwatch(5, 6, 2, Long.valueOf(i));
         projectsDataSource.createBodyMeasurement(Long.valueOf(i), 13.5, 0d, 33d,
                 2d, 8.25, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
