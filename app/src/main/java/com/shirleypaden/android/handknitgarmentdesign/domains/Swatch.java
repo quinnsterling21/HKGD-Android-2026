@@ -1,10 +1,13 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 /**
  * Created by johnkennedy on 2/15/17.
  */
 
-public class Swatch {
+public class Swatch implements Parcelable {
     private Long swatchId;
     private int stsPerInch;
     private int rowsPerInch;
@@ -62,4 +65,50 @@ public class Swatch {
     /*private int stsPerInch = 5;
     private int rowsPerInch = 6;
     private int selvedgeSts = 2;*/
+
+    // Parcelling part
+    protected Swatch(Parcel in) {
+        swatchId = in.readByte() == 0x00 ? null : in.readLong();
+        stsPerInch = in.readInt();
+        rowsPerInch = in.readInt();
+        selvedgeSts = in.readInt();
+        projectId = in.readByte() == 0x00 ? null : in.readLong();
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        if (swatchId == null) {
+            dest.writeByte((byte) (0x00));
+        } else {
+            dest.writeByte((byte) (0x01));
+            dest.writeLong(swatchId);
+        }
+        dest.writeInt(stsPerInch);
+        dest.writeInt(rowsPerInch);
+        dest.writeInt(selvedgeSts);
+        if (projectId == null) {
+            dest.writeByte((byte) (0x00));
+        } else {
+            dest.writeByte((byte) (0x01));
+            dest.writeLong(projectId);
+        }
+    }
+
+    //@SuppressWarnings("unused")
+    public static final Parcelable.Creator<Swatch> CREATOR = new Parcelable.Creator<Swatch>() {
+        @Override
+        public Swatch createFromParcel(Parcel in) {
+            return new Swatch(in);
+        }
+
+        @Override
+        public Swatch[] newArray(int size) {
+            return new Swatch[size];
+        }
+    };
 }

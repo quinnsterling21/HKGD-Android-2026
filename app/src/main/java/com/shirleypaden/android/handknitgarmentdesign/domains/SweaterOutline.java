@@ -24,8 +24,7 @@ public class SweaterOutline extends AppCompatActivity {
 
     public static void frontNeckAndShoulders(Context context, LinearLayout leftShoulder_ll,
                                              LinearLayout frontNeck_ll, LinearLayout rightShoulder_ll,
-                                             Project project, BodyMeasurement bodyMeasurement,
-                                             Swatch swatch) {
+                                             BodyMeasurement bodyMeasurement, Swatch swatch) {
 
         // [#1 Shoulder Width] * [swatch stitches per inch]
         int totalStsWide = (int) ((bodyMeasurement.getBodyShoulderWidth() +

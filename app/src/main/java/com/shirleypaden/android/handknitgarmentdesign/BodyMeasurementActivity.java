@@ -12,12 +12,14 @@ import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
 import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
+import com.shirleypaden.android.handknitgarmentdesign.domains.Swatch;
 
 
 public class BodyMeasurementActivity extends AppCompatActivity {
     private ProjectsDataSource projectsDataSource;
     Long projId;
     private BodyMeasurement bodyMeasurement;
+    private Swatch swatch;
     private EditText etShoulderWidth;
     private EditText etShoulderWidthEase;
     private EditText etChestBust;
@@ -96,8 +98,10 @@ public class BodyMeasurementActivity extends AppCompatActivity {
                     0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
                     0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
                     0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
+            swatch = projectsDataSource.createSwatch(0, 0, 0, projId);
         } else if (!newProject && projId > 0) {
             bodyMeasurement = projectsDataSource.getProjectBodyMeasurement(projId);
+            swatch = projectsDataSource.getProjectSwatch(projId);
         } else {
             // TODO - what do we do if there is no projId?
         }
@@ -108,7 +112,7 @@ public class BodyMeasurementActivity extends AppCompatActivity {
     public void onClickSaveBtn(View v) {
         //Toast.makeText(this, "Clicked on Button", Toast.LENGTH_SHORT).show();
         updateBodyMeasurementToDatabase();
-        gotoResultImagesActivity(bodyMeasurement);
+        gotoResultImagesActivity(bodyMeasurement, swatch);
     }
 
     private void grabEditTexts() {
@@ -242,10 +246,11 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         return true;
     }
 
-    private void gotoResultImagesActivity(BodyMeasurement bodyMeasurement) {
+    private void gotoResultImagesActivity(BodyMeasurement bodyMeasurement, Swatch swatch) {
         Intent intent = new Intent();
         Bundle bundle = new Bundle();
         bundle.putParcelable("BODYMEASUREMENT", bodyMeasurement);
+        bundle.putParcelable("SWATCH", swatch);
         intent.putExtras(bundle);
         intent.setClass(this, ResultImagesActivity.class);
         startActivity(intent);

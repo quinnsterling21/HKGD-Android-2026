@@ -19,10 +19,12 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
+import com.shirleypaden.android.handknitgarmentdesign.domains.Swatch;
 import com.shirleypaden.android.handknitgarmentdesign.domains.SweaterOutline;
 
 public class ResultImagesActivity extends AppCompatActivity {
-    private BodyMeasurement bodyMeasurement;
+    private static BodyMeasurement bodyMeasurement;
+    private static Swatch swatch;
 
     /**
      * The {@link android.support.v4.view.PagerAdapter} that will provide
@@ -66,6 +68,7 @@ public class ResultImagesActivity extends AppCompatActivity {
 
         Bundle data = getIntent().getExtras();
         bodyMeasurement = (BodyMeasurement) data.getParcelable("BODYMEASUREMENT");
+        swatch = (Swatch) data.getParcelable("SWATCH");
 
         Toast.makeText(this, "BodyMeasurement Shoulder Width: " + bodyMeasurement.getBodyShoulderWidth(),
                 Toast.LENGTH_LONG).show();
@@ -135,13 +138,16 @@ public class ResultImagesActivity extends AppCompatActivity {
                 case 1:
                     // Neck and shoulders
                     LinearLayout leftShoulder_ll = (LinearLayout) rootView.findViewById(R.id.leftShoulder_ll);
-                    LinearLayout neck_ll = (LinearLayout) rootView.findViewById(R.id.neck_ll);
+                    LinearLayout frontNeck_ll = (LinearLayout) rootView.findViewById(R.id.frontNeck_ll);
                     LinearLayout rightShoulder_ll = (LinearLayout) rootView.findViewById(R.id.rightShoulder_ll);
 
-                    // TODO - initiate calc using passed in values instead of hardcoded numbers below
+                    SweaterOutline.frontNeckAndShoulders(getActivity(), leftShoulder_ll, frontNeck_ll,
+                            rightShoulder_ll, bodyMeasurement, swatch);
+
+                    /* OLD
                     SweaterOutline.leftShoulderSection(getActivity(), leftShoulder_ll, 6, 18, 27);
                     SweaterOutline.rightShoulderSection(getActivity(), rightShoulder_ll, 6, 18, 27);
-                    SweaterOutline.neckSection(getActivity(), neck_ll, 34, 16, 27);
+                    SweaterOutline.neckSection(getActivity(), neck_ll, 34, 16, 27);*/
                     break;
                 case 2:
                     // Armhole
