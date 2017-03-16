@@ -20,7 +20,8 @@ import java.util.Collections;
 //public class SweaterOutline {
 public class SweaterOutline extends AppCompatActivity {
     private static final String TAG = "SweaterOutline.java";
-    private static int imageResource = R.drawable.square_black;
+    private static int imageResourceBlack = R.drawable.square_black;
+    private static int imageResourceRed = R.drawable.square_red;
 
     public static void frontNeckAndShoulders(Context context, LinearLayout leftShoulder_ll,
                                              LinearLayout frontNeck_ll, LinearLayout rightShoulder_ll,
@@ -39,6 +40,7 @@ public class SweaterOutline extends AppCompatActivity {
         int neckStsWide = totalStsWide - (shoulderStsWide * 2);
 
         // ([#4 Raglan depth] - [#3 armhole depth]) * [swatch rows per inch]
+        // TODO - make sure this is never <0
         int shoulderRowsDropped = (int) (((bodyMeasurement.getBodyRaglanDepth() +
                 bodyMeasurement.getBodyRaglanDepthEase()) -
                 (bodyMeasurement.getBodyArmholeDepth() + bodyMeasurement.getBodyArmholeDepthEase())) *
@@ -49,25 +51,39 @@ public class SweaterOutline extends AppCompatActivity {
                 bodyMeasurement.getBodyNeckDepthEase()) * swatch.getRowsPerInch());
 
         // helper to make graphic
-        int totalGraphicRows = neckRowsDropped + 5;
+        int totalGraphicRows;
+        if (neckRowsDropped > shoulderRowsDropped) {
+            totalGraphicRows = Math.max(0, neckRowsDropped) + 4;
+        } else {
+            totalGraphicRows = Math.max(0, shoulderRowsDropped) + 4;
+        }
 
-        // TODO - update these with the variables above, and make sure we have valid numbers for graphic (use default? or somehow hide invalid graphic?)
-        SweaterOutline.leftShoulderSection(context, leftShoulder_ll, 6, 18, 27);
-        SweaterOutline.neckSection(context, frontNeck_ll, 34, 16, 27);
-        SweaterOutline.rightShoulderSection(context, rightShoulder_ll, 6, 18, 27);
+        // Create each of the three pieces
+        // TODO - make sure we have valid numbers for graphic (use default? or somehow hide invalid graphic?)
+        SweaterOutline.leftShoulderSection(context, leftShoulder_ll, shoulderRowsDropped,
+                shoulderStsWide, totalGraphicRows);
+        SweaterOutline.frontNeckSection(context, frontNeck_ll, neckStsWide, neckRowsDropped,
+                totalGraphicRows);
+        SweaterOutline.rightShoulderSection(context, rightShoulder_ll, shoulderRowsDropped,
+                shoulderStsWide, totalGraphicRows);
     }
 
     private static void leftShoulderSection(Context context, LinearLayout leftShoulder_ll,
                                            int shoulderRowsDropped, int stitchesWide, int totalRows) {
-        int stitchesPerRowJump = (2 * stitchesWide / shoulderRowsDropped);
-        int numberOfHiddenSquares = (shoulderRowsDropped * 2) - 8;
-        int numberOfShownSquares = totalRows - numberOfHiddenSquares;
+        int stitchesPerRowJump;
+        int hiddenSquares = Math.max(0, (shoulderRowsDropped - 2));
+
+        if (shoulderRowsDropped > 0) {
+            // Divide shoulderRowsDropped by 2 to account for jumping by 2 rows at a time
+            stitchesPerRowJump = (stitchesWide / (shoulderRowsDropped / 2));
+        } else {
+            stitchesPerRowJump = stitchesWide;
+        }
 
         for (int i = 0; i < stitchesWide; i++) {
-            schematicColumn(context, leftShoulder_ll, numberOfHiddenSquares, numberOfShownSquares);
+            schematicColumn(context, leftShoulder_ll, hiddenSquares, totalRows - hiddenSquares, 0);
             if ((i + 1)%stitchesPerRowJump == 0) {
-                numberOfHiddenSquares = numberOfHiddenSquares - 2;
-                numberOfShownSquares = totalRows - numberOfHiddenSquares;
+                hiddenSquares = Math.max(0, (hiddenSquares - 2));
             }
         }
 
@@ -75,59 +91,32 @@ public class SweaterOutline extends AppCompatActivity {
 
     private static void rightShoulderSection(Context context, LinearLayout rightShoulder_ll,
                                             int shoulderRowsDropped, int stitchesWide, int totalRows) {
-        int stitchesPerRowJump = (2 * stitchesWide / shoulderRowsDropped);
-        int numberOfHiddenSquares = 0;
-        int numberOfShownSquares = totalRows - numberOfHiddenSquares;
+        int stitchesPerRowJump;
+        int hiddenSquares = 0;
         boolean firstDropDone = false;
 
+        if (shoulderRowsDropped > 0) {
+            stitchesPerRowJump = (stitchesWide / (shoulderRowsDropped / 2));
+        } else {
+            stitchesPerRowJump = stitchesWide;
+        }
+
         for (int i = 0; i < stitchesWide; i++) {
-            schematicColumn(context, rightShoulder_ll, numberOfHiddenSquares, numberOfShownSquares);
+            schematicColumn(context, rightShoulder_ll, hiddenSquares, totalRows - hiddenSquares, 0);
             if ((i + 1)%stitchesPerRowJump == 0) {
                 if (firstDropDone) {
-                    numberOfHiddenSquares = numberOfHiddenSquares + 2;
+                    hiddenSquares = hiddenSquares + 2;
                 } else {
-                    numberOfHiddenSquares = numberOfHiddenSquares + 3;
+                    hiddenSquares = hiddenSquares + 3;
                     firstDropDone = true;
                 }
-                numberOfShownSquares = totalRows - numberOfHiddenSquares;
             }
         }
 
     }
 
-    private void neckSectionCircleApprox(Context context, LinearLayout ll,
-                                               int neckWidthStitches, int totalRows) {
-        // Currently not used
-        double degrees = 270.0;
-        double r = neckWidthStitches / 2.0;
-
-        int currentWidth = 0;
-
-        double radians;
-        double x = -(neckWidthStitches / 2.0) + 0.5;
-        double y;
-
-        double roundnessFactor = 1.25; // higher number flattens out the curve
-        int numberOfHiddenSquares;
-        int numberOfShownSquares;
-
-        //TODO - http://stackoverflow.com/questions/5300938/calculating-the-position-of-points-in-a-circle
-
-        while (x < (neckWidthStitches / 2.0)) {
-            radians = Math.asin(x / r) + Math.PI;
-
-            y = Math.floor(r * Math.cos(radians));
-
-            numberOfHiddenSquares = ((int) Math.round(-y / roundnessFactor)) + 4;
-            numberOfShownSquares = totalRows - numberOfHiddenSquares;
-
-            schematicColumn(context, ll, numberOfHiddenSquares, numberOfShownSquares);
-            x = x + 1.0;
-        }
-    }
-
     private static void schematicColumn(Context context, LinearLayout section_ll,
-                                        int numberOfHiddenSquares, int numberOfShownSquares) {
+                                        int numberOfHiddenSquares, int numberOfShownSquares, int squareColor) {
         LinearLayout ll = new LinearLayout(context);
         ll.setOrientation(LinearLayout.VERTICAL);
 
@@ -138,16 +127,27 @@ public class SweaterOutline extends AppCompatActivity {
 
         for (int i = 0; i < numberOfHiddenSquares + numberOfShownSquares; i++) {
             if (i < numberOfHiddenSquares) {
-                addSquare(true, context, ll);
+                addSquare(true, context, ll, squareColor);
             } else {
-                addSquare(false, context, ll);
+                addSquare(false, context, ll, squareColor);
             }
         }
     }
 
-    private static void addSquare(boolean hidden, Context context, LinearLayout ll) {
+    private static void addSquare(boolean hidden, Context context, LinearLayout ll, int squareColor) {
         ImageView image = new ImageView(context);
-        image.setBackgroundResource(imageResource);
+
+        switch (squareColor) {
+            case 0:
+                image.setBackgroundResource(imageResourceBlack);
+                break;
+            case 1:
+                image.setBackgroundResource(imageResourceRed);
+                break;
+            default:
+                image.setBackgroundResource(imageResourceBlack);
+                break;
+        }
 
         if (hidden) {
             image.setVisibility(View.INVISIBLE);  // make image invisible
@@ -155,67 +155,45 @@ public class SweaterOutline extends AppCompatActivity {
         ll.addView(image);
     }
 
-    private static void neckSection(Context context, LinearLayout frontNeck_ll,
+    private static void frontNeckSection(Context context, LinearLayout frontNeck_ll,
                                    int neckWidthStitches, int neckDepthRows, int totalRows) {
+        int hiddenSquares;
         int leftRightThirds = (int) Math.floor(neckWidthStitches / 3.0);
         int middleThird = neckWidthStitches - (2 * leftRightThirds);
 
-        // TODO - update this to use newer version of stitchDrops calc?
-        ArrayList stitchDrops = figureOutStitchDropOrderOriginal(leftRightThirds);
+        //ArrayList stitchDrops = figureOutStitchDropOrderOriginal(leftRightThirds);
+        ArrayList<Integer> stitchDrops = figureOutStitchDropOrder(leftRightThirds, neckDepthRows);
+        Log.i("leftthird neck", stitchDrops.toString());
 
-        // left third of neck
+        // Left third of neck section
+        // Set initial hidden squares to show. Subtract 4 to allow for 4 squares at bottom.
+        hiddenSquares = totalRows - (stitchDrops.size() * 2) - 4;
+
         for (int i = 0; i < stitchDrops.size(); i++) {
-            int numStitches = (int) stitchDrops.get(i);
-            for (int j = 0; j < numStitches; j++) {
-                schematicColumn(context, frontNeck_ll, 4 + (i * 2), totalRows - (4 + (i * 2)));
+            for (int j = 0; j < stitchDrops.get(i); j++) {
+                //schematicColumn(context, frontNeck_ll, 4 + (i * 2), totalRows - (4 + (i * 2)));
+                schematicColumn(context, frontNeck_ll, hiddenSquares, totalRows - hiddenSquares, 1);
             }
+            hiddenSquares = hiddenSquares + 2;
         }
 
         // middle third of neck
-        for (int i = 0; i < middleThird; i++) {
-            // TODO - need to figure out how to calculate the value below (currently 4)
-            schematicColumn(context, frontNeck_ll, 4 + (stitchDrops.size() * 2),
-                    totalRows - (4 + (stitchDrops.size() * 2)));
+        for (int k = 0; k < middleThird; k++) {
+            schematicColumn(context, frontNeck_ll, hiddenSquares, totalRows - hiddenSquares, 0);
         }
 
-        int currentHiddenSquares = 4 + (stitchDrops.size() * 2) - 1;
+        // Subtract a hidden square for the first row addition (see graphic pg 21 of DMCH)
+        hiddenSquares--;
 
         // right third of neck
         Collections.reverse(stitchDrops);
-        for (int i = 0; i < stitchDrops.size(); i++) {
-            int numStitches = (int) stitchDrops.get(i);
-            for (int j = 0; j < numStitches; j++) {
-                schematicColumn(context, frontNeck_ll, currentHiddenSquares, totalRows - currentHiddenSquares);
+        for (int l = 0; l < stitchDrops.size(); l++) {
+            int numStitches = (int) stitchDrops.get(l);
+            for (int m = 0; m < numStitches; m++) {
+                schematicColumn(context, frontNeck_ll, hiddenSquares, totalRows - hiddenSquares, 1);
             }
-            currentHiddenSquares = currentHiddenSquares - 2;
+            hiddenSquares = hiddenSquares - 2;
         }
-    }
-
-    private static ArrayList figureOutStitchDropOrderOriginal(int stitchesToDrop) {
-        // TODO - need to take number of rows to drop over
-        int stitchesLeft = stitchesToDrop;
-        int currentHighestDrop = 0;
-        ArrayList stitchDrops = new ArrayList();
-        int stitchDropItem;
-
-        while (stitchesLeft > 0) {
-            stitchDropItem = 1;
-            while (stitchDropItem <= (currentHighestDrop + 1) && stitchesLeft > 0) {
-                if (stitchesLeft >= stitchDropItem) {
-                    stitchDrops.add(stitchDropItem);
-                    stitchesLeft = stitchesLeft - stitchDropItem;
-                } else {
-                    stitchDropItem = 0;
-                }
-                stitchDropItem++;
-            }
-            currentHighestDrop++;
-        }
-
-        // Sorting
-        Collections.sort(stitchDrops);
-        //Log.i(TAG, "" + stitchDrops);
-        return stitchDrops;
     }
 
     private static ArrayList figureOutStitchDropOrder(int stitchesToDrop, int rowsToDropOver) {
@@ -244,7 +222,7 @@ public class SweaterOutline extends AppCompatActivity {
         Log.i("stitchDrops: ", "factorRows is " + factorRowsPerStitchDropItem);
 
         if (factorRowsPerStitchDropItem == 0) {
-            // need to redo stitchDrops to account for less rows than drops needed
+            // here we need to redo stitchDrops from above to account for less rows than drops needed
             stitchDrops.clear();
             stitchesLeft = stitchesToDrop;
             int currentUpperStitchDrop = (int) (factorAvgStsToDropPerRow * 2);
@@ -337,13 +315,12 @@ public class SweaterOutline extends AppCompatActivity {
         //Log.i("SweaterOutline double: ", totalRowsCalc.toString());
         //Log.i("SweaterOutline int: ", totalRows + "");
 
-        // TODO - is this the right calc (right vars to pass?)
         ArrayList<Integer> stitchDrops = figureOutStitchDropOrder(stitchesToDrop, rowsToDropOver);
-        Log.i("StitchDrops array: ", stitchDrops.toString());
+        //Log.i("StitchDrops array: ", stitchDrops.toString());
         int factorRowsPerStitchDropItem = rowsPerStitchDropItem(stitchDrops.size(), rowsToDropOver);
 
         // add one full length columns plus 10 squares to allow for padding graphic on top and bottom
-        schematicColumn(context, ll, 0, (stitchDrops.size() * 2 * factorRowsPerStitchDropItem) + 5);
+        schematicColumn(context, ll, 0, (stitchDrops.size() * 2 * factorRowsPerStitchDropItem) + 5, 0);
 
         // set initial hidden squares to show
         hiddenSquares = 5;
@@ -352,7 +329,7 @@ public class SweaterOutline extends AppCompatActivity {
         for (int i = 0; i < stitchDrops.size(); i++) {
             for (int j = 0; j < (stitchDrops.get(i)); j++) {
                 // add 5 to each to allow showing of full length column and the final stitch drop
-                schematicColumn(context, ll, hiddenSquares, shownSquares);
+                schematicColumn(context, ll, hiddenSquares, shownSquares, 0);
             }
             hiddenSquares = hiddenSquares + (2 * factorRowsPerStitchDropItem);
             shownSquares = shownSquares - (2 * factorRowsPerStitchDropItem);

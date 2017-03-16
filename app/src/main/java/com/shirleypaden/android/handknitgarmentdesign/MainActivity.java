@@ -32,7 +32,7 @@ public class MainActivity extends AppCompatActivity
     private RecyclerView mRecyclerView;
     private RecyclerView.Adapter mAdapter;
     private RecyclerView.LayoutManager mLayoutManager;
-    private boolean testFlag = false;
+    private boolean testFlag = true;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -114,7 +114,7 @@ public class MainActivity extends AppCompatActivity
 
     private void setUpDbForTesting() {
         int i;
-        for (i = 1; i < 20; i++) {
+        for (i = 1; i < 10; i++) {
             projectsDataSource.createProject("Project " + i + " name", "Project " + i + " detail",
                     "classic_body");
             //projectsDataSource.createProject("second project name", "second project detail");
@@ -138,7 +138,7 @@ public class MainActivity extends AppCompatActivity
                 "classic_body");
         projectsDataSource.createSwatch(5, 6, 2, Long.valueOf(i));
         projectsDataSource.createBodyMeasurement(Long.valueOf(i), 13.5, 0d, 33d,
-                2d, 8.25, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
+                2d, 8.25, 0d, 9.25d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 3.67d, 0d,
                 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
 
     }

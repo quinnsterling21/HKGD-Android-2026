@@ -25,6 +25,26 @@
         android:orientation="horizontal"
         tools:context=".GridXMLActivity" >
 
+        <Button
+            android:id="@+id/saveBodyMeasurements"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:text="Save"
+            android:onClick="onClickSaveBtn" />
+
+        <TextView
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="spacer"
+            android:background="@color/blue_semi_transparent" />
+        <TextView
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/text_margin"
+            android:text="spacer"
+            android:background="@color/blue_semi_transparent" />
+
         <TextView
             android:id="@+id/ShoulderWidthLabel"
             android:layout_width="100dp"
@@ -558,12 +578,7 @@
             android:background="@color/blue_semi_transparent" />
 
 
-        <Button
-            android:id="@+id/saveBodyMeasurements"
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"
-            android:text="Save"
-            android:onClick="onClickSaveBtn" />
+
 
 
     </GridLayout>

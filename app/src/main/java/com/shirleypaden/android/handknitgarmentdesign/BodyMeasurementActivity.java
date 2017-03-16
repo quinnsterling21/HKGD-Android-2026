@@ -87,7 +87,7 @@ public class BodyMeasurementActivity extends AppCompatActivity {
                 Toast.LENGTH_SHORT).show();
 
         // TODO - need to add mechanism to require certain fields to be filled with valid values based on project type chosen
-        // TODO - need to add mechanism that validates (no zeros, no negative numbers) measurements?
+        // TODO - need to add mechanism that validates (no zeros, no negative numbers) measurements
 
         // TODO - move db queries to asynctask
         projectsDataSource = new ProjectsDataSource(this);
