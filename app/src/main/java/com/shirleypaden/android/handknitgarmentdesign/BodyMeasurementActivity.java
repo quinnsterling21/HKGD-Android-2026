@@ -60,6 +60,8 @@ public class BodyMeasurementActivity extends AppCompatActivity {
     private EditText etCircumferenceOfGarmentEase;
     private EditText etNeckToWrist;
 
+    // TODO - need to add swatch measurements here and make sure they are >0
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

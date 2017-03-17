@@ -305,7 +305,7 @@ public class SweaterOutline extends AppCompatActivity {
     }
 
     public static void armholeDecrease(Context context, LinearLayout ll,
-                                       int stitchesToDrop, int stsPerInch, int rowsPerInch) {
+                                       int stitchesToDrop, int rowsPerInch) {
         // from DMCH: drop stitches over 1.5 inches
         Double exactRowsToDropOverCalc = rowsPerInch * 1.5;
         int rowsToDropOver = exactRowsToDropOverCalc.intValue();
@@ -314,7 +314,7 @@ public class SweaterOutline extends AppCompatActivity {
         int factorRowsPerStitchDropItem = rowsPerStitchDropItem(stitchDrops.size(), rowsToDropOver);
 
         // add one full length columns plus 10 squares to allow for padding graphic on top and bottom
-        int totalRows = (stitchDrops.size() * 2 * factorRowsPerStitchDropItem) + 20;
+        int totalRows = (stitchDrops.size() * 2 * factorRowsPerStitchDropItem) + 18;
         schematicColumn(context, ll, 0, totalRows, 0);
 
         // set initial hidden squares to show to push curve down on graphic
