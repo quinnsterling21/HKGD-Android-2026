@@ -20,8 +20,13 @@ import java.util.Collections;
 //public class SweaterOutline {
 public class SweaterOutline extends AppCompatActivity {
     private static final String TAG = "SweaterOutline.java";
+
+    //private static final int[] themeColors = {Color.rgb(255,0,0), Color.rgb(255,0,255)};
+    //private static Drawable drawableTest = new SquareWithColor(themeColors);
+
     private static int imageResourceBlack = R.drawable.square_black;
     private static int imageResourceRed = R.drawable.square_red;
+    private static int imageResourceTest = R.drawable.square_rrr;
 
     public static void frontNeckAndShoulders(Context context, LinearLayout leftShoulder_ll,
                                              LinearLayout frontNeck_ll, LinearLayout rightShoulder_ll,
@@ -140,7 +145,14 @@ public class SweaterOutline extends AppCompatActivity {
 
         switch (squareColor) {
             case 0:
-                image.setBackgroundResource(imageResourceBlack);
+                //Drawable dr = new SquareWithColor(themeColors);
+                //Bitmap bitmap = ((BitmapDrawable) dr).getBitmap();
+                // Scale it to 50 x 50
+                //Drawable d = new BitmapDrawable(context.getResources(), Bitmap.createScaledBitmap(bitmap, 50, 50, true));
+                // Set your new, scaled drawable "d"
+                //image.setBackground(d);
+
+                image.setBackgroundResource(imageResourceTest);
                 break;
             case 1:
                 image.setBackgroundResource(imageResourceRed);
