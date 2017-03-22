@@ -29,9 +29,7 @@ public class SweaterOutline extends AppCompatActivity {
     private static int imageResourceRed = R.drawable.square_red;
     //private static int imageResourceTest = R.drawable.square_rrr;
 
-    public static void frontNeckAndShoulders(Context context, LinearLayout leftShoulder_ll,
-                                             LinearLayout frontNeck_ll, LinearLayout rightShoulder_ll,
-                                             BodyMeasurement bodyMeasurement, Swatch swatch) {
+    public static boolean[][] frontNeckAndShouldersArray(BodyMeasurement bodyMeasurement, Swatch swatch) {
 
         // [#1 Shoulder Width] * [swatch stitches per inch]
         int totalStsWide = (int) ((bodyMeasurement.getBodyShoulderWidth() +
@@ -87,14 +85,7 @@ public class SweaterOutline extends AppCompatActivity {
 
         Log.i("TestGraphicArray", testOutput);
 
-        // Create each of the three pieces
-        // TODO - make sure we have valid numbers for graphic (use default? or somehow hide invalid graphic?)
-        /*leftShoulderSection(context, leftShoulder_ll, shoulderRowsDropped,
-                shoulderStsWide, totalGraphicRows);
-        SweaterOutline.frontNeckSection(context, frontNeck_ll, neckStsWide, neckRowsDropped,
-                totalGraphicRows);
-        SweaterOutline.rightShoulderSection(context, rightShoulder_ll, shoulderRowsDropped,
-                shoulderStsWide, totalGraphicRows);*/
+        return graphicArray;
     }
 
     private static void leftShoulderArray(int shoulderRowsDropped, int shoulderStsWide, int totalRows) {
@@ -185,6 +176,51 @@ public class SweaterOutline extends AppCompatActivity {
                 }
             }
         }
+    }
+
+    public static void frontNeckAndShoulders(Context context, LinearLayout leftShoulder_ll,
+                                             LinearLayout frontNeck_ll, LinearLayout rightShoulder_ll,
+                                             BodyMeasurement bodyMeasurement, Swatch swatch) {
+
+        // [#1 Shoulder Width] * [swatch stitches per inch]
+        int totalStsWide = (int) ((bodyMeasurement.getBodyShoulderWidth() +
+                bodyMeasurement.getBodyShoulderWidthEase()) * swatch.getStsPerInch());
+
+        // DMC pg 25 states "use half for neck opening", so half of what is left for each shoulder
+        int shoulderStsWide = totalStsWide / 4;
+
+        /* Since we use integer arithmetic above, we need to figure out the remaining stitches by
+           subtracting what we used in both shoulders, thus [shoulderStsWide * 2].
+          */
+        int neckStsWide = totalStsWide - (shoulderStsWide * 2);
+
+        // ([#4 Raglan depth] - [#3 armhole depth]) * [swatch rows per inch]
+        // TODO - make sure this is never <0
+        int shoulderRowsDropped = (int) (((bodyMeasurement.getBodyRaglanDepth() +
+                bodyMeasurement.getBodyRaglanDepthEase()) -
+                (bodyMeasurement.getBodyArmholeDepth() + bodyMeasurement.getBodyArmholeDepthEase())) *
+                swatch.getRowsPerInch());
+
+        // [#8 Neck depth] * [swatch rows per inch]
+        int neckRowsDropped = (int) ((bodyMeasurement.getBodyNeckDepth() +
+                bodyMeasurement.getBodyNeckDepthEase()) * swatch.getRowsPerInch());
+
+        // helper to make graphic
+        int totalGraphicRows;
+        if (neckRowsDropped > shoulderRowsDropped) {
+            totalGraphicRows = Math.max(0, neckRowsDropped) + 4;
+        } else {
+            totalGraphicRows = Math.max(0, shoulderRowsDropped) + 4;
+        }
+
+        // Create each of the three pieces
+        // TODO - make sure we have valid numbers for graphic (use default? or somehow hide invalid graphic?)
+        leftShoulderSection(context, leftShoulder_ll, shoulderRowsDropped,
+                shoulderStsWide, totalGraphicRows);
+        SweaterOutline.frontNeckSection(context, frontNeck_ll, neckStsWide, neckRowsDropped,
+                totalGraphicRows);
+        SweaterOutline.rightShoulderSection(context, rightShoulder_ll, shoulderRowsDropped,
+                shoulderStsWide, totalGraphicRows);
     }
 
     private static void leftShoulderSection(Context context, LinearLayout leftShoulder_ll,

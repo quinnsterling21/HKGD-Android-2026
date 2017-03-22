@@ -9,11 +9,13 @@ import android.support.v4.app.FragmentPagerAdapter;
 import android.support.v4.view.ViewPager;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -137,11 +139,11 @@ public class ResultImagesActivity extends AppCompatActivity {
             switch (pageNumber) {
                 case 1:
                     // Neck and shoulders
-                    LinearLayout leftShoulder_ll = (LinearLayout) rootView.findViewById(R.id.leftShoulder_ll);
-                    LinearLayout frontNeck_ll = (LinearLayout) rootView.findViewById(R.id.frontNeck_ll);
-                    LinearLayout rightShoulder_ll = (LinearLayout) rootView.findViewById(R.id.rightShoulder_ll);
-                    SweaterOutline.frontNeckAndShoulders(getActivity(), leftShoulder_ll, frontNeck_ll,
-                            rightShoulder_ll, bodyMeasurement, swatch);
+                    //LinearLayout leftShoulder_ll = (LinearLayout) rootView.findViewById(R.id.leftShoulder_ll);
+                    //LinearLayout frontNeck_ll = (LinearLayout) rootView.findViewById(R.id.frontNeck_ll);
+                    //LinearLayout rightShoulder_ll = (LinearLayout) rootView.findViewById(R.id.rightShoulder_ll);
+                    createFrontNeckShouldersViews(SweaterOutline.frontNeckAndShouldersArray(bodyMeasurement, swatch),
+                                                rootView);
                     break;
                 case 2:
                     // Armhole
@@ -157,6 +159,115 @@ public class ResultImagesActivity extends AppCompatActivity {
             }
 
             return rootView;
+        }
+
+        private void createFrontNeckShouldersViews(boolean[][] graphicArray, View rootView) {
+            int imageResourceEmpty = R.drawable.square_empty;
+            int imageResourceBlack = R.drawable.square_black;
+            int imageResourceRed = R.drawable.square_red;
+            LinearLayout front_neck_shoulders_ll = (LinearLayout) rootView.findViewById(R.id.front_neck_shoulders_ll);
+            int cols = graphicArray.length;
+            int rows = graphicArray[0].length;
+            Log.i("trash1 ", "" + cols);
+            Log.i("trash2 ", "" + rows);
+
+            for (int i = 0; i < cols; i++) {
+                LinearLayout ll = new LinearLayout(getActivity());
+                ll.setOrientation(LinearLayout.VERTICAL);
+
+                ViewGroup.LayoutParams LLParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                            ViewGroup.LayoutParams.WRAP_CONTENT);
+                ll.setLayoutParams(LLParams);
+                front_neck_shoulders_ll.addView(ll);
+
+                for (int j = 0; j < rows; j++) {
+                    if (graphicArray[i][j]) {
+                        addColoredSquare(graphicArray, i, j, ll);
+                        //addSquare(ll, imageResourceBlack);
+                    } else {
+                        addSquare(ll, imageResourceEmpty);
+                    }
+                }
+            }
+        }
+
+        private void addColoredSquare(boolean[][] graphicArray, int col, int row, LinearLayout linearLayout) {
+            int square_empty = R.drawable.square_empty;
+            int square_rrr = R.drawable.square_rrr;
+            int square_rrb = R.drawable.square_rrb;
+            int square_rbb = R.drawable.square_rbb;
+            int square_0rr = R.drawable.square_0rr;
+            int square_0rb = R.drawable.square_0rb;
+            int square_0br = R.drawable.square_0br;
+            int square_0bb = R.drawable.square_0bb;
+
+            String squareLabel = "";
+
+            // Check left side
+            if ((col - 1) < 0 || !graphicArray[col - 1][row]) {
+                // left edge is red
+                squareLabel += "r";
+            } else if (graphicArray[col - 1][row]) {
+                // left edge is 0
+                squareLabel += "0";
+            } else {
+                // should never hit this
+            }
+
+            // Check top side
+            if ((row - 1) < 0 || !graphicArray[col][row -1]) {
+                // top edge is red
+                squareLabel += "r";
+            } else if (graphicArray[col][row -1]) {
+                // top edge is black
+                squareLabel += "b";
+            } else {
+                // should never hit this
+            }
+
+            // Check right side
+            if ((col + 1) > (graphicArray.length - 1) || !graphicArray[col + 1][row]) {
+                // right edge is red
+                squareLabel += "r";
+            } else if (graphicArray[col + 1][row]) {
+                // right edge is black
+                squareLabel += "b";
+            } else {
+                // should never hit this
+            }
+
+            switch (squareLabel) {
+                case "0bb":
+                    addSquare(linearLayout, square_0bb);
+                    break;
+                case "0br":
+                    addSquare(linearLayout, square_0br);
+                    break;
+                case "0rb":
+                    addSquare(linearLayout, square_0rb);
+                    break;
+                case "0rr":
+                    addSquare(linearLayout, square_0rr);
+                    break;
+                case "rbb":
+                    addSquare(linearLayout, square_rbb);
+                    break;
+                case "rrb":
+                    addSquare(linearLayout, square_rrb);
+                    break;
+                case "rrr":
+                    addSquare(linearLayout, square_rrr);
+                    break;
+                default:
+                    addSquare(linearLayout, square_empty);
+                    break;
+            }
+        }
+
+        private void addSquare(LinearLayout ll, int imgResource) {
+            ImageView image = new ImageView(getActivity());
+            image.setBackgroundResource(imgResource);
+            ll.addView(image);
         }
 
         private int armholeStsToDrop() {
