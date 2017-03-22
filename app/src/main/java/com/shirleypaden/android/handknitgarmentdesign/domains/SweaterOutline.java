@@ -24,9 +24,10 @@ public class SweaterOutline extends AppCompatActivity {
     //private static final int[] themeColors = {Color.rgb(255,0,0), Color.rgb(255,0,255)};
     //private static Drawable drawableTest = new SquareWithColor(themeColors);
 
+    private static boolean graphicArray[][];
     private static int imageResourceBlack = R.drawable.square_black;
     private static int imageResourceRed = R.drawable.square_red;
-    private static int imageResourceTest = R.drawable.square_rrr;
+    //private static int imageResourceTest = R.drawable.square_rrr;
 
     public static void frontNeckAndShoulders(Context context, LinearLayout leftShoulder_ll,
                                              LinearLayout frontNeck_ll, LinearLayout rightShoulder_ll,
@@ -63,14 +64,127 @@ public class SweaterOutline extends AppCompatActivity {
             totalGraphicRows = Math.max(0, shoulderRowsDropped) + 4;
         }
 
+        // Create 2D array that contains the hidden and shown squares for the graphic
+        graphicArray = new boolean[(shoulderStsWide * 2) + neckStsWide][totalGraphicRows];
+
+        // Create the combined array of the 3 parts
+        leftShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows);
+        frontNeckArray(neckStsWide, neckRowsDropped, totalGraphicRows, shoulderStsWide);
+        rightShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows, neckStsWide);
+
+        String testOutput = "";
+        for (int i = 0; i < totalGraphicRows; i++) {
+            for (int j = 0; j < ((shoulderStsWide * 2) + neckStsWide); j++) {
+                //testOutput = testOutput + graphicArray[j][i] + " ";
+                if (graphicArray[j][i]) {
+                    testOutput = testOutput + "1 ";
+                } else {
+                    testOutput = testOutput + "0 ";
+                }
+            }
+            testOutput = testOutput + "\n";
+        }
+
+        Log.i("TestGraphicArray", testOutput);
+
         // Create each of the three pieces
         // TODO - make sure we have valid numbers for graphic (use default? or somehow hide invalid graphic?)
-        SweaterOutline.leftShoulderSection(context, leftShoulder_ll, shoulderRowsDropped,
+        /*leftShoulderSection(context, leftShoulder_ll, shoulderRowsDropped,
                 shoulderStsWide, totalGraphicRows);
         SweaterOutline.frontNeckSection(context, frontNeck_ll, neckStsWide, neckRowsDropped,
                 totalGraphicRows);
         SweaterOutline.rightShoulderSection(context, rightShoulder_ll, shoulderRowsDropped,
-                shoulderStsWide, totalGraphicRows);
+                shoulderStsWide, totalGraphicRows);*/
+    }
+
+    private static void leftShoulderArray(int shoulderRowsDropped, int shoulderStsWide, int totalRows) {
+        int stitchesPerRowJump;
+        int hiddenSquares = Math.max(0, (shoulderRowsDropped - 2));
+
+        if (shoulderRowsDropped > 0) {
+            // Divide shoulderRowsDropped by 2 to account for jumping by 2 rows at a time
+            stitchesPerRowJump = (shoulderStsWide / (shoulderRowsDropped / 2));
+        } else {
+            stitchesPerRowJump = shoulderStsWide;
+        }
+
+        for (int i = 0; i < shoulderStsWide; i++) {
+            graphicArrayColumn(i, hiddenSquares, totalRows);
+            if ((i + 1)%stitchesPerRowJump == 0) {
+                hiddenSquares = Math.max(0, (hiddenSquares - 2));
+            }
+        }
+
+    }
+
+    private static void frontNeckArray(int neckStsWide, int neckDepthRows, int totalRows, int shoulderStsWide) {
+        int hiddenSquares;
+        int leftRightThirds = (int) Math.floor(neckStsWide / 3.0);
+        int middleThird = neckStsWide - (2 * leftRightThirds);
+
+        //ArrayList stitchDrops = figureOutStitchDropOrderOriginal(leftRightThirds);
+        ArrayList<Integer> stitchDrops = figureOutStitchDropOrder(leftRightThirds, neckDepthRows);
+        Log.i("leftthird neck", stitchDrops.toString());
+
+        // Left third of neck section
+        // Set initial hidden squares to show. Subtract 4 to allow for 4 squares at bottom.
+        hiddenSquares = totalRows - (stitchDrops.size() * 2) - 4;
+
+        // we need a counter to count the neck section columns
+        int neckColCounter = 0;
+        for (int i = 0; i < stitchDrops.size(); i++) {
+            for (int j = 0; j < stitchDrops.get(i); j++) {
+                // Since this is the second section (after the left shoulder, we need to add shoulderStsWide to neckColCounter
+                graphicArrayColumn((shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+                neckColCounter++;
+            }
+            hiddenSquares = hiddenSquares + 2;
+        }
+
+        // middle third of neck
+        for (int k = 0; k < middleThird; k++) {
+            graphicArrayColumn((shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+            neckColCounter++;
+        }
+
+        // Subtract a hidden square for the first row addition (see graphic pg 21 of DMCH)
+        hiddenSquares--;
+
+        // right third of neck
+        Collections.reverse(stitchDrops);
+        for (int l = 0; l < stitchDrops.size(); l++) {
+            int numStitches = (int) stitchDrops.get(l);
+            for (int m = 0; m < numStitches; m++) {
+                graphicArrayColumn((shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+                neckColCounter++;
+            }
+            hiddenSquares = hiddenSquares - 2;
+        }
+    }
+
+    private static void rightShoulderArray(int shoulderRowsDropped, int shoulderStsWide, int totalRows, int neckStsWide) {
+        int stitchesPerRowJump;
+        int hiddenSquares = 0;
+        boolean firstDropDone = false;
+
+        if (shoulderRowsDropped > 0) {
+            stitchesPerRowJump = (shoulderStsWide / (shoulderRowsDropped / 2));
+        } else {
+            stitchesPerRowJump = shoulderStsWide;
+        }
+
+        for (int i = 0; i < shoulderStsWide; i++) {
+            // Since this section is right of the leftShoulder and Neck, we need to add those stsWide to i
+            graphicArrayColumn((shoulderStsWide + neckStsWide + i), hiddenSquares, totalRows);
+            if ((i + 1)%stitchesPerRowJump == 0) {
+                if (firstDropDone) {
+                    hiddenSquares = hiddenSquares + 2;
+                } else {
+                    hiddenSquares = hiddenSquares + 3;
+                    firstDropDone = true;
+                }
+            }
+        }
     }
 
     private static void leftShoulderSection(Context context, LinearLayout leftShoulder_ll,
@@ -94,82 +208,8 @@ public class SweaterOutline extends AppCompatActivity {
 
     }
 
-    private static void rightShoulderSection(Context context, LinearLayout rightShoulder_ll,
-                                            int shoulderRowsDropped, int stitchesWide, int totalRows) {
-        int stitchesPerRowJump;
-        int hiddenSquares = 0;
-        boolean firstDropDone = false;
-
-        if (shoulderRowsDropped > 0) {
-            stitchesPerRowJump = (stitchesWide / (shoulderRowsDropped / 2));
-        } else {
-            stitchesPerRowJump = stitchesWide;
-        }
-
-        for (int i = 0; i < stitchesWide; i++) {
-            schematicColumn(context, rightShoulder_ll, hiddenSquares, totalRows, 0);
-            if ((i + 1)%stitchesPerRowJump == 0) {
-                if (firstDropDone) {
-                    hiddenSquares = hiddenSquares + 2;
-                } else {
-                    hiddenSquares = hiddenSquares + 3;
-                    firstDropDone = true;
-                }
-            }
-        }
-
-    }
-
-    private static void schematicColumn(Context context, LinearLayout section_ll,
-                                        int hiddenSquares, int totalSquares, int squareColor) {
-        LinearLayout ll = new LinearLayout(context);
-        ll.setOrientation(LinearLayout.VERTICAL);
-
-        ViewGroup.LayoutParams LLParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        ll.setLayoutParams(LLParams);
-
-        section_ll.addView(ll);
-
-        for (int i = 0; i < totalSquares; i++) {
-            if (i < hiddenSquares) {
-                addSquare(true, context, ll, squareColor);
-            } else {
-                addSquare(false, context, ll, squareColor);
-            }
-        }
-    }
-
-    private static void addSquare(boolean hidden, Context context, LinearLayout ll, int squareColor) {
-        ImageView image = new ImageView(context);
-
-        switch (squareColor) {
-            case 0:
-                //Drawable dr = new SquareWithColor(themeColors);
-                //Bitmap bitmap = ((BitmapDrawable) dr).getBitmap();
-                // Scale it to 50 x 50
-                //Drawable d = new BitmapDrawable(context.getResources(), Bitmap.createScaledBitmap(bitmap, 50, 50, true));
-                // Set your new, scaled drawable "d"
-                //image.setBackground(d);
-
-                image.setBackgroundResource(imageResourceTest);
-                break;
-            case 1:
-                image.setBackgroundResource(imageResourceRed);
-                break;
-            default:
-                image.setBackgroundResource(imageResourceBlack);
-                break;
-        }
-
-        if (hidden) {
-            image.setVisibility(View.INVISIBLE);  // make image invisible
-        }
-        ll.addView(image);
-    }
-
     private static void frontNeckSection(Context context, LinearLayout frontNeck_ll,
-                                   int neckWidthStitches, int neckDepthRows, int totalRows) {
+                                         int neckWidthStitches, int neckDepthRows, int totalRows) {
         int hiddenSquares;
         int leftRightThirds = (int) Math.floor(neckWidthStitches / 3.0);
         int middleThird = neckWidthStitches - (2 * leftRightThirds);
@@ -206,6 +246,90 @@ public class SweaterOutline extends AppCompatActivity {
             }
             hiddenSquares = hiddenSquares - 2;
         }
+    }
+
+    private static void rightShoulderSection(Context context, LinearLayout rightShoulder_ll,
+                                            int shoulderRowsDropped, int stitchesWide, int totalRows) {
+        int stitchesPerRowJump;
+        int hiddenSquares = 0;
+        boolean firstDropDone = false;
+
+        if (shoulderRowsDropped > 0) {
+            stitchesPerRowJump = (stitchesWide / (shoulderRowsDropped / 2));
+        } else {
+            stitchesPerRowJump = stitchesWide;
+        }
+
+        for (int i = 0; i < stitchesWide; i++) {
+            schematicColumn(context, rightShoulder_ll, hiddenSquares, totalRows, 0);
+            if ((i + 1)%stitchesPerRowJump == 0) {
+                if (firstDropDone) {
+                    hiddenSquares = hiddenSquares + 2;
+                } else {
+                    hiddenSquares = hiddenSquares + 3;
+                    firstDropDone = true;
+                }
+            }
+        }
+
+    }
+
+    private static void graphicArrayColumn(int columnNumber, int hiddenSquares, int totalSquares) {
+        for (int i = 0; i < totalSquares; i++) {
+            if (i < hiddenSquares) {
+                graphicArray[columnNumber][i] = false;
+            } else {
+                graphicArray[columnNumber][i] = true;
+            }
+        }
+    }
+
+    private static void schematicColumn(Context context, LinearLayout section_ll,
+                                        int hiddenSquares, int totalSquares, int squareColor) {
+        LinearLayout ll = new LinearLayout(context);
+        ll.setOrientation(LinearLayout.VERTICAL);
+
+        ViewGroup.LayoutParams LLParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        ll.setLayoutParams(LLParams);
+
+        section_ll.addView(ll);
+
+        for (int i = 0; i < totalSquares; i++) {
+            if (i < hiddenSquares) {
+                addSquare(true, context, ll, squareColor);
+            } else {
+                addSquare(false, context, ll, squareColor);
+            }
+        }
+    }
+
+    private static void addSquare(boolean hidden, Context context, LinearLayout ll, int squareColor) {
+        ImageView image = new ImageView(context);
+
+        switch (squareColor) {
+            case 0:
+                //Drawable dr = new SquareWithColor(themeColors);
+                //Bitmap bitmap = ((BitmapDrawable) dr).getBitmap();
+                // Scale it to 50 x 50
+                //Drawable d = new BitmapDrawable(context.getResources(), Bitmap.createScaledBitmap(bitmap, 50, 50, true));
+                // Set your new, scaled drawable "d"
+                //image.setBackground(d);
+
+                image.setBackgroundResource(imageResourceBlack);
+                break;
+            case 1:
+                image.setBackgroundResource(imageResourceRed);
+                break;
+            default:
+                image.setBackgroundResource(imageResourceBlack);
+                break;
+        }
+
+        if (hidden) {
+            image.setVisibility(View.INVISIBLE);  // make image invisible
+        }
+        ll.addView(image);
     }
 
     private static ArrayList figureOutStitchDropOrder(int stitchesToDrop, int rowsToDropOver) {
