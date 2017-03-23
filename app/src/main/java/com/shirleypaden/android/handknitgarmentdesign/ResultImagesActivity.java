@@ -9,13 +9,11 @@ import android.support.v4.app.FragmentPagerAdapter;
 import android.support.v4.view.ViewPager;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -72,8 +70,8 @@ public class ResultImagesActivity extends AppCompatActivity {
         bodyMeasurement = (BodyMeasurement) data.getParcelable("BODYMEASUREMENT");
         swatch = (Swatch) data.getParcelable("SWATCH");
 
-        Toast.makeText(this, "BodyMeasurement Shoulder Width: " + bodyMeasurement.getBodyShoulderWidth(),
-                Toast.LENGTH_LONG).show();
+        /*Toast.makeText(this, "BodyMeasurement Shoulder Width: " + bodyMeasurement.getBodyShoulderWidth(),
+                Toast.LENGTH_LONG).show();*/
 
 
     }
@@ -142,8 +140,8 @@ public class ResultImagesActivity extends AppCompatActivity {
                     //LinearLayout leftShoulder_ll = (LinearLayout) rootView.findViewById(R.id.leftShoulder_ll);
                     //LinearLayout frontNeck_ll = (LinearLayout) rootView.findViewById(R.id.frontNeck_ll);
                     //LinearLayout rightShoulder_ll = (LinearLayout) rootView.findViewById(R.id.rightShoulder_ll);
-                    createFrontNeckShouldersViews(SweaterOutline.frontNeckAndShouldersArray(bodyMeasurement, swatch),
-                                                rootView);
+                    SweaterOutline.createFrontNeckShouldersViews(SweaterOutline.frontNeckAndShouldersArray(bodyMeasurement, swatch),
+                                                getActivity(), rootView);
                     break;
                 case 2:
                     // Armhole
@@ -161,15 +159,12 @@ public class ResultImagesActivity extends AppCompatActivity {
             return rootView;
         }
 
+/*
         private void createFrontNeckShouldersViews(boolean[][] graphicArray, View rootView) {
             int imageResourceEmpty = R.drawable.square_empty;
-            int imageResourceBlack = R.drawable.square_black;
-            int imageResourceRed = R.drawable.square_red;
             LinearLayout front_neck_shoulders_ll = (LinearLayout) rootView.findViewById(R.id.front_neck_shoulders_ll);
             int cols = graphicArray.length;
             int rows = graphicArray[0].length;
-            Log.i("trash1 ", "" + cols);
-            Log.i("trash2 ", "" + rows);
 
             for (int i = 0; i < cols; i++) {
                 LinearLayout ll = new LinearLayout(getActivity());
@@ -183,7 +178,6 @@ public class ResultImagesActivity extends AppCompatActivity {
                 for (int j = 0; j < rows; j++) {
                     if (graphicArray[i][j]) {
                         addColoredSquare(graphicArray, i, j, ll);
-                        //addSquare(ll, imageResourceBlack);
                     } else {
                         addSquare(ll, imageResourceEmpty);
                     }
@@ -269,6 +263,7 @@ public class ResultImagesActivity extends AppCompatActivity {
             image.setBackgroundResource(imgResource);
             ll.addView(image);
         }
+*/
 
         private int armholeStsToDrop() {
             /* From pg 24 of DMCH

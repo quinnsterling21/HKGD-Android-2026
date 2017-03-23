@@ -27,7 +27,112 @@ public class SweaterOutline extends AppCompatActivity {
     private static boolean graphicArray[][];
     private static int imageResourceBlack = R.drawable.square_black;
     private static int imageResourceRed = R.drawable.square_red;
-    //private static int imageResourceTest = R.drawable.square_rrr;
+
+    public static void createFrontNeckShouldersViews(boolean[][] graphicArray, Context context,
+                                               View rootView) {
+        int imageResourceEmpty = R.drawable.square_empty;
+        LinearLayout front_neck_shoulders_ll = (LinearLayout) rootView.findViewById(R.id.front_neck_shoulders_ll);
+        int cols = graphicArray.length;
+        int rows = graphicArray[0].length;
+
+        for (int i = 0; i < cols; i++) {
+            LinearLayout ll = new LinearLayout(context);
+            ll.setOrientation(LinearLayout.VERTICAL);
+
+            ViewGroup.LayoutParams LLParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            ll.setLayoutParams(LLParams);
+            front_neck_shoulders_ll.addView(ll);
+
+            for (int j = 0; j < rows; j++) {
+                if (graphicArray[i][j]) {
+                    addColoredSquare(graphicArray, i, j, context, ll);
+                } else {
+                    addSquare(context, ll, imageResourceEmpty);
+                }
+            }
+        }
+    }
+
+    private static void addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
+                                  LinearLayout linearLayout) {
+        int square_empty = R.drawable.square_empty;
+        int square_rrr = R.drawable.square_rrr;
+        int square_rrb = R.drawable.square_rrb;
+        int square_rbb = R.drawable.square_rbb;
+        int square_0rr = R.drawable.square_0rr;
+        int square_0rb = R.drawable.square_0rb;
+        int square_0br = R.drawable.square_0br;
+        int square_0bb = R.drawable.square_0bb;
+
+        String squareLabel = "";
+
+        // Check left side
+        if ((col - 1) < 0 || !graphicArray[col - 1][row]) {
+            // left edge is red
+            squareLabel += "r";
+        } else if (graphicArray[col - 1][row]) {
+            // left edge is 0
+            squareLabel += "0";
+        } else {
+            // should never hit this
+        }
+
+        // Check top side
+        if ((row - 1) < 0 || !graphicArray[col][row -1]) {
+            // top edge is red
+            squareLabel += "r";
+        } else if (graphicArray[col][row -1]) {
+            // top edge is black
+            squareLabel += "b";
+        } else {
+            // should never hit this
+        }
+
+        // Check right side
+        if ((col + 1) > (graphicArray.length - 1) || !graphicArray[col + 1][row]) {
+            // right edge is red
+            squareLabel += "r";
+        } else if (graphicArray[col + 1][row]) {
+            // right edge is black
+            squareLabel += "b";
+        } else {
+            // should never hit this
+        }
+
+        switch (squareLabel) {
+            case "0bb":
+                addSquare(context, linearLayout, square_0bb);
+                break;
+            case "0br":
+                addSquare(context, linearLayout, square_0br);
+                break;
+            case "0rb":
+                addSquare(context, linearLayout, square_0rb);
+                break;
+            case "0rr":
+                addSquare(context, linearLayout, square_0rr);
+                break;
+            case "rbb":
+                addSquare(context, linearLayout, square_rbb);
+                break;
+            case "rrb":
+                addSquare(context, linearLayout, square_rrb);
+                break;
+            case "rrr":
+                addSquare(context, linearLayout, square_rrr);
+                break;
+            default:
+                addSquare(context, linearLayout, square_empty);
+                break;
+        }
+    }
+
+    private static void addSquare(Context context, LinearLayout ll, int imgResource) {
+        ImageView image = new ImageView(context);
+        image.setBackgroundResource(imgResource);
+        ll.addView(image);
+    }
 
     public static boolean[][] frontNeckAndShouldersArray(BodyMeasurement bodyMeasurement, Swatch swatch) {
 
@@ -333,14 +438,14 @@ public class SweaterOutline extends AppCompatActivity {
 
         for (int i = 0; i < totalSquares; i++) {
             if (i < hiddenSquares) {
-                addSquare(true, context, ll, squareColor);
+                addSquareOld(true, context, ll, squareColor);
             } else {
-                addSquare(false, context, ll, squareColor);
+                addSquareOld(false, context, ll, squareColor);
             }
         }
     }
 
-    private static void addSquare(boolean hidden, Context context, LinearLayout ll, int squareColor) {
+    private static void addSquareOld(boolean hidden, Context context, LinearLayout ll, int squareColor) {
         ImageView image = new ImageView(context);
 
         switch (squareColor) {
