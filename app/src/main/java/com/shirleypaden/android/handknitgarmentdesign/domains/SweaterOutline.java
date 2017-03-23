@@ -24,7 +24,8 @@ public class SweaterOutline extends AppCompatActivity {
     //private static final int[] themeColors = {Color.rgb(255,0,0), Color.rgb(255,0,255)};
     //private static Drawable drawableTest = new SquareWithColor(themeColors);
 
-    private static boolean graphicArray[][];
+    private static boolean frontNeckAndShouldersGraphicArray[][];
+    private static boolean armholeGraphicArray[][];
     private static int imageResourceBlack = R.drawable.square_black;
     private static int imageResourceRed = R.drawable.square_red;
 
@@ -168,7 +169,7 @@ public class SweaterOutline extends AppCompatActivity {
         }
 
         // Create 2D array that contains the hidden and shown squares for the graphic
-        graphicArray = new boolean[(shoulderStsWide * 2) + neckStsWide][totalGraphicRows];
+        frontNeckAndShouldersGraphicArray = new boolean[(shoulderStsWide * 2) + neckStsWide][totalGraphicRows];
 
         // Create the combined array of the 3 parts
         leftShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows);
@@ -179,7 +180,7 @@ public class SweaterOutline extends AppCompatActivity {
         for (int i = 0; i < totalGraphicRows; i++) {
             for (int j = 0; j < ((shoulderStsWide * 2) + neckStsWide); j++) {
                 //testOutput = testOutput + graphicArray[j][i] + " ";
-                if (graphicArray[j][i]) {
+                if (frontNeckAndShouldersGraphicArray[j][i]) {
                     testOutput = testOutput + "1 ";
                 } else {
                     testOutput = testOutput + "0 ";
@@ -188,9 +189,9 @@ public class SweaterOutline extends AppCompatActivity {
             testOutput = testOutput + "\n";
         }
 
-        Log.i("TestGraphicArray", testOutput);
+        Log.i("FrontNeckGraphicArray", testOutput);
 
-        return graphicArray;
+        return frontNeckAndShouldersGraphicArray;
     }
 
     private static void leftShoulderArray(int shoulderRowsDropped, int shoulderStsWide, int totalRows) {
@@ -205,7 +206,7 @@ public class SweaterOutline extends AppCompatActivity {
         }
 
         for (int i = 0; i < shoulderStsWide; i++) {
-            graphicArrayColumn(i, hiddenSquares, totalRows);
+            graphicArrayColumn(frontNeckAndShouldersGraphicArray, i, hiddenSquares, totalRows);
             if ((i + 1)%stitchesPerRowJump == 0) {
                 hiddenSquares = Math.max(0, (hiddenSquares - 2));
             }
@@ -231,7 +232,7 @@ public class SweaterOutline extends AppCompatActivity {
         for (int i = 0; i < stitchDrops.size(); i++) {
             for (int j = 0; j < stitchDrops.get(i); j++) {
                 // Since this is the second section (after the left shoulder, we need to add shoulderStsWide to neckColCounter
-                graphicArrayColumn((shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+                graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
                 neckColCounter++;
             }
             hiddenSquares = hiddenSquares + 2;
@@ -239,7 +240,7 @@ public class SweaterOutline extends AppCompatActivity {
 
         // middle third of neck
         for (int k = 0; k < middleThird; k++) {
-            graphicArrayColumn((shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+            graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
             neckColCounter++;
         }
 
@@ -251,7 +252,7 @@ public class SweaterOutline extends AppCompatActivity {
         for (int l = 0; l < stitchDrops.size(); l++) {
             int numStitches = (int) stitchDrops.get(l);
             for (int m = 0; m < numStitches; m++) {
-                graphicArrayColumn((shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+                graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
                 neckColCounter++;
             }
             hiddenSquares = hiddenSquares - 2;
@@ -271,7 +272,7 @@ public class SweaterOutline extends AppCompatActivity {
 
         for (int i = 0; i < shoulderStsWide; i++) {
             // Since this section is right of the leftShoulder and Neck, we need to add those stsWide to i
-            graphicArrayColumn((shoulderStsWide + neckStsWide + i), hiddenSquares, totalRows);
+            graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckStsWide + i), hiddenSquares, totalRows);
             if ((i + 1)%stitchesPerRowJump == 0) {
                 if (firstDropDone) {
                     hiddenSquares = hiddenSquares + 2;
@@ -283,7 +284,7 @@ public class SweaterOutline extends AppCompatActivity {
         }
     }
 
-    private static void graphicArrayColumn(int columnNumber, int hiddenSquares, int totalSquares) {
+    private static void graphicArrayColumn(boolean[][] graphicArray, int columnNumber, int hiddenSquares, int totalSquares) {
         for (int i = 0; i < totalSquares; i++) {
             if (i < hiddenSquares) {
                 graphicArray[columnNumber][i] = false;
@@ -471,6 +472,69 @@ public class SweaterOutline extends AppCompatActivity {
             }
             hiddenSquares = hiddenSquares + (2 * factorRowsPerStitchDropItem);
         }
+    }
+
+    public static boolean[][] armholeArray(int stitchesToDrop, int rowsPerInch) {
+        // from DMCH: drop stitches over 1.5 inches
+        Double exactRowsToDropOverCalc = rowsPerInch * 1.5;
+        int rowsToDropOver = exactRowsToDropOverCalc.intValue();
+
+        ArrayList<Integer> stitchDrops = figureOutStitchDropOrder(stitchesToDrop, rowsToDropOver);
+        int factorRowsPerStitchDropItem = rowsPerStitchDropItem(stitchDrops.size(), rowsToDropOver);
+
+        // add one full length columns plus 10 squares to allow for padding graphic on top and bottom
+        //int totalRows = (stitchDrops.size() * 2 * factorRowsPerStitchDropItem) + 18;
+        //schematicColumn(context, ll, 0, totalRows, 0);
+
+        // add one full length columns to allow for padding graphic on the left
+        int graphicCols = 1;
+        // add 10 squares to allow for padding graphic on top and bottom
+        int graphicRows = (stitchDrops.size() * 2 * factorRowsPerStitchDropItem) + 18;
+
+        for (int i = 0; i < stitchDrops.size(); i++) {
+            graphicCols += stitchDrops.get(i);
+        }
+
+        // Create 2D array that contains the hidden and shown squares for the graphic
+        // armholeGraphicArray[columns][rows]
+        armholeGraphicArray = new boolean[graphicCols][graphicRows];
+
+        // set first column to fully shown
+        graphicArrayColumn(armholeGraphicArray, 0, 0, graphicRows);
+
+        // set initial hidden squares to show to push curve down on graphic
+        int hiddenSquares = 10;
+
+        // start column counter at 1 to account for far left full column added above
+        int columnCounter = 1;
+        for (int k = 0; k < stitchDrops.size(); k++) {
+            for (int j = 0; j < (stitchDrops.get(k)); j++) {
+                graphicArrayColumn(armholeGraphicArray, columnCounter, hiddenSquares, graphicRows);
+                columnCounter++;
+            }
+            hiddenSquares = hiddenSquares + (2 * factorRowsPerStitchDropItem);
+        }
+
+        String testOutput = "";
+        for (int i = 0; i < graphicRows; i++) {
+            for (int j = 0; j < graphicCols; j++) {
+                //testOutput = testOutput + graphicArray[j][i] + " ";
+                if (armholeGraphicArray[j][i]) {
+                    testOutput = testOutput + "1 ";
+                } else {
+                    testOutput = testOutput + "0 ";
+                }
+            }
+            testOutput = testOutput + "\n";
+        }
+
+        Log.i("TestGraphicArray", testOutput);
+
+        return armholeGraphicArray;
+    }
+
+    public static void createArmholeViews(boolean[][] graphicArray, Context context, View rootView) {
+
     }
 
     public static void backNeck() {

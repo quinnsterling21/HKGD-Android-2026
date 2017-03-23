@@ -137,9 +137,6 @@ public class ResultImagesActivity extends AppCompatActivity {
             switch (pageNumber) {
                 case 1:
                     // Neck and shoulders
-                    //LinearLayout leftShoulder_ll = (LinearLayout) rootView.findViewById(R.id.leftShoulder_ll);
-                    //LinearLayout frontNeck_ll = (LinearLayout) rootView.findViewById(R.id.frontNeck_ll);
-                    //LinearLayout rightShoulder_ll = (LinearLayout) rootView.findViewById(R.id.rightShoulder_ll);
                     SweaterOutline.createFrontNeckShouldersViews(SweaterOutline.frontNeckAndShouldersArray(bodyMeasurement, swatch),
                                                 getActivity(), rootView);
                     break;
@@ -148,6 +145,8 @@ public class ResultImagesActivity extends AppCompatActivity {
                     LinearLayout armhole_ll = (LinearLayout) rootView.findViewById(R.id.armhole_ll);
                     SweaterOutline.armholeDecrease(getActivity(), armhole_ll, armholeStsToDrop(),
                             swatch.getRowsPerInch());
+                    //SweaterOutline.createArmholeViews();
+                    SweaterOutline.armholeArray(armholeStsToDrop(), swatch.getRowsPerInch());
                     break;
                 case 3:
                     // back neck
