@@ -14,7 +14,6 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -137,16 +136,17 @@ public class ResultImagesActivity extends AppCompatActivity {
             switch (pageNumber) {
                 case 1:
                     // Neck and shoulders
+                    // TODO - change this so that we pass different params so that createFrontNeckShouldersView calls frontNeckAndShouldersArray from within SweaterOutline
                     SweaterOutline.createFrontNeckShouldersViews(SweaterOutline.frontNeckAndShouldersArray(bodyMeasurement, swatch),
                                                 getActivity(), rootView);
                     break;
                 case 2:
                     // Armhole
-                    LinearLayout armhole_ll = (LinearLayout) rootView.findViewById(R.id.armhole_ll);
-                    SweaterOutline.armholeDecrease(getActivity(), armhole_ll, armholeStsToDrop(),
-                            swatch.getRowsPerInch());
+                    //LinearLayout armhole_ll = (LinearLayout) rootView.findViewById(R.id.armhole_ll);
+                    //SweaterOutline.armholeDecrease(getActivity(), armhole_ll, armholeStsToDrop(),
+                    //        swatch.getRowsPerInch());
                     //SweaterOutline.createArmholeViews();
-                    SweaterOutline.armholeArray(armholeStsToDrop(), swatch.getRowsPerInch());
+                    SweaterOutline.createGraphicViews("ARMHOLE", bodyMeasurement, swatch, getActivity(), rootView);
                     break;
                 case 3:
                     // back neck
@@ -264,21 +264,7 @@ public class ResultImagesActivity extends AppCompatActivity {
         }
 */
 
-        private int armholeStsToDrop() {
-            /* From pg 24 of DMCH
-              We divide the bust by 2 to get the width of the garment back or front (bust
-              is a circumference measurement). We then divide the difference between the garment
-              width and crossback by 2 to split the amount between both armholes.
 
-              ([#2 Bust / 2] - [#1 Shoulder Width (crossback)]) / 2
-             */
-
-            int bustSts = (int) ((bodyMeasurement.getBodyChestBust() +
-                    bodyMeasurement.getBodyChestBustEase()) * swatch.getStsPerInch() / 2);
-            int shoulderWidthSts = (int) ((bodyMeasurement.getBodyShoulderWidth() +
-                    bodyMeasurement.getBodyShoulderWidthEase()) * swatch.getStsPerInch());
-            return (bustSts - shoulderWidthSts) / 2;
-        }
     }
 
     /**

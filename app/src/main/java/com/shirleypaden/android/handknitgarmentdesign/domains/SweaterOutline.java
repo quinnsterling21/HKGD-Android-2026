@@ -59,6 +59,7 @@ public class SweaterOutline extends AppCompatActivity {
                                   LinearLayout linearLayout) {
         int square_empty = R.drawable.square_empty;
         int square_rrr = R.drawable.square_rrr;
+        int square_rbr = R.drawable.square_rbr;
         int square_rrb = R.drawable.square_rrb;
         int square_rbb = R.drawable.square_rbb;
         int square_0rr = R.drawable.square_0rr;
@@ -101,6 +102,8 @@ public class SweaterOutline extends AppCompatActivity {
             // should never hit this
         }
 
+        //Log.i("AddSquare", squareLabel);
+
         switch (squareLabel) {
             case "0bb":
                 addSquare(context, linearLayout, square_0bb);
@@ -117,6 +120,9 @@ public class SweaterOutline extends AppCompatActivity {
             case "rbb":
                 addSquare(context, linearLayout, square_rbb);
                 break;
+            case "rbr":
+                addSquare(context, linearLayout, square_rbr);
+                break;
             case "rrb":
                 addSquare(context, linearLayout, square_rrb);
                 break;
@@ -124,7 +130,8 @@ public class SweaterOutline extends AppCompatActivity {
                 addSquare(context, linearLayout, square_rrr);
                 break;
             default:
-                addSquare(context, linearLayout, square_empty);
+                // set the default case to 0bb so we can see it
+                addSquare(context, linearLayout, square_0bb);
                 break;
         }
     }
@@ -474,7 +481,15 @@ public class SweaterOutline extends AppCompatActivity {
         }
     }
 
-    public static boolean[][] armholeArray(int stitchesToDrop, int rowsPerInch) {
+    public static boolean[][] armholeArray(BodyMeasurement bodyMeasurement, Swatch swatch) {
+        int stitchesToDrop = armholeStsToDrop(bodyMeasurement, swatch);
+        int rowsPerInch = swatch.getRowsPerInch();
+
+        // How many columns do we want for padding on the left side of the graphic?
+        int paddingColumns = 1;
+        // How many rows do we want as padding at the top (will only be shown on the left full columns?
+        int paddingRows = 10;
+
         // from DMCH: drop stitches over 1.5 inches
         Double exactRowsToDropOverCalc = rowsPerInch * 1.5;
         int rowsToDropOver = exactRowsToDropOverCalc.intValue();
@@ -486,12 +501,14 @@ public class SweaterOutline extends AppCompatActivity {
         //int totalRows = (stitchDrops.size() * 2 * factorRowsPerStitchDropItem) + 18;
         //schematicColumn(context, ll, 0, totalRows, 0);
 
-        // add one full length columns to allow for padding graphic on the left
-        int graphicCols = 1;
-        // add 10 squares to allow for padding graphic on top and bottom
-        int graphicRows = (stitchDrops.size() * 2 * factorRowsPerStitchDropItem) + 18;
+        // add padding columns
+        int graphicCols = paddingColumns;
+        // add 2*paddingRows to allow for padding graphic on top and bottom
+        int graphicRows = (stitchDrops.size() * 2 * factorRowsPerStitchDropItem) + (2 * paddingRows);
 
         for (int i = 0; i < stitchDrops.size(); i++) {
+            // Here we add the value of each item since that represents the number of stitches per
+            // drop, and each stitch is represented by a column
             graphicCols += stitchDrops.get(i);
         }
 
@@ -499,14 +516,16 @@ public class SweaterOutline extends AppCompatActivity {
         // armholeGraphicArray[columns][rows]
         armholeGraphicArray = new boolean[graphicCols][graphicRows];
 
-        // set first column to fully shown
-        graphicArrayColumn(armholeGraphicArray, 0, 0, graphicRows);
+        // set padding columns to fully shown
+        for (int n = 0; n < paddingColumns; n++) {
+            graphicArrayColumn(armholeGraphicArray, n, 0, graphicRows);
+        }
 
         // set initial hidden squares to show to push curve down on graphic
-        int hiddenSquares = 10;
+        int hiddenSquares = paddingRows;
 
-        // start column counter at 1 to account for far left full column added above
-        int columnCounter = 1;
+        // start column counter at paddingColumns to account for far left full columns added above
+        int columnCounter = paddingColumns;
         for (int k = 0; k < stitchDrops.size(); k++) {
             for (int j = 0; j < (stitchDrops.get(k)); j++) {
                 graphicArrayColumn(armholeGraphicArray, columnCounter, hiddenSquares, graphicRows);
@@ -516,10 +535,10 @@ public class SweaterOutline extends AppCompatActivity {
         }
 
         String testOutput = "";
-        for (int i = 0; i < graphicRows; i++) {
-            for (int j = 0; j < graphicCols; j++) {
+        for (int l = 0; l < graphicRows; l++) {
+            for (int m = 0; m < graphicCols; m++) {
                 //testOutput = testOutput + graphicArray[j][i] + " ";
-                if (armholeGraphicArray[j][i]) {
+                if (armholeGraphicArray[m][l]) {
                     testOutput = testOutput + "1 ";
                 } else {
                     testOutput = testOutput + "0 ";
@@ -528,13 +547,79 @@ public class SweaterOutline extends AppCompatActivity {
             testOutput = testOutput + "\n";
         }
 
-        Log.i("TestGraphicArray", testOutput);
+        Log.i("TestArmholeArray", testOutput);
+
+        /*String arrayRowLens = "";
+        for (int b = 0; b < graphicCols; b++) {
+            arrayRowLens += armholeGraphicArray[b].length + ", ";
+        }
+        Log.i("Array row lengths", arrayRowLens);*/
 
         return armholeGraphicArray;
     }
 
-    public static void createArmholeViews(boolean[][] graphicArray, Context context, View rootView) {
+    public static void createGraphicViews(String viewName, BodyMeasurement bodyMeasurement, Swatch swatch,
+                                          Context context, View rootView) {
+        // TODO - update NECK graphic to use this
+        int imageResourceEmpty = R.drawable.square_empty;
+        boolean[][] graphicArray;
+        LinearLayout ll;
 
+        switch (viewName) {
+            case "ARMHOLE":
+                graphicArray = armholeArray(bodyMeasurement, swatch);
+                ll = (LinearLayout) rootView.findViewById(R.id.armhole_ll);
+                break;
+            case "FRONTNECK":
+                // TODO update this array to the neck array
+                graphicArray = armholeArray(bodyMeasurement, swatch);
+                ll = (LinearLayout) rootView.findViewById(R.id.front_neck_shoulders_ll);
+                break;
+            default:
+                graphicArray = armholeArray(bodyMeasurement, swatch);
+                ll = (LinearLayout) rootView.findViewById(R.id.armhole_ll);
+                break;
+        }
+
+
+        int cols = graphicArray.length;
+        int rows = graphicArray[0].length;
+
+        //for (int i = 0; i < 1; i++) {
+        for (int i = 0; i < cols; i++) {
+            // create a vertical linear layout for each column to stack the squares in
+            LinearLayout inner_ll = new LinearLayout(context);
+            inner_ll.setOrientation(LinearLayout.VERTICAL);
+
+            ViewGroup.LayoutParams LLParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            inner_ll.setLayoutParams(LLParams);
+            ll.addView(inner_ll);
+
+            for (int j = 0; j < rows; j++) {
+                if (graphicArray[i][j]) {
+                    addColoredSquare(graphicArray, i, j, context, inner_ll);
+                } else {
+                    addSquare(context, inner_ll, imageResourceEmpty);
+                }
+            }
+        }
+    }
+
+    private static int armholeStsToDrop(BodyMeasurement bodyMeasurement, Swatch swatch) {
+            /* From pg 24 of DMCH
+              We divide the bust by 2 to get the width of the garment back or front (bust
+              is a circumference measurement). We then divide the difference between the garment
+              width and crossback by 2 to split the amount between both armholes.
+
+              ([#2 Bust / 2] - [#1 Shoulder Width (crossback)]) / 2
+             */
+
+        int bustSts = (int) ((bodyMeasurement.getBodyChestBust() +
+                bodyMeasurement.getBodyChestBustEase()) * swatch.getStsPerInch() / 2);
+        int shoulderWidthSts = (int) ((bodyMeasurement.getBodyShoulderWidth() +
+                bodyMeasurement.getBodyShoulderWidthEase()) * swatch.getStsPerInch());
+        return (bustSts - shoulderWidthSts) / 2;
     }
 
     public static void backNeck() {
