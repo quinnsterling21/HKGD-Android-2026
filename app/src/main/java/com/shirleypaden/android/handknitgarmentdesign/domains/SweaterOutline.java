@@ -17,43 +17,10 @@ import java.util.Collections;
  * Created by johnkennedy on 3/2/17.
  */
 
-//public class SweaterOutline {
 public class SweaterOutline extends AppCompatActivity {
     private static final String TAG = "SweaterOutline.java";
 
-    //private static final int[] themeColors = {Color.rgb(255,0,0), Color.rgb(255,0,255)};
-    //private static Drawable drawableTest = new SquareWithColor(themeColors);
-
     private static boolean frontNeckAndShouldersGraphicArray[][];
-    private static boolean armholeGraphicArray[][];
-    private static int imageResourceBlack = R.drawable.square_black;
-    private static int imageResourceRed = R.drawable.square_red;
-
-    public static void createFrontNeckShouldersViews(boolean[][] graphicArray, Context context,
-                                               View rootView) {
-        int imageResourceEmpty = R.drawable.square_empty;
-        LinearLayout front_neck_shoulders_ll = (LinearLayout) rootView.findViewById(R.id.front_neck_shoulders_ll);
-        int cols = graphicArray.length;
-        int rows = graphicArray[0].length;
-
-        for (int i = 0; i < cols; i++) {
-            LinearLayout ll = new LinearLayout(context);
-            ll.setOrientation(LinearLayout.VERTICAL);
-
-            ViewGroup.LayoutParams LLParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT);
-            ll.setLayoutParams(LLParams);
-            front_neck_shoulders_ll.addView(ll);
-
-            for (int j = 0; j < rows; j++) {
-                if (graphicArray[i][j]) {
-                    addColoredSquare(graphicArray, i, j, context, ll);
-                } else {
-                    addSquare(context, ll, imageResourceEmpty);
-                }
-            }
-        }
-    }
 
     private static void addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
                                   LinearLayout linearLayout) {
@@ -301,54 +268,6 @@ public class SweaterOutline extends AppCompatActivity {
         }
     }
 
-    private static void schematicColumn(Context context, LinearLayout section_ll,
-                                        int hiddenSquares, int totalSquares, int squareColor) {
-        LinearLayout ll = new LinearLayout(context);
-        ll.setOrientation(LinearLayout.VERTICAL);
-
-        ViewGroup.LayoutParams LLParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        ll.setLayoutParams(LLParams);
-
-        section_ll.addView(ll);
-
-        for (int i = 0; i < totalSquares; i++) {
-            if (i < hiddenSquares) {
-                addSquareOld(true, context, ll, squareColor);
-            } else {
-                addSquareOld(false, context, ll, squareColor);
-            }
-        }
-    }
-
-    private static void addSquareOld(boolean hidden, Context context, LinearLayout ll, int squareColor) {
-        ImageView image = new ImageView(context);
-
-        switch (squareColor) {
-            case 0:
-                //Drawable dr = new SquareWithColor(themeColors);
-                //Bitmap bitmap = ((BitmapDrawable) dr).getBitmap();
-                // Scale it to 50 x 50
-                //Drawable d = new BitmapDrawable(context.getResources(), Bitmap.createScaledBitmap(bitmap, 50, 50, true));
-                // Set your new, scaled drawable "d"
-                //image.setBackground(d);
-
-                image.setBackgroundResource(imageResourceBlack);
-                break;
-            case 1:
-                image.setBackgroundResource(imageResourceRed);
-                break;
-            default:
-                image.setBackgroundResource(imageResourceBlack);
-                break;
-        }
-
-        if (hidden) {
-            image.setVisibility(View.INVISIBLE);  // make image invisible
-        }
-        ll.addView(image);
-    }
-
     private static ArrayList figureOutStitchDropOrder(int stitchesToDrop, int rowsToDropOver) {
         int stitchesLeft = stitchesToDrop;
         int currentHighestDrop = 0;
@@ -457,31 +376,8 @@ public class SweaterOutline extends AppCompatActivity {
         return rowsToDropOver / stitchDropArrayLen;
     }
 
-    public static void armholeDecrease(Context context, LinearLayout ll,
-                                       int stitchesToDrop, int rowsPerInch) {
-        // from DMCH: drop stitches over 1.5 inches
-        Double exactRowsToDropOverCalc = rowsPerInch * 1.5;
-        int rowsToDropOver = exactRowsToDropOverCalc.intValue();
-
-        ArrayList<Integer> stitchDrops = figureOutStitchDropOrder(stitchesToDrop, rowsToDropOver);
-        int factorRowsPerStitchDropItem = rowsPerStitchDropItem(stitchDrops.size(), rowsToDropOver);
-
-        // add one full length columns plus 10 squares to allow for padding graphic on top and bottom
-        int totalRows = (stitchDrops.size() * 2 * factorRowsPerStitchDropItem) + 18;
-        schematicColumn(context, ll, 0, totalRows, 0);
-
-        // set initial hidden squares to show to push curve down on graphic
-        int hiddenSquares = 10;
-
-        for (int i = 0; i < stitchDrops.size(); i++) {
-            for (int j = 0; j < (stitchDrops.get(i)); j++) {
-                schematicColumn(context, ll, hiddenSquares, totalRows, 0);
-            }
-            hiddenSquares = hiddenSquares + (2 * factorRowsPerStitchDropItem);
-        }
-    }
-
     public static boolean[][] armholeArray(BodyMeasurement bodyMeasurement, Swatch swatch) {
+        boolean armholeGraphicArray[][];
         int stitchesToDrop = armholeStsToDrop(bodyMeasurement, swatch);
         int rowsPerInch = swatch.getRowsPerInch();
 
@@ -496,10 +392,6 @@ public class SweaterOutline extends AppCompatActivity {
 
         ArrayList<Integer> stitchDrops = figureOutStitchDropOrder(stitchesToDrop, rowsToDropOver);
         int factorRowsPerStitchDropItem = rowsPerStitchDropItem(stitchDrops.size(), rowsToDropOver);
-
-        // add one full length columns plus 10 squares to allow for padding graphic on top and bottom
-        //int totalRows = (stitchDrops.size() * 2 * factorRowsPerStitchDropItem) + 18;
-        //schematicColumn(context, ll, 0, totalRows, 0);
 
         // add padding columns
         int graphicCols = paddingColumns;
@@ -548,12 +440,6 @@ public class SweaterOutline extends AppCompatActivity {
         }
 
         Log.i("TestArmholeArray", testOutput);
-
-        /*String arrayRowLens = "";
-        for (int b = 0; b < graphicCols; b++) {
-            arrayRowLens += armholeGraphicArray[b].length + ", ";
-        }
-        Log.i("Array row lengths", arrayRowLens);*/
 
         return armholeGraphicArray;
     }
