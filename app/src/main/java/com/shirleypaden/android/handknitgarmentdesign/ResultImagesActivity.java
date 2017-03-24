@@ -136,16 +136,10 @@ public class ResultImagesActivity extends AppCompatActivity {
             switch (pageNumber) {
                 case 1:
                     // Neck and shoulders
-                    // TODO - change this so that we pass different params so that createFrontNeckShouldersView calls frontNeckAndShouldersArray from within SweaterOutline
-                    SweaterOutline.createFrontNeckShouldersViews(SweaterOutline.frontNeckAndShouldersArray(bodyMeasurement, swatch),
-                                                getActivity(), rootView);
+                    SweaterOutline.createGraphicViews("FRONTNECK", bodyMeasurement, swatch, getActivity(), rootView);
                     break;
                 case 2:
                     // Armhole
-                    //LinearLayout armhole_ll = (LinearLayout) rootView.findViewById(R.id.armhole_ll);
-                    //SweaterOutline.armholeDecrease(getActivity(), armhole_ll, armholeStsToDrop(),
-                    //        swatch.getRowsPerInch());
-                    //SweaterOutline.createArmholeViews();
                     SweaterOutline.createGraphicViews("ARMHOLE", bodyMeasurement, swatch, getActivity(), rootView);
                     break;
                 case 3:

@@ -560,7 +560,6 @@ public class SweaterOutline extends AppCompatActivity {
 
     public static void createGraphicViews(String viewName, BodyMeasurement bodyMeasurement, Swatch swatch,
                                           Context context, View rootView) {
-        // TODO - update NECK graphic to use this
         int imageResourceEmpty = R.drawable.square_empty;
         boolean[][] graphicArray;
         LinearLayout ll;
@@ -571,8 +570,7 @@ public class SweaterOutline extends AppCompatActivity {
                 ll = (LinearLayout) rootView.findViewById(R.id.armhole_ll);
                 break;
             case "FRONTNECK":
-                // TODO update this array to the neck array
-                graphicArray = armholeArray(bodyMeasurement, swatch);
+                graphicArray = frontNeckAndShouldersArray(bodyMeasurement, swatch);
                 ll = (LinearLayout) rootView.findViewById(R.id.front_neck_shoulders_ll);
                 break;
             default:
@@ -580,7 +578,6 @@ public class SweaterOutline extends AppCompatActivity {
                 ll = (LinearLayout) rootView.findViewById(R.id.armhole_ll);
                 break;
         }
-
 
         int cols = graphicArray.length;
         int rows = graphicArray[0].length;
