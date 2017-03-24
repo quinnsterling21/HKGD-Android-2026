@@ -19,34 +19,12 @@
             tools:context="com.shirleypaden.android.handknitgarmentdesign.ResultImagesActivity$PlaceholderFragment">
 
             <LinearLayout
-                android:id="@+id/sweater_outline_ll"
+                android:id="@+id/front_neck_shoulders_ll"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingBottom="20dp"
                 android:orientation="horizontal"
-                tools:context="com.shirleypaden.android.handknitgarmentdesign.ResultImagesActivity$PlaceholderFragment">
-
-                <LinearLayout
-                    android:id="@+id/leftShoulder_ll"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    tools:context="com.shirleypaden.android.handknitgarmentdesign.ResultImagesActivity$PlaceholderFragment"></LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/frontNeck_ll"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    tools:context="com.shirleypaden.android.handknitgarmentdesign.ResultImagesActivity$PlaceholderFragment"></LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/rightShoulder_ll"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    tools:context="com.shirleypaden.android.handknitgarmentdesign.ResultImagesActivity$PlaceholderFragment"></LinearLayout>
-            </LinearLayout>
+                tools:context="com.shirleypaden.android.handknitgarmentdesign.ResultImagesActivity$PlaceholderFragment"></LinearLayout>
 
             <LinearLayout
                 android:id="@+id/armhole_ll"
