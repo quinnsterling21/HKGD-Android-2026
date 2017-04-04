@@ -21,6 +21,7 @@ public class SweaterOutline extends AppCompatActivity {
     private static final String TAG = "SweaterOutline.java";
 
     private static boolean frontNeckAndShouldersGraphicArray[][];
+    private static boolean backNeckAndShouldersGraphicArray[][];
 
     private static void addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
                                   LinearLayout linearLayout) {
@@ -110,7 +111,6 @@ public class SweaterOutline extends AppCompatActivity {
     }
 
     public static boolean[][] frontNeckAndShouldersArray(BodyMeasurement bodyMeasurement, Swatch swatch) {
-
         // [#1 Shoulder Width] * [swatch stitches per inch]
         int totalStsWide = (int) ((bodyMeasurement.getBodyShoulderWidth() +
                 bodyMeasurement.getBodyShoulderWidthEase()) * swatch.getStsPerInch());
@@ -146,9 +146,9 @@ public class SweaterOutline extends AppCompatActivity {
         frontNeckAndShouldersGraphicArray = new boolean[(shoulderStsWide * 2) + neckStsWide][totalGraphicRows];
 
         // Create the combined array of the 3 parts
-        leftShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows);
+        leftShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows, frontNeckAndShouldersGraphicArray);
         frontNeckArray(neckStsWide, neckRowsDropped, totalGraphicRows, shoulderStsWide);
-        rightShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows, neckStsWide);
+        rightShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows, neckStsWide, frontNeckAndShouldersGraphicArray);
 
         String testOutput = "";
         for (int i = 0; i < totalGraphicRows; i++) {
@@ -168,7 +168,8 @@ public class SweaterOutline extends AppCompatActivity {
         return frontNeckAndShouldersGraphicArray;
     }
 
-    private static void leftShoulderArray(int shoulderRowsDropped, int shoulderStsWide, int totalRows) {
+    private static void leftShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
+                                          int totalRows, boolean[][] array) {
         int stitchesPerRowJump;
         int hiddenSquares = Math.max(0, (shoulderRowsDropped - 2));
 
@@ -180,7 +181,7 @@ public class SweaterOutline extends AppCompatActivity {
         }
 
         for (int i = 0; i < shoulderStsWide; i++) {
-            graphicArrayColumn(frontNeckAndShouldersGraphicArray, i, hiddenSquares, totalRows);
+            graphicArrayColumn(array, i, hiddenSquares, totalRows);
             if ((i + 1)%stitchesPerRowJump == 0) {
                 hiddenSquares = Math.max(0, (hiddenSquares - 2));
             }
@@ -233,7 +234,8 @@ public class SweaterOutline extends AppCompatActivity {
         }
     }
 
-    private static void rightShoulderArray(int shoulderRowsDropped, int shoulderStsWide, int totalRows, int neckStsWide) {
+    private static void rightShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
+                                           int totalRows, int neckStsWide, boolean[][] array) {
         int stitchesPerRowJump;
         int hiddenSquares = 0;
         boolean firstDropDone = false;
@@ -246,7 +248,7 @@ public class SweaterOutline extends AppCompatActivity {
 
         for (int i = 0; i < shoulderStsWide; i++) {
             // Since this section is right of the leftShoulder and Neck, we need to add those stsWide to i
-            graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckStsWide + i), hiddenSquares, totalRows);
+            graphicArrayColumn(array, (shoulderStsWide + neckStsWide + i), hiddenSquares, totalRows);
             if ((i + 1)%stitchesPerRowJump == 0) {
                 if (firstDropDone) {
                     hiddenSquares = hiddenSquares + 2;
@@ -505,8 +507,66 @@ public class SweaterOutline extends AppCompatActivity {
         return (bustSts - shoulderWidthSts) / 2;
     }
 
-    public static void backNeck() {
-        // TODO - figure out how this works
+    public static boolean[][] backNeckAndShouldersArray(BodyMeasurement bodyMeasurement, Swatch swatch) {
+        // Use one-half initial bind off method (pg 78 of Knitwear Design Workshop)
+        // [#1 Shoulder Width] * [swatch stitches per inch]
+        int totalStsWide = (int) ((bodyMeasurement.getBodyShoulderWidth() +
+                bodyMeasurement.getBodyShoulderWidthEase()) * swatch.getStsPerInch());
 
+        // DMC pg 25 states "use half for neck opening", so half of what is left for each shoulder
+        int shoulderStsWide = totalStsWide / 4;
+
+        /* Since we use integer arithmetic above, we need to figure out the remaining stitches by
+           subtracting what we used in both shoulders, thus [shoulderStsWide * 2].
+          */
+        int neckStsWide = totalStsWide - (shoulderStsWide * 2);
+
+        // ([#4 Raglan depth] - [#3 armhole depth]) * [swatch rows per inch]
+        // TODO - make sure this is never <0
+        int shoulderRowsDropped = (int) (((bodyMeasurement.getBodyRaglanDepth() +
+                bodyMeasurement.getBodyRaglanDepthEase()) -
+                (bodyMeasurement.getBodyArmholeDepth() + bodyMeasurement.getBodyArmholeDepthEase())) *
+                swatch.getRowsPerInch());
+
+        // TODO - update this to be 1 inch drop always?  See pg 80 of KDW
+        // [#8 Neck depth] * [swatch rows per inch]
+        int neckRowsDropped = (int) ((bodyMeasurement.getBodyNeckDepth() +
+                bodyMeasurement.getBodyNeckDepthEase()) * swatch.getRowsPerInch());
+
+        // helper to make graphic
+        int totalGraphicRows;
+        if (neckRowsDropped > shoulderRowsDropped) {
+            totalGraphicRows = Math.max(0, neckRowsDropped) + 4;
+        } else {
+            totalGraphicRows = Math.max(0, shoulderRowsDropped) + 4;
+        }
+
+        // Create 2D array that contains the hidden and shown squares for the graphic
+        backNeckAndShouldersGraphicArray = new boolean[(shoulderStsWide * 2) + neckStsWide][totalGraphicRows];
+
+        // Create the combined array of the 3 parts
+        leftShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows,
+                backNeckAndShouldersGraphicArray);
+        // TODO - add this method
+        backNeckArray(neckStsWide, neckRowsDropped, totalGraphicRows, shoulderStsWide);
+        rightShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows, neckStsWide,
+                backNeckAndShouldersGraphicArray);
+
+        String testOutput = "";
+        for (int i = 0; i < totalGraphicRows; i++) {
+            for (int j = 0; j < ((shoulderStsWide * 2) + neckStsWide); j++) {
+                //testOutput = testOutput + graphicArray[j][i] + " ";
+                if (backNeckAndShouldersGraphicArray[j][i]) {
+                    testOutput = testOutput + "1 ";
+                } else {
+                    testOutput = testOutput + "0 ";
+                }
+            }
+            testOutput = testOutput + "\n";
+        }
+
+        Log.i("BackNeckGraphicArray", testOutput);
+
+        return backNeckAndShouldersGraphicArray;
     }
 }
