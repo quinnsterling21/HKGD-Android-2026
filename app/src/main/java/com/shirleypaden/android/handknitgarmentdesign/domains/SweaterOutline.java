@@ -260,6 +260,50 @@ public class SweaterOutline extends AppCompatActivity {
         }
     }
 
+    private static void backNeckArray(int neckStsWide, int neckDepthRows, int totalRows, int shoulderStsWide) {
+        int hiddenSquares;
+        int leftRightQuarters = (int) Math.floor(neckStsWide / 4.0);
+        int middleHalf = neckStsWide - (2 * leftRightQuarters);
+
+        // TODO - change this to be linear (like the shoulders) instead of using figureOutStitchDropOrder
+        ArrayList<Integer> stitchDrops = figureOutStitchDropOrder(leftRightQuarters, neckDepthRows);
+
+        // Left third of neck section
+        // Set initial hidden squares to show. Subtract 4 to allow for 4 squares at bottom.
+        hiddenSquares = totalRows - (stitchDrops.size() * 2) - 4;
+
+        // we need a counter to count the neck section columns
+        int neckColCounter = 0;
+        for (int i = 0; i < stitchDrops.size(); i++) {
+            for (int j = 0; j < stitchDrops.get(i); j++) {
+                // Since this is the second section (after the left shoulder, we need to add shoulderStsWide to neckColCounter
+                graphicArrayColumn(backNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+                neckColCounter++;
+            }
+            hiddenSquares = hiddenSquares + 2;
+        }
+
+        // middle third of neck
+        for (int k = 0; k < middleHalf; k++) {
+            graphicArrayColumn(backNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+            neckColCounter++;
+        }
+
+        // Subtract a hidden square for the first row addition (see graphic pg 21 of DMCH)
+        hiddenSquares--;
+
+        // right third of neck
+        Collections.reverse(stitchDrops);
+        for (int l = 0; l < stitchDrops.size(); l++) {
+            int numStitches = (int) stitchDrops.get(l);
+            for (int m = 0; m < numStitches; m++) {
+                graphicArrayColumn(backNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+                neckColCounter++;
+            }
+            hiddenSquares = hiddenSquares - 2;
+        }
+    }
+
     private static void graphicArrayColumn(boolean[][] graphicArray, int columnNumber, int hiddenSquares, int totalSquares) {
         for (int i = 0; i < totalSquares; i++) {
             if (i < hiddenSquares) {
@@ -461,6 +505,10 @@ public class SweaterOutline extends AppCompatActivity {
                 graphicArray = frontNeckAndShouldersArray(bodyMeasurement, swatch);
                 ll = (LinearLayout) rootView.findViewById(R.id.front_neck_shoulders_ll);
                 break;
+            case "BACKNECK":
+                graphicArray = backNeckAndShouldersArray(bodyMeasurement, swatch);
+                ll = (LinearLayout) rootView.findViewById(R.id.back_neck_shoulders_ll);
+                break;
             default:
                 graphicArray = armholeArray(bodyMeasurement, swatch);
                 ll = (LinearLayout) rootView.findViewById(R.id.armhole_ll);
@@ -528,10 +576,10 @@ public class SweaterOutline extends AppCompatActivity {
                 (bodyMeasurement.getBodyArmholeDepth() + bodyMeasurement.getBodyArmholeDepthEase())) *
                 swatch.getRowsPerInch());
 
-        // TODO - update this to be 1 inch drop always?  See pg 80 of KDW
-        // [#8 Neck depth] * [swatch rows per inch]
-        int neckRowsDropped = (int) ((bodyMeasurement.getBodyNeckDepth() +
-                bodyMeasurement.getBodyNeckDepthEase()) * swatch.getRowsPerInch());
+        // [3/4 inch] * [swatch rows per inch]
+        // From pg 80 of KDW, "shape the back neck over 3/4", using the one-half initial bind-off method"
+        // TODO - should we round here or do what we are doing (floor)
+        int neckRowsDropped = (int) (0.75 * swatch.getRowsPerInch());
 
         // helper to make graphic
         int totalGraphicRows;
@@ -547,7 +595,6 @@ public class SweaterOutline extends AppCompatActivity {
         // Create the combined array of the 3 parts
         leftShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows,
                 backNeckAndShouldersGraphicArray);
-        // TODO - add this method
         backNeckArray(neckStsWide, neckRowsDropped, totalGraphicRows, shoulderStsWide);
         rightShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows, neckStsWide,
                 backNeckAndShouldersGraphicArray);
