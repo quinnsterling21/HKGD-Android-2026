@@ -412,17 +412,8 @@ public class SweaterOutline extends AppCompatActivity {
         ArrayList<Integer> stitchDrops = new ArrayList<Integer>();
         int stitchDropItem;
         int numberOfDrops = 0;
-        int numberOfDropsLeft;
 
-        if (rowsToDropOver < 2) {
-            numberOfDrops = 0;
-        } else if (rowsToDropOver < 4) {
-            numberOfDrops = 1;
-        } else if (rowsToDropOver < 6) {
-            numberOfDrops = 2;
-        } else {
-            numberOfDrops = 3;
-        }
+        numberOfDrops = rowsToDropOver / 2;
 
         stitchesLeft = stitchesToDrop;
         for (int i = 0; i < numberOfDrops; i++) {
