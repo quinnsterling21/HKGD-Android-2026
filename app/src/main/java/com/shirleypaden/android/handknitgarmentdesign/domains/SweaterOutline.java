@@ -305,7 +305,7 @@ public class SweaterOutline extends AppCompatActivity {
     }
 
     private static ArrayList figureOutStitchDropOrder(int stitchesToDrop, int rowsToDropOver) {
-        // This figures out the order of stitch drops for the front neck round
+        // This figures out the order of stitch drops for the front neck round and armhole
         int stitchesLeft = stitchesToDrop;
         int currentHighestDrop = 0;
         ArrayList<Integer> stitchDrops = new ArrayList<Integer>();
@@ -422,7 +422,6 @@ public class SweaterOutline extends AppCompatActivity {
             stitchesLeft = stitchesLeft - stitchDropItem;
         }
 
-        Log.i("StitchDrops back neck", stitchDrops.toString());
         return stitchDrops;
     }
 
@@ -645,8 +644,43 @@ public class SweaterOutline extends AppCompatActivity {
         // > 48" (122 cm), the difference is 4" (10 cm);
 
         // Section 1: Armhole Bond-Off Match
+        ArrayList<Integer> armholeStitchDrops = armholeStitchDropsArrayList(bodyMeasurement, swatch);
+        // Reverse it so the largest drop is first
+        Collections.reverse(armholeStitchDrops);
+        int firstDrop = armholeStitchDrops.get(0);
+
+        // Section 4: Final Bind-Off
+        // From pg 85 of KDW:
+        // First divide the upper arm width by 4, then subtract 1/4" (6 mm) from this number.
+        double upperArmMeasurement = bodyMeasurement.getBodyUpperArm() + bodyMeasurement.getBodyUpperArmEase();
+        // TODO: 4/11/17 If we need to support metric, be sure to update the 0.25 below to be metric since this is hard-coded as inches
+        double finalBindOffWidth = (upperArmMeasurement / 4) - 0.25;
+        // Multiply by stitch gauge to get the number of stitches in this width
+        // TODO: 4/11/17 Emailed Shirley today about this, but supposedly we round up to the nearest even/odd
+        int stsInFinalBindOff = (int) Math.ceil(finalBindOffWidth * swatch.getStsPerInch());
+        if (isUpperArmStitchCountEven(bodyMeasurement, swatch)) {
+            // Make sure stsInFinalBindOff is even, if not add one to make it so
+            if (stsInFinalBindOff % 2 != 0) {
+                stsInFinalBindOff++;
+            }
+        } else {
+            // Make sure stsInFinalBindOff is odd, if not add one to make it so
+            if (stsInFinalBindOff % 2 == 0) {
+                stsInFinalBindOff++;
+            }
+        }
 
         boolean[][] removeMe = {{true, true}};
         return removeMe;
+    }
+
+    private static boolean isUpperArmStitchCountEven(BodyMeasurement bodyMeasurement, Swatch swatch) {
+        int upperArmStitchCount = (int) (Math.round((bodyMeasurement.getBodyUpperArm()
+                + bodyMeasurement.getBodyUpperArmEase()) * swatch.getStsPerInch()));
+        if (upperArmStitchCount % 2 == 0) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }
