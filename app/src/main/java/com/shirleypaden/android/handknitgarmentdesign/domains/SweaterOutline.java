@@ -434,22 +434,29 @@ public class SweaterOutline extends AppCompatActivity {
         return rowsToDropOver / stitchDropArrayLen;
     }
 
+    private static ArrayList<Integer> armholeStitchDropsArrayList(BodyMeasurement bodyMeasurement, Swatch swatch) {
+        int stitchesToDrop = armholeStsToDrop(bodyMeasurement, swatch);
+        int rowsToDropOver = armholeRowsToDropOver(swatch);
+
+        return figureOutStitchDropOrder(stitchesToDrop, rowsToDropOver);
+    }
+
+    private static int armholeRowsToDropOver(Swatch swatch) {
+        // from DMCH: drop stitches over 1.5 inches
+        Double exactRowsToDropOverCalc = swatch.getRowsPerInch() * 1.5;
+        return exactRowsToDropOverCalc.intValue();
+    }
+
     public static boolean[][] armholeArray(BodyMeasurement bodyMeasurement, Swatch swatch) {
         boolean armholeGraphicArray[][];
-        int stitchesToDrop = armholeStsToDrop(bodyMeasurement, swatch);
-        int rowsPerInch = swatch.getRowsPerInch();
 
         // How many columns do we want for padding on the left side of the graphic?
         int paddingColumns = 1;
         // How many rows do we want as padding at the top (will only be shown on the left full columns?
         int paddingRows = 10;
 
-        // from DMCH: drop stitches over 1.5 inches
-        Double exactRowsToDropOverCalc = rowsPerInch * 1.5;
-        int rowsToDropOver = exactRowsToDropOverCalc.intValue();
-
-        ArrayList<Integer> stitchDrops = figureOutStitchDropOrder(stitchesToDrop, rowsToDropOver);
-        int factorRowsPerStitchDropItem = rowsPerStitchDropItem(stitchDrops.size(), rowsToDropOver);
+        ArrayList<Integer> stitchDrops = armholeStitchDropsArrayList(bodyMeasurement, swatch);
+        int factorRowsPerStitchDropItem = rowsPerStitchDropItem(stitchDrops.size(), armholeRowsToDropOver(swatch));
 
         // add padding columns
         int graphicCols = paddingColumns;
@@ -627,5 +634,19 @@ public class SweaterOutline extends AppCompatActivity {
         Log.i("BackNeckGraphicArray", testOutput);
 
         return backNeckAndShouldersGraphicArray;
+    }
+
+    public static boolean[][] sleeveCapArray(BodyMeasurement bodyMeasurement, Swatch swatch) {
+        // From pg 84 in KDW:
+        // In general, the difference between the length of the sleeve cap and the length of the
+        // armhole is based on the bust/chest circumference.  Typically, for bust/chest circumferences
+        // <= 30" (76 cm), the difference is 2" (5 cm);
+        // between 30" and 48" (76 and 122 cm), the difference is 3" (7.5 cm);
+        // > 48" (122 cm), the difference is 4" (10 cm);
+
+        // Section 1: Armhole Bond-Off Match
+
+        boolean[][] removeMe = {{true, true}};
+        return removeMe;
     }
 }
