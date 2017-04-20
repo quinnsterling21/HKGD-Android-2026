@@ -9,8 +9,8 @@ import android.os.Parcelable;
 
 public class Swatch implements Parcelable {
     private Long swatchId;
-    private int stsPerInch;
-    private int rowsPerInch;
+    private double stsPerInch;
+    private double rowsPerInch;
     private int selvedgeSts;
     private Long projectId;
 
@@ -30,7 +30,7 @@ public class Swatch implements Parcelable {
         this.swatchId = swatchId;
     }
 
-    public int getStsPerInch() {
+    public double getStsPerInch() {
         return stsPerInch;
     }
 
@@ -38,7 +38,7 @@ public class Swatch implements Parcelable {
         this.stsPerInch = stsPerInch;
     }
 
-    public int getRowsPerInch() {
+    public double getRowsPerInch() {
         return rowsPerInch;
     }
 
@@ -69,8 +69,8 @@ public class Swatch implements Parcelable {
     // Parcelling part
     protected Swatch(Parcel in) {
         swatchId = in.readByte() == 0x00 ? null : in.readLong();
-        stsPerInch = in.readInt();
-        rowsPerInch = in.readInt();
+        stsPerInch = in.readDouble();
+        rowsPerInch = in.readDouble();
         selvedgeSts = in.readInt();
         projectId = in.readByte() == 0x00 ? null : in.readLong();
     }
@@ -88,8 +88,8 @@ public class Swatch implements Parcelable {
             dest.writeByte((byte) (0x01));
             dest.writeLong(swatchId);
         }
-        dest.writeInt(stsPerInch);
-        dest.writeInt(rowsPerInch);
+        dest.writeDouble(stsPerInch);
+        dest.writeDouble(rowsPerInch);
         dest.writeInt(selvedgeSts);
         if (projectId == null) {
             dest.writeByte((byte) (0x00));
