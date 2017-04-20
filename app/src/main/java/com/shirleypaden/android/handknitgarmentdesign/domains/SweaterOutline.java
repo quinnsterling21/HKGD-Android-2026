@@ -656,7 +656,7 @@ public class SweaterOutline extends AppCompatActivity {
         // TODO: 4/11/17 If we need to support metric, be sure to update the 0.25 below to be metric since this is hard-coded as inches
         double finalBindOffWidth = (upperArmMeasurement / 4) - 0.25;
         // Multiply by stitch gauge to get the number of stitches in this width
-        // TODO: 4/11/17 Emailed Shirley today about this, but supposedly we round up to the nearest even/odd
+        // We round up to the nearest even/odd (based on if the upper arm stitch count is even or odd (per email to Shirley on 4/11/17)
         int stsInFinalBindOff = (int) Math.ceil(finalBindOffWidth * swatch.getStsPerInch());
         if (isUpperArmStitchCountEven(bodyMeasurement, swatch)) {
             // Make sure stsInFinalBindOff is even, if not add one to make it so
@@ -669,6 +669,32 @@ public class SweaterOutline extends AppCompatActivity {
                 stsInFinalBindOff++;
             }
         }
+
+        // Section 3: Top Slope
+        // From pg 86 of KDW
+        // 2" of stitches (1" on each side) are bound off over this final 0.5" of rows
+        int stsToBeBoundOffInTopSlope = swatch.getStsPerInch() * 2;
+        int rowsToWorkTheFinalBindOffs = swatch.getRowsPerInch() / 2;
+        int stsToBindOffPerRow = stsToBeBoundOffInTopSlope / rowsToWorkTheFinalBindOffs;
+
+        // Section 2: Center Cap
+        //
+        double halfOfFinalBindOffWidth = finalBindOffWidth / 2.0;
+        double estCapLen;
+        double bustMeasurement = bodyMeasurement.getBodyChestBust() + bodyMeasurement.getBodyChestBustEase();
+        // TODO: 4/20/17 Metric conversion handling needed
+        if (bustMeasurement < 30) {
+            estCapLen = 2;
+        } else if (bustMeasurement >= 30 && bustMeasurement <= 48) {
+            estCapLen = 3;
+        } else {
+            estCapLen = 4;
+        }
+
+        double armholeDepth = bodyMeasurement.getBodyArmholeDepth() + bodyMeasurement.getBodyArmholeDepthEase();
+        double totalCapLen = armholeDepth - (estCapLen / 2) - halfOfFinalBindOffWidth;
+        // TODO: 4/20/17 Ask Shirley about "rounding up to an even 4 inches" in her example on pg 86.  Are we rounding up to the nearest whole inch? Even number?
+        int totalRowsInCenterCap = totalCapLen * swatch.getRowsPerInch();
 
         boolean[][] removeMe = {{true, true}};
         return removeMe;
