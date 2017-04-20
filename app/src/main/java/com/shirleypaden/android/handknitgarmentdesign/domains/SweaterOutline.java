@@ -673,8 +673,8 @@ public class SweaterOutline extends AppCompatActivity {
         // Section 3: Top Slope
         // From pg 86 of KDW
         // 2" of stitches (1" on each side) are bound off over this final 0.5" of rows
-        int stsToBeBoundOffInTopSlope = swatch.getStsPerInch() * 2;
-        int rowsToWorkTheFinalBindOffs = swatch.getRowsPerInch() / 2;
+        int stsToBeBoundOffInTopSlope = ((int) Math.round(swatch.getStsPerInch())) * 2;
+        int rowsToWorkTheFinalBindOffs = ((int) Math.round(swatch.getRowsPerInch())) / 2;
         int stsToBindOffPerRow = stsToBeBoundOffInTopSlope / rowsToWorkTheFinalBindOffs;
 
         // Section 2: Center Cap
