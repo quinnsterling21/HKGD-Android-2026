@@ -114,12 +114,12 @@ public class MainActivity extends AppCompatActivity
 
     private void setUpDbForTesting() {
         int i;
-        for (i = 1; i < 10; i++) {
+        for (i = 1; i < 5; i++) {
             projectsDataSource.createProject("Project " + i + " name", "Project " + i + " detail",
                     "classic_body");
             //projectsDataSource.createProject("second project name", "second project detail");
             //projectsDataSource.createProject("third project name", "third project detail");
-            projectsDataSource.createSwatch(i, i, i * 2, Long.valueOf(i));
+            projectsDataSource.createSwatch((double) i, (double) i, i * 2, Long.valueOf(i));
             //projectsDataSource.createSwatch(2, 2, 4, 2L);
             //projectsDataSource.createSwatch(3, 3, 6, 3L);
             projectsDataSource.createBodyMeasurement(Long.valueOf(i), Double.valueOf(i),
@@ -133,12 +133,20 @@ public class MainActivity extends AppCompatActivity
             //projectsDataSource.deleteWholeProject(1L);
         }
 
-        // Project 20 - classic body values
+        // Project 6 - classic body values
         projectsDataSource.createProject("Classic body", "Values for the classic body",
                 "classic_body");
-        projectsDataSource.createSwatch(5, 6, 2, Long.valueOf(i));
+        projectsDataSource.createSwatch(5.0, 6.0, 2, Long.valueOf(i));
         projectsDataSource.createBodyMeasurement(Long.valueOf(i), 13.5, 0d, 33d,
                 2d, 8.25, 0d, 9.25d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 3.67d, 0d,
+                0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
+
+        // Project 7 - classic body values for testing sleeve cap
+        projectsDataSource.createProject("Classic body", "For testing sleeve cap",
+                "classic_body");
+        projectsDataSource.createSwatch(5.5, 7.5, 2, Long.valueOf(i + 1));
+        projectsDataSource.createBodyMeasurement(Long.valueOf(i + 1), 14d, 0d, 34d,
+                2d, 7.0, 0d, 9.25d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 3.67d, 0d,
                 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
 
     }

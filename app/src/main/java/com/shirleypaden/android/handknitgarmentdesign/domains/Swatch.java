@@ -14,7 +14,7 @@ public class Swatch implements Parcelable {
     private int selvedgeSts;
     private Long projectId;
 
-    public Swatch(Long swatchId, int stsPerInch, int rowsPerInch, int selvedgeSts, Long projectId) {
+    public Swatch(Long swatchId, double stsPerInch, double rowsPerInch, int selvedgeSts, Long projectId) {
         this.swatchId = swatchId;
         this.stsPerInch = stsPerInch;
         this.rowsPerInch = rowsPerInch;
@@ -34,7 +34,7 @@ public class Swatch implements Parcelable {
         return stsPerInch;
     }
 
-    public void setStsPerInch(int stsPerInch) {
+    public void setStsPerInch(double stsPerInch) {
         this.stsPerInch = stsPerInch;
     }
 
@@ -42,7 +42,7 @@ public class Swatch implements Parcelable {
         return rowsPerInch;
     }
 
-    public void setRowsPerInch(int rowsPerInch) {
+    public void setRowsPerInch(double rowsPerInch) {
         this.rowsPerInch = rowsPerInch;
     }
 
