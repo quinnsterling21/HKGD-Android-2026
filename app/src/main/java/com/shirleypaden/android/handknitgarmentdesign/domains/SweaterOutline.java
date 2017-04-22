@@ -527,6 +527,10 @@ public class SweaterOutline extends AppCompatActivity {
                 graphicArray = backNeckAndShouldersArray(bodyMeasurement, swatch);
                 ll = (LinearLayout) rootView.findViewById(R.id.back_neck_shoulders_ll);
                 break;
+            case "SLEEVECAP":
+                graphicArray = sleeveCapArray(bodyMeasurement, swatch);
+                ll = (LinearLayout) rootView.findViewById(R.id.sleeve_cap_ll);
+                break;
             default:
                 graphicArray = armholeArray(bodyMeasurement, swatch);
                 ll = (LinearLayout) rootView.findViewById(R.id.armhole_ll);
@@ -699,16 +703,44 @@ public class SweaterOutline extends AppCompatActivity {
         int totalStitchesToDropInCenterCap = stsInUpperArm - firstDrop - stsToBeBoundOffInTopSlope - stsInFinalBindOff;
         int totalRowsToDropOverCenterCap = totalRowsInCenterCap - 2 - rowsToWorkTheFinalBindOffs;
 
-        boolean[][] removeMe = {{true, true}};
-        return removeMe;
+        ArrayList<Integer> centerCapStsDrops = shapingFormula(totalRowsToDropOverCenterCap, totalStitchesToDropInCenterCap);
+
+        int centerCapArrayCols = (2 * firstDrop) + stsInFinalBindOff + stsToBeBoundOffInTopSlope + totalStitchesToDropInCenterCap;
+        int centerCapArrayRows = 1 + 2 + rowsToWorkTheFinalBindOffs + (centerCapStsDrops.size() * 2);
+
+        boolean[][] centerCapGraphicArray = new boolean[centerCapArrayCols][centerCapArrayRows];
+
+        // Left armhole bind-off match
+        //for(int i = 0; i < firstDrop; i++) {
+        for(int i = 0; i < centerCapArrayCols; i++) {
+            graphicArrayColumn(centerCapGraphicArray, i, centerCapArrayRows-2, centerCapArrayRows);
+        }
+
+        String testOutput = "";
+        for (int i = 0; i < centerCapArrayRows; i++) {
+            for (int j = 0; j < centerCapArrayCols; j++) {
+                if (centerCapGraphicArray[j][i]) {
+                    testOutput = testOutput + "1 ";
+                } else {
+                    testOutput = testOutput + "0 ";
+                }
+            }
+            testOutput = testOutput + "\n";
+        }
+
+        Log.i("CenterCapGraphicArray", testOutput);
+
+        return centerCapGraphicArray;
     }
 
     private static ArrayList<Integer> shapingFormula(int divisor, int dividend) {
+        // The divisor represents the rows to drop over
+        // The dividend represents the stitches to drop over those rows
+
         int quotient = dividend / divisor;
         int remainder = dividend % divisor;
         ArrayList<Integer> stsList = new ArrayList<Integer>();
 
-        // need a for loop to create the stitch drop order here, based on this factor
         int stsCounter = 0;
         int safetyCounter = 0; // TODO - figure out better way to handle this.  Don't want an infinite loop here.
 
