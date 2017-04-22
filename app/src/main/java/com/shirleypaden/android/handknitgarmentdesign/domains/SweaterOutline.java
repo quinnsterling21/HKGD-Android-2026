@@ -678,7 +678,6 @@ public class SweaterOutline extends AppCompatActivity {
         int stsToBindOffPerRow = stsToBeBoundOffInTopSlope / rowsToWorkTheFinalBindOffs;
 
         // Section 2: Center Cap
-        //
         double halfOfFinalBindOffWidth = finalBindOffWidth / 2.0;
         double estCapLen;
         double bustMeasurement = bodyMeasurement.getBodyChestBust() + bodyMeasurement.getBodyChestBustEase();
@@ -694,10 +693,67 @@ public class SweaterOutline extends AppCompatActivity {
         double armholeDepth = bodyMeasurement.getBodyArmholeDepth() + bodyMeasurement.getBodyArmholeDepthEase();
         double totalCapLen = armholeDepth - (estCapLen / 2) - halfOfFinalBindOffWidth;
         // TODO: 4/20/17 Ask Shirley about "rounding up to an even 4 inches" in her example on pg 86.  Are we rounding up to the nearest whole inch? Even number?
-        int totalRowsInCenterCap = totalCapLen * swatch.getRowsPerInch();
+        int totalRowsInCenterCap = (int) (totalCapLen * swatch.getRowsPerInch());
+
+        int stsInUpperArm = (int) Math.round(upperArmMeasurement * swatch.getStsPerInch());
+        int totalStitchesToDropInCenterCap = stsInUpperArm - firstDrop - stsToBeBoundOffInTopSlope - stsInFinalBindOff;
+        int totalRowsToDropOverCenterCap = totalRowsInCenterCap - 2 - rowsToWorkTheFinalBindOffs;
 
         boolean[][] removeMe = {{true, true}};
         return removeMe;
+    }
+
+    private static ArrayList<Integer> shapingFormula(int divisor, int dividend) {
+        int quotient = dividend / divisor;
+        int remainder = dividend % divisor;
+        ArrayList<Integer> stsList = new ArrayList<Integer>();
+
+        // need a for loop to create the stitch drop order here, based on this factor
+        int stsCounter = 0;
+        int safetyCounter = 0; // TODO - figure out better way to handle this.  Don't want an infinite loop here.
+
+        if (remainder != 0) {
+            int expandedRemainder = divisor - remainder;
+            int expandedQuotient = quotient + 1;
+            int remainderRatioFactor = remainder / expandedRemainder;
+            int expandedRemainderRatioFactor = expandedRemainder / remainder;
+
+            if (remainderRatioFactor == 0) {
+                remainderRatioFactor = 1;
+            }
+            if (expandedRemainderRatioFactor == 0) {
+                expandedRemainderRatioFactor = 1;
+            }
+
+            while (stsCounter < dividend && safetyCounter < 100) {
+                for(int i = 0; i < remainderRatioFactor; i++) {
+                    if ((stsCounter + expandedQuotient) <= dividend) {
+                        stsList.add(expandedQuotient);
+                        stsCounter = stsCounter + expandedQuotient;
+                    }
+                }
+                for(int j = 0; j < expandedRemainderRatioFactor; j++) {
+                    if ((stsCounter + quotient) <= dividend) {
+                        stsList.add(quotient);
+                        stsCounter = stsCounter + quotient;
+                    }
+                }
+                safetyCounter++;
+            }
+
+        } else {
+            while (stsCounter < dividend && safetyCounter < 100) {
+                for(int j = 0; j < divisor; j++) {
+                    if ((stsCounter + quotient) <= dividend) {
+                        stsList.add(quotient);
+                        stsCounter = stsCounter + quotient;
+                    }
+                }
+                safetyCounter++;
+            }
+        }
+        Log.i("shaping formula", stsList.toString());
+        return stsList;
     }
 
     private static boolean isUpperArmStitchCountEven(BodyMeasurement bodyMeasurement, Swatch swatch) {
