@@ -135,8 +135,8 @@ public class ResultImagesActivity extends AppCompatActivity {
             // TODO - should we hide unused linear layouts in each case?
             switch (pageNumber) {
                 case 1:
-                    // Neck and shoulders
-                    SweaterOutline.createGraphicViews("FRONTNECK", bodyMeasurement, swatch, getActivity(), rootView);
+                    // Cap shaping
+                    SweaterOutline.createGraphicViews("SLEEVECAP", bodyMeasurement, swatch, getActivity(), rootView);
                     break;
                 case 2:
                     // Armhole
@@ -147,8 +147,8 @@ public class ResultImagesActivity extends AppCompatActivity {
                     SweaterOutline.createGraphicViews("BACKNECK", bodyMeasurement, swatch, getActivity(), rootView);
                     break;
                 case 4:
-                    // Cap shaping
-                    SweaterOutline.createGraphicViews("SLEEVECAP", bodyMeasurement, swatch, getActivity(), rootView);
+                    // Neck and shoulders
+                    SweaterOutline.createGraphicViews("FRONTNECK", bodyMeasurement, swatch, getActivity(), rootView);
                     break;
                 default:
                     break;

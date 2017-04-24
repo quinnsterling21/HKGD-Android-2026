@@ -511,6 +511,7 @@ public class SweaterOutline extends AppCompatActivity {
     public static void createGraphicViews(String viewName, BodyMeasurement bodyMeasurement, Swatch swatch,
                                           Context context, View rootView) {
         int imageResourceEmpty = R.drawable.square_empty;
+        //int imageResourceEmpty = R.drawable.square_black_small;
         boolean[][] graphicArray;
         LinearLayout ll;
 
@@ -713,8 +714,30 @@ public class SweaterOutline extends AppCompatActivity {
         // Left armhole bind-off match
         //for(int i = 0; i < firstDrop; i++) {
         for(int i = 0; i < centerCapArrayCols; i++) {
+            // TODO: 4/23/17 start here
             graphicArrayColumn(centerCapGraphicArray, i, centerCapArrayRows-2, centerCapArrayRows);
         }
+
+        // Left half of center cap
+
+
+        // Left top slope
+
+
+        // Final bind-off
+
+
+        // Right top slope
+
+
+        // Right half of center cap
+
+
+        // Right armhole bind-off match
+
+
+
+
 
         String testOutput = "";
         for (int i = 0; i < centerCapArrayRows; i++) {
@@ -728,7 +751,7 @@ public class SweaterOutline extends AppCompatActivity {
             testOutput = testOutput + "\n";
         }
 
-        Log.i("CenterCapGraphicArray", testOutput);
+        largeLog("CenterCapGraphicArray", testOutput);
 
         return centerCapGraphicArray;
     }
@@ -795,6 +818,15 @@ public class SweaterOutline extends AppCompatActivity {
             return true;
         } else {
             return false;
+        }
+    }
+
+    private static void largeLog(String tag, String content) {
+        if (content.length() > 4000) {
+            Log.d(tag, content.substring(0, 4000));
+            largeLog(tag, content.substring(4000));
+        } else {
+            Log.d(tag, content);
         }
     }
 }

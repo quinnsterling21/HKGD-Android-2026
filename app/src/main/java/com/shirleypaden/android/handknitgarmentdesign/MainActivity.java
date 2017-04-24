@@ -147,7 +147,7 @@ public class MainActivity extends AppCompatActivity
         projectsDataSource.createSwatch(5.5, 7.5, 2, Long.valueOf(i + 1));
         projectsDataSource.createBodyMeasurement(Long.valueOf(i + 1), 14d, 0d, 34d,
                 2d, 7.0, 0d, 9.25d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 3.67d, 0d,
-                0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
+                0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 14d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
 
     }
 
