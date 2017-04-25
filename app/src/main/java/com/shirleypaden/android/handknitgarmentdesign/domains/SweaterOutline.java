@@ -712,7 +712,7 @@ public class SweaterOutline extends AppCompatActivity {
         // Create whole array of stitch drops
         // **********************************
         int centerCapArrayCols = (2 * firstDrop) + stsInFinalBindOff + stsToBeBoundOffInTopSlope + totalStitchesToDropInCenterCap;
-        int centerCapArrayRows = 1 + 2 + rowsToWorkTheFinalBindOffs + (centerCapStsDrops.size() * 2);
+        int centerCapArrayRows = 2 + 2 + (rowsToWorkTheFinalBindOffs) + (centerCapStsDrops.size());
         int colNum = 0;
         int hiddenSquares = centerCapArrayRows;
 
