@@ -705,36 +705,80 @@ public class SweaterOutline extends AppCompatActivity {
         int totalRowsToDropOverCenterCap = totalRowsInCenterCap - 2 - rowsToWorkTheFinalBindOffs;
 
         ArrayList<Integer> centerCapStsDrops = shapingFormula(totalRowsToDropOverCenterCap, totalStitchesToDropInCenterCap);
+        // TODO: 4/25/17 If this ArrayList contains an odd number, do we need to split the last item in half and add the other half to the front of the array, so it has an even size? 
+        Log.d("centerCapStsDrops", centerCapStsDrops.toString());
 
+        // **********************************
+        // Create whole array of stitch drops
+        // **********************************
         int centerCapArrayCols = (2 * firstDrop) + stsInFinalBindOff + stsToBeBoundOffInTopSlope + totalStitchesToDropInCenterCap;
         int centerCapArrayRows = 1 + 2 + rowsToWorkTheFinalBindOffs + (centerCapStsDrops.size() * 2);
+        int colNum = 0;
+        int hiddenSquares = centerCapArrayRows;
 
         boolean[][] centerCapGraphicArray = new boolean[centerCapArrayCols][centerCapArrayRows];
 
-        // Left armhole bind-off match
-        //for(int i = 0; i < firstDrop; i++) {
-        for(int i = 0; i < centerCapArrayCols; i++) {
-            // TODO: 4/23/17 start here
-            graphicArrayColumn(centerCapGraphicArray, i, centerCapArrayRows-2, centerCapArrayRows);
+        // Left armhole bind-off match (#1)
+        hiddenSquares = hiddenSquares - 2;
+        for(int i = 0; i < firstDrop; i++) {
+            graphicArrayColumn(centerCapGraphicArray, i, hiddenSquares, centerCapArrayRows);
+            colNum++;
         }
 
-        // Left half of center cap
+        // Left half of center cap (#2)
+        int halfSizeOfCenterCapStsDrops = centerCapStsDrops.size() / 2;
+        for(int j = 0; j < halfSizeOfCenterCapStsDrops; j++) {
+            hiddenSquares = hiddenSquares - 2;
+            for(int k = 0; k < centerCapStsDrops.get(j); k++) {
+                graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
+                colNum++;
+            }
+        }
 
+        // Left top slope (#3)
+        // use half of the rows on this side, half on the other (thus [rowsToWorkTheFinalBindOffs / 2])
+        for(int l = 0; l < (rowsToWorkTheFinalBindOffs / 2); l++) {
+            hiddenSquares = hiddenSquares - 2;
+            for(int m = 0; m < stsToBindOffPerRow; m++) {
+                graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
+                colNum++;
+            }
+        }
 
-        // Left top slope
+        // Final bind-off (#4)
+        hiddenSquares = hiddenSquares - 1;
+        for(int n = 0; n < stsInFinalBindOff; n++) {
+            graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
+            colNum++;
+        }
 
+        // Right top slope (#3)
+        // use half of the rows on this side, half on the other (thus [rowsToWorkTheFinalBindOffs / 2])
+        for(int p = 0; p < (rowsToWorkTheFinalBindOffs / 2); p++) {
+            hiddenSquares = hiddenSquares + 2;
+            for(int q = 0; q < stsToBindOffPerRow; q++) {
+                graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
+                colNum++;
+            }
+        }
 
-        // Final bind-off
+        // Right half of center cap (#2)
+        //int halfSizeOfCenterCapStsDrops = centerCapStsDrops.size() / 2;
+        for(int r = 0; r < halfSizeOfCenterCapStsDrops; r++) {
+            hiddenSquares = hiddenSquares + 2;
+            // Use [halfSizeOfCenterCapStsDrops + r] here so we start in the middle of the array and continue forward with the sts drops
+            for(int s = 0; s < centerCapStsDrops.get(halfSizeOfCenterCapStsDrops + r); s++) {
+                graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
+                colNum++;
+            }
+        }
 
-
-        // Right top slope
-
-
-        // Right half of center cap
-
-
-        // Right armhole bind-off match
-
+        // Right armhole bind-off match (#1)
+        hiddenSquares = hiddenSquares + 2;
+        for(int i = 0; i < firstDrop; i++) {
+            graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
+            colNum++;
+        }
 
 
 
