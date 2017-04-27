@@ -698,14 +698,16 @@ public class SweaterOutline extends AppCompatActivity {
         double armholeDepth = bodyMeasurement.getBodyArmholeDepth() + bodyMeasurement.getBodyArmholeDepthEase();
         double totalCapLen = armholeDepth - (estCapLen / 2) - halfOfFinalBindOffWidth;
         // TODO: 4/20/17 Ask Shirley about "rounding up to an even 4 inches" in her example on pg 86.  Are we rounding up to the nearest whole inch? Even number?
-        int totalRowsInCenterCap = (int) (totalCapLen * swatch.getRowsPerInch());
+        int totalRowsInCenterCap = (int) (Math.round(totalCapLen) * swatch.getRowsPerInch());
 
         int stsInUpperArm = (int) Math.round(upperArmMeasurement * swatch.getStsPerInch());
-        int totalStitchesToDropInCenterCap = stsInUpperArm - firstDrop - stsToBeBoundOffInTopSlope - stsInFinalBindOff;
+        int totalStitchesToDropInCenterCap = stsInUpperArm - (2 * firstDrop) - stsToBeBoundOffInTopSlope - stsInFinalBindOff;
         int totalRowsToDropOverCenterCap = totalRowsInCenterCap - 2 - rowsToWorkTheFinalBindOffs;
 
         ArrayList<Integer> centerCapStsDrops = shapingFormula(totalRowsToDropOverCenterCap, totalStitchesToDropInCenterCap);
-        // TODO: 4/25/17 If this ArrayList contains an odd number, do we need to split the last item in half and add the other half to the front of the array, so it has an even size? 
+        // TODO: 4/25/17 Deal with arraylist with odd number of members
+        // If this ArrayList contains an odd number of items, do we need to split the last item in half and add the other half to
+        // the front of the array, so it has an even size, and can thus be split in half so we can put half of the drops on each side?
         Log.d("centerCapStsDrops", centerCapStsDrops.toString());
 
         // **********************************
@@ -767,7 +769,7 @@ public class SweaterOutline extends AppCompatActivity {
         for(int r = 0; r < halfSizeOfCenterCapStsDrops; r++) {
             hiddenSquares = hiddenSquares + 2;
             // Use [halfSizeOfCenterCapStsDrops + r] here so we start in the middle of the array and continue forward with the sts drops
-            for(int s = 0; s < centerCapStsDrops.get(halfSizeOfCenterCapStsDrops + r); s++) {
+            for(int s = 0; s < centerCapStsDrops.get(centerCapStsDrops.size() - 1 - r); s++) {
                 graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
                 colNum++;
             }
