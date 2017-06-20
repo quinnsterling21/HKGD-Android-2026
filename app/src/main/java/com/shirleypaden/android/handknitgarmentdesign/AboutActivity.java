@@ -31,9 +31,9 @@ public class AboutActivity extends AppCompatActivity {
     private void sendMail() {
         Intent i = new Intent(Intent.ACTION_SEND);
         i.setType("message/rfc822");
-        i.putExtra(Intent.EXTRA_EMAIL  , new String[]{"recipient@example.com"});
-        i.putExtra(Intent.EXTRA_SUBJECT, "subject of email");
-        i.putExtra(Intent.EXTRA_TEXT   , "body of email");
+        i.putExtra(Intent.EXTRA_EMAIL  , new String[]{"shirley@shirleypaden.com"});
+        i.putExtra(Intent.EXTRA_SUBJECT, "Handknit garment design (Android)");
+        i.putExtra(Intent.EXTRA_TEXT   , "Hi Shirley, ");
         try {
             startActivity(Intent.createChooser(i, "Choose email client to send message..."));
         } catch (android.content.ActivityNotFoundException ex) {
