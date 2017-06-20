@@ -200,6 +200,8 @@ public class MainActivity extends AppCompatActivity
 
         if (id == R.id.nav_about) {
             Log.i("Nav menu", "Clicked about page link");
+            Intent intent = new Intent(this, AboutActivity.class);
+            startActivity(intent);
         } else if (id == R.id.nav_camera) {
             // Handle the camera action
         } else if (id == R.id.nav_gallery) {
