@@ -124,7 +124,7 @@ public class ProjectsDataSource {
         database.delete(MeasurementContract.Projects.TABLE_NAME, "_id = " + projectId, null);
     }
 
-    public Swatch createSwatch(int stsPerInch, int rowsPerInch, int selvedgeSts, Long projectId) {
+    public Swatch createSwatch(double stsPerInch, double rowsPerInch, int selvedgeSts, Long projectId) {
         ContentValues values = new ContentValues();
         values.put(MeasurementContract.Swatches.COLUMN_STS, stsPerInch);
         values.put(MeasurementContract.Swatches.COLUMN_ROWS, rowsPerInch);
@@ -322,14 +322,14 @@ public class ProjectsDataSource {
             projSwatch = cursorToSwatch(cursor);
         } else {
             // TODO - should we create a default swatch if there was a problem finding one?
-            projSwatch = new Swatch(0L,1,1,2,0L);
+            projSwatch = new Swatch(0L,1.0,1.0,2,0L);
         }
         cursor.close();
         return projSwatch;
     }
 
     private Swatch cursorToSwatch(Cursor cursor) {
-        Swatch swatch = new Swatch(cursor.getLong(0), cursor.getInt(1), cursor.getInt(2),
+        Swatch swatch = new Swatch(cursor.getLong(0), cursor.getDouble(1), cursor.getDouble(2),
                 cursor.getInt(3), cursor.getLong(4));
         return swatch;
     }
