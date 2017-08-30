@@ -1,13 +1,29 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.support.design.widget.FloatingActionButton;
 import android.support.design.widget.Snackbar;
 import android.support.v7.app.AppCompatActivity;
+import android.support.v7.widget.LinearLayoutManager;
+import android.support.v7.widget.RecyclerView;
 import android.support.v7.widget.Toolbar;
 import android.view.View;
+import android.widget.Toast;
+
+import com.shirleypaden.android.handknitgarmentdesign.adapters.MainProjectsAdapter;
+import com.shirleypaden.android.handknitgarmentdesign.adapters.RecyclerItemClickListener;
+import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
+import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
+
+import java.util.ArrayList;
 
 public class PreviousDesignsActivity extends AppCompatActivity {
+    private ArrayList<Project> allProjects;
+    private ProjectsDataSource projectsDataSource;
+    private RecyclerView mRecyclerView;
+    private RecyclerView.Adapter mAdapter;
+    private RecyclerView.LayoutManager mLayoutManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,6 +44,55 @@ public class PreviousDesignsActivity extends AppCompatActivity {
         if(getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
+
+        // TODO - move db queries to asynctask
+        projectsDataSource = new ProjectsDataSource(this);
+        projectsDataSource.openWriteableDb();
+
+        allProjects = projectsDataSource.getAllProjects();
+
+        // add recyclerview
+        mRecyclerView = (RecyclerView) findViewById(R.id.prev_projects_recycler_view);
+
+        // use this setting to improve performance if you know that changes
+        // in content do not change the layout size of the RecyclerView
+        mRecyclerView.setHasFixedSize(true);
+
+        // use a linear layout manager
+        mLayoutManager = new LinearLayoutManager(this);
+        mRecyclerView.setLayoutManager(mLayoutManager);
+
+        // specify the adapter
+        mAdapter = new MainProjectsAdapter(allProjects);
+        mRecyclerView.setAdapter(mAdapter);
+        mRecyclerView.addOnItemTouchListener(new RecyclerItemClickListener(this, mRecyclerView,
+                new RecyclerItemClickListener.OnItemClickListener() {
+                    @Override
+                    public void onItemClick(View view, int position) {
+                        Toast.makeText(getBaseContext(), "Click on item " + position + "!",
+                                Toast.LENGTH_SHORT).show();
+                        goToMeasurementActivity(false, allProjects.get(position).getProjId());
+                    }
+                    @Override
+                    public void onLongItemClick(View view, int position) {
+                        Toast.makeText(getBaseContext(), "Long click on item " + position + "!",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                }
+        ));
     }
 
+    public void goToMeasurementActivity(boolean newProject, Long projId) {
+        // TODO - need to handle what happens if we are going to a new project, i.e. create an empty project for user to modify
+        Intent intent = new Intent(this, BodyMeasurementActivity.class);
+        intent.putExtra("newProject", newProject);
+        intent.putExtra("projId", projId);
+        startActivity(intent);
+    }
+
+    @Override
+    protected void onDestroy() {
+        projectsDataSource.close();
+        super.onDestroy();
+    }
 }

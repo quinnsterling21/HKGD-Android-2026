@@ -9,17 +9,13 @@ import android.support.v4.view.GravityCompat;
 import android.support.v4.widget.DrawerLayout;
 import android.support.v7.app.ActionBarDrawerToggle;
 import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
 import android.support.v7.widget.Toolbar;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Toast;
 
-import com.shirleypaden.android.handknitgarmentdesign.adapters.MainProjectsAdapter;
-import com.shirleypaden.android.handknitgarmentdesign.adapters.RecyclerItemClickListener;
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 
@@ -47,7 +43,8 @@ public class MainActivity extends AppCompatActivity
         fab.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                goToMeasurementActivity(true, -1L);
+                //goToMeasurementActivity(true, -1L);
+                goToPrevDesActivity();
 
                 Snackbar.make(view, "Replace with your own action ", Snackbar.LENGTH_LONG)
                         .setAction("Action", null).show();
@@ -74,7 +71,8 @@ public class MainActivity extends AppCompatActivity
         if (testFlag) {setUpDbForTesting();}
 
         //ArrayList<Project> allProjects = new ArrayList<Project>();
-        allProjects = projectsDataSource.getAllProjects();
+        // TODO - move the below to the previous designs activity
+        /*allProjects = projectsDataSource.getAllProjects();
 
         // add recyclerview
         mRecyclerView = (RecyclerView) findViewById(R.id.main_projects_recycler_view);
@@ -104,7 +102,7 @@ public class MainActivity extends AppCompatActivity
                                 Toast.LENGTH_SHORT).show();
                     }
                 }
-        ));
+        ));*/
     }
 
     @Override
@@ -152,11 +150,17 @@ public class MainActivity extends AppCompatActivity
 
     }
 
-    public void goToMeasurementActivity(boolean newProject, Long projId) {
+    /*public void goToMeasurementActivity(boolean newProject, Long projId) {
         // TODO - need to handle what happens if we are going to a new project, i.e. create an empty project for user to modify
         Intent intent = new Intent(this, BodyMeasurementActivity.class);
         intent.putExtra("newProject", newProject);
         intent.putExtra("projId", projId);
+        startActivity(intent);
+    }*/
+
+    public void goToPrevDesActivity() {
+        // TODO - need to handle what happens if we are going to a new project, i.e. create an empty project for user to modify
+        Intent intent = new Intent(this, PreviousDesignsActivity.class);
         startActivity(intent);
     }
 
