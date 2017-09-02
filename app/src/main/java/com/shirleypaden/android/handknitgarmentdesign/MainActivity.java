@@ -54,7 +54,7 @@ public class MainActivity extends AppCompatActivity
         DrawerLayout drawer = (DrawerLayout) findViewById(R.id.drawer_layout);
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
                 this, drawer, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close);
-        drawer.setDrawerListener(toggle);
+        drawer.addDrawerListener(toggle);
         toggle.syncState();
 
         NavigationView navigationView = (NavigationView) findViewById(R.id.nav_view);
@@ -205,6 +205,11 @@ public class MainActivity extends AppCompatActivity
         if (id == R.id.nav_about) {
             Log.i("Nav menu", "Clicked about page link");
             Intent intent = new Intent(this, AboutActivity.class);
+            startActivity(intent);
+        } else if (id == R.id.nav_book) {
+            // Go to the book activity
+            Log.i("Nav menu", "Clicked book page link");
+            Intent intent = new Intent(this, BookActivity.class);
             startActivity(intent);
         } else if (id == R.id.nav_camera) {
             // Handle the camera action
