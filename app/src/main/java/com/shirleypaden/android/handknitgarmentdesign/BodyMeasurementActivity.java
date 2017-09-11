@@ -114,7 +114,8 @@ public class BodyMeasurementActivity extends AppCompatActivity {
     public void onClickSaveBtn(View v) {
         //Toast.makeText(this, "Clicked on Button", Toast.LENGTH_SHORT).show();
         updateBodyMeasurementToDatabase();
-        gotoResultImagesActivity(bodyMeasurement, swatch);
+        //gotoResultImagesActivity(bodyMeasurement, swatch);
+        gotoImageSelectActivity(bodyMeasurement, swatch);
     }
 
     private void grabEditTexts() {
@@ -255,6 +256,16 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         bundle.putParcelable("SWATCH", swatch);
         intent.putExtras(bundle);
         intent.setClass(this, ResultImagesActivity.class);
+        startActivity(intent);
+    }
+
+    private void gotoImageSelectActivity(BodyMeasurement bodyMeasurement, Swatch swatch) {
+        Intent intent = new Intent();
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("BODYMEASUREMENT", bodyMeasurement);
+        bundle.putParcelable("SWATCH", swatch);
+        intent.putExtras(bundle);
+        intent.setClass(this, ImageSelectActivity.class);
         startActivity(intent);
     }
 }

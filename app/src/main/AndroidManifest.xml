@@ -46,6 +46,19 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ImageSelectActivity"
+            android:label="@string/title_activity_image_select"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".ImageDisplayActivity"
+            android:label="@string/title_activity_image_display"
+            android:parentActivityName=".ImageSelectActivity"
+            android:theme="@style/AppTheme.NoActionBar">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="com.shirleypaden.android.handknitgarmentdesign.ImageSelectActivity" />
+        </activity>
     </application>
 
 </manifest>
