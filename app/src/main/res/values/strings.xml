@@ -123,4 +123,7 @@
     <string name="title_activity_previous_designs">Previous Designs</string>
     <string name="title_activity_image_select">ImageSelectActivity</string>
     <string name="title_activity_image_display">ImageDisplayActivity</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

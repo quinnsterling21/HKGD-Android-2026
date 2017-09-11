@@ -34,18 +34,58 @@ public class ImageSelectActivity extends AppCompatActivity {
         });
 
         Bundle data = getIntent().getExtras();
-        bodyMeasurement = (BodyMeasurement) data.getParcelable("BODYMEASUREMENT");
-        swatch = (Swatch) data.getParcelable("SWATCH");
+        if (data != null) {
+            bodyMeasurement = (BodyMeasurement) data.getParcelable("BODYMEASUREMENT");
+            swatch = (Swatch) data.getParcelable("SWATCH");
+        }
 
-        final Button button = (Button) findViewById(R.id.button1);
-        button.setOnClickListener(new View.OnClickListener() {
+        final Button btnCap = (Button) findViewById(R.id.btn_sleeve_cap);
+        final Button btnArmhole = (Button) findViewById(R.id.btn_armhole);
+        final Button btnBackNeck = (Button) findViewById(R.id.btn_back_neck);
+        final Button btnFrontNeck = (Button) findViewById(R.id.btn_front_neck);
+
+        // Add button click listeners
+        btnCap.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
-                intent.putExtra(IMAGE_TYPE, "SLEEVECAP");
+                intent.putExtra(IMAGE_TYPE, "CAP");
                 Bundle bundle = new Bundle();
                 bundle.putParcelable("BODYMEASUREMENT", bodyMeasurement);
                 bundle.putParcelable("SWATCH", swatch);
                 intent.putExtras(bundle);
+                startActivity(intent);
+            }
+        });
+        btnArmhole.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Bundle bundle = new Bundle();
+                bundle.putParcelable("BODYMEASUREMENT", bodyMeasurement);
+                bundle.putParcelable("SWATCH", swatch);
+                Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
+                intent.putExtras(bundle);
+                intent.putExtra(IMAGE_TYPE, "ARMHOLE");
+                startActivity(intent);
+            }
+        });
+        btnBackNeck.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Bundle bundle = new Bundle();
+                bundle.putParcelable("BODYMEASUREMENT", bodyMeasurement);
+                bundle.putParcelable("SWATCH", swatch);
+                Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
+                intent.putExtras(bundle);
+                intent.putExtra(IMAGE_TYPE, "NECK_BACK");
+                startActivity(intent);
+            }
+        });
+        btnFrontNeck.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Bundle bundle = new Bundle();
+                bundle.putParcelable("BODYMEASUREMENT", bodyMeasurement);
+                bundle.putParcelable("SWATCH", swatch);
+                Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
+                intent.putExtras(bundle);
+                intent.putExtra(IMAGE_TYPE, "NECK_FRONT");
                 startActivity(intent);
             }
         });
