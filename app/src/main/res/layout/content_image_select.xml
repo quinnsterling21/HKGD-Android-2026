@@ -14,19 +14,23 @@
         <Button
             android:id="@+id/btn_sleeve_cap"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:text="Sleeve Cap" />
         <Button
             android:id="@+id/btn_armhole"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:text="Armhole" />
         <Button
             android:id="@+id/btn_back_neck"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:text="Back Neck" />
         <Button
             android:id="@+id/btn_front_neck"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:text="Front Neck" />
     </LinearLayout>
 
 </android.support.constraint.ConstraintLayout>
