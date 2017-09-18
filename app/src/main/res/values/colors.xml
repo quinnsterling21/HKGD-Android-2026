@@ -18,4 +18,7 @@
     <color name="fab_button_b">#0000ff</color>
     <color name="fab_button_b_pressed">#000099</color>
     <color name="black">#000000</color>
+    <color name="sp_background">#EFE9D1</color>
+    <color name="sp_toolbar">#DDD4C9</color>
+    <color name="sp_font">#912D00</color>
 </resources>
