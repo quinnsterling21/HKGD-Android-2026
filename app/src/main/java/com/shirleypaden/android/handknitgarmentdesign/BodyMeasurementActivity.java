@@ -115,7 +115,7 @@ public class BodyMeasurementActivity extends AppCompatActivity {
     }
 
     public void onClickSaveBtn(View v) {
-        //Toast.makeText(this, "Clicked on Button", Toast.LENGTH_SHORT).show();
+        // TODO - we should also update swatch and project name here
         updateBodyMeasurementToDatabase();
         //gotoResultImagesActivity(bodyMeasurement, swatch);
         gotoImageSelectActivity(bodyMeasurement, swatch);

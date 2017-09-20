@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/activity_main_sv"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <HorizontalScrollView
+        android:id="@+id/activity_main_hsv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/main_ll"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            tools:context="com.shirleypaden.android.handknitgarmentdesign.ResultImagesActivity$PlaceholderFragment">
+
+            <LinearLayout
+                android:id="@+id/front_neck_shoulders_ll"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="20dp"
+                tools:context="com.shirleypaden.android.handknitgarmentdesign.ResultImagesActivity$PlaceholderFragment"></LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/back_neck_shoulders_ll"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="20dp"
+                tools:context="com.shirleypaden.android.handknitgarmentdesign.ResultImagesActivity$PlaceholderFragment"></LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/armhole_ll"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                tools:context="com.shirleypaden.android.handknitgarmentdesign.ResultImagesActivity$PlaceholderFragment"></LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/sleeve_cap_ll"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@color/blue_semi_transparent"
+                android:orientation="horizontal"
+                tools:context="com.shirleypaden.android.handknitgarmentdesign.ResultImagesActivity$PlaceholderFragment"></LinearLayout>
+
+            <TextView
+                android:id="@+id/section_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@color/blue_semi_transparent_pressed" />
+        </LinearLayout>
+    </HorizontalScrollView>
+</ScrollView>
