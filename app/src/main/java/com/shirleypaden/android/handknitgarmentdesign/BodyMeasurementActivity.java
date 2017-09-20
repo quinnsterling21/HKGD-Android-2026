@@ -252,16 +252,6 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         return true;
     }
 
-    private void gotoResultImagesActivity(BodyMeasurement bodyMeasurement, Swatch swatch) {
-        Intent intent = new Intent();
-        Bundle bundle = new Bundle();
-        bundle.putParcelable("BODYMEASUREMENT", bodyMeasurement);
-        bundle.putParcelable("SWATCH", swatch);
-        intent.putExtras(bundle);
-        intent.setClass(this, ResultImagesActivity.class);
-        startActivity(intent);
-    }
-
     private void gotoImageSelectActivity(BodyMeasurement bodyMeasurement, Swatch swatch) {
         Intent intent = new Intent();
         Bundle bundle = new Bundle();
