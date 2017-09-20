@@ -37,7 +37,8 @@
                 android:layout_weight="1"
                 android:orientation="vertical"
                 android:paddingRight="@dimen/activity_horizontal_margin"
-                android:background="@color/sp_toolbar">
+                android:background="@color/sp_toolbar"
+                android:id="@+id/new_designs_tile">
                 <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
