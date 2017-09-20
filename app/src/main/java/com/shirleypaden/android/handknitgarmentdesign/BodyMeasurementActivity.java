@@ -12,6 +12,7 @@ import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
 import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
+import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Swatch;
 
 
@@ -95,7 +96,11 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         projectsDataSource = new ProjectsDataSource(this);
         projectsDataSource.openWriteableDb();
         grabEditTexts();
-        if (newProject && projId > 0) {
+        if (newProject) {
+            if (projId <= 0) {
+                Project newProj = projectsDataSource.createProject("New Project", "Description", "Classic");
+                projId = newProj.getProjId();
+            }
             bodyMeasurement = projectsDataSource.createBodyMeasurement(projId, 0d, 0d, 0d,
                     0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
                     0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
@@ -104,8 +109,6 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         } else if (!newProject && projId > 0) {
             bodyMeasurement = projectsDataSource.getProjectBodyMeasurement(projId);
             swatch = projectsDataSource.getProjectSwatch(projId);
-        } else {
-            // TODO - what do we do if there is no projId?
         }
         setEditTexts(bodyMeasurement);
 

@@ -40,11 +40,19 @@ public class MainActivity extends AppCompatActivity
         setSupportActionBar(toolbar);
 
         LinearLayout prevDesignsTile = (LinearLayout) findViewById(R.id.previous_designs_tile);
+        LinearLayout newDesignsTile = (LinearLayout) findViewById(R.id.new_designs_tile);
 
         prevDesignsTile.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 goToPrevDesActivity();
+            }
+        });
+
+        newDesignsTile.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                goToNewDesActivity();
             }
         });
 
@@ -158,6 +166,14 @@ public class MainActivity extends AppCompatActivity
     public void goToPrevDesActivity() {
         // TODO - need to handle what happens if we are going to a new project, i.e. create an empty project for user to modify
         Intent intent = new Intent(this, PreviousDesignsActivity.class);
+        startActivity(intent);
+    }
+
+    public void goToNewDesActivity() {
+        // TODO - need to handle what happens if we are going to a new project, i.e. create an empty project for user to modify
+        Intent intent = new Intent(this, BodyMeasurementActivity.class);
+        intent.putExtra("newProject", true);
+        intent.putExtra("projId", -1);
         startActivity(intent);
     }
 
