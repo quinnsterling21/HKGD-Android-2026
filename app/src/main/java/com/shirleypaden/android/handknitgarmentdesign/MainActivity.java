@@ -15,6 +15,7 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.LinearLayout;
 
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
@@ -36,9 +37,12 @@ public class MainActivity extends AppCompatActivity
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+        int color = getResources().getColor(R.color.sp_font);
+        toolbar.setTitleTextColor(color);
         setSupportActionBar(toolbar);
 
         FloatingActionButton fab = (FloatingActionButton) findViewById(R.id.fab);
+        LinearLayout prevDesignsTile = (LinearLayout) findViewById(R.id.previous_designs_tile);
 
         fab.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -48,6 +52,13 @@ public class MainActivity extends AppCompatActivity
 
                 Snackbar.make(view, "Replace with your own action ", Snackbar.LENGTH_LONG)
                         .setAction("Action", null).show();
+            }
+        });
+
+        prevDesignsTile.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                goToPrevDesActivity();
             }
         });
 
@@ -172,6 +183,11 @@ public class MainActivity extends AppCompatActivity
         } else {
             super.onBackPressed();
         }
+    }
+
+    @Override
+    public boolean onPrepareOptionsMenu(Menu menu) {
+        return false;
     }
 
     @Override
