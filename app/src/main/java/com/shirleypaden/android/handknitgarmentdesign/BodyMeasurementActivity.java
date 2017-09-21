@@ -98,6 +98,7 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         grabEditTexts();
         if (newProject) {
             if (projId <= 0) {
+                // TODO - this creates a Project in the database, but we do not have a Swatch or BodyMeasurement.  How do we prevent this from being a problem in a crash?
                 Project newProj = projectsDataSource.createProject("New Project", "Description", "Classic");
                 projId = newProj.getProjId();
             }
