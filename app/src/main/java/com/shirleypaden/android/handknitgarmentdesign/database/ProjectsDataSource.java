@@ -117,7 +117,7 @@ public class ProjectsDataSource {
         Project newProject = cursorToProject(cursor);
         cursor.close();
         return newProject;
-        // TODO - do we create child table entries here also?
+        // TODO - do we create child (i.e. BodyMeasurement and Swatch tables table entries here also?
     }
 
     private void deleteProject(Long projectId) {
