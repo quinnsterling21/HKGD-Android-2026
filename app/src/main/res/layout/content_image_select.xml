@@ -8,28 +8,52 @@
     tools:context="com.shirleypaden.android.handknitgarmentdesign.ImageSelectActivity"
     tools:showIn="@layout/activity_image_select">
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
         <Button
             android:id="@+id/btn_sleeve_cap"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/button_red"
+            android:textColor="@color/sp_toolbar"
+            android:layout_marginTop="10dp"
+            android:layout_marginLeft="25dp"
+            android:layout_marginRight="25dp"
+            android:layout_marginBottom="5dp"
             android:text="Sleeve Cap" />
         <Button
             android:id="@+id/btn_armhole"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/button_red"
+            android:textColor="@color/sp_toolbar"
+            android:layout_marginTop="5dp"
+            android:layout_marginLeft="25dp"
+            android:layout_marginRight="25dp"
+            android:layout_marginBottom="5dp"
             android:text="Armhole" />
         <Button
             android:id="@+id/btn_back_neck"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/button_red"
+            android:textColor="@color/sp_toolbar"
+            android:layout_marginTop="5dp"
+            android:layout_marginLeft="25dp"
+            android:layout_marginRight="25dp"
+            android:layout_marginBottom="5dp"
             android:text="Back Neck" />
         <Button
             android:id="@+id/btn_front_neck"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/button_red"
+            android:textColor="@color/sp_toolbar"
+            android:layout_marginTop="5dp"
+            android:layout_marginLeft="25dp"
+            android:layout_marginRight="25dp"
+            android:layout_marginBottom="5dp"
             android:text="Front Neck" />
     </LinearLayout>
 
