@@ -67,6 +67,9 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         setContentView(R.layout.activity_body_measurement);
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar_activity_body_measurement);
         setSupportActionBar(toolbar);
+        if(getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
 
         //BodyMeasurement m = new BodyMeasurement();
         //m.initializeVarsForTesting();

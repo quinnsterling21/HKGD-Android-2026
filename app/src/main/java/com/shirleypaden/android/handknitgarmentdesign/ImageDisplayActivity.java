@@ -23,8 +23,9 @@ public class ImageDisplayActivity extends AppCompatActivity
         setContentView(R.layout.activity_image_display);
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar_activity_image_display);
         setSupportActionBar(toolbar);
-
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        if(getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
 
         // Get the Intent that started this activity and extract the string
         Intent intent = getIntent();

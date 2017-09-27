@@ -21,6 +21,9 @@ public class ImageSelectActivity extends AppCompatActivity {
         setContentView(R.layout.activity_image_select);
         Toolbar toolbar = (Toolbar) findViewById(R.id.activity_image_select_toolbar);
         setSupportActionBar(toolbar);
+        if(getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
 
         Bundle data = getIntent().getExtras();
         if (data != null) {

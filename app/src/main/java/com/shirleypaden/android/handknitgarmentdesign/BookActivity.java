@@ -14,7 +14,6 @@ public class BookActivity extends AppCompatActivity {
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar_book);
         setSupportActionBar(toolbar);
-
         if(getSupportActionBar() != null) {
             // This adds the back arrow in the action bar
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
