@@ -25,8 +25,6 @@ public class AboutActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 sendMail();
-                /* Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                        .setAction("Action", null).show(); */
             }
         });
     }
