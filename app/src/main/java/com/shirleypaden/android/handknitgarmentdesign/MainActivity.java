@@ -1,6 +1,7 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.support.design.widget.NavigationView;
 import android.support.v4.view.GravityCompat;
@@ -227,8 +228,10 @@ public class MainActivity extends AppCompatActivity
             Log.i("Nav menu", "Clicked book page link");
             Intent intent = new Intent(this, BookActivity.class);
             startActivity(intent);
-        } else if (id == R.id.nav_camera) {
-            // Handle the camera action
+        } else if (id == R.id.nav_website) {
+            // Open the browser to Shirley's website
+            Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("http://www.shirleypaden.com/"));
+            startActivity(browserIntent);
         } else if (id == R.id.nav_gallery) {
 
         } else if (id == R.id.nav_slideshow) {
