@@ -2,7 +2,6 @@ package com.shirleypaden.android.handknitgarmentdesign;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.support.v4.content.ContextCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
 import android.view.View;
@@ -21,8 +20,6 @@ public class ImageSelectActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_image_select);
         Toolbar toolbar = (Toolbar) findViewById(R.id.activity_image_select_toolbar);
-        int color = ContextCompat.getColor(getBaseContext(), R.color.sp_font);
-        toolbar.setTitleTextColor(color);
         setSupportActionBar(toolbar);
 
         Bundle data = getIntent().getExtras();
