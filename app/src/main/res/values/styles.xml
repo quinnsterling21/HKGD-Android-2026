@@ -45,4 +45,10 @@
         <item name="android:background">@color/sp_toolbar</item>
     </style>
 
+    <!-- FAB -->
+    <style name="fab_style" parent="Theme.AppCompat">
+        <item name="android:backgroundTint">@color/sp_font</item>
+        <item name="android:tint">@color/sp_toolbar</item>
+    </style>
+
 </resources>
