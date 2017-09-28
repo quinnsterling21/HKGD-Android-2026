@@ -52,10 +52,6 @@ public class MainProjectsAdapter extends RecyclerView.Adapter<MainProjectsAdapte
         View v = (View) LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.list_item_main_project, parent, false);
 
-        //TextView v = (TextView) LayoutInflater.from(parent.getContext())
-        //        .inflate(R.layout.list_item_main_project, parent, false);
-        // set the view's size, margins, paddings and layout parameters
-
         ViewHolder vh = new ViewHolder(v);
         return vh;
     }
@@ -63,9 +59,7 @@ public class MainProjectsAdapter extends RecyclerView.Adapter<MainProjectsAdapte
     // Replace the contents of a view (invoked by the layout manager)
     @Override
     public void onBindViewHolder(ViewHolder holder, int position) {
-        // - get element from your dataset at this position
-        // - replace the contents of the view with that element
-        //holder.mTextView.setText(allProjects.get(position).toString());
+        // Fill the textviews with the project information for this position
         holder.tv_title.setText(allProjects.get(position).getProjName());
         holder.tv_description.setText(allProjects.get(position).getProjDetail());
         holder.tv_proj_type.setText(allProjects.get(position).getProjType());
