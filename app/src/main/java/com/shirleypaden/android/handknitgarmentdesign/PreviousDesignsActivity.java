@@ -73,6 +73,7 @@ public class PreviousDesignsActivity extends AppCompatActivity {
                     }
                     @Override
                     public void onLongItemClick(View view, int position) {
+                        // TODO - do we even need this long click method?
                         Toast.makeText(getBaseContext(), "Long click on item " + position + "!",
                                 Toast.LENGTH_SHORT).show();
                     }
