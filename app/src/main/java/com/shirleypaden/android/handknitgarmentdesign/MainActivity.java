@@ -14,6 +14,7 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
@@ -40,6 +41,7 @@ public class MainActivity extends AppCompatActivity
 
         LinearLayout prevDesignsTile = (LinearLayout) findViewById(R.id.previous_designs_tile);
         LinearLayout newDesignsTile = (LinearLayout) findViewById(R.id.new_designs_tile);
+        ImageView bookTile = (ImageView) findViewById(R.id.iv_main_book);
 
         prevDesignsTile.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -52,6 +54,13 @@ public class MainActivity extends AppCompatActivity
             @Override
             public void onClick(View view) {
                 goToNewDesActivity();
+            }
+        });
+
+        bookTile.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                goToBookActivity();
             }
         });
 
@@ -173,6 +182,11 @@ public class MainActivity extends AppCompatActivity
         Intent intent = new Intent(this, BodyMeasurementActivity.class);
         intent.putExtra("newProject", true);
         intent.putExtra("projId", -1);
+        startActivity(intent);
+    }
+
+    private void goToBookActivity() {
+        Intent intent = new Intent(this, BookActivity.class);
         startActivity(intent);
     }
 
