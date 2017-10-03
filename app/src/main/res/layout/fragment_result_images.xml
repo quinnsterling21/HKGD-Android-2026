@@ -5,7 +5,8 @@
     android:id="@+id/activity_main_sv"
     android:fitsSystemWindows="true"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/sp_background" >
 
     <HorizontalScrollView
         android:id="@+id/activity_main_hsv"
