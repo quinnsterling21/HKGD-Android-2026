@@ -4,45 +4,31 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="@color/sp_background"
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
     tools:context="com.shirleypaden.android.handknitgarmentdesign.AboutActivity"
     tools:showIn="@layout/activity_about">
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent">
-        <LinearLayout
+        <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical"
-            app:layout_constraintTop_toTopOf="parent"
-            android:layout_marginTop="8dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_marginBottom="8dp"
-            android:layout_marginRight="8dp"
-            app:layout_constraintRight_toRightOf="parent"
-            android:layout_marginLeft="8dp"
-            app:layout_constraintLeft_toLeftOf="parent">
+            android:layout_height="wrap_content" >
             <ImageView
                 android:id="@+id/iv_about_shirley"
                 android:layout_width="wrap_content"
                 android:layout_height="100dp"
                 android:adjustViewBounds="true"
                 android:scaleType="centerInside"
-                android:src="@drawable/shirley_headshot"
-                tools:layout_editor_absoluteX="0dp"
-                tools:layout_editor_absoluteY="0dp" />
-
+                android:src="@drawable/shirley_headshot" />
             <TextView
                 android:id="@+id/tv_about_shirley"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:ems="10"
-                android:inputType="textMultiLine"
+                android:textSize="12sp"
+                android:layout_toEndOf="@id/iv_about_shirley"
                 android:padding="10dp"
-                android:text="@string/about_shirley"
-                tools:layout_editor_absoluteX="0dp"
-                tools:layout_editor_absoluteY="200dp" />
-        </LinearLayout>
+                android:text="@string/about_shirley" />
+        </RelativeLayout>
     </ScrollView>
 </android.support.constraint.ConstraintLayout>
