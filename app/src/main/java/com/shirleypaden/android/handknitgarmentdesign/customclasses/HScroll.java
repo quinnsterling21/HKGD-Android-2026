@@ -7,6 +7,8 @@ import android.widget.HorizontalScrollView;
 
 /**
  * Created by johnkennedy on 10/3/17.
+ * Based on code provided here:
+ * https://stackoverflow.com/questions/2044775/scrollview-vertical-and-horizontal-in-android
  */
 
 public class HScroll extends HorizontalScrollView {
