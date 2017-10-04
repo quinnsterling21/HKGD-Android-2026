@@ -1,8 +1,28 @@
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/fragment_container"
+<?xml version="1.0" encoding="utf-8"?>
+
+<com.shirleypaden.android.handknitgarmentdesign.customclasses.VScroll xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/vScroll"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
     android:background="@color/sp_background"
-    android:fitsSystemWindows="true" />
+    android:fitsSystemWindows="true"
+    android:paddingTop="100dp">
+
+    <com.shirleypaden.android.handknitgarmentdesign.customclasses.HScroll
+        android:id="@+id/hScroll"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:id="@+id/ll_image_display"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_margin="20dp"
+            tools:context="com.shirleypaden.android.handknitgarmentdesign.ResultImagesActivity$PlaceholderFragment"></LinearLayout>
+
+    </com.shirleypaden.android.handknitgarmentdesign.customclasses.HScroll>
+</com.shirleypaden.android.handknitgarmentdesign.customclasses.VScroll>
 
 
