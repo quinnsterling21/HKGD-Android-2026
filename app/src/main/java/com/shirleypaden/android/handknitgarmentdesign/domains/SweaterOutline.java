@@ -518,23 +518,23 @@ public class SweaterOutline extends AppCompatActivity {
         switch (viewName) {
             case "ARMHOLE":
                 graphicArray = armholeArray(bodyMeasurement, swatch);
-                ll = (LinearLayout) rootView.findViewById(R.id.armhole_ll);
+                ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
             case "FRONTNECK":
                 graphicArray = frontNeckAndShouldersArray(bodyMeasurement, swatch);
-                ll = (LinearLayout) rootView.findViewById(R.id.front_neck_shoulders_ll);
+                ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
             case "BACKNECK":
                 graphicArray = backNeckAndShouldersArray(bodyMeasurement, swatch);
-                ll = (LinearLayout) rootView.findViewById(R.id.back_neck_shoulders_ll);
+                ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
             case "SLEEVECAP":
                 graphicArray = sleeveCapArray(bodyMeasurement, swatch);
-                ll = (LinearLayout) rootView.findViewById(R.id.sleeve_cap_ll);
+                ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
             default:
                 graphicArray = armholeArray(bodyMeasurement, swatch);
-                ll = (LinearLayout) rootView.findViewById(R.id.armhole_ll);
+                ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
         }
 

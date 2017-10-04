@@ -73,7 +73,7 @@ public class ImageFragment extends Fragment {
         //int pageNumber = getArguments().getInt(ARG_SECTION_NUMBER);
 
         // TODO - can we change fragment_result_images (and delete it) to content_image_display?
-        View rootView = inflater.inflate(R.layout.fragment_result_images, container, false);
+        View rootView = inflater.inflate(R.layout.activity_image_display, container, false);
         //TextView textView = (TextView) rootView.findViewById(R.id.section_label);
         //textView.setText(getString(R.string.section_format, pageNumber));
         //Toast.makeText(getActivity(), "Page: " + pageNumber, Toast.LENGTH_SHORT).show();
