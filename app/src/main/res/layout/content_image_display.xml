@@ -20,7 +20,6 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:layout_margin="20dp"
-            android:background="@color/black"
             tools:context="com.shirleypaden.android.handknitgarmentdesign.ResultImagesActivity$PlaceholderFragment"></LinearLayout>
 
     </com.shirleypaden.android.handknitgarmentdesign.customclasses.HScroll>
