@@ -140,4 +140,7 @@
         "where Shirley designs an exclusive line of custom knit clothing.\n\n "
         "To send an email to Shirley, please click the button below."
     </string>
+    <string name="nav_title_measurements">Measurements</string>
+    <string name="nav_title_image">Images</string>
+    <string name="nav_title_descriptions">Descriptions</string>
 </resources>
