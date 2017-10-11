@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
         android:background="@drawable/button_red"
-        android:text="Buy book"
+        android:text="@string/button_text_buy_book"
         android:textColor="@color/sp_toolbar"
         android:layout_marginTop="5dp"
         android:layout_marginLeft="25dp"
@@ -38,7 +38,8 @@
                 android:layout_gravity="center_horizontal"
                 android:adjustViewBounds="true"
                 android:scaleType="centerInside"
-                android:src="@drawable/book_low_res" />
+                android:src="@drawable/book_low_res"
+                android:contentDescription="@string/book_image_desc" />
 
             <TextView
                 android:layout_width="match_parent"
