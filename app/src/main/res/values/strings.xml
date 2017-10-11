@@ -143,4 +143,20 @@
     <string name="nav_title_measurements">Measurements</string>
     <string name="nav_title_image">Images</string>
     <string name="nav_title_descriptions">Descriptions</string>
+    <string name="book_desc">"Now in paperback, Shirley Paden's bestselling book Knitwear Design "
+        "Workshop is the perfect knitting resource.\n\n"
+        "This book explores the various techniques involved in designing handknitted garments with "
+        "a perfect individual fit. Knitters at all levels who want to go beyond blindly following "
+        "commercial pattern instructions will fall in love (all over again) with Knitwear Design "
+        "Workshop, which pays special attention to knitters who would want to design their own "
+        "traditional garments, stunning works of wearable art, experiment with garment shaping, "
+        "write commercial patterns, or simply want to understand how to make minor modifications "
+        "to commercial patterns. Conveniently, there are no prerequisites for using this book; "
+        "instead, beginning with the first chapter, readers are guided through the different "
+        "phases of the design process starting with the initial inspiration followed by a summary "
+        "of the key design elements.\n\n"
+        "Every step of the design process is detailed and illustrated for clarity and readers "
+        "will enjoy instructions for four garments, used to illustrate the steps for designing "
+        "and knitting garments that fit. With open arms and creative minds, welcome "
+        "back&#8212;again&#8212;this gorgeous paperback edition of Knitwear Design Workshop."</string>
 </resources>
