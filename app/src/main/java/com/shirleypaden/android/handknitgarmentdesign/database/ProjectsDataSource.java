@@ -215,6 +215,7 @@ public class ProjectsDataSource {
         return newBodyMeasurement;
     }
 
+    // TODO - move all DB operations to Asynctask?
     public BodyMeasurement updateBodyMeasurement(
             Long projectId, double bodyShoulderWidth, double bodyShoulderWidthEase,
             double bodyChestBust, double bodyChestBustEase, double bodyArmholeDepth,

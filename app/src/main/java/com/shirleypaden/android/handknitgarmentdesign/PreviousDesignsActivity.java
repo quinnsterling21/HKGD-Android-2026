@@ -92,7 +92,7 @@ public class PreviousDesignsActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
-        projectsDataSource.close();
+        //projectsDataSource.close();
         super.onDestroy();
     }
 
