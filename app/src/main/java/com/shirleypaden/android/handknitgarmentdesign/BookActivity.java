@@ -1,18 +1,14 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
 import android.net.Uri;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
-import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
-
-import java.util.List;
 
 public class BookActivity extends AppCompatActivity {
 
@@ -50,24 +46,28 @@ public class BookActivity extends AppCompatActivity {
 
     private void loadAmznAppOrSite() {
         String amazonUrl;
-        amazonUrl = "amzn://apps/android?s=shirley%20paden%20knitwear%20design%20workshop";
         Intent intent = new Intent();
         intent.setAction(Intent.ACTION_VIEW);
         intent.addCategory(Intent.CATEGORY_BROWSABLE);
-        intent.setData(Uri.parse(amazonUrl));
+        try {
+            // Try using Amazon shopping app
+            //amazonUrl = "com.amazon.mobile.shopping://www.amazon.com/dp/1596687967";
+            amazonUrl = "com.amazon.mobile.shopping://www.amazon.com/products/1596687967/";
+            intent.setData(Uri.parse(amazonUrl));
+            startActivity(intent);
+        } catch (ActivityNotFoundException e) {
+            // Amazon app is not installed so use Chrome
+            amazonUrl = "http://www.amazon.com/dp/1596687967/";
+            intent.setData(Uri.parse(amazonUrl));
+            startActivity(intent);
+        }
 
-        // TODO - fix so this loads the amazon app
-        PackageManager manager = this.getPackageManager();
+        /*PackageManager manager = this.getPackageManager();
         List<ResolveInfo> infos = manager.queryIntentActivities(intent, 0);
-        Log.i("PACKAGE MANAGER", "Size is " + infos.size());
         if (infos.size() > 0) {
             //There is an Application(s) can handle the intent
         } else {
             //No Application can handle the intent, so we load the webpage on Chrome
-            amazonUrl = "http://www.amazon.com/gp/mas/dl/android?s=shirley%20paden%20";
-            amazonUrl += "knitwear%20design%20workshop";
-            intent.setData(Uri.parse(amazonUrl));
-        }
-        startActivity(intent);
+        }*/
     }
 }
