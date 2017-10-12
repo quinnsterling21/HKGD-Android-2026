@@ -5,6 +5,7 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
+import android.os.AsyncTask;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
@@ -85,11 +86,15 @@ public class ProjectsDataSource {
     }
 
     public void openReadableDb() throws SQLException {
-        database = dbHelper.getReadableDatabase();
+        AsyncReadableDB task = new AsyncReadableDB();
+        task.execute(dbHelper);
+        //database = dbHelper.getReadableDatabase();
     }
 
     public void openWriteableDb() throws SQLException {
-        database = dbHelper.getWritableDatabase();
+        AsyncWritableDB task = new AsyncWritableDB();
+        task.execute(dbHelper);
+        //database = dbHelper.getWritableDatabase();
     }
 
     public void close() {
@@ -403,5 +408,29 @@ public class ProjectsDataSource {
         Date dateTime = new Date();
         Long unixTime = dateTime.getTime() / 1000;
         return  unixTime;
+    }
+
+    private class AsyncWritableDB extends AsyncTask<MeasurementDbHelper, Void, SQLiteDatabase> {
+        protected SQLiteDatabase doInBackground(MeasurementDbHelper... params) {
+            MeasurementDbHelper dbHelper = params[0];
+            SQLiteDatabase mDatabase = dbHelper.getWritableDatabase();
+            return mDatabase;
+        }
+
+        protected void onPostExecute(SQLiteDatabase mDatabase) {
+            database = mDatabase;
+        }
+    }
+
+    private class AsyncReadableDB extends AsyncTask<MeasurementDbHelper, Void, SQLiteDatabase> {
+        protected SQLiteDatabase doInBackground(MeasurementDbHelper... params) {
+            MeasurementDbHelper dbHelper = params[0];
+            SQLiteDatabase mDatabase = dbHelper.getReadableDatabase();
+            return mDatabase;
+        }
+
+        protected void onPostExecute(SQLiteDatabase mDatabase) {
+            database = mDatabase;
+        }
     }
 }
