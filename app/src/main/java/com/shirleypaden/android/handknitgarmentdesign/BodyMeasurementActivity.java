@@ -20,6 +20,7 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Swatch;
 
 public class BodyMeasurementActivity extends AppCompatActivity {
+    private static ApplicationSingleton app;
     private ProjectsDataSource projectsDataSource;
     Long projId;
     private BodyMeasurement bodyMeasurement;
@@ -105,9 +106,10 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         // TODO - need to add mechanism to require certain fields to be filled with valid values based on project type chosen
         // TODO - need to add mechanism that validates (no zeros, no negative numbers) measurements
 
-        // TODO - move db queries to asynctask
-        projectsDataSource = new ProjectsDataSource(this);
-        projectsDataSource.openWriteableDb();
+        // Get database
+        app = ApplicationSingleton.getInstance();
+        projectsDataSource = app.getProjectDataSource();
+
         grabEditTexts();
         if (newProject) {
             if (projId <= 0) {

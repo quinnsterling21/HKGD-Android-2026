@@ -26,6 +26,7 @@ public class MainActivity extends AppCompatActivity
         implements NavigationView.OnNavigationItemSelectedListener {
 
     private ArrayList<Project> allProjects;
+    private static ApplicationSingleton app;
     private ProjectsDataSource projectsDataSource;
     private RecyclerView mRecyclerView;
     private RecyclerView.Adapter mAdapter;
@@ -76,9 +77,11 @@ public class MainActivity extends AppCompatActivity
         // TODO - use for testing but remove before release
         if (testFlag) {this.deleteDatabase("Measurements.db");}
 
-        // TODO - move db queries to asynctask
-        projectsDataSource = new ProjectsDataSource(this);
-        projectsDataSource.openWriteableDb();
+        // Get database
+        //projectsDataSource = new ProjectsDataSource(this);
+        //projectsDataSource.openWriteableDb();
+        app = ApplicationSingleton.getInstance();
+        projectsDataSource = app.getProjectDataSource();
 
         // TODO - use for testing but remove before release
         if (testFlag) {setUpDbForTesting();}
@@ -120,7 +123,7 @@ public class MainActivity extends AppCompatActivity
 
     @Override
     protected void onDestroy() {
-        projectsDataSource.close();
+        //projectsDataSource.close();
         super.onDestroy();
     }
 
@@ -181,7 +184,7 @@ public class MainActivity extends AppCompatActivity
         // TODO - need to handle what happens if we are going to a new project, i.e. create an empty project for user to modify
         Intent intent = new Intent(this, BodyMeasurementActivity.class);
         intent.putExtra("newProject", true);
-        intent.putExtra("projId", -1);
+        intent.putExtra("projId", -1L);
         startActivity(intent);
     }
 
@@ -227,7 +230,6 @@ public class MainActivity extends AppCompatActivity
         return super.onOptionsItemSelected(item);
     }
 
-    @SuppressWarnings("StatementWithEmptyBody")
     @Override
     public boolean onNavigationItemSelected(MenuItem item) {
         // Handle navigation view item clicks here.

@@ -18,6 +18,7 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import java.util.ArrayList;
 
 public class PreviousDesignsActivity extends AppCompatActivity {
+    private static ApplicationSingleton app;
     private ArrayList<Project> allProjects;
     private ProjectsDataSource projectsDataSource;
     private RecyclerView mRecyclerView;
@@ -43,9 +44,9 @@ public class PreviousDesignsActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        // TODO - move db queries to asynctask
-        projectsDataSource = new ProjectsDataSource(this);
-        projectsDataSource.openWriteableDb();
+        // Get database
+        app = ApplicationSingleton.getInstance();
+        projectsDataSource = app.getProjectDataSource();
 
         allProjects = projectsDataSource.getAllProjects();
 
