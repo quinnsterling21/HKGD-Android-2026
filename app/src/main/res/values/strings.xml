@@ -7,6 +7,8 @@
     <string name="action_settings">Settings</string>
     <string name="title_activity_body_measurement">BodyMeasurementActivity</string>
 
+    <string name="label_measurement">Measurement</string>
+    <string name="label_ease">Ease</string>
     <string name="label_shoulderwidth">Shoulder Width</string>
     <string name="label_chestbust">Chest/Bust (Fullest)</string>
     <string name="label_armholedepth">Armhole Depth</string>
