@@ -31,35 +31,48 @@
             android:useDefaultMargins="true"
             tools:context=".GridXMLActivity">
 
-            <Space />
+            <Space
+                android:layout_width="0dip"
+                android:layout_gravity="fill_horizontal"
+                android:layout_height="match_parent"
+                 />
 
-            <Space />
+            <Space
+                android:layout_width="0dip"
+                android:layout_gravity="fill_horizontal"
+                android:layout_height="match_parent"
+                 />
 
             <Button
                 android:id="@+id/saveBodyMeasurements"
-                android:layout_width="wrap_content"
+                android:layout_width="0dip"
+                android:layout_gravity="fill_horizontal"
                 android:layout_height="wrap_content"
                 android:background="@drawable/button_red"
                 android:onClick="onClickSaveBtn"
                 android:text="Save"
                 android:textColor="@color/sp_toolbar" />
 
-            <Space />
+            <Space
+                android:layout_width="0dip"
+                android:layout_gravity="fill_horizontal"
+                android:layout_height="wrap_content"/>
 
             <TextView
                 android:id="@+id/MeasurementLabel"
-                android:layout_width="wrap_content"
+                android:layout_width="0dip"
+                android:layout_gravity="fill_horizontal"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/text_margin"
                 android:textStyle="bold"
-
                 android:background="@color/red_semi_transparent"
                 android:maxLines="1"
                 android:text="@string/label_measurement" />
 
             <TextView
                 android:id="@+id/EaseLabel"
-                android:layout_width="wrap_content"
+                android:layout_width="0dip"
+                android:layout_gravity="fill_horizontal"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/text_margin"
                 android:background="@color/red_semi_transparent"
