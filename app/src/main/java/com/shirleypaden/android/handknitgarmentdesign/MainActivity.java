@@ -40,9 +40,17 @@ public class MainActivity extends AppCompatActivity
         Toolbar toolbar = (Toolbar) findViewById(R.id.activity_main_toolbar);
         setSupportActionBar(toolbar);
 
+        ImageView aboutTile = (ImageView) findViewById(R.id.iv_main_about);
         LinearLayout prevDesignsTile = (LinearLayout) findViewById(R.id.previous_designs_tile);
         LinearLayout newDesignsTile = (LinearLayout) findViewById(R.id.new_designs_tile);
         ImageView bookTile = (ImageView) findViewById(R.id.iv_main_book);
+
+        aboutTile.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                goToAboutActivity();
+            }
+        });
 
         prevDesignsTile.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -190,6 +198,11 @@ public class MainActivity extends AppCompatActivity
 
     private void goToBookActivity() {
         Intent intent = new Intent(this, BookActivity.class);
+        startActivity(intent);
+    }
+
+    private void goToAboutActivity() {
+        Intent intent = new Intent(this, AboutActivity.class);
         startActivity(intent);
     }
 
