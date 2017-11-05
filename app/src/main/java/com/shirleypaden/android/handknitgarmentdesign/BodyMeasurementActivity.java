@@ -81,7 +81,7 @@ public class BodyMeasurementActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        gridLayout = (GridLayout) findViewById(R.id.measurements_grid);
+        //gridLayout = (GridLayout) findViewById(R.id.measurements_grid);
 
         // Grab all of the bottom nav pieces
         BottomNavigationView bottomNav = (BottomNavigationView) findViewById(R.id.bottom_nav);
