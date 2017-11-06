@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.support.annotation.NonNull;
 import android.support.design.widget.BottomNavigationView;
-import android.support.v4.widget.NestedScrollView;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
 import android.view.MenuItem;
@@ -65,7 +64,7 @@ public class BodyMeasurementActivity extends AppCompatActivity {
     private EditText etCircumferenceOfGarment;
     private EditText etCircumferenceOfGarmentEase;
     private EditText etNeckToWrist;
-    private NestedScrollView nestedScrollViewTab;
+    private LinearLayout measTab;
     private LinearLayout descTab;
     private LinearLayout imageTab;
 
@@ -85,7 +84,7 @@ public class BodyMeasurementActivity extends AppCompatActivity {
 
         // Grab all of the bottom nav pieces
         BottomNavigationView bottomNav = (BottomNavigationView) findViewById(R.id.bottom_nav);
-        nestedScrollViewTab = (NestedScrollView) findViewById(R.id.body_meas_nsv);
+        measTab = (LinearLayout) findViewById(R.id.body_meas_meas_tab);
         descTab = (LinearLayout) findViewById(R.id.body_meas_desc_tab);
         imageTab = (LinearLayout) findViewById(R.id.body_meas_image_tab);
 
@@ -287,17 +286,17 @@ public class BodyMeasurementActivity extends AppCompatActivity {
                 case R.id.navigation_measurements:
                     descTab.setVisibility(View.GONE);
                     imageTab.setVisibility(View.GONE);
-                    nestedScrollViewTab.setVisibility(View.VISIBLE);
+                    measTab.setVisibility(View.VISIBLE);
                     return true;
                 case R.id.navigation_image:
                     descTab.setVisibility(View.GONE);
                     imageTab.setVisibility(View.VISIBLE);
-                    nestedScrollViewTab.setVisibility(View.GONE);
+                    measTab.setVisibility(View.GONE);
                     return true;
                 case R.id.navigation_descriptions:
                     descTab.setVisibility(View.VISIBLE);
                     imageTab.setVisibility(View.GONE);
-                    nestedScrollViewTab.setVisibility(View.GONE);
+                    measTab.setVisibility(View.GONE);
                     return true;
             }
             return false;
