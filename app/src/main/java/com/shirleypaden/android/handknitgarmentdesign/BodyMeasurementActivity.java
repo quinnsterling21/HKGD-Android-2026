@@ -11,6 +11,7 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.GridLayout;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
@@ -65,7 +66,7 @@ public class BodyMeasurementActivity extends AppCompatActivity {
     private EditText etCircumferenceOfGarmentEase;
     private EditText etNeckToWrist;
     private LinearLayout measTab;
-    private LinearLayout descTab;
+    private ScrollView descTab;
     private LinearLayout imageTab;
 
     // TODO - need to add swatch measurements here and make sure they are >0
@@ -85,7 +86,7 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         // Grab all of the bottom nav pieces
         BottomNavigationView bottomNav = (BottomNavigationView) findViewById(R.id.bottom_nav);
         measTab = (LinearLayout) findViewById(R.id.body_meas_meas_tab);
-        descTab = (LinearLayout) findViewById(R.id.body_meas_desc_tab);
+        descTab = (ScrollView) findViewById(R.id.body_meas_desc_tab);
         imageTab = (LinearLayout) findViewById(R.id.body_meas_image_tab);
 
         // Set the listener on the bottom nav

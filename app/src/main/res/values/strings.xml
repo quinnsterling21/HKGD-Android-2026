@@ -165,4 +165,90 @@
     <string name="button_text_buy_book">Buy book</string>
     <string name="book_image_desc">Image of Shirley Paden\'s book</string>
     <string name="button_save">Save</string>
+    <string name="body_meas_desc_head">
+        "Optimally, allow someone else to take your body measurements.  Wear form fitting or "
+        "foundation garments. Stand in front of a mirror."
+    </string>
+    <string name="body_meas_desc_1">
+        "<b>Shoulder Width:</b> Lean forward and round the shoulders.  When you feel the shoulder bones "
+        "correct your posture.  Standing erect, measure between the back shoulder bones from the "
+        "outside tip of one shoulder bone to the other.  A set-in sleeve seam will end at this "
+        "point."
+    </string>
+    <string name="body_meas_desc_2">
+        "<b>Chest/Bust:</b> Measure around fullest area.  Be sure to take a deep breath.  Chest should "
+        "be fully expanded when measuring."
+    </string>
+    <string name="body_meas_desc_3">
+        "<b>Armhole Depth:</b> Measure in back from the top of the shoulder bone to the underarm."
+    </string>
+    <string name="body_meas_desc_4">
+        "<b>Raglan Depth:</b> Measure in back from below the neck bone to the underarm."
+    </string>
+    <string name="body_meas_desc_5">
+        "<b>Waist:</b> Measure around the narrowest area.  Place one finger between waist and tape "
+        "measure."
+    </string>
+    <string name="body_meas_desc_6">
+        "<b>Hips:</b> Measure around the widest area or the area of the hip where the garment will end."
+    </string>
+    <string name="body_meas_desc_7">
+        "<b>Neck Width:</b> Measure the back of the neck only.  Lean the head forward, stand straight, "
+        "slide hands along both sides of the neck to the indentations between the end of the neck "
+        "and the beginning of the shoulders."
+    </string>
+    <string name="body_meas_desc_8">
+        "<b>Neck Depth:</b> Measure from the center of the clavicle to the waist, then from below the "
+        "back neck bone to the waist.  Subtract the difference.  This will be your Front Neck "
+        "Depth."
+    </string>
+    <string name="body_meas_desc_9">
+        "<b>Length at Back:</b> Measure from the top of the shoulder to the lower edge of the garment "
+        "back."
+    </string>
+    <string name="body_meas_desc_10">
+        "<b>Length at Front:</b> Measure from the top of the shoulder to the lower edge of the garment "
+        "front.  Note: This measurement is only needed if the Back and Front will have different "
+        "lengths."
+    </string>
+    <string name="body_meas_desc_11">
+        "<b>Length from Armhole to Lower Edge of Front:</b> Measure from the underarm to the planned end "
+        "of the garment.  Note: Measurement only needed if Back and Front will have different "
+        "lengths."
+    </string>
+    <string name="body_meas_desc_12">
+        "<b>Sleeve Length:</b> Measure from the underarm to the planned bottom of the sleeve.  Slightly "
+        "bend the elbows and hold arms slightly away from body.  Measure from the underarm, down "
+        "the inside of the arm to the ending point of your planned sleeve."
+    </string>
+    <string name="body_meas_desc_13">
+        "<b>Upper Arm:</b> Measure around the fullest area."
+    </string>
+    <string name="body_meas_desc_14">
+        "<b>Wrist/Bottom:</b> Measure around the arms where the sleeve will end and add 1”, then measure "
+        "around the knuckles with the thumb tucked under.  Use the larger measurement."
+    </string>
+    <string name="body_meas_desc_15">
+        "<b>Length from Waist to Underarm:</b> Measure in back from the underarm to the top of the waist."
+    </string>
+    <string name="body_meas_desc_16">
+        "<b>Length from Shoulder to Waist:</b> Measure from the top of the back shoulder bone to the top "
+        "of the waist."
+    </string>
+    <string name="body_meas_desc_17">
+        "<b>Length from Waist to Hip:</b> Measure from the base of the waist to widest place on the hip "
+        "that the garment must cross."
+    </string>
+    <string name="body_meas_desc_18">
+        "<b>Length from Waist to the Bottom Edge of the Garment:</b> Measure from the base of the waist "
+        "to the planned place on the body where the garment will end."
+    </string>
+    <string name="body_meas_desc_19">
+        "<b>Circumference of Garment:</b> Planned total width of the garment at the lower edge."
+    </string>
+    <string name="body_meas_desc_20">
+        "<b>Neck-to-Wrist Measurement:</b> This is for Drop Shoulder garments.  Measure from the center "
+        "neck at Back (1” below the neck bone), across the top of the shoulder and down the "
+        "outside of the arm over a slightly bent elbow to the wrist."
+    </string>
 </resources>
