@@ -82,96 +82,21 @@ public class MainActivity extends AppCompatActivity
         NavigationView navigationView = (NavigationView) findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
 
-        // TODO - use for testing but remove before release
-        if (testFlag) {this.deleteDatabase("Measurements.db");}
-
         // Get database
         //projectsDataSource = new ProjectsDataSource(this);
         //projectsDataSource.openWriteableDb();
         app = ApplicationSingleton.getInstance();
         projectsDataSource = app.getProjectDataSource();
-
-        // TODO - use for testing but remove before release
-        if (testFlag) {setUpDbForTesting();}
-
-        //ArrayList<Project> allProjects = new ArrayList<Project>();
-        // TODO - move the below to the previous designs activity
-        /*allProjects = projectsDataSource.getAllProjects();
-
-        // add recyclerview
-        mRecyclerView = (RecyclerView) findViewById(R.id.main_projects_recycler_view);
-
-        // use this setting to improve performance if you know that changes
-        // in content do not change the layout size of the RecyclerView
-        mRecyclerView.setHasFixedSize(true);
-
-        // use a linear layout manager
-        mLayoutManager = new LinearLayoutManager(this);
-        mRecyclerView.setLayoutManager(mLayoutManager);
-
-        // specify the adapter
-        mAdapter = new MainProjectsAdapter(allProjects);
-        mRecyclerView.setAdapter(mAdapter);
-        mRecyclerView.addOnItemTouchListener(new RecyclerItemClickListener(this, mRecyclerView,
-                new RecyclerItemClickListener.OnItemClickListener() {
-                    @Override
-                    public void onItemClick(View view, int position) {
-                        Toast.makeText(getBaseContext(), "Click on item " + position + "!",
-                                Toast.LENGTH_SHORT).show();
-                        goToMeasurementActivity(false, allProjects.get(position).getProjId());
-                    }
-                    @Override
-                    public void onLongItemClick(View view, int position) {
-                        Toast.makeText(getBaseContext(), "Long click on item " + position + "!",
-                                Toast.LENGTH_SHORT).show();
-                    }
-                }
-        ));*/
+        if (testFlag) {
+            //app.deleteDb();
+            app.setUpDbForTesting();
+        }
     }
 
     @Override
     protected void onDestroy() {
         //projectsDataSource.close();
         super.onDestroy();
-    }
-
-    private void setUpDbForTesting() {
-        int i;
-        for (i = 1; i < 5; i++) {
-            projectsDataSource.createProject("Project " + i + " name", "Project " + i + " detail",
-                    "classic_body");
-            //projectsDataSource.createProject("second project name", "second project detail");
-            //projectsDataSource.createProject("third project name", "third project detail");
-            projectsDataSource.createSwatch((double) i, (double) i, i * 2, Long.valueOf(i));
-            //projectsDataSource.createSwatch(2, 2, 4, 2L);
-            //projectsDataSource.createSwatch(3, 3, 6, 3L);
-            projectsDataSource.createBodyMeasurement(Long.valueOf(i), Double.valueOf(i),
-                    Double.valueOf(i), Double.valueOf(i),
-                    0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
-                    0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
-            //projectsDataSource.createBodyMeasurement(2L, 2d, 2d, 2d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
-            //        0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
-            //projectsDataSource.createBodyMeasurement(3L, 3d, 3d, 3d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
-            //        0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
-            //projectsDataSource.deleteWholeProject(1L);
-        }
-
-        // Project 6 - classic body values
-        projectsDataSource.createProject("Classic body", "Values for the classic body",
-                "classic_body");
-        projectsDataSource.createSwatch(5.0, 6.0, 2, Long.valueOf(i));
-        projectsDataSource.createBodyMeasurement(Long.valueOf(i), 13.5, 0d, 33d,
-                2d, 8.25, 0d, 9.25d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 3.67d, 0d,
-                0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
-
-        // Project 7 - classic body values for testing sleeve cap
-        projectsDataSource.createProject("Classic body", "For testing sleeve cap",
-                "classic_body");
-        projectsDataSource.createSwatch(5.5, 7.5, 2, Long.valueOf(i + 1));
-        projectsDataSource.createBodyMeasurement(Long.valueOf(i + 1), 14d, 0d, 34d,
-                2d, 7.0, 0d, 9.25d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 3.67d, 0d,
-                0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 14d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
-
     }
 
     /*public void goToMeasurementActivity(boolean newProject, Long projId) {

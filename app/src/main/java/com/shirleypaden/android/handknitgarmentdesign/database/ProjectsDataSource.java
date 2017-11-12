@@ -6,6 +6,7 @@ import android.database.Cursor;
 import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.AsyncTask;
+import android.util.Log;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
@@ -86,12 +87,13 @@ public class ProjectsDataSource {
     }
 
     public void openReadableDb() throws SQLException {
-        AsyncReadableDB task = new AsyncReadableDB();
-        task.execute(dbHelper);
+        //AsyncReadableDB task = new AsyncReadableDB();
+        //task.execute(dbHelper);
         //database = dbHelper.getReadableDatabase();
     }
 
     public void openWriteableDb() throws SQLException {
+        // Use Async here (except when setting up for testing
         AsyncWritableDB task = new AsyncWritableDB();
         task.execute(dbHelper);
         //database = dbHelper.getWritableDatabase();
@@ -116,6 +118,7 @@ public class ProjectsDataSource {
         values.put(MeasurementContract.Projects.COLUMN_PROJCREATED, getUnixTime());
         values.put(MeasurementContract.Projects.COLUMN_PROJMODIFIED, getUnixTime());
         long insertId = database.insert(MeasurementContract.Projects.TABLE_NAME, null, values);
+        Log.d("INSERT RESULT", "ID: " + insertId);
         Cursor cursor = database.query(MeasurementContract.Projects.TABLE_NAME,
                 allProjectColumns, "_id = " + insertId, null, null, null, null);
         cursor.moveToFirst();
