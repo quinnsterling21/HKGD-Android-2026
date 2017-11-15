@@ -1,18 +1,24 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.support.v4.app.NavUtils;
+import android.support.v4.print.PrintHelper;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
 import android.view.MenuItem;
 import android.view.MotionEvent;
+import android.view.View;
 import android.widget.HorizontalScrollView;
 import android.widget.ScrollView;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Swatch;
+
+import java.io.ByteArrayOutputStream;
 
 public class ImageDisplayActivity extends AppCompatActivity
         implements ImageFragment.OnFragmentInteractionListener {
@@ -110,6 +116,61 @@ public class ImageDisplayActivity extends AppCompatActivity
     public void onFragmentInteraction(Uri uri){
         // Let's leave this empty for now since we don't need to pass touch events from the
         // fragment to the activity
+    }
+
+    public void clickPrint(View view) {
+        View ll_view = findViewById(R.id.ll_image_display);
+        if (ll_view != null) {
+            viewPhotoPrint(ll_view);
+        }
+    }
+
+    private Bitmap captureScreenshot(View view)  {
+        int[] colorArray = new int[1];
+        colorArray[0] = Color.TRANSPARENT;
+        Bitmap.Config config = Bitmap.Config.valueOf("ARGB_8888");
+        Bitmap bitmap = Bitmap.createBitmap(colorArray, 1, 1, config);
+        String filename;
+        try {
+            // create bitmap screen capture
+            view.setDrawingCacheEnabled(true);
+            bitmap = Bitmap.createBitmap(view.getDrawingCache());
+            view.setDrawingCacheEnabled(false);
+
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+
+            Bitmap.CompressFormat compressionFormat;
+
+            /*int filename = view.getId();
+            if (filename == -1) {
+                filename = 1010; //something
+            }*/
+
+            //Little bit of compression. JPG if too big, PNG if all good
+            //if (getBitMapSize(bitmap) > 750000) {
+            if (bitmap.getAllocationByteCount() > 750000) {
+                compressionFormat = Bitmap.CompressFormat.JPEG;
+                //filename = String.valueOf(filename) + ".jpg";
+                filename = "ShirleyPaden" + ".jpg";
+            } else {
+                compressionFormat = Bitmap.CompressFormat.PNG;
+                filename = "ShirleyPaden" + ".png";
+            }
+
+            bitmap.compress(compressionFormat, 60, outputStream);
+
+        } catch (Exception e) {
+            //All kinds of exceptions
+        }
+
+        return bitmap;
+    }
+
+    private void viewPhotoPrint(View view) {
+        PrintHelper photoPrinter = new PrintHelper(this);
+        photoPrinter.setScaleMode(PrintHelper.SCALE_MODE_FIT);
+        //Bitmap bitmap = BitmapFactory.decodeResource(getResources(), R.drawable.droids);
+        photoPrinter.printBitmap("Shirley Paden Print", captureScreenshot(view));
     }
 
 }

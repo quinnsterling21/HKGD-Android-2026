@@ -93,7 +93,7 @@ public class ProjectsDataSource {
     }
 
     public void openWriteableDb() throws SQLException {
-        // Use Async here (except when setting up for testing
+        // Use Async here (except when setting up for testing)
         AsyncWritableDB task = new AsyncWritableDB();
         task.execute(dbHelper);
         //database = dbHelper.getWritableDatabase();
