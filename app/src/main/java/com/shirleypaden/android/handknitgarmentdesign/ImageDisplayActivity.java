@@ -9,6 +9,8 @@ import android.support.v4.app.NavUtils;
 import android.support.v4.print.PrintHelper;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
+import android.view.Menu;
+import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
@@ -27,6 +29,7 @@ public class ImageDisplayActivity extends AppCompatActivity
     private static String imageType;
     private float mx, my;
     private float curX, curY;
+    private int fragContainer;
 
     private ScrollView vScroll;
     private HorizontalScrollView hScroll;
@@ -69,7 +72,8 @@ public class ImageDisplayActivity extends AppCompatActivity
                     bodyMeasurement, swatch);
 
             // Add the fragment to the 'll_image_display' LinearLayout
-            getSupportFragmentManager().beginTransaction().add(R.id.ll_image_display, frag).commit();
+            fragContainer = R.id.ll_image_display;
+            getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
         }
     }
 
@@ -102,11 +106,22 @@ public class ImageDisplayActivity extends AppCompatActivity
     }
 
     @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        MenuInflater inflater = getMenuInflater();
+        inflater.inflate(R.menu.image_display, menu);
+        return true;
+    }
+
+    @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             // Respond to the action bar's Up/Home button
             case android.R.id.home:
                 NavUtils.navigateUpFromSameTask(this);
+                return true;
+            case R.id.action_print:
+                View ll_view = findViewById(R.id.ll_image_display);
+                clickPrint(ll_view);
                 return true;
         }
         return super.onOptionsItemSelected(item);
@@ -120,6 +135,8 @@ public class ImageDisplayActivity extends AppCompatActivity
 
     public void clickPrint(View view) {
         View ll_view = findViewById(R.id.ll_image_display);
+        ll_view = findViewById(android.R.id.content);
+        //ll_view = findViewById(fragContainer);
         if (ll_view != null) {
             viewPhotoPrint(ll_view);
         }
@@ -168,7 +185,8 @@ public class ImageDisplayActivity extends AppCompatActivity
 
     private void viewPhotoPrint(View view) {
         PrintHelper photoPrinter = new PrintHelper(this);
-        photoPrinter.setScaleMode(PrintHelper.SCALE_MODE_FIT);
+        //photoPrinter.setScaleMode(PrintHelper.SCALE_MODE_FIT);
+        photoPrinter.setScaleMode(PrintHelper.SCALE_MODE_FILL);
         //Bitmap bitmap = BitmapFactory.decodeResource(getResources(), R.drawable.droids);
         photoPrinter.printBitmap("Shirley Paden Print", captureScreenshot(view));
     }
