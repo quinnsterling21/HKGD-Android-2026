@@ -9,11 +9,13 @@ import android.support.v4.app.NavUtils;
 import android.support.v4.print.PrintHelper;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
+import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.HorizontalScrollView;
 import android.widget.ScrollView;
 
@@ -77,6 +79,22 @@ public class ImageDisplayActivity extends AppCompatActivity
         }
     }
 
+    private View getPrintView() {
+        // Inflate the print view
+        LayoutInflater inflater = LayoutInflater.from(this);
+        //View printView = inflater.inflate(R.layout.print_image_display, null, false);
+        View printView = inflater.inflate(R.layout.print_image_display, null, false);
+        printView.setLayoutParams(new ViewGroup.LayoutParams(500, 500));
+        ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType,
+                bodyMeasurement, swatch);
+
+        // Add the fragment to the 'll_image_display' LinearLayout
+        fragContainer = R.id.ll_print_image_display;
+        getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
+
+        return printView;
+    }
+
     @Override
     public boolean onTouchEvent(MotionEvent event) {
         float curX, curY;
@@ -137,6 +155,7 @@ public class ImageDisplayActivity extends AppCompatActivity
         View ll_view = findViewById(R.id.ll_image_display);
         ll_view = findViewById(android.R.id.content);
         //ll_view = findViewById(fragContainer);
+        //ll_view = getPrintView();
         if (ll_view != null) {
             viewPhotoPrint(ll_view);
         }

@@ -38,20 +38,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <LinearLayout
-                android:id="@+id/ll_top_level_image_display"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical">
-
-                <Button
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:onClick="clickPrint"
-                    android:text="Print" />
-
-                <include layout="@layout/content_image_display" />
-            </LinearLayout>
+            <include layout="@layout/content_image_display" />
 
         </com.shirleypaden.android.handknitgarmentdesign.customclasses.HScroll>
     </com.shirleypaden.android.handknitgarmentdesign.customclasses.VScroll>
