@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="body_meas_col_weight_left">4</integer>
+    <integer name="body_meas_col_weight_mid">3</integer>
+    <integer name="body_meas_col_weight_right">1</integer>
+</resources>

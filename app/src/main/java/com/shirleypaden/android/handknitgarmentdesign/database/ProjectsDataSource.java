@@ -5,6 +5,8 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
+import android.os.AsyncTask;
+import android.util.Log;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
@@ -85,11 +87,16 @@ public class ProjectsDataSource {
     }
 
     public void openReadableDb() throws SQLException {
-        database = dbHelper.getReadableDatabase();
+        //AsyncReadableDB task = new AsyncReadableDB();
+        //task.execute(dbHelper);
+        //database = dbHelper.getReadableDatabase();
     }
 
     public void openWriteableDb() throws SQLException {
-        database = dbHelper.getWritableDatabase();
+        // Use Async here (except when setting up for testing)
+        AsyncWritableDB task = new AsyncWritableDB();
+        task.execute(dbHelper);
+        //database = dbHelper.getWritableDatabase();
     }
 
     public void close() {
@@ -111,6 +118,7 @@ public class ProjectsDataSource {
         values.put(MeasurementContract.Projects.COLUMN_PROJCREATED, getUnixTime());
         values.put(MeasurementContract.Projects.COLUMN_PROJMODIFIED, getUnixTime());
         long insertId = database.insert(MeasurementContract.Projects.TABLE_NAME, null, values);
+        Log.d("INSERT RESULT", "ID: " + insertId);
         Cursor cursor = database.query(MeasurementContract.Projects.TABLE_NAME,
                 allProjectColumns, "_id = " + insertId, null, null, null, null);
         cursor.moveToFirst();
@@ -210,6 +218,7 @@ public class ProjectsDataSource {
         return newBodyMeasurement;
     }
 
+    // TODO - move all DB operations to Asynctask?
     public BodyMeasurement updateBodyMeasurement(
             Long projectId, double bodyShoulderWidth, double bodyShoulderWidthEase,
             double bodyChestBust, double bodyChestBustEase, double bodyArmholeDepth,
@@ -403,5 +412,29 @@ public class ProjectsDataSource {
         Date dateTime = new Date();
         Long unixTime = dateTime.getTime() / 1000;
         return  unixTime;
+    }
+
+    private class AsyncWritableDB extends AsyncTask<MeasurementDbHelper, Void, SQLiteDatabase> {
+        protected SQLiteDatabase doInBackground(MeasurementDbHelper... params) {
+            MeasurementDbHelper dbHelper = params[0];
+            SQLiteDatabase mDatabase = dbHelper.getWritableDatabase();
+            return mDatabase;
+        }
+
+        protected void onPostExecute(SQLiteDatabase mDatabase) {
+            database = mDatabase;
+        }
+    }
+
+    private class AsyncReadableDB extends AsyncTask<MeasurementDbHelper, Void, SQLiteDatabase> {
+        protected SQLiteDatabase doInBackground(MeasurementDbHelper... params) {
+            MeasurementDbHelper dbHelper = params[0];
+            SQLiteDatabase mDatabase = dbHelper.getReadableDatabase();
+            return mDatabase;
+        }
+
+        protected void onPostExecute(SQLiteDatabase mDatabase) {
+            database = mDatabase;
+        }
     }
 }

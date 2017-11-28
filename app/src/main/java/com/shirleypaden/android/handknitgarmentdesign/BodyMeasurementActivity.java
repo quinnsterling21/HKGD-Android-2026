@@ -2,10 +2,16 @@ package com.shirleypaden.android.handknitgarmentdesign;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.support.annotation.NonNull;
+import android.support.design.widget.BottomNavigationView;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.GridLayout;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
@@ -13,12 +19,13 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Swatch;
 
-
 public class BodyMeasurementActivity extends AppCompatActivity {
+    private static ApplicationSingleton app;
     private ProjectsDataSource projectsDataSource;
     Long projId;
     private BodyMeasurement bodyMeasurement;
     private Swatch swatch;
+    private GridLayout gridLayout;
     private EditText etShoulderWidth;
     private EditText etShoulderWidthEase;
     private EditText etChestBust;
@@ -58,6 +65,9 @@ public class BodyMeasurementActivity extends AppCompatActivity {
     private EditText etCircumferenceOfGarment;
     private EditText etCircumferenceOfGarmentEase;
     private EditText etNeckToWrist;
+    private LinearLayout measTab;
+    private ScrollView descTab;
+    private LinearLayout imageTab;
 
     // TODO - need to add swatch measurements here and make sure they are >0
 
@@ -70,6 +80,18 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         if(getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
+
+        //gridLayout = (GridLayout) findViewById(R.id.measurements_grid);
+
+        // Grab all of the bottom nav pieces
+        BottomNavigationView bottomNav = (BottomNavigationView) findViewById(R.id.bottom_nav);
+        measTab = (LinearLayout) findViewById(R.id.body_meas_meas_tab);
+        descTab = (ScrollView) findViewById(R.id.body_meas_desc_tab);
+        imageTab = (LinearLayout) findViewById(R.id.body_meas_image_tab);
+
+        // Set the listener on the bottom nav
+        bottomNav.setOnNavigationItemSelectedListener(mOnNavigationItemSelectedListener);
+
 
         //BodyMeasurement m = new BodyMeasurement();
         //m.initializeVarsForTesting();
@@ -84,9 +106,10 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         // TODO - need to add mechanism to require certain fields to be filled with valid values based on project type chosen
         // TODO - need to add mechanism that validates (no zeros, no negative numbers) measurements
 
-        // TODO - move db queries to asynctask
-        projectsDataSource = new ProjectsDataSource(this);
-        projectsDataSource.openWriteableDb();
+        // Get database
+        app = ApplicationSingleton.getInstance();
+        projectsDataSource = app.getProjectDataSource();
+
         grabEditTexts();
         if (newProject) {
             if (projId <= 0) {
@@ -254,4 +277,198 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         intent.setClass(this, ImageSelectActivity.class);
         startActivity(intent);
     }
+
+    private BottomNavigationView.OnNavigationItemSelectedListener mOnNavigationItemSelectedListener
+            = new BottomNavigationView.OnNavigationItemSelectedListener() {
+
+        @Override
+        public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+            switch (item.getItemId()) {
+                case R.id.navigation_measurements:
+                    descTab.setVisibility(View.GONE);
+                    imageTab.setVisibility(View.GONE);
+                    measTab.setVisibility(View.VISIBLE);
+                    return true;
+                case R.id.navigation_image:
+                    descTab.setVisibility(View.GONE);
+                    imageTab.setVisibility(View.VISIBLE);
+                    measTab.setVisibility(View.GONE);
+                    return true;
+                case R.id.navigation_descriptions:
+                    descTab.setVisibility(View.VISIBLE);
+                    imageTab.setVisibility(View.GONE);
+                    measTab.setVisibility(View.GONE);
+                    return true;
+            }
+            return false;
+        }
+
+    };
+
+    /*private void updateMeasGridLayout(GridLayout gridLayout, boolean fill_it) {
+        //TableLayout table = new TableLayout(this);
+        //TableLayout table = (TableLayout) findViewById(R.id.result_table);
+
+        if (fill_it) {
+
+            table.setStretchAllColumns(true);
+            table.setShrinkAllColumns(true);
+
+            TableRow rowTitle = new TableRow(this);
+            rowTitle.setGravity(Gravity.CENTER_HORIZONTAL);
+
+            TableRow rowDayLabels = new TableRow(this);
+            TableRow rowHighs = new TableRow(this);
+            TableRow rowLows = new TableRow(this);
+            TableRow rowConditions = new TableRow(this);
+            rowConditions.setGravity(Gravity.CENTER);
+
+            TextView empty = new TextView(this);
+
+            // title column/row
+            TextView title = new TextView(this);
+            title.setText("Java Weather Table");
+
+            title.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 18);
+            title.setGravity(Gravity.CENTER);
+            title.setTypeface(Typeface.SERIF, Typeface.BOLD);
+
+            TableRow.LayoutParams params = new TableRow.LayoutParams();
+            params.span = 6;
+
+            rowTitle.addView(title, params);
+
+            // labels column
+            TextView highsLabel = new TextView(this);
+            highsLabel.setText("Day High");
+            highsLabel.setTypeface(Typeface.DEFAULT_BOLD);
+
+            TextView lowsLabel = new TextView(this);
+            lowsLabel.setText("Day Low");
+            lowsLabel.setTypeface(Typeface.DEFAULT_BOLD);
+
+            TextView conditionsLabel = new TextView(this);
+            conditionsLabel.setText("Conditions");
+            conditionsLabel.setTypeface(Typeface.DEFAULT_BOLD);
+
+            rowDayLabels.addView(empty);
+            rowHighs.addView(highsLabel);
+            rowLows.addView(lowsLabel);
+            rowConditions.addView(conditionsLabel);
+
+            // day 1 column
+            TextView day1Label = new TextView(this);
+            day1Label.setText("Feb 7");
+            day1Label.setTypeface(Typeface.SERIF, Typeface.BOLD);
+
+            TextView day1High = new TextView(this);
+            day1High.setText("28°F");
+            day1High.setGravity(Gravity.CENTER_HORIZONTAL);
+
+            TextView day1Low = new TextView(this);
+            day1Low.setText("15°F");
+            day1Low.setGravity(Gravity.CENTER_HORIZONTAL);
+
+            ImageView day1Conditions = new ImageView(this);
+            //day1Conditions.setImageResource(R.drawable.hot);
+
+            rowDayLabels.addView(day1Label);
+            rowHighs.addView(day1High);
+            rowLows.addView(day1Low);
+            rowConditions.addView(day1Conditions);
+
+            // day2 column
+            TextView day2Label = new TextView(this);
+            day2Label.setText("Feb 8");
+            day2Label.setTypeface(Typeface.SERIF, Typeface.BOLD);
+
+            TextView day2High = new TextView(this);
+            day2High.setText("26°F");
+            day2High.setGravity(Gravity.CENTER_HORIZONTAL);
+
+            TextView day2Low = new TextView(this);
+            day2Low.setText("14°F");
+            day2Low.setGravity(Gravity.CENTER_HORIZONTAL);
+
+            ImageView day2Conditions = new ImageView(this);
+            //day2Conditions.setImageResource(R.drawable.pt_cloud);
+
+            rowDayLabels.addView(day2Label);
+            rowHighs.addView(day2High);
+            rowLows.addView(day2Low);
+            rowConditions.addView(day2Conditions);
+
+            // day3 column
+            TextView day3Label = new TextView(this);
+            day3Label.setText("Feb 9");
+            day3Label.setTypeface(Typeface.SERIF, Typeface.BOLD);
+
+            TextView day3High = new TextView(this);
+            day3High.setText("23°F");
+            day3High.setGravity(Gravity.CENTER_HORIZONTAL);
+
+            TextView day3Low = new TextView(this);
+            day3Low.setText("3°F");
+            day3Low.setGravity(Gravity.CENTER_HORIZONTAL);
+
+            ImageView day3Conditions = new ImageView(this);
+            //day3Conditions.setImageResource(R.drawable.snow);
+
+            rowDayLabels.addView(day3Label);
+            rowHighs.addView(day3High);
+            rowLows.addView(day3Low);
+            rowConditions.addView(day3Conditions);
+
+            // day4 column
+            TextView day4Label = new TextView(this);
+            day4Label.setText("Feb 10");
+            day4Label.setTypeface(Typeface.SERIF, Typeface.BOLD);
+
+            TextView day4High = new TextView(this);
+            day4High.setText("17°F");
+            day4High.setGravity(Gravity.CENTER_HORIZONTAL);
+
+            TextView day4Low = new TextView(this);
+            day4Low.setText("5°F");
+            day4Low.setGravity(Gravity.CENTER_HORIZONTAL);
+
+            ImageView day4Conditions = new ImageView(this);
+            //day4Conditions.setImageResource(R.drawable.lt_snow);
+
+            rowDayLabels.addView(day4Label);
+            rowHighs.addView(day4High);
+            rowLows.addView(day4Low);
+            rowConditions.addView(day4Conditions);
+
+            // day5 column
+            TextView day5Label = new TextView(this);
+            day5Label.setText("Feb 11");
+            day5Label.setTypeface(Typeface.SERIF, Typeface.BOLD);
+
+            TextView day5High = new TextView(this);
+            day5High.setText("19°F");
+            day5High.setGravity(Gravity.CENTER_HORIZONTAL);
+
+            TextView day5Low = new TextView(this);
+            day5Low.setText("6°F");
+            day5Low.setGravity(Gravity.CENTER_HORIZONTAL);
+
+            ImageView day5Conditions = new ImageView(this);
+            //day5Conditions.setImageResource(R.drawable.pt_sun);
+
+            rowDayLabels.addView(day5Label);
+            rowHighs.addView(day5High);
+            rowLows.addView(day5Low);
+            rowConditions.addView(day5Conditions);
+
+            table.addView(rowTitle);
+            table.addView(rowDayLabels);
+            table.addView(rowHighs);
+            table.addView(rowLows);
+            table.addView(rowConditions);
+
+            //setContentView(table);
+        } else {
+            table.removeAllViews();
+        }*/
 }

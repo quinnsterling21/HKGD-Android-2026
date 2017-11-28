@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<android.support.design.widget.CoordinatorLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<android.support.design.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -24,6 +23,37 @@
 
     </android.support.design.widget.AppBarLayout>
 
-    <include layout="@layout/content_image_display" />
+    <com.shirleypaden.android.handknitgarmentdesign.customclasses.VScroll
+        android:id="@+id/vScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/sp_background"
+        android:paddingBottom="10dp"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:paddingTop="60dp">
+
+        <com.shirleypaden.android.handknitgarmentdesign.customclasses.HScroll
+            android:id="@+id/hScroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:id="@+id/ll_top_level_image_display"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <Button
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:onClick="clickPrint"
+                    android:text="Print" />
+
+                <include layout="@layout/content_image_display" />
+            </LinearLayout>
+
+        </com.shirleypaden.android.handknitgarmentdesign.customclasses.HScroll>
+    </com.shirleypaden.android.handknitgarmentdesign.customclasses.VScroll>
 
 </android.support.design.widget.CoordinatorLayout>
