@@ -17,20 +17,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:paddingTop="@dimen/nav_header_vertical_spacing"
-        app:srcCompat="@android:drawable/sym_def_app_icon" />
+        app:srcCompat="@drawable/shirley_logo" />
 
-    <TextView
-        android:id="@+id/nav_textView1"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingTop="@dimen/nav_header_vertical_spacing"
-        android:text="Shirley Paden Design"
-        android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
-
-    <TextView
-        android:id="@+id/nav_tv_website_link"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="http://www.shirleypaden.com/" />
 
 </LinearLayout>
