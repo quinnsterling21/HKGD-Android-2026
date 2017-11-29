@@ -1,7 +1,9 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -9,15 +11,16 @@ import android.support.v4.app.NavUtils;
 import android.support.v4.print.PrintHelper;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.HorizontalScrollView;
 import android.widget.ScrollView;
+import android.widget.TextView;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Swatch;
@@ -79,22 +82,6 @@ public class ImageDisplayActivity extends AppCompatActivity
         }
     }
 
-    private View getPrintView() {
-        // Inflate the print view
-        LayoutInflater inflater = LayoutInflater.from(this);
-        //View printView = inflater.inflate(R.layout.print_image_display, null, false);
-        View printView = inflater.inflate(R.layout.print_image_display, null, false);
-        printView.setLayoutParams(new ViewGroup.LayoutParams(500, 500));
-        ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType,
-                bodyMeasurement, swatch);
-
-        // Add the fragment to the 'll_image_display' LinearLayout
-        fragContainer = R.id.ll_print_image_display;
-        getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
-
-        return printView;
-    }
-
     @Override
     public boolean onTouchEvent(MotionEvent event) {
         float curX, curY;
@@ -151,14 +138,44 @@ public class ImageDisplayActivity extends AppCompatActivity
         // fragment to the activity
     }
 
+    private View getPrintView() {
+        /*// Inflate the print view
+        LayoutInflater inflater = LayoutInflater.from(this);
+        //View printView = inflater.inflate(R.layout.print_image_display, null, false);
+        View printView = inflater.inflate(R.layout.print_image_display, null, false);
+        printView.setLayoutParams(new ViewGroup.LayoutParams(500, 500));
+        ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType,
+                bodyMeasurement, swatch);
+
+        // Add the fragment to the 'll_image_display' LinearLayout
+        fragContainer = R.id.ll_print_image_display;
+        getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
+
+        return printView;*/
+
+        // draw something on the page
+        LayoutInflater inflater = (LayoutInflater)getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+        View content = inflater.inflate(R.layout.print_image_display, null);
+
+        content.measure(2250, 1400);
+        content.layout(0,0, 2250, 1400);
+
+        TextView tvName = (TextView)content.findViewById(R.id.tv_print_image_display);
+        tvName.setText("Test test test");
+        Log.i("content Dimens", "" + content.getMeasuredHeight() + "|" + content.getHeight());
+        return content;
+    }
+
     public void clickPrint(View view) {
         View ll_view = findViewById(R.id.ll_image_display);
         ll_view = findViewById(android.R.id.content);
+
         //ll_view = findViewById(fragContainer);
         //ll_view = getPrintView();
         if (ll_view != null) {
-            viewPhotoPrint(ll_view);
+            //viewPhotoPrint(ll_view);
         }
+        anotherTest();
     }
 
     private Bitmap captureScreenshot(View view)  {
@@ -166,7 +183,6 @@ public class ImageDisplayActivity extends AppCompatActivity
         colorArray[0] = Color.TRANSPARENT;
         Bitmap.Config config = Bitmap.Config.valueOf("ARGB_8888");
         Bitmap bitmap = Bitmap.createBitmap(colorArray, 1, 1, config);
-        String filename;
         try {
             // create bitmap screen capture
             view.setDrawingCacheEnabled(true);
@@ -177,26 +193,17 @@ public class ImageDisplayActivity extends AppCompatActivity
 
             Bitmap.CompressFormat compressionFormat;
 
-            /*int filename = view.getId();
-            if (filename == -1) {
-                filename = 1010; //something
-            }*/
-
             //Little bit of compression. JPG if too big, PNG if all good
-            //if (getBitMapSize(bitmap) > 750000) {
             if (bitmap.getAllocationByteCount() > 750000) {
                 compressionFormat = Bitmap.CompressFormat.JPEG;
-                //filename = String.valueOf(filename) + ".jpg";
-                filename = "ShirleyPaden" + ".jpg";
             } else {
                 compressionFormat = Bitmap.CompressFormat.PNG;
-                filename = "ShirleyPaden" + ".png";
             }
 
             bitmap.compress(compressionFormat, 60, outputStream);
 
         } catch (Exception e) {
-            //All kinds of exceptions
+            Log.i("Error creating Bitmap", e.toString());
         }
 
         return bitmap;
@@ -208,6 +215,36 @@ public class ImageDisplayActivity extends AppCompatActivity
         photoPrinter.setScaleMode(PrintHelper.SCALE_MODE_FILL);
         //Bitmap bitmap = BitmapFactory.decodeResource(getResources(), R.drawable.droids);
         photoPrinter.printBitmap("Shirley Paden Print", captureScreenshot(view));
+    }
+
+    private void anotherTest() {
+        View content = findViewById(R.id.ll_image_display);
+        Log.i("LL NULL", "" + (content == null));
+
+        //content.setDrawingCacheEnabled(true);
+        //Bitmap bitmap = content.getDrawingCache();
+
+        Bitmap bitmap = loadBitmapFromView(content);
+
+        Log.i("Bitmap size", "" + bitmap.getByteCount());
+        testViewPhotoPrint(bitmap);
+    }
+
+    private void testViewPhotoPrint(Bitmap bitmap) {
+        PrintHelper photoPrinter = new PrintHelper(this);
+        photoPrinter.setScaleMode(PrintHelper.SCALE_MODE_FIT);
+        //photoPrinter.setScaleMode(PrintHelper.SCALE_MODE_FILL);
+        photoPrinter.printBitmap("Shirley Paden Print", bitmap);
+    }
+
+    public static Bitmap loadBitmapFromView(View v)
+    {
+        Bitmap b = Bitmap.createBitmap(v.getWidth(), v.getHeight(), Bitmap.Config.ARGB_8888);
+
+        Canvas c = new Canvas(b);
+        v.layout(0, 0, v.getLayoutParams().width, v.getLayoutParams().height);
+        v.draw(c);
+        return b;
     }
 
 }
