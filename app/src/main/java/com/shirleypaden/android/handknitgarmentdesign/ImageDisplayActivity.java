@@ -72,6 +72,7 @@ public class ImageDisplayActivity extends AppCompatActivity
 
     @Override
     public void onResume() {
+        super.onResume(); // Always call the superclass method first
         if (imageLinearLayout != null) {
             // Create a new Fragment to be placed in the activity layout
             ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType,
@@ -81,13 +82,12 @@ public class ImageDisplayActivity extends AppCompatActivity
             fragContainer = R.id.ll_image_display;
             getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
         }
-        super.onResume();
     }
 
     @Override
     public void onPause() {
+        super.onPause(); // Always call the superclass method first
         imageLinearLayout.removeAllViews();
-        super.onPause();
     }
 
     @Override
