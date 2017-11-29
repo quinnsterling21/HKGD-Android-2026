@@ -15,6 +15,7 @@ import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
 import android.widget.ScrollView;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
@@ -28,6 +29,7 @@ public class ImageDisplayActivity extends AppCompatActivity
     private float mx, my;
     private float curX, curY;
     private int fragContainer;
+    private LinearLayout imageLinearLayout;
 
     private ScrollView vScroll;
     private HorizontalScrollView hScroll;
@@ -54,17 +56,23 @@ public class ImageDisplayActivity extends AppCompatActivity
         bodyMeasurement = (BodyMeasurement) data.getParcelable("BODYMEASUREMENT");
         swatch = (Swatch) data.getParcelable("SWATCH");
 
+        imageLinearLayout = (LinearLayout) findViewById(R.id.ll_image_display);
+
         // Check that the activity is using the layout version with
         // the ll_image_display LinearLayout
-        if (findViewById(R.id.ll_image_display) != null) {
-
+        if (imageLinearLayout != null) {
             // However, if we're being restored from a previous state,
             // then we don't need to do anything and should return or else
             // we could end up with overlapping fragments.
             if (savedInstanceState != null) {
                 return;
             }
+        }
+    }
 
+    @Override
+    public void onResume() {
+        if (imageLinearLayout != null) {
             // Create a new Fragment to be placed in the activity layout
             ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType,
                     bodyMeasurement, swatch);
@@ -73,6 +81,13 @@ public class ImageDisplayActivity extends AppCompatActivity
             fragContainer = R.id.ll_image_display;
             getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
         }
+        super.onResume();
+    }
+
+    @Override
+    public void onPause() {
+        imageLinearLayout.removeAllViews();
+        super.onPause();
     }
 
     @Override
