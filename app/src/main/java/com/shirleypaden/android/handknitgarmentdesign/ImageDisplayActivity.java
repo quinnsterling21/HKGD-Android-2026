@@ -42,7 +42,7 @@ public class ImageDisplayActivity extends AppCompatActivity
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar_activity_image_display);
         setSupportActionBar(toolbar);
-        if(getSupportActionBar() != null) {
+        if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
@@ -126,7 +126,7 @@ public class ImageDisplayActivity extends AppCompatActivity
     }
 
     @Override
-    public void onFragmentInteraction(Uri uri){
+    public void onFragmentInteraction(Uri uri) {
         // Let's leave this empty for now since we don't need to pass touch events from the
         // fragment to the activity
     }
@@ -136,7 +136,9 @@ public class ImageDisplayActivity extends AppCompatActivity
         View content = findViewById(R.id.ll_image_display);
         if (content != null) {
             Bitmap bitmap = loadBitmapFromView(content);
-            printBitmap(bitmap);
+            if (bitmap != null) {
+                printBitmap(bitmap);
+            }
         }
     }
 
@@ -146,12 +148,15 @@ public class ImageDisplayActivity extends AppCompatActivity
         photoPrinter.printBitmap("Shirley Paden Designs", bitmap);
     }
 
-    private Bitmap loadBitmapFromView(View v)
-    {
-        Bitmap b = Bitmap.createBitmap(v.getWidth(), v.getHeight(), Bitmap.Config.ARGB_8888);
-        Canvas c = new Canvas(b);
-        v.layout(0, 0, v.getLayoutParams().width, v.getLayoutParams().height);
-        v.draw(c);
-        return b;
+    private Bitmap loadBitmapFromView(View v) {
+        try {
+            Bitmap b = Bitmap.createBitmap(v.getWidth(), v.getHeight(), Bitmap.Config.ARGB_8888);
+            Canvas c = new Canvas(b);
+            v.layout(0, 0, v.getLayoutParams().width, v.getLayoutParams().height);
+            v.draw(c);
+            return b;
+        } catch (Exception e) {
+            return null;
+        }
     }
 }
