@@ -4,7 +4,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.support.v4.app.NavUtils;
@@ -24,8 +23,6 @@ import android.widget.TextView;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Swatch;
-
-import java.io.ByteArrayOutputStream;
 
 public class ImageDisplayActivity extends AppCompatActivity
         implements ImageFragment.OnFragmentInteractionListener {
@@ -167,84 +164,26 @@ public class ImageDisplayActivity extends AppCompatActivity
     }
 
     public void clickPrint(View view) {
-        View ll_view = findViewById(R.id.ll_image_display);
-        ll_view = findViewById(android.R.id.content);
-
-        //ll_view = findViewById(fragContainer);
-        //ll_view = getPrintView();
-        if (ll_view != null) {
-            //viewPhotoPrint(ll_view);
-        }
-        anotherTest();
-    }
-
-    private Bitmap captureScreenshot(View view)  {
-        int[] colorArray = new int[1];
-        colorArray[0] = Color.TRANSPARENT;
-        Bitmap.Config config = Bitmap.Config.valueOf("ARGB_8888");
-        Bitmap bitmap = Bitmap.createBitmap(colorArray, 1, 1, config);
-        try {
-            // create bitmap screen capture
-            view.setDrawingCacheEnabled(true);
-            bitmap = Bitmap.createBitmap(view.getDrawingCache());
-            view.setDrawingCacheEnabled(false);
-
-            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-
-            Bitmap.CompressFormat compressionFormat;
-
-            //Little bit of compression. JPG if too big, PNG if all good
-            if (bitmap.getAllocationByteCount() > 750000) {
-                compressionFormat = Bitmap.CompressFormat.JPEG;
-            } else {
-                compressionFormat = Bitmap.CompressFormat.PNG;
-            }
-
-            bitmap.compress(compressionFormat, 60, outputStream);
-
-        } catch (Exception e) {
-            Log.i("Error creating Bitmap", e.toString());
-        }
-
-        return bitmap;
-    }
-
-    private void viewPhotoPrint(View view) {
-        PrintHelper photoPrinter = new PrintHelper(this);
-        //photoPrinter.setScaleMode(PrintHelper.SCALE_MODE_FIT);
-        photoPrinter.setScaleMode(PrintHelper.SCALE_MODE_FILL);
-        //Bitmap bitmap = BitmapFactory.decodeResource(getResources(), R.drawable.droids);
-        photoPrinter.printBitmap("Shirley Paden Print", captureScreenshot(view));
-    }
-
-    private void anotherTest() {
+        //View ll_view = findViewById(android.R.id.content);
         View content = findViewById(R.id.ll_image_display);
-        Log.i("LL NULL", "" + (content == null));
-
-        //content.setDrawingCacheEnabled(true);
-        //Bitmap bitmap = content.getDrawingCache();
-
-        Bitmap bitmap = loadBitmapFromView(content);
-
-        Log.i("Bitmap size", "" + bitmap.getByteCount());
-        testViewPhotoPrint(bitmap);
+        if (content != null) {
+            Bitmap bitmap = loadBitmapFromView(content);
+            printBitmap(bitmap);
+        }
     }
 
-    private void testViewPhotoPrint(Bitmap bitmap) {
+    private void printBitmap(Bitmap bitmap) {
         PrintHelper photoPrinter = new PrintHelper(this);
         photoPrinter.setScaleMode(PrintHelper.SCALE_MODE_FIT);
-        //photoPrinter.setScaleMode(PrintHelper.SCALE_MODE_FILL);
-        photoPrinter.printBitmap("Shirley Paden Print", bitmap);
+        photoPrinter.printBitmap("Shirley Paden Designs", bitmap);
     }
 
-    public static Bitmap loadBitmapFromView(View v)
+    private Bitmap loadBitmapFromView(View v)
     {
         Bitmap b = Bitmap.createBitmap(v.getWidth(), v.getHeight(), Bitmap.Config.ARGB_8888);
-
         Canvas c = new Canvas(b);
         v.layout(0, 0, v.getLayoutParams().width, v.getLayoutParams().height);
         v.draw(c);
         return b;
     }
-
 }
