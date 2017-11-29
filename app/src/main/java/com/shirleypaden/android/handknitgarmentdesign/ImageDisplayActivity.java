@@ -1,6 +1,5 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
-import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -10,8 +9,6 @@ import android.support.v4.app.NavUtils;
 import android.support.v4.print.PrintHelper;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
-import android.util.Log;
-import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -19,7 +16,6 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.HorizontalScrollView;
 import android.widget.ScrollView;
-import android.widget.TextView;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Swatch;
@@ -133,34 +129,6 @@ public class ImageDisplayActivity extends AppCompatActivity
     public void onFragmentInteraction(Uri uri){
         // Let's leave this empty for now since we don't need to pass touch events from the
         // fragment to the activity
-    }
-
-    private View getPrintView() {
-        /*// Inflate the print view
-        LayoutInflater inflater = LayoutInflater.from(this);
-        //View printView = inflater.inflate(R.layout.print_image_display, null, false);
-        View printView = inflater.inflate(R.layout.print_image_display, null, false);
-        printView.setLayoutParams(new ViewGroup.LayoutParams(500, 500));
-        ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType,
-                bodyMeasurement, swatch);
-
-        // Add the fragment to the 'll_image_display' LinearLayout
-        fragContainer = R.id.ll_print_image_display;
-        getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
-
-        return printView;*/
-
-        // draw something on the page
-        LayoutInflater inflater = (LayoutInflater)getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-        View content = inflater.inflate(R.layout.print_image_display, null);
-
-        content.measure(2250, 1400);
-        content.layout(0,0, 2250, 1400);
-
-        TextView tvName = (TextView)content.findViewById(R.id.tv_print_image_display);
-        tvName.setText("Test test test");
-        Log.i("content Dimens", "" + content.getMeasuredHeight() + "|" + content.getHeight());
-        return content;
     }
 
     public void clickPrint(View view) {
