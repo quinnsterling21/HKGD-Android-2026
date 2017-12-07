@@ -1,10 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    tools:context="com.shirleypaden.android.handknitgarmentdesign.ImageDisplayActivity">
+    xmlns:app="http://schemas.android.com/apk/res-auto" >
+    <!-- "Print", should appear as action button always -->
     <item
-        android:id="@+id/action_settings"
-        android:orderInCategory="100"
-        android:title="@string/action_settings"
-        app:showAsAction="never" />
+        android:id="@+id/action_print"
+        android:icon="@drawable/ic_menu_print_96"
+        android:title="@string/action_print"
+        app:showAsAction="always"/>
 </menu>

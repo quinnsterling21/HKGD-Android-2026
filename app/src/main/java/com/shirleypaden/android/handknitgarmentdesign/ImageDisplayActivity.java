@@ -121,7 +121,7 @@ public class ImageDisplayActivity extends AppCompatActivity
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.image_display, menu);
+        inflater.inflate(R.menu.menu_image_display, menu);
         return true;
     }
 
