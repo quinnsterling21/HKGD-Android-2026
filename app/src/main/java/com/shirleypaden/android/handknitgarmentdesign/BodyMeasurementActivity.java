@@ -7,22 +7,25 @@ import android.support.design.widget.BottomNavigationView;
 import android.support.v4.app.NavUtils;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.GridLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.Toast;
+import android.widget.Spinner;
 
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
 import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Swatch;
 
-public class BodyMeasurementActivity extends AppCompatActivity {
+public class BodyMeasurementActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
     private static ApplicationSingleton app;
     private ProjectsDataSource projectsDataSource;
     Long projId;
@@ -71,6 +74,8 @@ public class BodyMeasurementActivity extends AppCompatActivity {
     private LinearLayout measTab;
     private ScrollView descTab;
     private LinearLayout imageTab;
+    private ArrayAdapter<CharSequence> adapter;
+    private Spinner spinner;
 
     // TODO - need to add swatch measurements here and make sure they are >0
 
@@ -85,7 +90,13 @@ public class BodyMeasurementActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        //gridLayout = (GridLayout) findViewById(R.id.measurements_grid);
+        setUpSpinner();
+
+        // TODO - get the design type for any previous designs and set the spinner value to match, otherwise set default
+        setSpinnerSelection("Classic");
+
+        // TODO - programatically set the values of the title and desc for previous designs
+
 
         // Grab all of the bottom nav pieces
         BottomNavigationView bottomNav = (BottomNavigationView) findViewById(R.id.bottom_nav);
@@ -96,16 +107,12 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         // Set the listener on the bottom nav
         bottomNav.setOnNavigationItemSelectedListener(mOnNavigationItemSelectedListener);
 
-
-        //BodyMeasurement m = new BodyMeasurement();
-        //m.initializeVarsForTesting();
-
         Intent intent = getIntent();
         boolean newProject = intent.getBooleanExtra("newProject", true);
         projId = intent.getLongExtra("projId", -1);
 
-        Toast.makeText(this, "New project: " + newProject + " | projId: " + projId,
-                Toast.LENGTH_SHORT).show();
+        //Toast.makeText(this, "New project: " + newProject + " | projId: " + projId,
+        //        Toast.LENGTH_SHORT).show();
 
         // TODO - need to add mechanism to require certain fields to be filled with valid values based on project type chosen
         // TODO - need to add mechanism that validates (no zeros, no negative numbers) measurements
@@ -132,6 +139,34 @@ public class BodyMeasurementActivity extends AppCompatActivity {
         }
         setEditTexts(bodyMeasurement);
 
+    }
+
+    private void setSpinnerSelection(String designType) {
+        spinner.setSelection(adapter.getPosition(designType));
+    }
+
+    private void setUpSpinner() {
+        // Get the design type spinner from the xml
+        spinner = (Spinner) findViewById(R.id.type_spinner);
+        // Create an ArrayAdapter using the string array and a default spinner layout
+        adapter = ArrayAdapter.createFromResource(this,
+                R.array.design_types_array, android.R.layout.simple_spinner_item);
+        // Specify the layout to use when the list of choices appears
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        // Add the listener to the spinner
+        spinner.setOnItemSelectedListener(this);
+        // Set the spinners adapter to the previously created one
+        spinner.setAdapter(adapter);
+    }
+
+    public void onItemSelected(AdapterView<?> parent, View view, int pos, long id) {
+        // An item in the spinner was selected. Retrieve the selected item using
+        // parent.getItemAtPosition(pos)
+        Log.i("Spinner", "position " + parent.getItemAtPosition(pos));
+    }
+
+    public void onNothingSelected(AdapterView<?> parent) {
+        // Another interface callback for the spinner
     }
 
     @Override

@@ -31,6 +31,12 @@
     <string name="label_necktowrist">Neck to Wrist</string>
     <string name="action_print">Print</string>
     <string name="action_save">Save</string>
+    <string name="bm_title">Title</string>
+    <string name="bm_desc">Notes</string>
+    <string-array name="design_types_array">
+        <item>Classic</item>
+        <item>Double Taper</item>
+    </string-array>
 
     <string name="large_text">
         "Material is the metaphor.\n\n"
