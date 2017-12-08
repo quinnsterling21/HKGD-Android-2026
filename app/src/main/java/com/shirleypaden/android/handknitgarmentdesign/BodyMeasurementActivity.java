@@ -15,7 +15,6 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
-import android.widget.GridLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Spinner;
@@ -29,9 +28,13 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private static ApplicationSingleton app;
     private ProjectsDataSource projectsDataSource;
     Long projId;
+    private Project project;
     private BodyMeasurement bodyMeasurement;
     private Swatch swatch;
-    private GridLayout gridLayout;
+    private ArrayAdapter<CharSequence> adapter;
+    private Spinner spinner;
+    private EditText etProjTitle;
+    private EditText etProjDesc;
     private EditText etShoulderWidth;
     private EditText etShoulderWidthEase;
     private EditText etChestBust;
@@ -74,8 +77,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private LinearLayout measTab;
     private ScrollView descTab;
     private LinearLayout imageTab;
-    private ArrayAdapter<CharSequence> adapter;
-    private Spinner spinner;
 
     // TODO - need to add swatch measurements here and make sure they are >0
 
@@ -90,13 +91,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        setUpSpinner();
-
-        // TODO - get the design type for any previous designs and set the spinner value to match, otherwise set default
-        setSpinnerSelection("Classic");
-
-        // TODO - programatically set the values of the title and desc for previous designs
-
+        grabSpinner();
 
         // Grab all of the bottom nav pieces
         BottomNavigationView bottomNav = (BottomNavigationView) findViewById(R.id.bottom_nav);
@@ -125,27 +120,32 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         if (newProject) {
             if (projId <= 0) {
                 // TODO - this creates a Project in the database, but we do not have a Swatch or BodyMeasurement.  How do we prevent this from being a problem in a crash?
-                Project newProj = projectsDataSource.createProject("New Project", "Description", "Classic");
-                projId = newProj.getProjId();
+                project = projectsDataSource.createProject("New Project", "Description", "Classic");
+                projId = project.getProjId();
             }
             bodyMeasurement = projectsDataSource.createBodyMeasurement(projId, 0d, 0d, 0d,
                     0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
                     0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
                     0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
             swatch = projectsDataSource.createSwatch(0, 0, 0, projId);
-        } else if (!newProject && projId > 0) {
+        } else if (projId > 0) {
+            project = projectsDataSource.getProject(projId);
             bodyMeasurement = projectsDataSource.getProjectBodyMeasurement(projId);
             swatch = projectsDataSource.getProjectSwatch(projId);
         }
         setEditTexts(bodyMeasurement);
+        setSpinnerSelection();
 
     }
 
-    private void setSpinnerSelection(String designType) {
-        spinner.setSelection(adapter.getPosition(designType));
+    private void setSpinnerSelection() {
+        if (spinner != null && adapter != null && project != null) {
+            String projType = project.getProjType();
+            spinner.setSelection(adapter.getPosition(projType));
+        }
     }
 
-    private void setUpSpinner() {
+    private void grabSpinner() {
         // Get the design type spinner from the xml
         spinner = (Spinner) findViewById(R.id.type_spinner);
         // Create an ArrayAdapter using the string array and a default spinner layout
@@ -199,6 +199,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     }
 
     private void grabEditTexts() {
+        etProjTitle = (EditText) findViewById(R.id.et_proj_title);
+        etProjDesc = (EditText) findViewById(R.id.et_proj_desc);
         etShoulderWidth = (EditText) findViewById(R.id.ShoulderWidth);
         etShoulderWidthEase = (EditText) findViewById(R.id.ShoulderWidthEase);
         etChestBust = (EditText) findViewById(R.id.ChestBust);
@@ -241,6 +243,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     }
 
     private void setEditTexts(BodyMeasurement bodyMeasurement) {
+        etProjTitle.setText(project.getProjName());
+        etProjDesc.setText(project.getProjDetail());
         etShoulderWidth.setText(Double.toString(bodyMeasurement.getBodyShoulderWidth()));
         etShoulderWidthEase.setText(Double.toString(bodyMeasurement.getBodyShoulderWidthEase()));
         etChestBust.setText(Double.toString(bodyMeasurement.getBodyChestBust()));
@@ -283,8 +287,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     }
 
     private boolean updateBodyMeasurementToDatabase() {
-        // TODO - save measurements to the database here, probably when the user clicks a button
-        // TODO - move db queries to asynctask
+        // TODO - move db queries to asynctask?
+        // TODO - also capture the spinner selection and the title and description
         bodyMeasurement = projectsDataSource.updateBodyMeasurement(projId,
                 Double.parseDouble(etShoulderWidth.getText().toString()),
                 Double.parseDouble(etShoulderWidthEase.getText().toString()),

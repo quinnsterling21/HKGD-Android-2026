@@ -313,6 +313,21 @@ public class ProjectsDataSource {
         return projects;
     }
 
+    public Project getProject(Long projectId) {
+        Project project = null;
+        Cursor cursor = database.query(MeasurementContract.Projects.TABLE_NAME,
+                allProjectColumns,
+                MeasurementContract.Projects._ID + " = " + projectId,
+                null, null, null, null);
+        if (cursor.moveToFirst()) {
+            project = cursorToProject(cursor);
+        } else {
+            // TODO - should we create a default project if there was a problem finding one? NO?
+        }
+        cursor.close();
+        return project;
+    }
+
     private Project cursorToProject(Cursor cursor) {
         Project project = new Project(cursor.getLong(0), cursor.getString(1), cursor.getString(2),
                 cursor.getString(3), cursor.getLong(4), cursor.getLong(5));
