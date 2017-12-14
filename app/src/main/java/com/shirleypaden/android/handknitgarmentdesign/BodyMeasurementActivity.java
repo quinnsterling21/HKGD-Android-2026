@@ -20,19 +20,18 @@ import android.widget.ScrollView;
 import android.widget.Spinner;
 
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
-import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
-import com.shirleypaden.android.handknitgarmentdesign.domains.Swatch;
 
 public class BodyMeasurementActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
     private static ApplicationSingleton app;
     private ProjectsDataSource projectsDataSource;
     Long projId;
     private Project project;
-    private BodyMeasurement bodyMeasurement;
-    private Swatch swatch;
     private ArrayAdapter<CharSequence> adapter;
     private Spinner spinner;
+    private String projName;
+    private String projDesc;
+    private String projType;
     private EditText etProjTitle;
     private EditText etProjDesc;
     private EditText etShoulderWidth;
@@ -118,29 +117,31 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
 
         grabEditTexts();
         if (newProject) {
-            if (projId <= 0) {
-                // TODO - this creates a Project in the database, but we do not have a Swatch or BodyMeasurement.  How do we prevent this from being a problem in a crash?
-                project = projectsDataSource.createProject("New Project", "Description", "Classic");
-                projId = project.getProjId();
-            }
-            bodyMeasurement = projectsDataSource.createBodyMeasurement(projId, 0d, 0d, 0d,
-                    0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
-                    0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d,
-                    0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d, 0d);
-            swatch = projectsDataSource.createSwatch(0, 0, 0, projId);
+            project = projectsDataSource.createProject("New Project", "Description", "Classic",
+                    0d, 0d, 0, 0d, 0d, 0d,
+                    0d, 0d, 0d, 0d, 0d,
+                    0d, 0d, 0d, 0d, 0d, 0d,
+                    0d, 0d, 0d, 0d, 0d,
+                    0d, 0d, 0d,
+                    0d, 0d, 0d, 0d, 0d,
+                    0d, 0d, 0d, 0d,
+                    0d, 0d, 0d,
+                    0d, 0d, 0d,
+                    0d, 0d);
+            projId = project.getProjId();
         } else if (projId > 0) {
             project = projectsDataSource.getProject(projId);
-            bodyMeasurement = projectsDataSource.getProjectBodyMeasurement(projId);
-            swatch = projectsDataSource.getProjectSwatch(projId);
         }
-        setEditTexts(bodyMeasurement);
-        setSpinnerSelection();
+        projName = project.getProjName();
+        projDesc = project.getProjDetail();
 
+        setEditTexts(project);
+        setSpinnerSelection(project);
     }
 
-    private void setSpinnerSelection() {
+    private void setSpinnerSelection(Project project) {
         if (spinner != null && adapter != null && project != null) {
-            String projType = project.getProjType();
+            projType = project.getProjType();
             spinner.setSelection(adapter.getPosition(projType));
         }
     }
@@ -163,6 +164,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         // An item in the spinner was selected. Retrieve the selected item using
         // parent.getItemAtPosition(pos)
         Log.i("Spinner", "position " + parent.getItemAtPosition(pos));
+        projType = parent.getItemAtPosition(pos).toString();
     }
 
     public void onNothingSelected(AdapterView<?> parent) {
@@ -193,9 +195,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
 
     public void onClickSaveBtn(View v) {
         // TODO - we should also update swatch and project name here
-        updateBodyMeasurementToDatabase();
-        //gotoResultImagesActivity(bodyMeasurement, swatch);
-        gotoImageSelectActivity(bodyMeasurement, swatch);
+        updateProjectToDatabase();
+        gotoImageSelectActivity(project);
     }
 
     private void grabEditTexts() {
@@ -242,54 +243,60 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         etNeckToWrist = (EditText) findViewById(R.id.NeckToWrist);
     }
 
-    private void setEditTexts(BodyMeasurement bodyMeasurement) {
+    private void setEditTexts(Project project) {
         etProjTitle.setText(project.getProjName());
         etProjDesc.setText(project.getProjDetail());
-        etShoulderWidth.setText(Double.toString(bodyMeasurement.getBodyShoulderWidth()));
-        etShoulderWidthEase.setText(Double.toString(bodyMeasurement.getBodyShoulderWidthEase()));
-        etChestBust.setText(Double.toString(bodyMeasurement.getBodyChestBust()));
-        etChestBustEase.setText(Double.toString(bodyMeasurement.getBodyChestBustEase()));
-        etArmholeDepth.setText(Double.toString(bodyMeasurement.getBodyArmholeDepth()));
-        etArmholeDepthEase.setText(Double.toString(bodyMeasurement.getBodyArmholeDepthEase()));
-        etRaglanDepth.setText(Double.toString(bodyMeasurement.getBodyRaglanDepth()));
-        etRaglanDepthEase.setText(Double.toString(bodyMeasurement.getBodyRaglanDepthEase()));
-        etWaist.setText(Double.toString(bodyMeasurement.getBodyWaist()));
-        etWaistEase.setText(Double.toString(bodyMeasurement.getBodyWaistEase()));
-        etHips.setText(Double.toString(bodyMeasurement.getBodyHips()));
-        etHipsEase.setText(Double.toString(bodyMeasurement.getBodyHipsEase()));
-        etNeckWidth.setText(Double.toString(bodyMeasurement.getBodyNeckWidth()));
-        etNeckWidthEase.setText(Double.toString(bodyMeasurement.getBodyNeckWidthEase()));
-        etNeckDepth.setText(Double.toString(bodyMeasurement.getBodyNeckDepth()));
-        etNeckDepthEase.setText(Double.toString(bodyMeasurement.getBodyNeckDepthEase()));
-        etLenAtBack.setText(Double.toString(bodyMeasurement.getBodyLenAtBack()));
-        etLenAtBackEase.setText(Double.toString(bodyMeasurement.getBodyLenAtBackEase()));
-        etLenAtFront.setText(Double.toString(bodyMeasurement.getBodyLenAtFront()));
-        etLenAtFrontEase.setText(Double.toString(bodyMeasurement.getBodyLenAtFrontEase()));
-        etLenArmholeToLowerFrontEdge.setText(Double.toString(bodyMeasurement.getBodyLenArmholeToLowerFrontEdge()));
-        etLenArmholeToLowerFrontEdgeEase.setText(Double.toString(bodyMeasurement.getBodyLenArmholeToLowerFrontEdgeEase()));
-        etSleeveLength.setText(Double.toString(bodyMeasurement.getBodySleeveLength()));
-        etSleeveLengthEase.setText(Double.toString(bodyMeasurement.getBodySleeveLengthEase()));
-        etUpperArm.setText(Double.toString(bodyMeasurement.getBodyUpperArm()));
-        etUpperArmEase.setText(Double.toString(bodyMeasurement.getBodyUpperArmEase()));
-        etWristBottom.setText(Double.toString(bodyMeasurement.getBodyWristBottom()));
-        etWristBottomEase.setText(Double.toString(bodyMeasurement.getBodyWristBottomEase()));
-        etLenWaistToUnderarm.setText(Double.toString(bodyMeasurement.getBodyLenWaistToUnderarm()));
-        etLenWaistToUnderarmEase.setText(Double.toString(bodyMeasurement.getBodyLenWaistToUnderarmEase()));
-        etLenShoulderToWaist.setText(Double.toString(bodyMeasurement.getBodyLenShoulderToWaist()));
-        etLenShoulderToWaistEase.setText(Double.toString(bodyMeasurement.getBodyLenShoulderToWaistEase()));
-        etLenWaistToHip.setText(Double.toString(bodyMeasurement.getBodyLenWaistToHip()));
-        etLenWaistToHipEase.setText(Double.toString(bodyMeasurement.getBodyLenWaistToHipEase()));
-        etLenWaistToBottomEdgeOfGarment.setText(Double.toString(bodyMeasurement.getBodyLenWaistToBottomEdgeOfGarment()));
-        etLenWaistToBottomEdgeOfGarmentEase.setText(Double.toString(bodyMeasurement.getBodyLenWaistToBottomEdgeOfGarmentEase()));
-        etCircumferenceOfGarment.setText(Double.toString(bodyMeasurement.getBodyCircumferenceOfGarment()));
-        etCircumferenceOfGarmentEase.setText(Double.toString(bodyMeasurement.getBodyCircumferenceOfGarmentEase()));
-        etNeckToWrist.setText(Double.toString(bodyMeasurement.getBodyNeckToWrist()));
+        etShoulderWidth.setText(Double.toString(project.getBodyShoulderWidth()));
+        etShoulderWidthEase.setText(Double.toString(project.getBodyShoulderWidthEase()));
+        etChestBust.setText(Double.toString(project.getBodyChestBust()));
+        etChestBustEase.setText(Double.toString(project.getBodyChestBustEase()));
+        etArmholeDepth.setText(Double.toString(project.getBodyArmholeDepth()));
+        etArmholeDepthEase.setText(Double.toString(project.getBodyArmholeDepthEase()));
+        etRaglanDepth.setText(Double.toString(project.getBodyRaglanDepth()));
+        etRaglanDepthEase.setText(Double.toString(project.getBodyRaglanDepthEase()));
+        etWaist.setText(Double.toString(project.getBodyWaist()));
+        etWaistEase.setText(Double.toString(project.getBodyWaistEase()));
+        etHips.setText(Double.toString(project.getBodyHips()));
+        etHipsEase.setText(Double.toString(project.getBodyHipsEase()));
+        etNeckWidth.setText(Double.toString(project.getBodyNeckWidth()));
+        etNeckWidthEase.setText(Double.toString(project.getBodyNeckWidthEase()));
+        etNeckDepth.setText(Double.toString(project.getBodyNeckDepth()));
+        etNeckDepthEase.setText(Double.toString(project.getBodyNeckDepthEase()));
+        etLenAtBack.setText(Double.toString(project.getBodyLenAtBack()));
+        etLenAtBackEase.setText(Double.toString(project.getBodyLenAtBackEase()));
+        etLenAtFront.setText(Double.toString(project.getBodyLenAtFront()));
+        etLenAtFrontEase.setText(Double.toString(project.getBodyLenAtFrontEase()));
+        etLenArmholeToLowerFrontEdge.setText(Double.toString(project.getBodyLenArmholeToLowerFrontEdge()));
+        etLenArmholeToLowerFrontEdgeEase.setText(Double.toString(project.getBodyLenArmholeToLowerFrontEdgeEase()));
+        etSleeveLength.setText(Double.toString(project.getBodySleeveLength()));
+        etSleeveLengthEase.setText(Double.toString(project.getBodySleeveLengthEase()));
+        etUpperArm.setText(Double.toString(project.getBodyUpperArm()));
+        etUpperArmEase.setText(Double.toString(project.getBodyUpperArmEase()));
+        etWristBottom.setText(Double.toString(project.getBodyWristBottom()));
+        etWristBottomEase.setText(Double.toString(project.getBodyWristBottomEase()));
+        etLenWaistToUnderarm.setText(Double.toString(project.getBodyLenWaistToUnderarm()));
+        etLenWaistToUnderarmEase.setText(Double.toString(project.getBodyLenWaistToUnderarmEase()));
+        etLenShoulderToWaist.setText(Double.toString(project.getBodyLenShoulderToWaist()));
+        etLenShoulderToWaistEase.setText(Double.toString(project.getBodyLenShoulderToWaistEase()));
+        etLenWaistToHip.setText(Double.toString(project.getBodyLenWaistToHip()));
+        etLenWaistToHipEase.setText(Double.toString(project.getBodyLenWaistToHipEase()));
+        etLenWaistToBottomEdgeOfGarment.setText(Double.toString(project.getBodyLenWaistToBottomEdgeOfGarment()));
+        etLenWaistToBottomEdgeOfGarmentEase.setText(Double.toString(project.getBodyLenWaistToBottomEdgeOfGarmentEase()));
+        etCircumferenceOfGarment.setText(Double.toString(project.getBodyCircumferenceOfGarment()));
+        etCircumferenceOfGarmentEase.setText(Double.toString(project.getBodyCircumferenceOfGarmentEase()));
+        etNeckToWrist.setText(Double.toString(project.getBodyNeckToWrist()));
     }
 
-    private boolean updateBodyMeasurementToDatabase() {
+    private boolean updateProjectToDatabase() {
         // TODO - move db queries to asynctask?
         // TODO - also capture the spinner selection and the title and description
-        bodyMeasurement = projectsDataSource.updateBodyMeasurement(projId,
+        project = projectsDataSource.updateProject(projId,
+                projName,
+                projDesc,
+                projType,
+                0d,
+                0d,
+                0, ADD VIEWS FOR SWATCH TO WE CAN READ IT HERE,
                 Double.parseDouble(etShoulderWidth.getText().toString()),
                 Double.parseDouble(etShoulderWidthEase.getText().toString()),
                 Double.parseDouble(etChestBust.getText().toString()),
@@ -333,11 +340,10 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         return true;
     }
 
-    private void gotoImageSelectActivity(BodyMeasurement bodyMeasurement, Swatch swatch) {
+    private void gotoImageSelectActivity(Project project) {
         Intent intent = new Intent();
         Bundle bundle = new Bundle();
-        bundle.putParcelable("BODYMEASUREMENT", bodyMeasurement);
-        bundle.putParcelable("SWATCH", swatch);
+        bundle.putParcelable("Project", project);
         intent.putExtras(bundle);
         intent.setClass(this, ImageSelectActivity.class);
         startActivity(intent);
