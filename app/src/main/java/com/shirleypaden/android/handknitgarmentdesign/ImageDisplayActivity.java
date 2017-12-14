@@ -18,13 +18,11 @@ import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 
-import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
-import com.shirleypaden.android.handknitgarmentdesign.domains.Swatch;
+import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 
 public class ImageDisplayActivity extends AppCompatActivity
         implements ImageFragment.OnFragmentInteractionListener {
-    private static BodyMeasurement bodyMeasurement;
-    private static Swatch swatch;
+    private static Project project;
     private static String imageType;
     private float mx, my;
     private float curX, curY;
@@ -53,8 +51,7 @@ public class ImageDisplayActivity extends AppCompatActivity
         imageType = intent.getStringExtra(ImageSelectActivity.IMAGE_TYPE);
 
         Bundle data = getIntent().getExtras();
-        bodyMeasurement = (BodyMeasurement) data.getParcelable("BODYMEASUREMENT");
-        swatch = (Swatch) data.getParcelable("SWATCH");
+        project = (Project) data.getParcelable("PROJECT");
 
         imageLinearLayout = (LinearLayout) findViewById(R.id.ll_image_display);
 
@@ -75,8 +72,7 @@ public class ImageDisplayActivity extends AppCompatActivity
         super.onResume(); // Always call the superclass method first
         if (imageLinearLayout != null) {
             // Create a new Fragment to be placed in the activity layout
-            ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType,
-                    bodyMeasurement, swatch);
+            ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType, project);
 
             // Add the fragment to the 'll_image_display' LinearLayout
             fragContainer = R.id.ll_image_display;

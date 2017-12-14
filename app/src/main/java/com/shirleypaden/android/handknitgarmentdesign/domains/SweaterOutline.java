@@ -110,10 +110,10 @@ public class SweaterOutline extends AppCompatActivity {
         ll.addView(image);
     }
 
-    public static boolean[][] frontNeckAndShouldersArray(BodyMeasurement bodyMeasurement, Swatch swatch) {
+    public static boolean[][] frontNeckAndShouldersArray(Project project) {
         // [#1 Shoulder Width] * [swatch stitches per inch]
-        int totalStsWide = (int) ((bodyMeasurement.getBodyShoulderWidth() +
-                bodyMeasurement.getBodyShoulderWidthEase()) * swatch.getStsPerInch());
+        int totalStsWide = (int) ((project.getBodyShoulderWidth() +
+                project.getBodyShoulderWidthEase()) * project.getSwStsPerInch());
 
         // DMC pg 25 states "use half for neck opening", so half of what is left for each shoulder
         int shoulderStsWide = totalStsWide / 4;
@@ -125,14 +125,14 @@ public class SweaterOutline extends AppCompatActivity {
 
         // ([#4 Raglan depth] - [#3 armhole depth]) * [swatch rows per inch]
         // TODO - make sure this is never <0
-        int shoulderRowsDropped = (int) (((bodyMeasurement.getBodyRaglanDepth() +
-                bodyMeasurement.getBodyRaglanDepthEase()) -
-                (bodyMeasurement.getBodyArmholeDepth() + bodyMeasurement.getBodyArmholeDepthEase())) *
-                swatch.getRowsPerInch());
+        int shoulderRowsDropped = (int) (((project.getBodyRaglanDepth() +
+                project.getBodyRaglanDepthEase()) -
+                (project.getBodyArmholeDepth() + project.getBodyArmholeDepthEase())) *
+                project.getSwRowsPerInch());
 
         // [#8 Neck depth] * [swatch rows per inch]
-        int neckRowsDropped = (int) ((bodyMeasurement.getBodyNeckDepth() +
-                bodyMeasurement.getBodyNeckDepthEase()) * swatch.getRowsPerInch());
+        int neckRowsDropped = (int) ((project.getBodyNeckDepth() +
+                project.getBodyNeckDepthEase()) * project.getSwRowsPerInch());
 
         // helper to make graphic
         int totalGraphicRows;
@@ -433,20 +433,20 @@ public class SweaterOutline extends AppCompatActivity {
         return rowsToDropOver / stitchDropArrayLen;
     }
 
-    private static ArrayList<Integer> armholeStitchDropsArrayList(BodyMeasurement bodyMeasurement, Swatch swatch) {
-        int stitchesToDrop = armholeStsToDrop(bodyMeasurement, swatch);
-        int rowsToDropOver = armholeRowsToDropOver(swatch);
+    private static ArrayList<Integer> armholeStitchDropsArrayList(Project project) {
+        int stitchesToDrop = armholeStsToDrop(project);
+        int rowsToDropOver = armholeRowsToDropOver(project);
 
         return figureOutStitchDropOrder(stitchesToDrop, rowsToDropOver);
     }
 
-    private static int armholeRowsToDropOver(Swatch swatch) {
+    private static int armholeRowsToDropOver(Project project) {
         // from DMCH: drop stitches over 1.5 inches
-        Double exactRowsToDropOverCalc = swatch.getRowsPerInch() * 1.5;
+        Double exactRowsToDropOverCalc = project.getSwRowsPerInch() * 1.5;
         return exactRowsToDropOverCalc.intValue();
     }
 
-    public static boolean[][] armholeArray(BodyMeasurement bodyMeasurement, Swatch swatch) {
+    public static boolean[][] armholeArray(Project project) {
         boolean armholeGraphicArray[][];
 
         // How many columns do we want for padding on the left side of the graphic?
@@ -454,8 +454,8 @@ public class SweaterOutline extends AppCompatActivity {
         // How many rows do we want as padding at the top (will only be shown on the left full columns?
         int paddingRows = 10;
 
-        ArrayList<Integer> stitchDrops = armholeStitchDropsArrayList(bodyMeasurement, swatch);
-        int factorRowsPerStitchDropItem = rowsPerStitchDropItem(stitchDrops.size(), armholeRowsToDropOver(swatch));
+        ArrayList<Integer> stitchDrops = armholeStitchDropsArrayList(project);
+        int factorRowsPerStitchDropItem = rowsPerStitchDropItem(stitchDrops.size(), armholeRowsToDropOver(project));
 
         // add padding columns
         int graphicCols = paddingColumns;
@@ -508,7 +508,7 @@ public class SweaterOutline extends AppCompatActivity {
         return armholeGraphicArray;
     }
 
-    public static void createGraphicViews(String viewName, BodyMeasurement bodyMeasurement, Swatch swatch,
+    public static void createGraphicViews(String viewName, Project project,
                                           Context context, View rootView) {
         int imageResourceEmpty = R.drawable.square_empty;
         //int imageResourceEmpty = R.drawable.square_black_small;
@@ -517,23 +517,23 @@ public class SweaterOutline extends AppCompatActivity {
 
         switch (viewName) {
             case "ARMHOLE":
-                graphicArray = armholeArray(bodyMeasurement, swatch);
+                graphicArray = armholeArray(project);
                 ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
             case "FRONTNECK":
-                graphicArray = frontNeckAndShouldersArray(bodyMeasurement, swatch);
+                graphicArray = frontNeckAndShouldersArray(project);
                 ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
             case "BACKNECK":
-                graphicArray = backNeckAndShouldersArray(bodyMeasurement, swatch);
+                graphicArray = backNeckAndShouldersArray(project);
                 ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
             case "SLEEVECAP":
-                graphicArray = sleeveCapArray(bodyMeasurement, swatch);
+                graphicArray = sleeveCapArray(project);
                 ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
             default:
-                graphicArray = armholeArray(bodyMeasurement, swatch);
+                graphicArray = armholeArray(project);
                 ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
         }
@@ -562,7 +562,7 @@ public class SweaterOutline extends AppCompatActivity {
         }
     }
 
-    private static int armholeStsToDrop(BodyMeasurement bodyMeasurement, Swatch swatch) {
+    private static int armholeStsToDrop(Project project) {
             /* From pg 24 of DMCH
               We divide the bust by 2 to get the width of the garment back or front (bust
               is a circumference measurement). We then divide the difference between the garment
@@ -571,18 +571,18 @@ public class SweaterOutline extends AppCompatActivity {
               ([#2 Bust / 2] - [#1 Shoulder Width (crossback)]) / 2
              */
 
-        int bustSts = (int) ((bodyMeasurement.getBodyChestBust() +
-                bodyMeasurement.getBodyChestBustEase()) * swatch.getStsPerInch() / 2);
-        int shoulderWidthSts = (int) ((bodyMeasurement.getBodyShoulderWidth() +
-                bodyMeasurement.getBodyShoulderWidthEase()) * swatch.getStsPerInch());
+        int bustSts = (int) ((project.getBodyChestBust() +
+                project.getBodyChestBustEase()) * project.getSwStsPerInch() / 2);
+        int shoulderWidthSts = (int) ((project.getBodyShoulderWidth() +
+                project.getBodyShoulderWidthEase()) * project.getSwStsPerInch());
         return (bustSts - shoulderWidthSts) / 2;
     }
 
-    public static boolean[][] backNeckAndShouldersArray(BodyMeasurement bodyMeasurement, Swatch swatch) {
+    public static boolean[][] backNeckAndShouldersArray(Project project) {
         // Use one-half initial bind off method (pg 78 of Knitwear Design Workshop)
         // [#1 Shoulder Width] * [swatch stitches per inch]
-        int totalStsWide = (int) ((bodyMeasurement.getBodyShoulderWidth() +
-                bodyMeasurement.getBodyShoulderWidthEase()) * swatch.getStsPerInch());
+        int totalStsWide = (int) ((project.getBodyShoulderWidth() +
+                project.getBodyShoulderWidthEase()) * project.getSwStsPerInch());
 
         // DMC pg 25 states "use half for neck opening", so half of what is left for each shoulder
         int shoulderStsWide = totalStsWide / 4;
@@ -594,15 +594,15 @@ public class SweaterOutline extends AppCompatActivity {
 
         // ([#4 Raglan depth] - [#3 armhole depth]) * [swatch rows per inch]
         // TODO - make sure this is never <0
-        int shoulderRowsDropped = (int) (((bodyMeasurement.getBodyRaglanDepth() +
-                bodyMeasurement.getBodyRaglanDepthEase()) -
-                (bodyMeasurement.getBodyArmholeDepth() + bodyMeasurement.getBodyArmholeDepthEase())) *
-                swatch.getRowsPerInch());
+        int shoulderRowsDropped = (int) (((project.getBodyRaglanDepth() +
+                project.getBodyRaglanDepthEase()) -
+                (project.getBodyArmholeDepth() + project.getBodyArmholeDepthEase())) *
+                project.getSwRowsPerInch());
 
         // [3/4 inch] * [swatch rows per inch]
         // From pg 80 of KDW, "shape the back neck over 3/4", using the one-half initial bind-off method"
         // TODO - should we round here or do what we are doing (floor)
-        int neckRowsDropped = (int) (0.75 * swatch.getRowsPerInch());
+        int neckRowsDropped = (int) (0.75 * project.getSwRowsPerInch());
 
         // helper to make graphic
         int totalGraphicRows;
@@ -640,7 +640,7 @@ public class SweaterOutline extends AppCompatActivity {
         return backNeckAndShouldersGraphicArray;
     }
 
-    public static boolean[][] sleeveCapArray(BodyMeasurement bodyMeasurement, Swatch swatch) {
+    public static boolean[][] sleeveCapArray(Project project) {
         // From pg 84 in KDW:
         // In general, the difference between the length of the sleeve cap and the length of the
         // armhole is based on the bust/chest circumference.  Typically, for bust/chest circumferences
@@ -649,7 +649,7 @@ public class SweaterOutline extends AppCompatActivity {
         // > 48" (122 cm), the difference is 4" (10 cm);
 
         // Section 1: Armhole Bond-Off Match
-        ArrayList<Integer> armholeStitchDrops = armholeStitchDropsArrayList(bodyMeasurement, swatch);
+        ArrayList<Integer> armholeStitchDrops = armholeStitchDropsArrayList(project);
         // Reverse it so the largest drop is first
         Collections.reverse(armholeStitchDrops);
         int firstDrop = armholeStitchDrops.get(0);
@@ -657,13 +657,13 @@ public class SweaterOutline extends AppCompatActivity {
         // Section 4: Final Bind-Off
         // From pg 85 of KDW:
         // First divide the upper arm width by 4, then subtract 1/4" (6 mm) from this number.
-        double upperArmMeasurement = bodyMeasurement.getBodyUpperArm() + bodyMeasurement.getBodyUpperArmEase();
+        double upperArmMeasurement = project.getBodyUpperArm() + project.getBodyUpperArmEase();
         // TODO: 4/11/17 If we need to support metric, be sure to update the 0.25 below to be metric since this is hard-coded as inches
         double finalBindOffWidth = (upperArmMeasurement / 4) - 0.25;
         // Multiply by stitch gauge to get the number of stitches in this width
         // We round up to the nearest even/odd (based on if the upper arm stitch count is even or odd (per email to Shirley on 4/11/17)
-        int stsInFinalBindOff = (int) Math.ceil(finalBindOffWidth * swatch.getStsPerInch());
-        if (isUpperArmStitchCountEven(bodyMeasurement, swatch)) {
+        int stsInFinalBindOff = (int) Math.ceil(finalBindOffWidth * project.getSwStsPerInch());
+        if (isUpperArmStitchCountEven(project)) {
             // Make sure stsInFinalBindOff is even, if not add one to make it so
             if (stsInFinalBindOff % 2 != 0) {
                 stsInFinalBindOff++;
@@ -678,14 +678,14 @@ public class SweaterOutline extends AppCompatActivity {
         // Section 3: Top Slope
         // From pg 86 of KDW
         // 2" of stitches (1" on each side) are bound off over this final 0.5" of rows
-        int stsToBeBoundOffInTopSlope = ((int) Math.round(swatch.getStsPerInch())) * 2;
-        int rowsToWorkTheFinalBindOffs = ((int) Math.round(swatch.getRowsPerInch())) / 2;
+        int stsToBeBoundOffInTopSlope = ((int) Math.round(project.getSwStsPerInch())) * 2;
+        int rowsToWorkTheFinalBindOffs = ((int) Math.round(project.getSwRowsPerInch())) / 2;
         int stsToBindOffPerRow = stsToBeBoundOffInTopSlope / rowsToWorkTheFinalBindOffs;
 
         // Section 2: Center Cap
         double halfOfFinalBindOffWidth = finalBindOffWidth / 2.0;
         double estCapLen;
-        double bustMeasurement = bodyMeasurement.getBodyChestBust() + bodyMeasurement.getBodyChestBustEase();
+        double bustMeasurement = project.getBodyChestBust() + project.getBodyChestBustEase();
         // TODO: 4/20/17 Metric conversion handling needed
         if (bustMeasurement < 30) {
             estCapLen = 2;
@@ -695,12 +695,12 @@ public class SweaterOutline extends AppCompatActivity {
             estCapLen = 4;
         }
 
-        double armholeDepth = bodyMeasurement.getBodyArmholeDepth() + bodyMeasurement.getBodyArmholeDepthEase();
+        double armholeDepth = project.getBodyArmholeDepth() + project.getBodyArmholeDepthEase();
         double totalCapLen = armholeDepth - (estCapLen / 2) - halfOfFinalBindOffWidth;
         // TODO: 4/20/17 Ask Shirley about "rounding up to an even 4 inches" in her example on pg 86.  Are we rounding up to the nearest whole inch? Even number?
-        int totalRowsInCenterCap = (int) (Math.round(totalCapLen) * swatch.getRowsPerInch());
+        int totalRowsInCenterCap = (int) (Math.round(totalCapLen) * project.getSwRowsPerInch());
 
-        int stsInUpperArm = (int) Math.round(upperArmMeasurement * swatch.getStsPerInch());
+        int stsInUpperArm = (int) Math.round(upperArmMeasurement * project.getSwStsPerInch());
         int totalStitchesToDropInCenterCap = stsInUpperArm - (2 * firstDrop) - stsToBeBoundOffInTopSlope - stsInFinalBindOff;
         int totalRowsToDropOverCenterCap = totalRowsInCenterCap - 2 - rowsToWorkTheFinalBindOffs;
 
@@ -857,9 +857,9 @@ public class SweaterOutline extends AppCompatActivity {
         return stsList;
     }
 
-    private static boolean isUpperArmStitchCountEven(BodyMeasurement bodyMeasurement, Swatch swatch) {
-        int upperArmStitchCount = (int) (Math.round((bodyMeasurement.getBodyUpperArm()
-                + bodyMeasurement.getBodyUpperArmEase()) * swatch.getStsPerInch()));
+    private static boolean isUpperArmStitchCountEven(Project project) {
+        int upperArmStitchCount = (int) (Math.round((project.getBodyUpperArm()
+                + project.getBodyUpperArmEase()) * project.getSwStsPerInch()));
         if (upperArmStitchCount % 2 == 0) {
             return true;
         } else {

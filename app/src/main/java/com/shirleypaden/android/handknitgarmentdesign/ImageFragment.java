@@ -8,8 +8,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
-import com.shirleypaden.android.handknitgarmentdesign.domains.Swatch;
+import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.SweaterOutline;
 
 /**
@@ -22,11 +21,9 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.SweaterOutline;
  */
 public class ImageFragment extends Fragment {
     private static final String IMAGE_TYPE = "IMAGETYPE";
-    private static final String BODY_MEASUREMENT = "BODYMEASUREMENT";
-    private static final String SWATCH = "SWATCH";
+    private static final String PROJECT = "PROJECT";
     private String imageType;
-    private static BodyMeasurement bodyMeasurement;
-    private static Swatch swatch;
+    private static Project project;
 
     private OnFragmentInteractionListener mListener;
 
@@ -39,18 +36,14 @@ public class ImageFragment extends Fragment {
      * this fragment using the provided parameters.
      *
      * @param imageType Which image are we going to show.
-     * @param bodyMeasurement The measurements object for this design.
-     * @param swatch The swatch for this design.
+     * @param project The project object for this design.
      * @return A new instance of fragment ImageFragment.
      */
-    public static ImageFragment getImageFragmentInstance(String imageType,
-                                                         BodyMeasurement bodyMeasurement,
-                                                         Swatch swatch) {
+    public static ImageFragment getImageFragmentInstance(String imageType, Project project) {
         ImageFragment fragment = new ImageFragment();
         Bundle bundle = new Bundle();
         bundle.putString(IMAGE_TYPE, imageType);
-        bundle.putParcelable(BODY_MEASUREMENT, bodyMeasurement);
-        bundle.putParcelable(SWATCH, swatch);
+        bundle.putParcelable(PROJECT, project);
         fragment.setArguments(bundle);
         return fragment;
     }
@@ -60,8 +53,7 @@ public class ImageFragment extends Fragment {
         super.onCreate(savedInstanceState);
         if (getArguments() != null) {
             imageType = getArguments().getString(IMAGE_TYPE);
-            bodyMeasurement = getArguments().getParcelable(BODY_MEASUREMENT);
-            swatch = getArguments().getParcelable(SWATCH);
+            project = getArguments().getParcelable(PROJECT);
         }
     }
 
@@ -81,19 +73,19 @@ public class ImageFragment extends Fragment {
         switch (imageType) {
             case "CAP":
                 // Cap shaping
-                SweaterOutline.createGraphicViews("SLEEVECAP", bodyMeasurement, swatch, getActivity(), rootView);
+                SweaterOutline.createGraphicViews("SLEEVECAP", project, getActivity(), rootView);
                 break;
             case "ARMHOLE":
                 // Armhole
-                SweaterOutline.createGraphicViews("ARMHOLE", bodyMeasurement, swatch, getActivity(), rootView);
+                SweaterOutline.createGraphicViews("ARMHOLE", project, getActivity(), rootView);
                 break;
             case "NECK_BACK":
                 // back neck
-                SweaterOutline.createGraphicViews("BACKNECK", bodyMeasurement, swatch, getActivity(), rootView);
+                SweaterOutline.createGraphicViews("BACKNECK", project, getActivity(), rootView);
                 break;
             case "NECK_FRONT":
                 // Neck and shoulders
-                SweaterOutline.createGraphicViews("FRONTNECK", bodyMeasurement, swatch, getActivity(), rootView);
+                SweaterOutline.createGraphicViews("FRONTNECK", project, getActivity(), rootView);
                 break;
             default:
                 break;

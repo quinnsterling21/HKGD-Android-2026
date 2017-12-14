@@ -34,6 +34,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private String projType;
     private EditText etProjTitle;
     private EditText etProjDesc;
+    private EditText etSwStsPerInch;
+    private EditText etSwRowsPerInch;
+    private EditText etSWSelvedgeSts;
     private EditText etShoulderWidth;
     private EditText etShoulderWidthEase;
     private EditText etChestBust;
@@ -202,6 +205,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private void grabEditTexts() {
         etProjTitle = (EditText) findViewById(R.id.et_proj_title);
         etProjDesc = (EditText) findViewById(R.id.et_proj_desc);
+        etSwStsPerInch = (EditText) findViewById(R.id.et_sw_sts_per_inch);
+        etSwRowsPerInch = (EditText) findViewById(R.id.et_sw_rows_per_inch);
+        etSWSelvedgeSts = (EditText) findViewById(R.id.et_sw_selvedge_sts);
         etShoulderWidth = (EditText) findViewById(R.id.ShoulderWidth);
         etShoulderWidthEase = (EditText) findViewById(R.id.ShoulderWidthEase);
         etChestBust = (EditText) findViewById(R.id.ChestBust);
@@ -246,6 +252,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private void setEditTexts(Project project) {
         etProjTitle.setText(project.getProjName());
         etProjDesc.setText(project.getProjDetail());
+        etSwStsPerInch.setText(Double.toString(project.getSwStsPerInch()));
+        etSwRowsPerInch.setText(Double.toString(project.getSwRowsPerInch()));
+        etSWSelvedgeSts.setText(Double.toString(project.getSwSelvedgeSts()));
         etShoulderWidth.setText(Double.toString(project.getBodyShoulderWidth()));
         etShoulderWidthEase.setText(Double.toString(project.getBodyShoulderWidthEase()));
         etChestBust.setText(Double.toString(project.getBodyChestBust()));
@@ -291,12 +300,12 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         // TODO - move db queries to asynctask?
         // TODO - also capture the spinner selection and the title and description
         project = projectsDataSource.updateProject(projId,
-                projName,
-                projDesc,
+                etProjTitle.getText().toString(),
+                etProjDesc.getText().toString(),
                 projType,
-                0d,
-                0d,
-                0, ADD VIEWS FOR SWATCH TO WE CAN READ IT HERE,
+                Double.parseDouble(etSwStsPerInch.getText().toString()),
+                Double.parseDouble(etSwRowsPerInch.getText().toString()),
+                Integer.parseInt(etSWSelvedgeSts.getText().toString()),
                 Double.parseDouble(etShoulderWidth.getText().toString()),
                 Double.parseDouble(etShoulderWidthEase.getText().toString()),
                 Double.parseDouble(etChestBust.getText().toString()),

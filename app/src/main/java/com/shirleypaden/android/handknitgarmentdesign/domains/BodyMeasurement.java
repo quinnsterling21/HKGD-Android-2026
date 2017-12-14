@@ -7,12 +7,8 @@ import android.os.Parcelable;
  * Created by johnkennedy on 10/19/16.
  */
 
-// TODO - rename everything to exclude use of "body".  Var names are too long, and it is so redundant
-
 public class BodyMeasurement implements Parcelable {
-    // measured in inches
-    // Array values are {body measurement, ease}
-    // Taken from chart on pg 16 of Design Master Class handout
+
     private Long bodyMeasurementId;
     private Long projectId;
     private double bodyShoulderWidth;
