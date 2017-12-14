@@ -17,15 +17,12 @@ public class MeasurementDbHelper extends SQLiteOpenHelper {
 
     public void onCreate(SQLiteDatabase db) {
         db.execSQL(MeasurementContract.Projects.SQL_CREATE_PROJECTS);
-        db.execSQL(MeasurementContract.BodyMeasurements.SQL_CREATE_BODYMEASUREMENTS);
-        db.execSQL(MeasurementContract.Swatches.SQL_CREATE_SWATCHES);
     }
 
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // TODO - need to complete this section to do what is needed when the database is upgraded
-        // Right now, we are just deleting and recreating the database from scratch with no data
-        db.execSQL(MeasurementContract.BodyMeasurements.SQL_DELETE_BODYMEASUREMENTS);
-        onCreate(db);
+
+        //onCreate(db);
     }
 
     public void onDowngrade(SQLiteDatabase db, int oldVersion, int newVersion) {
