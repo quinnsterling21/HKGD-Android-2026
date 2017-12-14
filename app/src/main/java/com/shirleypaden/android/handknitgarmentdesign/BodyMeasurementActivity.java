@@ -198,8 +198,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
 
     public void onClickSaveBtn(View v) {
         // TODO - we should also update swatch and project name here
-        updateProjectToDatabase();
-        gotoImageSelectActivity(project);
+        if(updateProjectToDatabase()) {
+            gotoImageSelectActivity(project);
+        }
     }
 
     private void grabEditTexts() {
@@ -254,7 +255,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         etProjDesc.setText(project.getProjDetail());
         etSwStsPerInch.setText(Double.toString(project.getSwStsPerInch()));
         etSwRowsPerInch.setText(Double.toString(project.getSwRowsPerInch()));
-        etSWSelvedgeSts.setText(Double.toString(project.getSwSelvedgeSts()));
+        etSWSelvedgeSts.setText(Integer.toString(project.getSwSelvedgeSts()));
         etShoulderWidth.setText(Double.toString(project.getBodyShoulderWidth()));
         etShoulderWidthEase.setText(Double.toString(project.getBodyShoulderWidthEase()));
         etChestBust.setText(Double.toString(project.getBodyChestBust()));
@@ -352,7 +353,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private void gotoImageSelectActivity(Project project) {
         Intent intent = new Intent();
         Bundle bundle = new Bundle();
-        bundle.putParcelable("Project", project);
+        bundle.putParcelable("PROJECT", project);
         intent.putExtras(bundle);
         intent.setClass(this, ImageSelectActivity.class);
         startActivity(intent);

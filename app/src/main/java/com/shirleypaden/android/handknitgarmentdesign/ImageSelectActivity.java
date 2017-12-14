@@ -7,13 +7,11 @@ import android.support.v7.widget.Toolbar;
 import android.view.View;
 import android.widget.Button;
 
-import com.shirleypaden.android.handknitgarmentdesign.domains.BodyMeasurement;
-import com.shirleypaden.android.handknitgarmentdesign.domains.Swatch;
+import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 
 public class ImageSelectActivity extends AppCompatActivity {
     public static final String IMAGE_TYPE = "ImageType";
-    private static BodyMeasurement bodyMeasurement;
-    private static Swatch swatch;
+    private static Project project;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,8 +25,7 @@ public class ImageSelectActivity extends AppCompatActivity {
 
         Bundle data = getIntent().getExtras();
         if (data != null) {
-            bodyMeasurement = (BodyMeasurement) data.getParcelable("BODYMEASUREMENT");
-            swatch = (Swatch) data.getParcelable("SWATCH");
+            project = (Project) data.getParcelable("PROJECT");
         }
 
         final Button btnCap = (Button) findViewById(R.id.btn_sleeve_cap);
@@ -42,8 +39,7 @@ public class ImageSelectActivity extends AppCompatActivity {
                 Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
                 intent.putExtra(IMAGE_TYPE, "CAP");
                 Bundle bundle = new Bundle();
-                bundle.putParcelable("BODYMEASUREMENT", bodyMeasurement);
-                bundle.putParcelable("SWATCH", swatch);
+                bundle.putParcelable("PROJECT", project);
                 intent.putExtras(bundle);
                 startActivity(intent);
             }
@@ -51,8 +47,7 @@ public class ImageSelectActivity extends AppCompatActivity {
         btnArmhole.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 Bundle bundle = new Bundle();
-                bundle.putParcelable("BODYMEASUREMENT", bodyMeasurement);
-                bundle.putParcelable("SWATCH", swatch);
+                bundle.putParcelable("PROJECT", project);
                 Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
                 intent.putExtras(bundle);
                 intent.putExtra(IMAGE_TYPE, "ARMHOLE");
@@ -62,8 +57,7 @@ public class ImageSelectActivity extends AppCompatActivity {
         btnBackNeck.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 Bundle bundle = new Bundle();
-                bundle.putParcelable("BODYMEASUREMENT", bodyMeasurement);
-                bundle.putParcelable("SWATCH", swatch);
+                bundle.putParcelable("PROJECT", project);
                 Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
                 intent.putExtras(bundle);
                 intent.putExtra(IMAGE_TYPE, "NECK_BACK");
@@ -73,8 +67,7 @@ public class ImageSelectActivity extends AppCompatActivity {
         btnFrontNeck.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 Bundle bundle = new Bundle();
-                bundle.putParcelable("BODYMEASUREMENT", bodyMeasurement);
-                bundle.putParcelable("SWATCH", swatch);
+                bundle.putParcelable("PROJECT", project);
                 Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
                 intent.putExtras(bundle);
                 intent.putExtra(IMAGE_TYPE, "NECK_FRONT");

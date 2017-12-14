@@ -251,9 +251,9 @@ public class ProjectsDataSource {
                 null, null, null, null);
 
         cursor.moveToFirst();
-        Project newProject = cursorToProject(cursor);
+        Project project = cursorToProject(cursor);
         cursor.close();
-        return newProject;
+        return project;
     }
 
     public ArrayList<Project> getAllProjects() {
