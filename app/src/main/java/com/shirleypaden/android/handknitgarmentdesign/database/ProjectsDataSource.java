@@ -170,7 +170,7 @@ public class ProjectsDataSource {
         return newProject;
     }
 
-    private void deleteProject(Long projectId) {
+    public void deleteProject(Long projectId) {
         database.delete(MeasurementContract.Projects.TABLE_NAME, "_id = " + projectId, null);
     }
 

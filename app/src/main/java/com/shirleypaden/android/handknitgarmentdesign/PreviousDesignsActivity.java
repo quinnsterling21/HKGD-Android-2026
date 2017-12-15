@@ -58,7 +58,7 @@ public class PreviousDesignsActivity extends AppCompatActivity {
 
         // use this setting to improve performance if you know that changes
         // in content do not change the layout size of the RecyclerView
-        mRecyclerView.setHasFixedSize(true);
+        mRecyclerView.setHasFixedSize(false);
 
         // use a linear layout manager
         mLayoutManager = new LinearLayoutManager(this);
@@ -121,19 +121,20 @@ public class PreviousDesignsActivity extends AppCompatActivity {
                     @Override
                     public void onClick(DialogInterface dialog, int id) {
                         // User clicked OK, so delete project
-                        Toast.makeText(getBaseContext(), "delete proj ID " + projId +
-                                        " called " + projName + "!", Toast.LENGTH_LONG).show();
-                        // TODO - call to delete project
-                        // TODO - reload/refresh adapter to show project is gone
+                        projectsDataSource.deleteProject(projId);
+
+                        // refresh adapter to show project is gone
+                        allProjects = projectsDataSource.getAllProjects();
+                        mAdapter = new MainProjectsAdapter(allProjects);
+                        mRecyclerView.setAdapter(mAdapter);
                     }
                 })
                 .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int id) {
-
+                        // Dismiss dialog
                     }
                 });
-
         return builder.create();
     }
 }
