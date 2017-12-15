@@ -33,6 +33,9 @@
     <string name="action_save">Save</string>
     <string name="bm_title">Title</string>
     <string name="bm_desc">Notes</string>
+    <string name="bm_sw_sts_per_inch">Stitches Per Inch</string>
+    <string name="bm_sw_rows_per_inch">Rows Per Inch</string>
+    <string name="bm_sw_selvedge_sts">Selvedge Stitches</string>
     <string-array name="design_types_array">
         <item>Classic</item>
         <item>Double Taper</item>
