@@ -1,8 +1,11 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
+import android.app.Dialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.support.design.widget.FloatingActionButton;
+import android.support.v7.app.AlertDialog;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
@@ -74,9 +77,12 @@ public class PreviousDesignsActivity extends AppCompatActivity {
                     }
                     @Override
                     public void onLongItemClick(View view, int position) {
-                        // TODO - do we even need this long click method?
+                        // Use this to allow deleting of project
                         Toast.makeText(getBaseContext(), "Long click on item " + position + "!",
                                 Toast.LENGTH_SHORT).show();
+                        Dialog dialog = createDialog(allProjects.get(position).getProjId(),
+                                allProjects.get(position).getProjName());
+                        dialog.show();
                     }
                 }
         ));
@@ -101,5 +107,33 @@ public class PreviousDesignsActivity extends AppCompatActivity {
         intent.putExtra("newProject", true);
         intent.putExtra("projId", -1);
         startActivity(intent);
+    }
+
+    public Dialog createDialog(final Long projId, final String projName) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        // Set the dialog title
+        builder.setTitle("Delete Project?")
+                // Specify the list array, the items to be selected by default (null for none),
+                // and the listener through which to receive callbacks when items are selected
+                .setMessage("Would you like to delete: " + projName + "? This cannot be undone.")
+                // Set the action buttons
+                .setPositiveButton("Delete", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int id) {
+                        // User clicked OK, so delete project
+                        Toast.makeText(getBaseContext(), "delete proj ID " + projId +
+                                        " called " + projName + "!", Toast.LENGTH_LONG).show();
+                        // TODO - call to delete project
+                        // TODO - reload/refresh adapter to show project is gone
+                    }
+                })
+                .setNegativeButton("Cancel", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int id) {
+
+                    }
+                });
+
+        return builder.create();
     }
 }
