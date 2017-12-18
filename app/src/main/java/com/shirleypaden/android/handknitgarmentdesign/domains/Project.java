@@ -3,6 +3,8 @@ package com.shirleypaden.android.handknitgarmentdesign.domains;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import java.util.Date;
+
 /**
  * Created by johnkennedy on 2/14/17.
  */
@@ -59,6 +61,58 @@ public class Project implements Parcelable {
     private double bodyCircumferenceOfGarmentEase;
     private double bodyNeckToWrist; // no ease on this one
 
+    public Project() {
+        // Generic project for using on new project listings
+        this.projId = -1L;
+        this.projName = "New Project";
+        this.projDetail = "Description";
+        this.projType = "Classic";
+        this.projCreated = getUnixTime();
+        this.projModified = getUnixTime();
+        this.swStsPerInch = 0d;
+        this.swRowsPerInch = 0d;
+        this.swSelvedgeSts = 0;
+        this.bodyShoulderWidth = 0d;
+        this.bodyShoulderWidthEase = 0d;
+        this.bodyChestBust = 0d;
+        this.bodyChestBustEase = 0d;
+        this.bodyArmholeDepth = 0d;
+        this.bodyArmholeDepthEase = 0d;
+        this.bodyRaglanDepth = 0d;
+        this.bodyRaglanDepthEase = 0d;
+        this.bodyWaist = 0d;
+        this.bodyWaistEase = 0d;
+        this.bodyHips = 0d;
+        this.bodyHipsEase = 0d;
+        this.bodyNeckWidth = 0d;
+        this.bodyNeckWidthEase = 0d;
+        this.bodyNeckDepth = 0d;
+        this.bodyNeckDepthEase = 0d;
+        this.bodyLenAtBack = 0d;
+        this.bodyLenAtBackEase = 0d;
+        this.bodyLenAtFront = 0d;
+        this.bodyLenAtFrontEase = 0d;
+        this.bodyLenArmholeToLowerFrontEdge = 0d;
+        this.bodyLenArmholeToLowerFrontEdgeEase = 0d;
+        this.bodySleeveLength = 0d;
+        this.bodySleeveLengthEase = 0d;
+        this.bodyUpperArm = 0d;
+        this.bodyUpperArmEase = 0d;
+        this.bodyWristBottom = 0d;
+        this.bodyWristBottomEase = 0d;
+        this.bodyLenWaistToUnderarm = 0d;
+        this.bodyLenWaistToUnderarmEase = 0d;
+        this.bodyLenShoulderToWaist = 0d;
+        this.bodyLenShoulderToWaistEase = 0d;
+        this.bodyLenWaistToHip = 0d;
+        this.bodyLenWaistToHipEase = 0d;
+        this.bodyLenWaistToBottomEdgeOfGarment = 0d;
+        this.bodyLenWaistToBottomEdgeOfGarmentEase = 0d;
+        this.bodyCircumferenceOfGarment = 0d;
+        this.bodyCircumferenceOfGarmentEase = 0d;
+        this.bodyNeckToWrist = 0d;
+    }
+
     public Project(Long projId, String projName, String projDetail, String projType,
                    Long projCreated, Long projModified, double swStsPerInch, double swRowsPerInch, int swSelvedgeSts,
                    double bodyShoulderWidth, double bodyShoulderWidthEase,
@@ -79,8 +133,8 @@ public class Project implements Parcelable {
                    double bodyNeckToWrist) {
         this.projId = projId;
         this.projName = projName;
-        this.projType = projType;
         this.projDetail = projDetail;
+        this.projType = projType;
         this.projCreated = projCreated;
         this.projModified = projModified;
         this.swStsPerInch = swStsPerInch;
@@ -125,6 +179,11 @@ public class Project implements Parcelable {
         this.bodyCircumferenceOfGarment = bodyCircumferenceOfGarment;
         this.bodyCircumferenceOfGarmentEase = bodyCircumferenceOfGarmentEase;
         this.bodyNeckToWrist = bodyNeckToWrist;
+    }
+
+    private Long getUnixTime() {
+        Date dateTime = new Date();
+        return dateTime.getTime() / 1000;
     }
 
     @Override
