@@ -188,17 +188,23 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     }
 
     public void onClickSaveBtn(View v) {
-        /*if (newProject) {
-            // Create the project using ProjectsDataSource.createProject(Project project)
-            project = projectsDataSource.createProject(project);
-        } else {
-            project = updateProjectToDatabase();
-        }*/
-        // TODO - update local project obj from edit texts then send to update/insert method
         if (getEditTextValues()) {
             project = projectsDataSource.updateOrInsertProject(project);
-            gotoImageSelectActivity(project);
+            // TODO - before moving forward, validate entries to make sure (for each distinct project type) we have all of the required measurements and they are non-zero
+            if (validateMeasurements()) {
+                gotoImageSelectActivity(project);
+            }
         }
+    }
+
+    private boolean validateMeasurements() {
+        if (project.getProjType() == "Classic") {
+            // TODO - how do we check that we have positive values for each of the required fields, in a range that makes sense?
+        } else {
+            // TODO - how do we pass the messaging back about what specifically is wrong with one or more measurements, for all the different projTypes?
+            return false;
+        }
+        return true;
     }
 
     private void grabEditTexts() {
