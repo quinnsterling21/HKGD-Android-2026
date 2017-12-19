@@ -221,7 +221,7 @@
                     android:layout_height="wrap_content"
                     android:layout_margin="@dimen/body_meas_text_margin"
                     android:layout_weight="@integer/body_meas_col_weight_mid"
-                    android:inputType="none|number"
+                    android:inputType="number"
                     android:maxLines="1"
                     android:textAlignment="center"
                     android:textSize="@dimen/body_meas_text_size" />

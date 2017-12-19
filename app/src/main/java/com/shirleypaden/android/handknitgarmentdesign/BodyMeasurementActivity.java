@@ -20,8 +20,13 @@ import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.Toast;
 
+import com.shirleypaden.android.handknitgarmentdesign.customclasses.BodyMeasurementValidator;
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class BodyMeasurementActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
     private static ApplicationSingleton app;
@@ -34,6 +39,10 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private String projName;
     private String projDesc;
     private String projType;
+    private List<EditText> allMeasEtList;
+    private List<EditText> currentEtList;
+    private List<EditText> classicEtList;
+    private List<EditText> doubleTaperEtList;
     private EditText etProjTitle;
     private EditText etProjDesc;
     private EditText etSwStsPerInch;
@@ -82,8 +91,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private ScrollView descTab;
     private LinearLayout imageTab;
 
-    // TODO - need to add swatch measurements here and make sure they are >0
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -94,8 +101,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         if(getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
-
-        grabSpinner();
 
         // Grab all of the bottom nav pieces
         BottomNavigationView bottomNav = (BottomNavigationView) findViewById(R.id.bottom_nav);
@@ -121,6 +126,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         projectsDataSource = app.getProjectDataSource();
 
         grabEditTexts();
+        setUpProjTypeEditTextLists();
+
         if (newProject) {
             project = new Project();
         } else if (projId > 0) {
@@ -130,6 +137,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         projDesc = project.getProjDetail();
 
         setEditTexts(project);
+
+        grabSpinner();
         setSpinnerSelection(project);
     }
 
@@ -159,6 +168,14 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         // parent.getItemAtPosition(pos)
         Log.i("Spinner", "position " + parent.getItemAtPosition(pos));
         projType = parent.getItemAtPosition(pos).toString();
+        if (projType.equals("Classic")) {
+            //currentEtList = new ArrayList<>(classicEtList);
+            currentEtList = classicEtList;
+        } else if (projType.equals("Double Taper")) {
+            currentEtList = doubleTaperEtList;
+        }
+        addValidation(currentEtList);
+        showHideReqdFields(currentEtList);
     }
 
     public void onNothingSelected(AdapterView<?> parent) {
@@ -187,23 +204,33 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         return super.onOptionsItemSelected(item);
     }
 
+    private void addValidation(List<EditText> etList) {
+        // For each EditText that we need filled in for this Project Type, add the validation
+        for (EditText et : etList) {
+            et.addTextChangedListener(new BodyMeasurementValidator(et));
+            et.setOnFocusChangeListener(new BodyMeasurementValidator(et));
+        }
+    }
+
     public void onClickSaveBtn(View v) {
-        if (getEditTextValues()) {
-            project = projectsDataSource.updateOrInsertProject(project);
-            // TODO - before moving forward, validate entries to make sure (for each distinct project type) we have all of the required measurements and they are non-zero
-            if (validateMeasurements()) {
+        // TODO - before moving forward, validate entries to make sure (for each distinct project type) we have all of the required measurements and they are non-zero
+        if (validateMeasurements()) {
+            if (getEditTextValues()) {
+                project = projectsDataSource.updateOrInsertProject(project);
                 gotoImageSelectActivity(project);
             }
         }
     }
 
     private boolean validateMeasurements() {
-        if (project.getProjType() == "Classic") {
-            // TODO - how do we check that we have positive values for each of the required fields, in a range that makes sense?
-        } else {
-            // TODO - how do we pass the messaging back about what specifically is wrong with one or more measurements, for all the different projTypes?
-            return false;
-        }
+        // TODO - fill out this final validation piece
+        // Use this method to check the required fields just before saving and moving to image views
+
+        // Check all of the EditTexts in the array that we set up for projType
+
+        // If any of the checks fail, pop up a long toast, and return false
+
+        // Otherwise, return true
         return true;
     }
 
@@ -410,4 +437,33 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         }
 
     };
+
+    private void setUpProjTypeEditTextLists() {
+        allMeasEtList = new ArrayList<>(Arrays.asList(etShoulderWidth, etShoulderWidthEase, etChestBust, etChestBustEase,
+                etArmholeDepth, etArmholeDepthEase, etRaglanDepth, etRaglanDepthEase, etWaist, etWaistEase, etHips, etHipsEase,
+                etNeckWidth, etNeckWidthEase, etNeckDepth, etNeckDepthEase, etLenAtBack, etLenAtBackEase, etLenAtFront,
+                etLenAtFrontEase, etLenArmholeToLowerFrontEdge, etLenArmholeToLowerFrontEdgeEase, etSleeveLength,
+                etSleeveLengthEase, etUpperArm, etUpperArmEase, etWristBottom, etWristBottomEase, etLenWaistToUnderarm,
+                etLenWaistToUnderarmEase, etLenShoulderToWaist, etLenShoulderToWaistEase, etLenWaistToHip, etLenWaistToHipEase,
+                etLenWaistToBottomEdgeOfGarment, etLenWaistToBottomEdgeOfGarmentEase, etCircumferenceOfGarment,
+                etCircumferenceOfGarmentEase, etNeckToWrist));
+        classicEtList = new ArrayList<>(Arrays.asList(etShoulderWidth, etShoulderWidthEase, etChestBust, etChestBustEase,
+                etArmholeDepth, etArmholeDepthEase, etRaglanDepth, etRaglanDepthEase, etNeckDepth, etNeckDepthEase,
+                etUpperArm, etUpperArmEase));
+        doubleTaperEtList = new ArrayList<>(Arrays.asList(etShoulderWidth, etShoulderWidthEase));
+        Log.i("SETUP", "classic list length: " + classicEtList.size());
+    }
+
+    private void showHideReqdFields(List<EditText> currentEtList) {
+        // For each EditText in the allMeasEtList, hide their parents (LinearLayouts)
+        for (EditText et : allMeasEtList) {
+            // Hide everything
+            ((View) et.getParent()).setVisibility(View.GONE);
+        }
+        // For each EditText in the list, show its parent (LinearLayout)
+        for (EditText et : currentEtList) {
+            // Show these
+            ((View) et.getParent()).setVisibility(View.VISIBLE);
+        }
+    }
 }
