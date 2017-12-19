@@ -7,6 +7,7 @@ import android.support.design.widget.BottomNavigationView;
 import android.support.v4.app.NavUtils;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -213,8 +214,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     }
 
     public void onClickSaveBtn(View v) {
-        // TODO - before moving forward, validate entries to make sure (for each distinct project type) we have all of the required measurements and they are non-zero
-        if (validateMeasurements()) {
+        if (finalValidateMeasurements(currentEtList)) {
             if (getEditTextValues()) {
                 project = projectsDataSource.updateOrInsertProject(project);
                 gotoImageSelectActivity(project);
@@ -222,14 +222,17 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         }
     }
 
-    private boolean validateMeasurements() {
-        // TODO - fill out this final validation piece
+    private boolean finalValidateMeasurements(List<EditText> ets) {
         // Use this method to check the required fields just before saving and moving to image views
-
         // Check all of the EditTexts in the array that we set up for projType
-
-        // If any of the checks fail, pop up a long toast, and return false
-
+        for (EditText et : ets) {
+            if (TextUtils.isEmpty(et.getText().toString()) || Double.parseDouble(et.getText().toString()) <= 0d) {
+                // If any of the checks fail, pop up a long toast, and return false
+                Toast.makeText(this, "Please fix the highlighted errors before proceeding.",
+                        Toast.LENGTH_LONG).show();
+                return false;
+            }
+        }
         // Otherwise, return true
         return true;
     }
