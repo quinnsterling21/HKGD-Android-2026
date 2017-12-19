@@ -243,336 +243,546 @@ public class Project implements Parcelable {
         return swStsPerInch;
     }
 
-    public void setSwStsPerInch(double swStsPerInch) {
-        this.swStsPerInch = swStsPerInch;
+    public boolean setSwStsPerInch(double swStsPerInch) {
+        if (swStsPerInch > 0d) {
+            this.swStsPerInch = swStsPerInch;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getSwRowsPerInch() {
         return swRowsPerInch;
     }
 
-    public void setSwRowsPerInch(double swRowsPerInch) {
-        this.swRowsPerInch = swRowsPerInch;
+    public boolean setSwRowsPerInch(double swRowsPerInch) {
+        if (swRowsPerInch > 0) {
+            this.swRowsPerInch = swRowsPerInch;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public int getSwSelvedgeSts() {
         return swSelvedgeSts;
     }
 
-    public void setSwSelvedgeSts(int swSelvedgeSts) {
-        this.swSelvedgeSts = swSelvedgeSts;
+    public boolean setSwSelvedgeSts(int swSelvedgeSts) {
+        if (swSelvedgeSts >= 0) {
+            this.swSelvedgeSts = swSelvedgeSts;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyShoulderWidth() {
         return bodyShoulderWidth;
     }
 
-    public void setBodyShoulderWidth(double bodyShoulderWidth) {
-        this.bodyShoulderWidth = bodyShoulderWidth;
+    public boolean setBodyShoulderWidth(double bodyShoulderWidth) {
+        if (bodyShoulderWidth >= 0d) {
+            this.bodyShoulderWidth = bodyShoulderWidth;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyShoulderWidthEase() {
         return bodyShoulderWidthEase;
     }
 
-    public void setBodyShoulderWidthEase(double bodyShoulderWidthEase) {
-        this.bodyShoulderWidthEase = bodyShoulderWidthEase;
+    public boolean setBodyShoulderWidthEase(double bodyShoulderWidthEase) {
+        if (bodyShoulderWidthEase >= 0d) {
+            this.bodyShoulderWidthEase = bodyShoulderWidthEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyChestBust() {
         return bodyChestBust;
     }
 
-    public void setBodyChestBust(double bodyChestBust) {
-        this.bodyChestBust = bodyChestBust;
+    public boolean setBodyChestBust(double bodyChestBust) {
+        if (bodyChestBust >= 0d) {
+            this.bodyChestBust = bodyChestBust;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyChestBustEase() {
         return bodyChestBustEase;
     }
 
-    public void setBodyChestBustEase(double bodyChestBustEase) {
-        this.bodyChestBustEase = bodyChestBustEase;
+    public boolean setBodyChestBustEase(double bodyChestBustEase) {
+        if (bodyChestBustEase >= 0d) {
+            this.bodyChestBustEase = bodyChestBustEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyArmholeDepth() {
         return bodyArmholeDepth;
     }
 
-    public void setBodyArmholeDepth(double bodyArmholeDepth) {
-        this.bodyArmholeDepth = bodyArmholeDepth;
+    public boolean setBodyArmholeDepth(double bodyArmholeDepth) {
+        if (bodyArmholeDepth >= 0d) {
+            this.bodyArmholeDepth = bodyArmholeDepth;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyArmholeDepthEase() {
         return bodyArmholeDepthEase;
     }
 
-    public void setBodyArmholeDepthEase(double bodyArmholeDepthEase) {
-        this.bodyArmholeDepthEase = bodyArmholeDepthEase;
+    public boolean setBodyArmholeDepthEase(double bodyArmholeDepthEase) {
+        if (bodyArmholeDepthEase >= 0d) {
+            this.bodyArmholeDepthEase = bodyArmholeDepthEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyRaglanDepth() {
         return bodyRaglanDepth;
     }
 
-    public void setBodyRaglanDepth(double bodyRaglanDepth) {
-        this.bodyRaglanDepth = bodyRaglanDepth;
+    public boolean setBodyRaglanDepth(double bodyRaglanDepth) {
+        if (bodyRaglanDepth >= 0d) {
+            this.bodyRaglanDepth = bodyRaglanDepth;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyRaglanDepthEase() {
         return bodyRaglanDepthEase;
     }
 
-    public void setBodyRaglanDepthEase(double bodyRaglanDepthEase) {
-        this.bodyRaglanDepthEase = bodyRaglanDepthEase;
+    public boolean setBodyRaglanDepthEase(double bodyRaglanDepthEase) {
+        if (bodyRaglanDepthEase >= 0d) {
+            this.bodyRaglanDepthEase = bodyRaglanDepthEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyWaist() {
         return bodyWaist;
     }
 
-    public void setBodyWaist(double bodyWaist) {
-        this.bodyWaist = bodyWaist;
+    public boolean setBodyWaist(double bodyWaist) {
+        if (bodyWaist >= 0d) {
+            this.bodyWaist = bodyWaist;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyWaistEase() {
         return bodyWaistEase;
     }
 
-    public void setBodyWaistEase(double bodyWaistEase) {
-        this.bodyWaistEase = bodyWaistEase;
+    public boolean setBodyWaistEase(double bodyWaistEase) {
+        if (bodyWaistEase >= 0d) {
+            this.bodyWaistEase = bodyWaistEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyHips() {
         return bodyHips;
     }
 
-    public void setBodyHips(double bodyHips) {
-        this.bodyHips = bodyHips;
+    public boolean setBodyHips(double bodyHips) {
+        if (bodyHips >= 0d) {
+            this.bodyHips = bodyHips;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyHipsEase() {
         return bodyHipsEase;
     }
 
-    public void setBodyHipsEase(double bodyHipsEase) {
-        this.bodyHipsEase = bodyHipsEase;
+    public boolean setBodyHipsEase(double bodyHipsEase) {
+        if (bodyHipsEase >= 0d) {
+            this.bodyHipsEase = bodyHipsEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyNeckWidth() {
         return bodyNeckWidth;
     }
 
-    public void setBodyNeckWidth(double bodyNeckWidth) {
-        this.bodyNeckWidth = bodyNeckWidth;
+    public boolean setBodyNeckWidth(double bodyNeckWidth) {
+        if (bodyNeckWidth >= 0d) {
+            this.bodyNeckWidth = bodyNeckWidth;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyNeckWidthEase() {
         return bodyNeckWidthEase;
     }
 
-    public void setBodyNeckWidthEase(double bodyNeckWidthEase) {
-        this.bodyNeckWidthEase = bodyNeckWidthEase;
+    public boolean setBodyNeckWidthEase(double bodyNeckWidthEase) {
+        if (bodyNeckWidthEase >= 0d) {
+            this.bodyNeckWidthEase = bodyNeckWidthEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyNeckDepth() {
         return bodyNeckDepth;
     }
 
-    public void setBodyNeckDepth(double bodyNeckDepth) {
-        this.bodyNeckDepth = bodyNeckDepth;
+    public boolean setBodyNeckDepth(double bodyNeckDepth) {
+        if (bodyNeckDepth >= 0d) {
+            this.bodyNeckDepth = bodyNeckDepth;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyNeckDepthEase() {
         return bodyNeckDepthEase;
     }
 
-    public void setBodyNeckDepthEase(double bodyNeckDepthEase) {
-        this.bodyNeckDepthEase = bodyNeckDepthEase;
+    public boolean setBodyNeckDepthEase(double bodyNeckDepthEase) {
+        if (bodyNeckDepthEase >= 0d) {
+            this.bodyNeckDepthEase = bodyNeckDepthEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyLenAtBack() {
         return bodyLenAtBack;
     }
 
-    public void setBodyLenAtBack(double bodyLenAtBack) {
-        this.bodyLenAtBack = bodyLenAtBack;
+    public boolean setBodyLenAtBack(double bodyLenAtBack) {
+        if (bodyLenAtBack >= 0d) {
+            this.bodyLenAtBack = bodyLenAtBack;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyLenAtBackEase() {
         return bodyLenAtBackEase;
     }
 
-    public void setBodyLenAtBackEase(double bodyLenAtBackEase) {
-        this.bodyLenAtBackEase = bodyLenAtBackEase;
+    public boolean setBodyLenAtBackEase(double bodyLenAtBackEase) {
+        if (bodyLenAtBackEase >= 0d) {
+            this.bodyLenAtBackEase = bodyLenAtBackEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyLenAtFront() {
         return bodyLenAtFront;
     }
 
-    public void setBodyLenAtFront(double bodyLenAtFront) {
-        this.bodyLenAtFront = bodyLenAtFront;
+    public boolean setBodyLenAtFront(double bodyLenAtFront) {
+        if (bodyLenAtFront >= 0d) {
+            this.bodyLenAtFront = bodyLenAtFront;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyLenAtFrontEase() {
         return bodyLenAtFrontEase;
     }
 
-    public void setBodyLenAtFrontEase(double bodyLenAtFrontEase) {
-        this.bodyLenAtFrontEase = bodyLenAtFrontEase;
+    public boolean setBodyLenAtFrontEase(double bodyLenAtFrontEase) {
+        if (bodyLenAtFrontEase >= 0d) {
+            this.bodyLenAtFrontEase = bodyLenAtFrontEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyLenArmholeToLowerFrontEdge() {
         return bodyLenArmholeToLowerFrontEdge;
     }
 
-    public void setBodyLenArmholeToLowerFrontEdge(double bodyLenArmholeToLowerFrontEdge) {
-        this.bodyLenArmholeToLowerFrontEdge = bodyLenArmholeToLowerFrontEdge;
+    public boolean setBodyLenArmholeToLowerFrontEdge(double bodyLenArmholeToLowerFrontEdge) {
+        if (bodyLenArmholeToLowerFrontEdge >= 0d) {
+            this.bodyLenArmholeToLowerFrontEdge = bodyLenArmholeToLowerFrontEdge;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyLenArmholeToLowerFrontEdgeEase() {
         return bodyLenArmholeToLowerFrontEdgeEase;
     }
 
-    public void setBodyLenArmholeToLowerFrontEdgeEase(double bodyLenArmholeToLowerFrontEdgeEase) {
-        this.bodyLenArmholeToLowerFrontEdgeEase = bodyLenArmholeToLowerFrontEdgeEase;
+    public boolean setBodyLenArmholeToLowerFrontEdgeEase(double bodyLenArmholeToLowerFrontEdgeEase) {
+        if (bodyLenArmholeToLowerFrontEdgeEase >= 0d) {
+            this.bodyLenArmholeToLowerFrontEdgeEase = bodyLenArmholeToLowerFrontEdgeEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodySleeveLength() {
         return bodySleeveLength;
     }
 
-    public void setBodySleeveLength(double bodySleeveLength) {
-        this.bodySleeveLength = bodySleeveLength;
+    public boolean setBodySleeveLength(double bodySleeveLength) {
+        if (bodySleeveLength >= 0d) {
+            this.bodySleeveLength = bodySleeveLength;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodySleeveLengthEase() {
         return bodySleeveLengthEase;
     }
 
-    public void setBodySleeveLengthEase(double bodySleeveLengthEase) {
-        this.bodySleeveLengthEase = bodySleeveLengthEase;
+    public boolean setBodySleeveLengthEase(double bodySleeveLengthEase) {
+        if (bodySleeveLengthEase >= 0d) {
+            this.bodySleeveLengthEase = bodySleeveLengthEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyUpperArm() {
         return bodyUpperArm;
     }
 
-    public void setBodyUpperArm(double bodyUpperArm) {
-        this.bodyUpperArm = bodyUpperArm;
+    public boolean setBodyUpperArm(double bodyUpperArm) {
+        if (bodyUpperArm >= 0d) {
+            this.bodyUpperArm = bodyUpperArm;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyUpperArmEase() {
         return bodyUpperArmEase;
     }
 
-    public void setBodyUpperArmEase(double bodyUpperArmEase) {
-        this.bodyUpperArmEase = bodyUpperArmEase;
+    public boolean setBodyUpperArmEase(double bodyUpperArmEase) {
+        if (bodyUpperArmEase >= 0d) {
+            this.bodyUpperArmEase = bodyUpperArmEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyWristBottom() {
         return bodyWristBottom;
     }
 
-    public void setBodyWristBottom(double bodyWristBottom) {
-        this.bodyWristBottom = bodyWristBottom;
+    public boolean setBodyWristBottom(double bodyWristBottom) {
+        if (bodyWristBottom >= 0d) {
+            this.bodyWristBottom = bodyWristBottom;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyWristBottomEase() {
         return bodyWristBottomEase;
     }
 
-    public void setBodyWristBottomEase(double bodyWristBottomEase) {
-        this.bodyWristBottomEase = bodyWristBottomEase;
+    public boolean setBodyWristBottomEase(double bodyWristBottomEase) {
+        if (bodyWristBottomEase >= 0d) {
+            this.bodyWristBottomEase = bodyWristBottomEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyLenWaistToUnderarm() {
         return bodyLenWaistToUnderarm;
     }
 
-    public void setBodyLenWaistToUnderarm(double bodyLenWaistToUnderarm) {
-        this.bodyLenWaistToUnderarm = bodyLenWaistToUnderarm;
+    public boolean setBodyLenWaistToUnderarm(double bodyLenWaistToUnderarm) {
+        if (bodyLenWaistToUnderarm >= 0d) {
+            this.bodyLenWaistToUnderarm = bodyLenWaistToUnderarm;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyLenWaistToUnderarmEase() {
         return bodyLenWaistToUnderarmEase;
     }
 
-    public void setBodyLenWaistToUnderarmEase(double bodyLenWaistToUnderarmEase) {
-        this.bodyLenWaistToUnderarmEase = bodyLenWaistToUnderarmEase;
+    public boolean setBodyLenWaistToUnderarmEase(double bodyLenWaistToUnderarmEase) {
+        if (bodyLenWaistToUnderarmEase >= 0d) {
+            this.bodyLenWaistToUnderarmEase = bodyLenWaistToUnderarmEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyLenShoulderToWaist() {
         return bodyLenShoulderToWaist;
     }
 
-    public void setBodyLenShoulderToWaist(double bodyLenShoulderToWaist) {
-        this.bodyLenShoulderToWaist = bodyLenShoulderToWaist;
+    public boolean setBodyLenShoulderToWaist(double bodyLenShoulderToWaist) {
+        if (bodyLenShoulderToWaist >= 0d) {
+            this.bodyLenShoulderToWaist = bodyLenShoulderToWaist;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyLenShoulderToWaistEase() {
         return bodyLenShoulderToWaistEase;
     }
 
-    public void setBodyLenShoulderToWaistEase(double bodyLenShoulderToWaistEase) {
-        this.bodyLenShoulderToWaistEase = bodyLenShoulderToWaistEase;
+    public boolean setBodyLenShoulderToWaistEase(double bodyLenShoulderToWaistEase) {
+        if (bodyLenShoulderToWaistEase >= 0d) {
+            this.bodyLenShoulderToWaistEase = bodyLenShoulderToWaistEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyLenWaistToHip() {
         return bodyLenWaistToHip;
     }
 
-    public void setBodyLenWaistToHip(double bodyLenWaistToHip) {
-        this.bodyLenWaistToHip = bodyLenWaistToHip;
+    public boolean setBodyLenWaistToHip(double bodyLenWaistToHip) {
+        if (bodyLenWaistToHip >= 0d) {
+            this.bodyLenWaistToHip = bodyLenWaistToHip;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyLenWaistToHipEase() {
         return bodyLenWaistToHipEase;
     }
 
-    public void setBodyLenWaistToHipEase(double bodyLenWaistToHipEase) {
-        this.bodyLenWaistToHipEase = bodyLenWaistToHipEase;
+    public boolean setBodyLenWaistToHipEase(double bodyLenWaistToHipEase) {
+        if (bodyLenWaistToHipEase >= 0d) {
+            this.bodyLenWaistToHipEase = bodyLenWaistToHipEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyLenWaistToBottomEdgeOfGarment() {
         return bodyLenWaistToBottomEdgeOfGarment;
     }
 
-    public void setBodyLenWaistToBottomEdgeOfGarment(double bodyLenWaistToBottomEdgeOfGarment) {
-        this.bodyLenWaistToBottomEdgeOfGarment = bodyLenWaistToBottomEdgeOfGarment;
+    public boolean setBodyLenWaistToBottomEdgeOfGarment(double bodyLenWaistToBottomEdgeOfGarment) {
+        if (bodyLenWaistToBottomEdgeOfGarment >= 0d) {
+            this.bodyLenWaistToBottomEdgeOfGarment = bodyLenWaistToBottomEdgeOfGarment;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyLenWaistToBottomEdgeOfGarmentEase() {
         return bodyLenWaistToBottomEdgeOfGarmentEase;
     }
 
-    public void setBodyLenWaistToBottomEdgeOfGarmentEase(double bodyLenWaistToBottomEdgeOfGarmentEase) {
-        this.bodyLenWaistToBottomEdgeOfGarmentEase = bodyLenWaistToBottomEdgeOfGarmentEase;
+    public boolean setBodyLenWaistToBottomEdgeOfGarmentEase(double bodyLenWaistToBottomEdgeOfGarmentEase) {
+        if (bodyLenWaistToBottomEdgeOfGarmentEase >= 0d) {
+            this.bodyLenWaistToBottomEdgeOfGarmentEase = bodyLenWaistToBottomEdgeOfGarmentEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyCircumferenceOfGarment() {
         return bodyCircumferenceOfGarment;
     }
 
-    public void setBodyCircumferenceOfGarment(double bodyCircumferenceOfGarment) {
-        this.bodyCircumferenceOfGarment = bodyCircumferenceOfGarment;
+    public boolean setBodyCircumferenceOfGarment(double bodyCircumferenceOfGarment) {
+        if (bodyCircumferenceOfGarment >= 0d) {
+            this.bodyCircumferenceOfGarment = bodyCircumferenceOfGarment;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyCircumferenceOfGarmentEase() {
         return bodyCircumferenceOfGarmentEase;
     }
 
-    public void setBodyCircumferenceOfGarmentEase(double bodyCircumferenceOfGarmentEase) {
-        this.bodyCircumferenceOfGarmentEase = bodyCircumferenceOfGarmentEase;
+    public boolean setBodyCircumferenceOfGarmentEase(double bodyCircumferenceOfGarmentEase) {
+        if (bodyCircumferenceOfGarmentEase >= 0d) {
+            this.bodyCircumferenceOfGarmentEase = bodyCircumferenceOfGarmentEase;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public double getBodyNeckToWrist() {
         return bodyNeckToWrist;
     }
 
-    public void setBodyNeckToWrist(double bodyNeckToWrist) {
-        this.bodyNeckToWrist = bodyNeckToWrist;
+    public boolean setBodyNeckToWrist(double bodyNeckToWrist) {
+        if (bodyNeckToWrist >= 0d) {
+            this.bodyNeckToWrist = bodyNeckToWrist;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     // Parcelling part
