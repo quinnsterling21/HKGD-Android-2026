@@ -18,6 +18,7 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Spinner;
+import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
@@ -25,6 +26,7 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 public class BodyMeasurementActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
     private static ApplicationSingleton app;
     private ProjectsDataSource projectsDataSource;
+    boolean newProject;
     Long projId;
     private Project project;
     private ArrayAdapter<CharSequence> adapter;
@@ -105,7 +107,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         bottomNav.setOnNavigationItemSelectedListener(mOnNavigationItemSelectedListener);
 
         Intent intent = getIntent();
-        boolean newProject = intent.getBooleanExtra("newProject", true);
+        newProject = intent.getBooleanExtra("newProject", true);
         projId = intent.getLongExtra("projId", -1);
 
         //Toast.makeText(this, "New project: " + newProject + " | projId: " + projId,
@@ -120,18 +122,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
 
         grabEditTexts();
         if (newProject) {
-            project = projectsDataSource.createProject("New Project", "Description", "Classic",
-                    0d, 0d, 0, 0d, 0d, 0d,
-                    0d, 0d, 0d, 0d, 0d,
-                    0d, 0d, 0d, 0d, 0d, 0d,
-                    0d, 0d, 0d, 0d, 0d,
-                    0d, 0d, 0d,
-                    0d, 0d, 0d, 0d, 0d,
-                    0d, 0d, 0d, 0d,
-                    0d, 0d, 0d,
-                    0d, 0d, 0d,
-                    0d, 0d);
-            projId = project.getProjId();
+            project = new Project();
         } else if (projId > 0) {
             project = projectsDataSource.getProject(projId);
         }
@@ -197,8 +188,15 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     }
 
     public void onClickSaveBtn(View v) {
-        // TODO - we should also update swatch and project name here
-        if(updateProjectToDatabase()) {
+        /*if (newProject) {
+            // Create the project using ProjectsDataSource.createProject(Project project)
+            project = projectsDataSource.createProject(project);
+        } else {
+            project = updateProjectToDatabase();
+        }*/
+        // TODO - update local project obj from edit texts then send to update/insert method
+        if (getEditTextValues()) {
+            project = projectsDataSource.updateOrInsertProject(project);
             gotoImageSelectActivity(project);
         }
     }
@@ -297,56 +295,77 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         etNeckToWrist.setText(Double.toString(project.getBodyNeckToWrist()));
     }
 
-    private boolean updateProjectToDatabase() {
-        // TODO - move db queries to asynctask?
-        // TODO - also capture the spinner selection and the title and description
-        project = projectsDataSource.updateProject(projId,
-                etProjTitle.getText().toString(),
-                etProjDesc.getText().toString(),
-                projType,
-                Double.parseDouble(etSwStsPerInch.getText().toString()),
-                Double.parseDouble(etSwRowsPerInch.getText().toString()),
-                Integer.parseInt(etSWSelvedgeSts.getText().toString()),
-                Double.parseDouble(etShoulderWidth.getText().toString()),
-                Double.parseDouble(etShoulderWidthEase.getText().toString()),
-                Double.parseDouble(etChestBust.getText().toString()),
-                Double.parseDouble(etChestBustEase.getText().toString()),
-                Double.parseDouble(etArmholeDepth.getText().toString()),
-                Double.parseDouble(etArmholeDepthEase.getText().toString()),
-                Double.parseDouble(etRaglanDepth.getText().toString()),
-                Double.parseDouble(etRaglanDepthEase.getText().toString()),
-                Double.parseDouble(etWaist.getText().toString()),
-                Double.parseDouble(etWaistEase.getText().toString()),
-                Double.parseDouble(etHips.getText().toString()),
-                Double.parseDouble(etHipsEase.getText().toString()),
-                Double.parseDouble(etNeckWidth.getText().toString()),
-                Double.parseDouble(etNeckWidthEase.getText().toString()),
-                Double.parseDouble(etNeckDepth.getText().toString()),
-                Double.parseDouble(etNeckDepthEase.getText().toString()),
-                Double.parseDouble(etLenAtBack.getText().toString()),
-                Double.parseDouble(etLenAtBackEase.getText().toString()),
-                Double.parseDouble(etLenAtFront.getText().toString()),
-                Double.parseDouble(etLenAtFrontEase.getText().toString()),
-                Double.parseDouble(etLenArmholeToLowerFrontEdge.getText().toString()),
-                Double.parseDouble(etLenArmholeToLowerFrontEdgeEase.getText().toString()),
-                Double.parseDouble(etSleeveLength.getText().toString()),
-                Double.parseDouble(etSleeveLengthEase.getText().toString()),
-                Double.parseDouble(etUpperArm.getText().toString()),
-                Double.parseDouble(etUpperArmEase.getText().toString()),
-                Double.parseDouble(etWristBottom.getText().toString()),
-                Double.parseDouble(etWristBottomEase.getText().toString()),
-                Double.parseDouble(etLenWaistToUnderarm.getText().toString()),
-                Double.parseDouble(etLenWaistToUnderarmEase.getText().toString()),
-                Double.parseDouble(etLenShoulderToWaist.getText().toString()),
-                Double.parseDouble(etLenShoulderToWaistEase.getText().toString()),
-                Double.parseDouble(etLenWaistToHip.getText().toString()),
-                Double.parseDouble(etLenWaistToHipEase.getText().toString()),
-                Double.parseDouble(etLenWaistToBottomEdgeOfGarment.getText().toString()),
-                Double.parseDouble(etLenWaistToBottomEdgeOfGarmentEase.getText().toString()),
-                Double.parseDouble(etCircumferenceOfGarment.getText().toString()),
-                Double.parseDouble(etCircumferenceOfGarmentEase.getText().toString()),
-                Double.parseDouble(etNeckToWrist.getText().toString())
-                );
+    private boolean getEditTextValues() {
+        project.setProjName(etProjTitle.getText().toString());
+        project.setProjDetail(etProjDesc.getText().toString());
+        project.setProjType(projType);
+
+        // Check that swatch values are correct
+        try {
+            if (!project.setSwStsPerInch(Double.parseDouble(etSwStsPerInch.getText().toString())) ||
+                    !project.setSwRowsPerInch(Double.parseDouble(etSwRowsPerInch.getText().toString())) ||
+                    !project.setSwSelvedgeSts(Integer.parseInt(etSWSelvedgeSts.getText().toString()))) {
+                Toast.makeText(this, "Please enter valid values for your swatch.",
+                        Toast.LENGTH_LONG).show();
+                return false;
+            }
+        } catch (NumberFormatException nfe) {
+            Toast.makeText(this, "Please enter valid values for your swatch.",
+                    Toast.LENGTH_LONG).show();
+            return false;
+        }
+
+        // Check that the body measurements are correct
+        try {
+            if (!project.setBodyShoulderWidth(Double.parseDouble(etShoulderWidth.getText().toString())) ||
+                    !project.setBodyShoulderWidthEase(Double.parseDouble(etShoulderWidthEase.getText().toString())) ||
+                    !project.setBodyChestBust(Double.parseDouble(etChestBust.getText().toString())) ||
+                    !project.setBodyChestBustEase(Double.parseDouble(etChestBustEase.getText().toString())) ||
+                    !project.setBodyArmholeDepth(Double.parseDouble(etArmholeDepth.getText().toString())) ||
+                    !project.setBodyArmholeDepthEase(Double.parseDouble(etArmholeDepthEase.getText().toString())) ||
+                    !project.setBodyRaglanDepth(Double.parseDouble(etRaglanDepth.getText().toString())) ||
+                    !project.setBodyRaglanDepthEase(Double.parseDouble(etRaglanDepthEase.getText().toString())) ||
+                    !project.setBodyWaist(Double.parseDouble(etWaist.getText().toString())) ||
+                    !project.setBodyWaistEase(Double.parseDouble(etWaistEase.getText().toString())) ||
+                    !project.setBodyHips(Double.parseDouble(etHips.getText().toString())) ||
+                    !project.setBodyHipsEase(Double.parseDouble(etHipsEase.getText().toString())) ||
+                    !project.setBodyNeckWidth(Double.parseDouble(etNeckWidth.getText().toString())) ||
+                    !project.setBodyNeckWidthEase(Double.parseDouble(etNeckWidthEase.getText().toString())) ||
+                    !project.setBodyNeckDepth(Double.parseDouble(etNeckDepth.getText().toString())) ||
+                    !project.setBodyNeckDepthEase(Double.parseDouble(etNeckDepthEase.getText().toString())) ||
+                    !project.setBodyLenAtBack(Double.parseDouble(etLenAtBack.getText().toString())) ||
+                    !project.setBodyLenAtBackEase(Double.parseDouble(etLenAtBackEase.getText().toString())) ||
+                    !project.setBodyLenAtFront(Double.parseDouble(etLenAtFront.getText().toString())) ||
+                    !project.setBodyLenAtFrontEase(Double.parseDouble(etLenAtFrontEase.getText().toString())) ||
+                    !project.setBodyLenArmholeToLowerFrontEdge(Double.parseDouble(etLenArmholeToLowerFrontEdge.getText().toString())) ||
+                    !project.setBodyLenArmholeToLowerFrontEdgeEase(Double.parseDouble(etLenArmholeToLowerFrontEdgeEase.getText().toString())) ||
+                    !project.setBodySleeveLength(Double.parseDouble(etSleeveLength.getText().toString())) ||
+                    !project.setBodySleeveLengthEase(Double.parseDouble(etSleeveLengthEase.getText().toString())) ||
+                    !project.setBodyUpperArm(Double.parseDouble(etUpperArm.getText().toString())) ||
+                    !project.setBodyUpperArmEase(Double.parseDouble(etUpperArmEase.getText().toString())) ||
+                    !project.setBodyWristBottom(Double.parseDouble(etWristBottom.getText().toString())) ||
+                    !project.setBodyWristBottomEase(Double.parseDouble(etWristBottomEase.getText().toString())) ||
+                    !project.setBodyLenWaistToUnderarm(Double.parseDouble(etLenWaistToUnderarm.getText().toString())) ||
+                    !project.setBodyLenWaistToUnderarmEase(Double.parseDouble(etLenWaistToUnderarmEase.getText().toString())) ||
+                    !project.setBodyLenShoulderToWaist(Double.parseDouble(etLenShoulderToWaist.getText().toString())) ||
+                    !project.setBodyLenShoulderToWaistEase(Double.parseDouble(etLenShoulderToWaistEase.getText().toString())) ||
+                    !project.setBodyLenWaistToHip(Double.parseDouble(etLenWaistToHip.getText().toString())) ||
+                    !project.setBodyLenWaistToHipEase(Double.parseDouble(etLenWaistToHipEase.getText().toString())) ||
+                    !project.setBodyLenWaistToBottomEdgeOfGarment(Double.parseDouble(etLenWaistToBottomEdgeOfGarment.getText().toString())) ||
+                    !project.setBodyLenWaistToBottomEdgeOfGarmentEase(Double.parseDouble(etLenWaistToBottomEdgeOfGarmentEase.getText().toString())) ||
+                    !project.setBodyCircumferenceOfGarment(Double.parseDouble(etCircumferenceOfGarment.getText().toString())) ||
+                    !project.setBodyCircumferenceOfGarmentEase(Double.parseDouble(etCircumferenceOfGarmentEase.getText().toString())) ||
+                    !project.setBodyNeckToWrist(Double.parseDouble(etNeckToWrist.getText().toString()))) {
+                Toast.makeText(this, "One or more of your measurements contain an invalid number.",
+                        Toast.LENGTH_LONG).show();
+                return false;
+            }
+        } catch (NumberFormatException nfe) {
+            Toast.makeText(this, "One or more of your measurements contain an invalid number.",
+                    Toast.LENGTH_LONG).show();
+            return false;
+        }
+
         return true;
     }
 

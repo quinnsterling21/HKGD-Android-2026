@@ -93,6 +93,18 @@ public class ProjectsDataSource {
         dbHelper.close();
     }
 
+    public Project updateOrInsertProject(Project project) {
+        if (project.getProjId() > 0L) {
+            // Update the project
+            Project updatedProject = updateProject(project);
+            return updatedProject;
+        } else {
+            // Create a new project
+            Project newProject = createProject(project);
+            return newProject;
+        }
+    }
+
     public Project createProject(String projName, String projDetail, String projType,
                                  double stsPerInch, double rowsPerInch, int selvedgeSts,
                                  double bodyShoulderWidth, double bodyShoulderWidthEase,
@@ -257,7 +269,7 @@ public class ProjectsDataSource {
         values.put(MeasurementContract.Projects.COLUMN_PROJNAME, projName);
         values.put(MeasurementContract.Projects.COLUMN_PROJDETAIL, projDetail);
         values.put(MeasurementContract.Projects.COLUMN_PROJTYPE, projType);
-        values.put(MeasurementContract.Projects.COLUMN_PROJCREATED, getUnixTime());
+        //values.put(MeasurementContract.Projects.COLUMN_PROJCREATED, getUnixTime());
         values.put(MeasurementContract.Projects.COLUMN_PROJMODIFIED, getUnixTime());
         values.put(MeasurementContract.Projects.COLUMN_SWSTS, stsPerInch);
         values.put(MeasurementContract.Projects.COLUMN_SWROWS, rowsPerInch);
@@ -314,6 +326,70 @@ public class ProjectsDataSource {
         Project project = cursorToProject(cursor);
         cursor.close();
         return project;
+    }
+
+    public Project updateProject(Project project) {
+        ContentValues values = new ContentValues();
+        values.put(MeasurementContract.Projects.COLUMN_PROJNAME, project.getProjName());
+        values.put(MeasurementContract.Projects.COLUMN_PROJDETAIL, project.getProjDetail());
+        values.put(MeasurementContract.Projects.COLUMN_PROJTYPE, project.getProjType());
+        //values.put(MeasurementContract.Projects.COLUMN_PROJCREATED, getUnixTime());
+        values.put(MeasurementContract.Projects.COLUMN_PROJMODIFIED, getUnixTime());
+        values.put(MeasurementContract.Projects.COLUMN_SWSTS, project.getSwStsPerInch());
+        values.put(MeasurementContract.Projects.COLUMN_SWROWS, project.getSwRowsPerInch());
+        values.put(MeasurementContract.Projects.COLUMN_SWSELV, project.getSwSelvedgeSts());
+        values.put(MeasurementContract.Projects.COLUMN_BODYSHOULDERWIDTH, project.getBodyShoulderWidth());
+        values.put(MeasurementContract.Projects.COLUMN_BODYSHOULDERWIDTHEASE, project.getBodyShoulderWidthEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYCHESTBUST, project.getBodyChestBust());
+        values.put(MeasurementContract.Projects.COLUMN_BODYCHESTBUSTEASE, project.getBodyChestBustEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYARMHOLEDEPTH, project.getBodyArmholeDepth());
+        values.put(MeasurementContract.Projects.COLUMN_BODYARMHOLEDEPTHEASE, project.getBodyArmholeDepthEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYRAGLANDEPTH, project.getBodyRaglanDepth());
+        values.put(MeasurementContract.Projects.COLUMN_BODYRAGLANDEPTHEASE, project.getBodyRaglanDepthEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYWAIST, project.getBodyWaist());
+        values.put(MeasurementContract.Projects.COLUMN_BODYWAISTEASE, project.getBodyWaistEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYHIPS, project.getBodyHips());
+        values.put(MeasurementContract.Projects.COLUMN_BODYHIPSEASE, project.getBodyHipsEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYNECKWIDTH, project.getBodyNeckWidth());
+        values.put(MeasurementContract.Projects.COLUMN_BODYNECKWIDTHEASE, project.getBodyNeckWidthEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYNECKDEPTH, project.getBodyNeckDepth());
+        values.put(MeasurementContract.Projects.COLUMN_BODYNECKDEPTHEASE, project.getBodyNeckDepthEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYLENATBACK, project.getBodyLenAtBack());
+        values.put(MeasurementContract.Projects.COLUMN_BODYLENATBACKEASE, project.getBodyLenAtBackEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYLENATFRONT, project.getBodyLenAtFront());
+        values.put(MeasurementContract.Projects.COLUMN_BODYLENATFRONTEASE, project.getBodyLenAtFrontEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYLENARMHOLETOLOWERFRONTEDGE, project.getBodyLenArmholeToLowerFrontEdge());
+        values.put(MeasurementContract.Projects.COLUMN_BODYLENARMHOLETOLOWERFRONTEDGEEASE, project.getBodyLenArmholeToLowerFrontEdgeEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYSLEEVELENGTH, project.getBodySleeveLength());
+        values.put(MeasurementContract.Projects.COLUMN_BODYSLEEVELENGTHEASE, project.getBodySleeveLengthEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYUPPERARM, project.getBodyUpperArm());
+        values.put(MeasurementContract.Projects.COLUMN_BODYUPPERARMEASE, project.getBodyUpperArmEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYWRISTBOTTOM, project.getBodyWristBottom());
+        values.put(MeasurementContract.Projects.COLUMN_BODYWRISTBOTTOMEASE, project.getBodyWristBottomEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYLENWAISTTOUNDERARM, project.getBodyLenWaistToUnderarm());
+        values.put(MeasurementContract.Projects.COLUMN_BODYLENWAISTTOUNDERARMEASE, project.getBodyLenWaistToUnderarmEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYLENSHOULDERTOWAIST, project.getBodyLenShoulderToWaist());
+        values.put(MeasurementContract.Projects.COLUMN_BODYLENSHOULDERTOWAISTEASE, project.getBodyLenShoulderToWaistEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYLENWAISTTOHIP, project.getBodyLenWaistToHip());
+        values.put(MeasurementContract.Projects.COLUMN_BODYLENWAISTTOHIPEASE, project.getBodyLenWaistToHipEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYLENWAISTTOBOTTOMEDGEOFGARMENT, project.getBodyLenWaistToBottomEdgeOfGarment());
+        values.put(MeasurementContract.Projects.COLUMN_BODYLENWAISTTOBOTTOMEDGEOFGARMENTEASE, project.getBodyLenWaistToBottomEdgeOfGarmentEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYCIRCUMFERENCEOFGARMENT, project.getBodyCircumferenceOfGarment());
+        values.put(MeasurementContract.Projects.COLUMN_BODYCIRCUMFERENCEOFGARMENTEASE, project.getBodyCircumferenceOfGarmentEase());
+        values.put(MeasurementContract.Projects.COLUMN_BODYNECKTOWRIST, project.getBodyNeckToWrist());
+
+        int rowsAffected = database.update(MeasurementContract.Projects.TABLE_NAME, values,
+                MeasurementContract.Projects._ID + " = " + project.getProjId(), null);
+
+        Cursor cursor = database.query(MeasurementContract.Projects.TABLE_NAME,
+                allProjectColumns,
+                MeasurementContract.Projects._ID + " = " + project.getProjId(),
+                null, null, null, null);
+
+        cursor.moveToFirst();
+        Project updatedProject = cursorToProject(cursor);
+        cursor.close();
+        return updatedProject;
     }
 
     public ArrayList<Project> getAllProjects() {
@@ -401,7 +477,7 @@ public class ProjectsDataSource {
         return project;
     }
 
-    private Long getUnixTime() {
+    public Long getUnixTime() {
         Date dateTime = new Date();
         Long unixTime = dateTime.getTime() / 1000;
         return  unixTime;
