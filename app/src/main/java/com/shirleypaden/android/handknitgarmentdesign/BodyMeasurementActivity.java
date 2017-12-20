@@ -21,7 +21,8 @@ import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.Toast;
 
-import com.shirleypaden.android.handknitgarmentdesign.customclasses.BodyMeasurementValidator;
+import com.shirleypaden.android.handknitgarmentdesign.customclasses.BodyMeasurementValidatorEase;
+import com.shirleypaden.android.handknitgarmentdesign.customclasses.BodyMeasurementValidatorMain;
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 
@@ -41,9 +42,12 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private String projDesc;
     private String projType;
     private List<EditText> allMeasEtList;
-    private List<EditText> currentEtList;
-    private List<EditText> classicEtList;
-    private List<EditText> doubleTaperEtList;
+    private List<EditText> currentEtListMain;
+    private List<EditText> currentEtListEase;
+    private List<EditText> classicEtListMain;
+    private List<EditText> classicEtListEase;
+    private List<EditText> doubleTaperEtListMain;
+    private List<EditText> doubleTaperEtListEase;
     private EditText etProjTitle;
     private EditText etProjDesc;
     private EditText etSwStsPerInch;
@@ -171,12 +175,17 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         projType = parent.getItemAtPosition(pos).toString();
         if (projType.equals("Classic")) {
             //currentEtList = new ArrayList<>(classicEtList);
-            currentEtList = classicEtList;
+            currentEtListMain = classicEtListMain;
+            currentEtListEase = classicEtListEase;
         } else if (projType.equals("Double Taper")) {
-            currentEtList = doubleTaperEtList;
+            currentEtListMain = doubleTaperEtListMain;
+            currentEtListEase = doubleTaperEtListEase;
         }
-        addValidation(currentEtList);
-        showHideReqdFields(currentEtList);
+        addValidationMain(currentEtListMain);
+        addValidationEase(currentEtListEase);
+
+        // We only have to do this with the main array list since we are actually hiding the parent, so the ease array list will be handled as well
+        showHideReqdFields(currentEtListMain);
     }
 
     public void onNothingSelected(AdapterView<?> parent) {
@@ -205,16 +214,24 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         return super.onOptionsItemSelected(item);
     }
 
-    private void addValidation(List<EditText> etList) {
+    private void addValidationMain(List<EditText> etList) {
         // For each EditText that we need filled in for this Project Type, add the validation
         for (EditText et : etList) {
-            et.addTextChangedListener(new BodyMeasurementValidator(et));
-            et.setOnFocusChangeListener(new BodyMeasurementValidator(et));
+            et.addTextChangedListener(new BodyMeasurementValidatorMain(et));
+            et.setOnFocusChangeListener(new BodyMeasurementValidatorMain(et));
+        }
+    }
+
+    private void addValidationEase(List<EditText> etList) {
+        // For each EditText that we need filled in for this Project Type, add the validation
+        for (EditText et : etList) {
+            et.addTextChangedListener(new BodyMeasurementValidatorEase(et));
+            et.setOnFocusChangeListener(new BodyMeasurementValidatorEase(et));
         }
     }
 
     public void onClickSaveBtn(View v) {
-        if (finalValidateMeasurements(currentEtList)) {
+        if (finalValidateMeasurementsMain(currentEtListMain) && finalValidateMeasurementsEase(currentEtListEase)) {
             if (getEditTextValues()) {
                 project = projectsDataSource.updateOrInsertProject(project);
                 gotoImageSelectActivity(project);
@@ -222,13 +239,28 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         }
     }
 
-    private boolean finalValidateMeasurements(List<EditText> ets) {
+    private boolean finalValidateMeasurementsMain(List<EditText> ets) {
         // Use this method to check the required fields just before saving and moving to image views
         // Check all of the EditTexts in the array that we set up for projType
         for (EditText et : ets) {
             if (TextUtils.isEmpty(et.getText().toString()) || Double.parseDouble(et.getText().toString()) <= 0d) {
                 // If any of the checks fail, pop up a long toast, and return false
-                Toast.makeText(this, "Please fix the highlighted errors before proceeding.",
+                Toast.makeText(this, "Please enter valid measurements before proceeding.",
+                        Toast.LENGTH_LONG).show();
+                return false;
+            }
+        }
+        // Otherwise, return true
+        return true;
+    }
+
+    private boolean finalValidateMeasurementsEase(List<EditText> ets) {
+        // Use this method to check the required fields just before saving and moving to image views
+        // Check all of the EditTexts in the array that we set up for projType
+        for (EditText et : ets) {
+            if (TextUtils.isEmpty(et.getText().toString()) || Double.parseDouble(et.getText().toString()) < 0d) {
+                // If any of the checks fail, pop up a long toast, and return false
+                Toast.makeText(this, "Please enter valid ease measurements before proceeding.",
                         Toast.LENGTH_LONG).show();
                 return false;
             }
@@ -450,11 +482,15 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etLenWaistToUnderarmEase, etLenShoulderToWaist, etLenShoulderToWaistEase, etLenWaistToHip, etLenWaistToHipEase,
                 etLenWaistToBottomEdgeOfGarment, etLenWaistToBottomEdgeOfGarmentEase, etCircumferenceOfGarment,
                 etCircumferenceOfGarmentEase, etNeckToWrist));
-        classicEtList = new ArrayList<>(Arrays.asList(etShoulderWidth, etShoulderWidthEase, etChestBust, etChestBustEase,
-                etArmholeDepth, etArmholeDepthEase, etRaglanDepth, etRaglanDepthEase, etNeckDepth, etNeckDepthEase,
-                etUpperArm, etUpperArmEase));
-        doubleTaperEtList = new ArrayList<>(Arrays.asList(etShoulderWidth, etShoulderWidthEase));
-        Log.i("SETUP", "classic list length: " + classicEtList.size());
+
+        classicEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth, etRaglanDepth,
+                etNeckDepth, etUpperArm));
+        classicEtListEase = new ArrayList<>(Arrays.asList(etShoulderWidthEase, etChestBustEase, etArmholeDepthEase,
+                etRaglanDepthEase, etNeckDepthEase, etUpperArmEase));
+
+        // TODO - finish setting up the double taper lists
+        doubleTaperEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth));
+        doubleTaperEtListEase = new ArrayList<>(Arrays.asList(etShoulderWidthEase));
     }
 
     private void showHideReqdFields(List<EditText> currentEtList) {

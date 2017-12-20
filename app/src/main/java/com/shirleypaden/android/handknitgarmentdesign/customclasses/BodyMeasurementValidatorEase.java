@@ -8,17 +8,18 @@ import android.widget.TextView;
  * Created by johnkennedy on 12/19/17.
  */
 
-public class BodyMeasurementValidator extends TextValidator implements View.OnFocusChangeListener {
-    public BodyMeasurementValidator(TextView textView) {
+public class BodyMeasurementValidatorEase extends TextValidator implements View.OnFocusChangeListener {
+    public BodyMeasurementValidatorEase(TextView textView) {
         super(textView);
     }
 
     @Override
     public boolean validate(TextView textView) {
         if (TextUtils.isEmpty(textView.getText().toString())) {
-            textView.setError("Measurement cannot be empty.");
+            // Set a default value of 0 if the user leave the Ease measurement blank
+            textView.setText("0");
             return false;
-        } else if (Double.parseDouble(textView.getText().toString()) <= 0d) {
+        } else if (Double.parseDouble(textView.getText().toString()) < 0d) {
             textView.setError("Measurement must be greater than zero.");
             return false;
         } else {
