@@ -14,21 +14,23 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content" >
+            <!--
             <ImageView
                 android:id="@+id/iv_about_shirley"
                 android:layout_width="wrap_content"
-                android:layout_height="100dp"
+                android:layout_height="wrap_content"
                 android:layout_alignParentTop="true"
                 android:layout_alignParentStart="true"
+                android:padding="10dp"
                 android:adjustViewBounds="true"
                 android:scaleType="centerInside"
-                android:src="@drawable/shirley_headshot" />
+                android:src="@drawable/shirley_headshot" /> -->
             <TextView
                 android:id="@+id/tv_about_shirley"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="12sp"
-                android:layout_toEndOf="@id/iv_about_shirley"
+
                 android:layout_alignParentTop="true"
                 android:padding="10dp"
                 android:text="@string/about_shirley" />

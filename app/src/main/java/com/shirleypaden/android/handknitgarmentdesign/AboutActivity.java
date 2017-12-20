@@ -31,11 +31,16 @@ public class AboutActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        // Wrap text around imageview (currently doesn't work)
-        /*ImageView thumbnailView = (ImageView) findViewById(R.id.iv_about_shirley);
-        TextView messageView = (TextView) findViewById(R.id.tv_about_shirley);
-        String text = getString(R.string.about_shirley);
-        FlowTextHelper.tryFlowText(text, thumbnailView, messageView, this);*/
+        if (false) {
+            // Set to True if we want to use this
+            // Wrap text around imageview (not really working)
+            // Perhaps try this next time: https://stackoverflow.com/questions/45626957/flow-textview-around-image
+
+            //ImageView thumbnailView = (ImageView) findViewById(R.id.iv_about_shirley);
+            //TextView messageView = (TextView) findViewById(R.id.tv_about_shirley);
+            //String text = getString(R.string.about_shirley);
+            //FlowTextHelper.tryFlowText(text, thumbnailView, messageView, this);
+        }
 
         FloatingActionButton fab = (FloatingActionButton) findViewById(R.id.fab);
         fab.setOnClickListener(new View.OnClickListener() {
@@ -69,6 +74,8 @@ class FlowTextHelper {
         // Froyo 2.2, API level 8
         if (Build.VERSION.SDK_INT >= 8) {
             mNewClassAvailable = true;
+        } else {
+            mNewClassAvailable = false;
         }
     }
 
