@@ -21,7 +21,8 @@
         <activity
             android:name=".BodyMeasurementActivity"
             android:label="@string/title_activity_body_measurement"
-            android:theme="@style/AppTheme.NoActionBar">
+            android:theme="@style/AppTheme.NoActionBar"
+            android:parentActivityName="com.shirleypaden.android.handknitgarmentdesign.MainActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="com.shirleypaden.android.handknitgarmentdesign.MainActivity" />
@@ -29,7 +30,8 @@
         <activity
             android:name=".AboutActivity"
             android:label="@string/title_activity_about"
-            android:theme="@style/AppTheme.NoActionBar">
+            android:theme="@style/AppTheme.NoActionBar"
+            android:parentActivityName="com.shirleypaden.android.handknitgarmentdesign.MainActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="com.shirleypaden.android.handknitgarmentdesign.MainActivity" />
@@ -37,14 +39,15 @@
         <activity
             android:name=".PreviousDesignsActivity"
             android:label="@string/title_activity_previous_designs"
-            android:parentActivityName=".MainActivity"
+            android:parentActivityName="com.shirleypaden.android.handknitgarmentdesign.MainActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="com.shirleypaden.android.handknitgarmentdesign.MainActivity" />
         </activity>
         <activity
-            android:name=".BookActivity">
+            android:name=".BookActivity"
+            android:parentActivityName="com.shirleypaden.android.handknitgarmentdesign.MainActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="com.shirleypaden.android.handknitgarmentdesign.MainActivity" />
@@ -52,15 +55,16 @@
         <activity
             android:name=".ImageSelectActivity"
             android:label="@string/title_activity_image_select"
-            android:theme="@style/AppTheme.NoActionBar">
+            android:theme="@style/AppTheme.NoActionBar"
+            android:parentActivityName="com.shirleypaden.android.handknitgarmentdesign.PreviousDesignsActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.shirleypaden.android.handknitgarmentdesign.MainActivity" />
+                android:value="com.shirleypaden.android.handknitgarmentdesign.PreviousDesignsActivity" />
         </activity>
         <activity
             android:name=".ImageDisplayActivity"
             android:label="@string/title_activity_image_display"
-            android:parentActivityName=".ImageSelectActivity"
+            android:parentActivityName="com.shirleypaden.android.handknitgarmentdesign.ImageSelectActivity"
             android:theme="@style/AppTheme.NoActionBar">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
