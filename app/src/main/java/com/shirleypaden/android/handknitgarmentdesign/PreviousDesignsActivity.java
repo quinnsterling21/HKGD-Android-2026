@@ -89,7 +89,6 @@ public class PreviousDesignsActivity extends AppCompatActivity {
     }
 
     public void goToMeasurementActivity(boolean newProject, Long projId) {
-        // TODO - need to handle what happens if we are going to a new project, i.e. create an empty project for user to modify
         Intent intent = new Intent(this, BodyMeasurementActivity.class);
         intent.putExtra("newProject", newProject);
         intent.putExtra("projId", projId);
