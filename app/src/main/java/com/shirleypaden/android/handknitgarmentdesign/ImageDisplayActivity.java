@@ -71,6 +71,9 @@ public class ImageDisplayActivity extends AppCompatActivity
     public void onResume() {
         super.onResume(); // Always call the superclass method first
         if (imageLinearLayout != null) {
+            /* TODO - we need a better way to handle errors when the math breaks it (i.e. pass them
+               back to the edit project and pop a toast saying the measurements are wrong)
+             */
             // Create a new Fragment to be placed in the activity layout
             ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType, project);
 
@@ -169,5 +172,12 @@ public class ImageDisplayActivity extends AppCompatActivity
         } catch (Exception e) {
             return null;
         }
+    }
+
+    public void goToMeasurementActivity(boolean newProject, Long projId) {
+        Intent intent = new Intent(this, BodyMeasurementActivity.class);
+        intent.putExtra("newProject", newProject);
+        intent.putExtra("projId", projId);
+        startActivity(intent);
     }
 }

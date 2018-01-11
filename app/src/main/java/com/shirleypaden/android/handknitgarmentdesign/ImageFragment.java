@@ -7,6 +7,7 @@ import android.support.v4.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.SweaterOutline;
@@ -70,28 +71,34 @@ public class ImageFragment extends Fragment {
         //textView.setText(getString(R.string.section_format, pageNumber));
         //Toast.makeText(getActivity(), "Page: " + pageNumber, Toast.LENGTH_SHORT).show();
 
-        switch (imageType) {
-            case "CAP":
-                // Cap shaping
-                SweaterOutline.createGraphicViews("SLEEVECAP", project, getActivity(), rootView);
-                break;
-            case "ARMHOLE":
-                // Armhole
-                SweaterOutline.createGraphicViews("ARMHOLE", project, getActivity(), rootView);
-                break;
-            case "NECK_BACK":
-                // back neck
-                SweaterOutline.createGraphicViews("BACKNECK", project, getActivity(), rootView);
-                break;
-            case "NECK_FRONT":
-                // Neck and shoulders
-                SweaterOutline.createGraphicViews("FRONTNECK", project, getActivity(), rootView);
-                break;
-            default:
-                break;
-        }
+        try {
+            switch (imageType) {
+                case "CAP":
+                    // Cap shaping
+                    SweaterOutline.createGraphicViews("SLEEVECAP", project, getActivity(), rootView);
+                    break;
+                case "ARMHOLE":
+                    // Armhole
+                    SweaterOutline.createGraphicViews("ARMHOLE", project, getActivity(), rootView);
+                    break;
+                case "NECK_BACK":
+                    // back neck
+                    SweaterOutline.createGraphicViews("BACKNECK", project, getActivity(), rootView);
+                    break;
+                case "NECK_FRONT":
+                    // Neck and shoulders
+                    SweaterOutline.createGraphicViews("FRONTNECK", project, getActivity(), rootView);
+                    break;
+                default:
+                    break;
+            }
 
-        return rootView;
+            return rootView;
+        } catch (ArithmeticException ae) {
+            Toast.makeText(getActivity(), "There is a problem with your measurements. Please go back and double check that they are correct.",
+                    Toast.LENGTH_LONG).show();
+            return null;
+        }
     }
 
     // TODO: Rename method, update argument and hook method into UI event
