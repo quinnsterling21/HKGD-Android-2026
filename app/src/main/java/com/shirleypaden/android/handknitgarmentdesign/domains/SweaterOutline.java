@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import com.shirleypaden.android.handknitgarmentdesign.R;
 
@@ -24,7 +25,7 @@ public class SweaterOutline extends AppCompatActivity {
     private static boolean backNeckAndShouldersGraphicArray[][];
 
     private static void addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
-                                  LinearLayout linearLayout) {
+                                  LinearLayout linearLayout, int sqSizeInPixels) {
         int square_empty = R.drawable.square_empty;
         int square_rrr = R.drawable.square_rrr;
         int square_rbr = R.drawable.square_rbr;
@@ -42,7 +43,7 @@ public class SweaterOutline extends AppCompatActivity {
             // left edge is red
             squareLabel += "r";
         } else if (graphicArray[col - 1][row]) {
-            // left edge is 0
+            // left edge is 0 (nothing, i.e. blank)
             squareLabel += "0";
         } else {
             // should never hit this
@@ -74,37 +75,61 @@ public class SweaterOutline extends AppCompatActivity {
 
         switch (squareLabel) {
             case "0bb":
-                addSquare(context, linearLayout, square_0bb);
+                addSquare(context, linearLayout, square_0bb, sqSizeInPixels);
                 break;
             case "0br":
-                addSquare(context, linearLayout, square_0br);
+                addSquare(context, linearLayout, square_0br, sqSizeInPixels);
                 break;
             case "0rb":
-                addSquare(context, linearLayout, square_0rb);
+                addSquare(context, linearLayout, square_0rb, sqSizeInPixels);
                 break;
             case "0rr":
-                addSquare(context, linearLayout, square_0rr);
+                addSquare(context, linearLayout, square_0rr, sqSizeInPixels);
                 break;
             case "rbb":
-                addSquare(context, linearLayout, square_rbb);
+                addSquare(context, linearLayout, square_rbb, sqSizeInPixels);
                 break;
             case "rbr":
-                addSquare(context, linearLayout, square_rbr);
+                addSquare(context, linearLayout, square_rbr, sqSizeInPixels);
                 break;
             case "rrb":
-                addSquare(context, linearLayout, square_rrb);
+                addSquare(context, linearLayout, square_rrb, sqSizeInPixels);
                 break;
             case "rrr":
-                addSquare(context, linearLayout, square_rrr);
+                addSquare(context, linearLayout, square_rrr, sqSizeInPixels);
                 break;
             default:
                 // set the default case to 0bb so we can see it
-                addSquare(context, linearLayout, square_0bb);
+                addSquare(context, linearLayout, square_0bb, sqSizeInPixels);
                 break;
         }
     }
 
-    private static void addSquare(Context context, LinearLayout ll, int imgResource) {
+    private static void addSquare(Context context, LinearLayout ll, int imgResource, int sqSizeInPixels) {
+        // Puts the square defined by imgResource into the LinearLayout ll
+
+        TextView image = new TextView(context);
+        ViewGroup.LayoutParams params = new ViewGroup.LayoutParams(sqSizeInPixels, sqSizeInPixels);
+        image.setLayoutParams(params);
+
+        /*if (imgResource == test_square_rbb && false) {
+            int sqSizeInPixels = 24;
+            //ViewGroup.LayoutParams params = (ViewGroup.LayoutParams) image.getLayoutParams();
+            ViewGroup.LayoutParams params = new ViewGroup.LayoutParams(sqSizeInPixels, sqSizeInPixels);
+            //params.height = sqSizeInPixels;
+            //params.width = sqSizeInPixels;
+            image.setLayoutParams(params);
+
+            image.setText("580");
+        }*/
+
+        //ImageView image = new ImageView(context);
+        image.setBackgroundResource(imgResource);
+        ll.addView(image);
+    }
+
+    private static void addSquareOriginal(Context context, LinearLayout ll, int imgResource) {
+        // Puts the square defined by imgResource into the LinearLayout ll
         ImageView image = new ImageView(context);
         image.setBackgroundResource(imgResource);
         ll.addView(image);
@@ -509,7 +534,7 @@ public class SweaterOutline extends AppCompatActivity {
     }
 
     public static void createGraphicViews(String viewName, Project project,
-                                          Context context, View rootView) {
+                                          Context context, View rootView, int sqSizeInPixels) {
         int imageResourceEmpty = R.drawable.square_empty;
         //int imageResourceEmpty = R.drawable.square_black_small;
         boolean[][] graphicArray;
@@ -554,9 +579,11 @@ public class SweaterOutline extends AppCompatActivity {
 
             for (int j = 0; j < rows; j++) {
                 if (graphicArray[i][j]) {
-                    addColoredSquare(graphicArray, i, j, context, inner_ll);
+                    // Add a NON-blank square since this is part of the graphic
+                    addColoredSquare(graphicArray, i, j, context, inner_ll, sqSizeInPixels);
                 } else {
-                    addSquare(context, inner_ll, imageResourceEmpty);
+                    // Add a blank square since nothing should be in this position
+                    addSquare(context, inner_ll, imageResourceEmpty, sqSizeInPixels);
                 }
             }
         }

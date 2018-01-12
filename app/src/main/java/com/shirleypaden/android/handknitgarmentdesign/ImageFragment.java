@@ -22,8 +22,10 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.SweaterOutline;
 public class ImageFragment extends Fragment {
     private static final String IMAGE_TYPE = "IMAGETYPE";
     private static final String PROJECT = "PROJECT";
+    private static final String SQ_SIZE = "SQUARESIZE";
     private String imageType;
     private static Project project;
+    private int sqSizeInPixels;
 
     private OnFragmentInteractionListener mListener;
 
@@ -39,11 +41,12 @@ public class ImageFragment extends Fragment {
      * @param project The project object for this design.
      * @return A new instance of fragment ImageFragment.
      */
-    public static ImageFragment getImageFragmentInstance(String imageType, Project project) {
+    public static ImageFragment getImageFragmentInstance(String imageType, Project project, int sqSizeInPixels) {
         ImageFragment fragment = new ImageFragment();
         Bundle bundle = new Bundle();
         bundle.putString(IMAGE_TYPE, imageType);
         bundle.putParcelable(PROJECT, project);
+        bundle.putInt(SQ_SIZE, sqSizeInPixels);
         fragment.setArguments(bundle);
         return fragment;
     }
@@ -54,6 +57,7 @@ public class ImageFragment extends Fragment {
         if (getArguments() != null) {
             imageType = getArguments().getString(IMAGE_TYPE);
             project = getArguments().getParcelable(PROJECT);
+            sqSizeInPixels = getArguments().getInt(SQ_SIZE);
         }
     }
 
@@ -74,19 +78,19 @@ public class ImageFragment extends Fragment {
             switch (imageType) {
                 case "CAP":
                     // Cap shaping
-                    SweaterOutline.createGraphicViews("SLEEVECAP", project, getActivity(), rootView);
+                    SweaterOutline.createGraphicViews("SLEEVECAP", project, getActivity(), rootView, sqSizeInPixels);
                     break;
                 case "ARMHOLE":
                     // Armhole
-                    SweaterOutline.createGraphicViews("ARMHOLE", project, getActivity(), rootView);
+                    SweaterOutline.createGraphicViews("ARMHOLE", project, getActivity(), rootView, sqSizeInPixels);
                     break;
                 case "NECK_BACK":
                     // back neck
-                    SweaterOutline.createGraphicViews("BACKNECK", project, getActivity(), rootView);
+                    SweaterOutline.createGraphicViews("BACKNECK", project, getActivity(), rootView, sqSizeInPixels);
                     break;
                 case "NECK_FRONT":
                     // Neck and shoulders
-                    SweaterOutline.createGraphicViews("FRONTNECK", project, getActivity(), rootView);
+                    SweaterOutline.createGraphicViews("FRONTNECK", project, getActivity(), rootView, sqSizeInPixels);
                     break;
                 default:
                     break;

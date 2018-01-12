@@ -70,8 +70,12 @@ public class ImageDisplayActivity extends AppCompatActivity
     public void onResume() {
         super.onResume(); // Always call the superclass method first
         if (imageLinearLayout != null) {
+            // Figure out how big the squares will be in pixels
+            int sqSizeInPixels = (int) getResources().getDimensionPixelSize(R.dimen.image_square_size_half);
+            sqSizeInPixels = 2 * sqSizeInPixels; // Double it since single is only half of the square size
+
             // Create a new Fragment to be placed in the activity layout
-            ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType, project);
+            ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType, project, sqSizeInPixels);
 
             // Add the fragment to the 'll_image_display' LinearLayout
             fragContainer = R.id.ll_image_display;
