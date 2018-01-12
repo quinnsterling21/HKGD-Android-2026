@@ -513,28 +513,28 @@ public class SweaterOutline extends AppCompatActivity {
         int imageResourceEmpty = R.drawable.square_empty;
         //int imageResourceEmpty = R.drawable.square_black_small;
         boolean[][] graphicArray;
-        LinearLayout ll;
+        LinearLayout ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);;
 
         switch (viewName) {
             case "ARMHOLE":
                 graphicArray = armholeArray(project);
-                ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
+                //ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
             case "FRONTNECK":
                 graphicArray = frontNeckAndShouldersArray(project);
-                ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
+                //ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
             case "BACKNECK":
                 graphicArray = backNeckAndShouldersArray(project);
-                ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
+                //ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
             case "SLEEVECAP":
                 graphicArray = sleeveCapArray(project);
-                ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
+                //ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
             default:
                 graphicArray = armholeArray(project);
-                ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
+                //ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
         }
 
