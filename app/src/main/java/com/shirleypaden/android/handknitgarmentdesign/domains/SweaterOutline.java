@@ -782,9 +782,13 @@ public class SweaterOutline extends AppCompatActivity {
             colNum++;
         }
 
+        outputGraphicToLogcat(centerCapArrayRows, centerCapArrayCols, centerCapGraphicArray);
 
+        return centerCapGraphicArray;
+    }
 
-
+    private static void outputGraphicToLogcat(int centerCapArrayRows, int centerCapArrayCols,
+                                       boolean[][] centerCapGraphicArray) {
         String testOutput = "";
         for (int i = 0; i < centerCapArrayRows; i++) {
             for (int j = 0; j < centerCapArrayCols; j++) {
@@ -798,8 +802,6 @@ public class SweaterOutline extends AppCompatActivity {
         }
 
         largeLog("CenterCapGraphicArray", testOutput);
-
-        return centerCapGraphicArray;
     }
 
     private static ArrayList<Integer> shapingFormula(int divisor, int dividend) {
