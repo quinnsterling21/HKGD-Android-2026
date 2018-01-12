@@ -3,7 +3,6 @@ package com.shirleypaden.android.handknitgarmentdesign;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.net.Uri;
 import android.os.Bundle;
 import android.support.v4.app.NavUtils;
 import android.support.v4.print.PrintHelper;
@@ -71,9 +70,6 @@ public class ImageDisplayActivity extends AppCompatActivity
     public void onResume() {
         super.onResume(); // Always call the superclass method first
         if (imageLinearLayout != null) {
-            /* TODO - we need a better way to handle errors when the math breaks it (i.e. pass them
-               back to the edit project and pop a toast saying the measurements are wrong)
-             */
             // Create a new Fragment to be placed in the activity layout
             ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType, project);
 
@@ -140,9 +136,10 @@ public class ImageDisplayActivity extends AppCompatActivity
     }
 
     @Override
-    public void onFragmentInteraction(Uri uri) {
-        // Let's leave this empty for now since we don't need to pass touch events from the
-        // fragment to the activity
+    public void onFragmentCalcProblem() {
+        // Since there was a problem with the measurement inputs, send the user back to the
+        // MeasurementActivity to fix them
+        goToMeasurementActivity(false, project.getProjId());
     }
 
     public void clickPrint(View view) {

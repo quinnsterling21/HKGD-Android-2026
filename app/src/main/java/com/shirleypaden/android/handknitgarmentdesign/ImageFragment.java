@@ -1,7 +1,6 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
 import android.content.Context;
-import android.net.Uri;
 import android.os.Bundle;
 import android.support.v4.app.Fragment;
 import android.view.LayoutInflater;
@@ -92,21 +91,27 @@ public class ImageFragment extends Fragment {
                 default:
                     break;
             }
-
-            return rootView;
         } catch (ArithmeticException ae) {
             Toast.makeText(getActivity(), "There is a problem with your measurements. Please go back and double check that they are correct.",
                     Toast.LENGTH_LONG).show();
-            return null;
+            fixCalculationProblem();
+        }
+
+        return rootView;
+    }
+
+    public void fixCalculationProblem() {
+        if (mListener != null) {
+            mListener.onFragmentCalcProblem();
         }
     }
 
     // TODO: Rename method, update argument and hook method into UI event
-    public void onButtonPressed(Uri uri) {
+    /*public void onButtonPressed(Uri uri) {
         if (mListener != null) {
             mListener.onFragmentInteraction(uri);
         }
-    }
+    }*/
 
     @Override
     public void onAttach(Context context) {
@@ -136,7 +141,9 @@ public class ImageFragment extends Fragment {
      * >Communicating with Other Fragments</a> for more information.
      */
     public interface OnFragmentInteractionListener {
-        // TODO: Update argument type and name
-        void onFragmentInteraction(Uri uri);
+        // Update argument type and name
+        //void onFragmentInteraction(Uri uri);
+
+        void onFragmentCalcProblem();
     }
 }
