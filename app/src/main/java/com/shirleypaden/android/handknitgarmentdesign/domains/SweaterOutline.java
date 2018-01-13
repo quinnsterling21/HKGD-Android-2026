@@ -23,19 +23,18 @@ public class SweaterOutline extends AppCompatActivity {
 
     private static boolean frontNeckAndShouldersGraphicArray[][];
     private static boolean backNeckAndShouldersGraphicArray[][];
+    private static int square_empty = R.drawable.square_empty;
+    private static int square_rrr = R.drawable.square_rrr;
+    private static int square_rbr = R.drawable.square_rbr;
+    private static int square_rrb = R.drawable.square_rrb;
+    private static int square_rbb = R.drawable.square_rbb;
+    private static int square_0rr = R.drawable.square_0rr;
+    private static int square_0rb = R.drawable.square_0rb;
+    private static int square_0br = R.drawable.square_0br;
+    private static int square_0bb = R.drawable.square_0bb;
 
     private static void addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
                                   LinearLayout linearLayout, int sqSizeInPixels) {
-        int square_empty = R.drawable.square_empty;
-        int square_rrr = R.drawable.square_rrr;
-        int square_rbr = R.drawable.square_rbr;
-        int square_rrb = R.drawable.square_rrb;
-        int square_rbb = R.drawable.square_rbb;
-        int square_0rr = R.drawable.square_0rr;
-        int square_0rb = R.drawable.square_0rb;
-        int square_0br = R.drawable.square_0br;
-        int square_0bb = R.drawable.square_0bb;
-
         String squareLabel = "";
 
         // Check left side
@@ -109,19 +108,14 @@ public class SweaterOutline extends AppCompatActivity {
         // Puts the square defined by imgResource into the LinearLayout ll
 
         TextView image = new TextView(context);
-        ViewGroup.LayoutParams params = new ViewGroup.LayoutParams(sqSizeInPixels, sqSizeInPixels);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams((sqSizeInPixels * 2), (sqSizeInPixels * 2));
+        //LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         image.setLayoutParams(params);
 
-        /*if (imgResource == test_square_rbb && false) {
-            int sqSizeInPixels = 24;
-            //ViewGroup.LayoutParams params = (ViewGroup.LayoutParams) image.getLayoutParams();
-            ViewGroup.LayoutParams params = new ViewGroup.LayoutParams(sqSizeInPixels, sqSizeInPixels);
-            //params.height = sqSizeInPixels;
-            //params.width = sqSizeInPixels;
-            image.setLayoutParams(params);
-
-            image.setText("580");
-        }*/
+        //if (imgResource == square_rbb) {
+            image.setTextSize(12);
+            image.setText("88");
+        //}
 
         //ImageView image = new ImageView(context);
         image.setBackgroundResource(imgResource);
