@@ -34,7 +34,7 @@ public class SweaterOutline extends AppCompatActivity {
     private static int square_0bb = R.drawable.square_0bb;
 
     private static void addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
-                                  LinearLayout linearLayout, int sqSizeInPixels) {
+                                  LinearLayout linearLayout, int sqSizeInPixels, int invertedRowNum) {
         String squareLabel = "";
 
         // Check left side
@@ -74,37 +74,38 @@ public class SweaterOutline extends AppCompatActivity {
 
         switch (squareLabel) {
             case "0bb":
-                addSquare(context, linearLayout, square_0bb, sqSizeInPixels);
+                addSquare(context, linearLayout, square_0bb, sqSizeInPixels, invertedRowNum);
                 break;
             case "0br":
-                addSquare(context, linearLayout, square_0br, sqSizeInPixels);
+                addSquare(context, linearLayout, square_0br, sqSizeInPixels, invertedRowNum);
                 break;
             case "0rb":
-                addSquare(context, linearLayout, square_0rb, sqSizeInPixels);
+                addSquare(context, linearLayout, square_0rb, sqSizeInPixels, invertedRowNum);
                 break;
             case "0rr":
-                addSquare(context, linearLayout, square_0rr, sqSizeInPixels);
+                addSquare(context, linearLayout, square_0rr, sqSizeInPixels, invertedRowNum);
                 break;
             case "rbb":
-                addSquare(context, linearLayout, square_rbb, sqSizeInPixels);
+                addSquare(context, linearLayout, square_rbb, sqSizeInPixels, invertedRowNum);
                 break;
             case "rbr":
-                addSquare(context, linearLayout, square_rbr, sqSizeInPixels);
+                addSquare(context, linearLayout, square_rbr, sqSizeInPixels, invertedRowNum);
                 break;
             case "rrb":
-                addSquare(context, linearLayout, square_rrb, sqSizeInPixels);
+                addSquare(context, linearLayout, square_rrb, sqSizeInPixels, invertedRowNum);
                 break;
             case "rrr":
-                addSquare(context, linearLayout, square_rrr, sqSizeInPixels);
+                addSquare(context, linearLayout, square_rrr, sqSizeInPixels, invertedRowNum);
                 break;
             default:
                 // set the default case to 0bb so we can see it
-                addSquare(context, linearLayout, square_0bb, sqSizeInPixels);
+                addSquare(context, linearLayout, square_0bb, sqSizeInPixels, invertedRowNum);
                 break;
         }
     }
 
-    private static void addSquare(Context context, LinearLayout ll, int imgResource, int sqSizeInPixels) {
+    private static void addSquare(Context context, LinearLayout ll, int imgResource,
+                                  int sqSizeInPixels, int rowNum) {
         // Puts the square defined by imgResource into the LinearLayout ll
 
         TextView image = new TextView(context);
@@ -112,10 +113,11 @@ public class SweaterOutline extends AppCompatActivity {
         //LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         image.setLayoutParams(params);
 
-        //if (imgResource == square_rbb) {
-            image.setTextSize(12);
-            image.setText("88");
-        //}
+        if (imgResource == square_rbb || imgResource == square_0br) {
+            //Log.i("TEXT SIZE", "" + image.getTextSize());
+            image.setTextSize(14);
+            image.setText(Integer.toString(rowNum));
+        }
 
         //ImageView image = new ImageView(context);
         image.setBackgroundResource(imgResource);
@@ -559,6 +561,7 @@ public class SweaterOutline extends AppCompatActivity {
 
         int cols = graphicArray.length;
         int rows = graphicArray[0].length;
+        int invertedRowNum = 0;
 
         //for (int i = 0; i < 1; i++) {
         for (int i = 0; i < cols; i++) {
@@ -573,11 +576,13 @@ public class SweaterOutline extends AppCompatActivity {
 
             for (int j = 0; j < rows; j++) {
                 if (graphicArray[i][j]) {
+                    // Calculate the row number starting at the bottom of the graphic (invert the number)
+                    invertedRowNum = rows - j;
                     // Add a NON-blank square since this is part of the graphic
-                    addColoredSquare(graphicArray, i, j, context, inner_ll, sqSizeInPixels);
+                    addColoredSquare(graphicArray, i, j, context, inner_ll, sqSizeInPixels, invertedRowNum);
                 } else {
                     // Add a blank square since nothing should be in this position
-                    addSquare(context, inner_ll, imageResourceEmpty, sqSizeInPixels);
+                    addSquare(context, inner_ll, imageResourceEmpty, sqSizeInPixels, invertedRowNum);
                 }
             }
         }
