@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.shirleypaden.android.handknitgarmentdesign.R;
@@ -534,7 +535,7 @@ public class SweaterOutline extends AppCompatActivity {
         int imageResourceEmpty = R.drawable.square_empty;
         //int imageResourceEmpty = R.drawable.square_black_small;
         boolean[][] graphicArray;
-        LinearLayout ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);;
+        RelativeLayout rl = (RelativeLayout) rootView.findViewById(R.id.rl_image_display);;
 
         switch (viewName) {
             case "ARMHOLE":
@@ -562,17 +563,26 @@ public class SweaterOutline extends AppCompatActivity {
         int cols = graphicArray.length;
         int rows = graphicArray[0].length;
         int invertedRowNum = 0;
+        int leftMargin = 0;
 
         //for (int i = 0; i < 1; i++) {
         for (int i = 0; i < cols; i++) {
+            leftMargin = i * (sqSizeInPixels * 2);
             // create a vertical linear layout for each column to stack the squares in
             LinearLayout inner_ll = new LinearLayout(context);
             inner_ll.setOrientation(LinearLayout.VERTICAL);
 
-            ViewGroup.LayoutParams LLParams = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+            //RelativeLayout.LayoutParams relativeParams = (RelativeLayout.LayoutParams) inner_rl.getLayoutParams();
+            //RelativeLayout.LayoutParams relativeParams = new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+            //        ViewGroup.LayoutParams.MATCH_PARENT);
+            //relativeParams.setMargins(leftMargin, 0, 0, 0);  // left, top, right, bottom
+            //inner_rl.setLayoutParams(relativeParams);
+
+            LinearLayout.LayoutParams LLParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT);
+            LLParams.setMargins(leftMargin,0,0,0);
             inner_ll.setLayoutParams(LLParams);
-            ll.addView(inner_ll);
+            rl.addView(inner_ll);
 
             for (int j = 0; j < rows; j++) {
                 if (graphicArray[i][j]) {

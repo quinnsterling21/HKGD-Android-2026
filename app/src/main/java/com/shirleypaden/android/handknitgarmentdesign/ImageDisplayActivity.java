@@ -14,7 +14,7 @@ import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
@@ -26,7 +26,7 @@ public class ImageDisplayActivity extends AppCompatActivity
     private float mx, my;
     private float curX, curY;
     private int fragContainer;
-    private LinearLayout imageLinearLayout;
+    private RelativeLayout imageRelativeLayout;
 
     private ScrollView vScroll;
     private HorizontalScrollView hScroll;
@@ -52,11 +52,11 @@ public class ImageDisplayActivity extends AppCompatActivity
         Bundle data = getIntent().getExtras();
         project = (Project) data.getParcelable("PROJECT");
 
-        imageLinearLayout = (LinearLayout) findViewById(R.id.ll_image_display);
+        imageRelativeLayout = (RelativeLayout) findViewById(R.id.rl_image_display);
 
         // Check that the activity is using the layout version with
         // the ll_image_display LinearLayout
-        if (imageLinearLayout != null) {
+        if (imageRelativeLayout != null) {
             // However, if we're being restored from a previous state,
             // then we don't need to do anything and should return or else
             // we could end up with overlapping fragments.
@@ -69,7 +69,7 @@ public class ImageDisplayActivity extends AppCompatActivity
     @Override
     public void onResume() {
         super.onResume(); // Always call the superclass method first
-        if (imageLinearLayout != null) {
+        if (imageRelativeLayout != null) {
             // Figure out how big the squares will be in pixels
             int sqSizeInPixels = (int) getResources().getDimensionPixelSize(R.dimen.image_square_size_half);
             sqSizeInPixels = 2 * sqSizeInPixels; // Double it since single is only half of the square size
@@ -78,7 +78,7 @@ public class ImageDisplayActivity extends AppCompatActivity
             ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType, project, sqSizeInPixels);
 
             // Add the fragment to the 'll_image_display' LinearLayout
-            fragContainer = R.id.ll_image_display;
+            fragContainer = R.id.rl_image_display;
             getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
         }
     }
@@ -86,7 +86,7 @@ public class ImageDisplayActivity extends AppCompatActivity
     @Override
     public void onPause() {
         super.onPause(); // Always call the superclass method first
-        imageLinearLayout.removeAllViews();
+        imageRelativeLayout.removeAllViews();
     }
 
     @Override
@@ -132,7 +132,7 @@ public class ImageDisplayActivity extends AppCompatActivity
                 NavUtils.navigateUpFromSameTask(this);
                 return true;
             case R.id.action_print:
-                View ll_view = findViewById(R.id.ll_image_display);
+                View ll_view = findViewById(R.id.rl_image_display);
                 clickPrint(ll_view);
                 return true;
         }
@@ -148,7 +148,7 @@ public class ImageDisplayActivity extends AppCompatActivity
 
     public void clickPrint(View view) {
         //View ll_view = findViewById(android.R.id.content);
-        View content = findViewById(R.id.ll_image_display);
+        View content = findViewById(R.id.rl_image_display);
         if (content != null) {
             Bitmap bitmap = loadBitmapFromView(content);
             if (bitmap != null) {
