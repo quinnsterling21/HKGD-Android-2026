@@ -1,6 +1,7 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
 import android.content.Context;
+import android.graphics.Typeface;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.view.View;
@@ -34,9 +35,11 @@ public class SweaterOutline extends AppCompatActivity {
     private static int square_0br = R.drawable.square_0br;
     private static int square_0bb = R.drawable.square_0bb;
 
-    private static void addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
+    private static TextView addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
                                          int sqSizeInPixels, int invertedRowNum, int leftMargin,
                                          int topMargin, RelativeLayout relativeLayout) {
+        TextView tv = null;
+
         if (graphicArray[col][row]) {
             String squareLabel = "";
 
@@ -75,38 +78,39 @@ public class SweaterOutline extends AppCompatActivity {
 
             switch (squareLabel) {
                 case "0bb":
-                    addSquare(context, square_0bb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_0bb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
                     break;
                 case "0br":
-                    addSquare(context, square_0br, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_0br, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
                     break;
                 case "0rb":
-                    addSquare(context, square_0rb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_0rb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
                     break;
                 case "0rr":
-                    addSquare(context, square_0rr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_0rr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
                     break;
                 case "rbb":
-                    addSquare(context, square_rbb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_rbb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
                     break;
                 case "rbr":
-                    addSquare(context, square_rbr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_rbr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
                     break;
                 case "rrb":
-                    addSquare(context, square_rrb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_rrb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
                     break;
                 case "rrr":
-                    addSquare(context, square_rrr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_rrr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
                     break;
                 default:
                     // set the default case to 0bb so we can see it
-                    addSquare(context, square_0bb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_0bb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
                     break;
             }
         }
+        return tv;
     }
 
-    private static void addSquare(Context context, int imgResource, int sqSizeInPixels, int rowNum,
+    private static TextView addSquare(Context context, int imgResource, int sqSizeInPixels, int rowNum,
                                   int leftMargin, int topMargin, RelativeLayout relativeLayout, int col, int row) {
         // Puts the square defined by imgResource into the Relative Layout
 
@@ -134,10 +138,16 @@ public class SweaterOutline extends AppCompatActivity {
             tvparams.addRule(RelativeLayout.ALIGN_LEFT, viewId);
             tvparams.addRule(RelativeLayout.ALIGN_BOTTOM, viewId);
             textView.setLayoutParams(tvparams);
-            textView.setTextSize(14);
+            textView.setTextSize(18);
+            textView.setPadding(5, 0, 5, 0);
+            textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
+            textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
             textView.setText(Integer.toString(rowNum));
-            relativeLayout.addView(textView);
+            //relativeLayout.addView(textView);
+            // We need to return this textview so we can add it at the end so it is on top.
+            return textView;
         }
+        return null;
     }
 
     private static void addSquareOriginal(Context context, LinearLayout ll, int imgResource) {
@@ -580,6 +590,8 @@ public class SweaterOutline extends AppCompatActivity {
         int invertedRowNum = 0;
         int leftMargin = 0;
         int topMargin = 0;
+        ArrayList<TextView> tvArray = new ArrayList<TextView>();
+        TextView tv;
 
         //for (int i = 0; i < 1; i++) {
         for (int i = 0; i < cols; i++) {
@@ -589,8 +601,15 @@ public class SweaterOutline extends AppCompatActivity {
                 // Calculate the row number starting at the bottom of the graphic (invert the number)
                 invertedRowNum = rows - j;
                 // Add a NON-blank square since this is part of the graphic
-                addColoredSquare(graphicArray, i, j, context, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout);
+                tv = addColoredSquare(graphicArray, i, j, context, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout);
+                if (tv != null) {
+                    tvArray.add(tv);
+                }
             }
+        }
+        // Now add all the textviews with text on top of image
+        for (TextView item: tvArray) {
+            relativeLayout.addView(item);
         }
     }
 
