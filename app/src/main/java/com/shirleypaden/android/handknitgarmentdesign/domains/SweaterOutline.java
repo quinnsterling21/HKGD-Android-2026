@@ -35,94 +35,109 @@ public class SweaterOutline extends AppCompatActivity {
     private static int square_0bb = R.drawable.square_0bb;
 
     private static void addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
-                                  LinearLayout linearLayout, int sqSizeInPixels, int invertedRowNum) {
-        String squareLabel = "";
+                                         int sqSizeInPixels, int invertedRowNum, int leftMargin,
+                                         int topMargin, RelativeLayout relativeLayout) {
+        if (graphicArray[col][row]) {
+            String squareLabel = "";
 
-        // Check left side
-        if ((col - 1) < 0 || !graphicArray[col - 1][row]) {
-            // left edge is red
-            squareLabel += "r";
-        } else if (graphicArray[col - 1][row]) {
-            // left edge is 0 (nothing, i.e. blank)
-            squareLabel += "0";
-        } else {
-            // should never hit this
-        }
+            // Check left side
+            if ((col - 1) < 0 || !graphicArray[col - 1][row]) {
+                // left edge is red
+                squareLabel += "r";
+            } else if (graphicArray[col - 1][row]) {
+                // left edge is 0 (nothing, i.e. blank)
+                squareLabel += "0";
+            } else {
+                // should never hit this
+            }
 
-        // Check top side
-        if ((row - 1) < 0 || !graphicArray[col][row -1]) {
-            // top edge is red
-            squareLabel += "r";
-        } else if (graphicArray[col][row -1]) {
-            // top edge is black
-            squareLabel += "b";
-        } else {
-            // should never hit this
-        }
+            // Check top side
+            if ((row - 1) < 0 || !graphicArray[col][row - 1]) {
+                // top edge is red
+                squareLabel += "r";
+            } else if (graphicArray[col][row - 1]) {
+                // top edge is black
+                squareLabel += "b";
+            } else {
+                // should never hit this
+            }
 
-        // Check right side
-        if ((col + 1) > (graphicArray.length - 1) || !graphicArray[col + 1][row]) {
-            // right edge is red
-            squareLabel += "r";
-        } else if (graphicArray[col + 1][row]) {
-            // right edge is black
-            squareLabel += "b";
-        } else {
-            // should never hit this
-        }
+            // Check right side
+            if ((col + 1) > (graphicArray.length - 1) || !graphicArray[col + 1][row]) {
+                // right edge is red
+                squareLabel += "r";
+            } else if (graphicArray[col + 1][row]) {
+                // right edge is black
+                squareLabel += "b";
+            } else {
+                // should never hit this
+            }
 
-        //Log.i("AddSquare", squareLabel);
-
-        switch (squareLabel) {
-            case "0bb":
-                addSquare(context, linearLayout, square_0bb, sqSizeInPixels, invertedRowNum);
-                break;
-            case "0br":
-                addSquare(context, linearLayout, square_0br, sqSizeInPixels, invertedRowNum);
-                break;
-            case "0rb":
-                addSquare(context, linearLayout, square_0rb, sqSizeInPixels, invertedRowNum);
-                break;
-            case "0rr":
-                addSquare(context, linearLayout, square_0rr, sqSizeInPixels, invertedRowNum);
-                break;
-            case "rbb":
-                addSquare(context, linearLayout, square_rbb, sqSizeInPixels, invertedRowNum);
-                break;
-            case "rbr":
-                addSquare(context, linearLayout, square_rbr, sqSizeInPixels, invertedRowNum);
-                break;
-            case "rrb":
-                addSquare(context, linearLayout, square_rrb, sqSizeInPixels, invertedRowNum);
-                break;
-            case "rrr":
-                addSquare(context, linearLayout, square_rrr, sqSizeInPixels, invertedRowNum);
-                break;
-            default:
-                // set the default case to 0bb so we can see it
-                addSquare(context, linearLayout, square_0bb, sqSizeInPixels, invertedRowNum);
-                break;
+            switch (squareLabel) {
+                case "0bb":
+                    addSquare(context, square_0bb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    break;
+                case "0br":
+                    addSquare(context, square_0br, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    break;
+                case "0rb":
+                    addSquare(context, square_0rb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    break;
+                case "0rr":
+                    addSquare(context, square_0rr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    break;
+                case "rbb":
+                    addSquare(context, square_rbb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    break;
+                case "rbr":
+                    addSquare(context, square_rbr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    break;
+                case "rrb":
+                    addSquare(context, square_rrb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    break;
+                case "rrr":
+                    addSquare(context, square_rrr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    break;
+                default:
+                    // set the default case to 0bb so we can see it
+                    addSquare(context, square_0bb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    break;
+            }
         }
     }
 
-    private static void addSquare(Context context, LinearLayout ll, int imgResource,
-                                  int sqSizeInPixels, int rowNum) {
-        // Puts the square defined by imgResource into the LinearLayout ll
+    private static void addSquare(Context context, int imgResource, int sqSizeInPixels, int rowNum,
+                                  int leftMargin, int topMargin, RelativeLayout relativeLayout, int col, int row) {
+        // Puts the square defined by imgResource into the Relative Layout
 
-        TextView image = new TextView(context);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams((sqSizeInPixels * 2), (sqSizeInPixels * 2));
-        //LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        ImageView image = new ImageView(context);
+        int viewId = image.generateViewId();
+        image.setId(viewId);
+        image.setBackgroundResource(imgResource);
+
+        RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(
+                RelativeLayout.LayoutParams.WRAP_CONTENT,
+                RelativeLayout.LayoutParams.WRAP_CONTENT
+        );
+        params.setMargins(leftMargin, topMargin, 0, 0);
         image.setLayoutParams(params);
 
-        if (imgResource == square_rbb || imgResource == square_0br) {
-            //Log.i("TEXT SIZE", "" + image.getTextSize());
-            image.setTextSize(14);
-            image.setText(Integer.toString(rowNum));
-        }
+        relativeLayout.addView(image);
 
-        //ImageView image = new ImageView(context);
-        image.setBackgroundResource(imgResource);
-        ll.addView(image);
+        if (imgResource == square_rbb || imgResource == square_0br) {
+            TextView textView = new TextView(context);
+            //LinearLayout.LayoutParams params = new LinearLayout.LayoutParams((sqSizeInPixels * 2), (sqSizeInPixels * 2));
+            RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+            );
+            tvparams.addRule(RelativeLayout.ALIGN_LEFT, viewId);
+            tvparams.addRule(RelativeLayout.ALIGN_BOTTOM, viewId);
+            textView.setLayoutParams(tvparams);
+            textView.setTextSize(14);
+            textView.setText(Integer.toString(rowNum));
+            relativeLayout.addView(textView);
+        }
     }
 
     private static void addSquareOriginal(Context context, LinearLayout ll, int imgResource) {
@@ -535,7 +550,7 @@ public class SweaterOutline extends AppCompatActivity {
         int imageResourceEmpty = R.drawable.square_empty;
         //int imageResourceEmpty = R.drawable.square_black_small;
         boolean[][] graphicArray;
-        RelativeLayout rl = (RelativeLayout) rootView.findViewById(R.id.rl_image_display);;
+        RelativeLayout relativeLayout = (RelativeLayout) rootView.findViewById(R.id.rl_image_display);;
 
         switch (viewName) {
             case "ARMHOLE":
@@ -564,36 +579,17 @@ public class SweaterOutline extends AppCompatActivity {
         int rows = graphicArray[0].length;
         int invertedRowNum = 0;
         int leftMargin = 0;
+        int topMargin = 0;
 
         //for (int i = 0; i < 1; i++) {
         for (int i = 0; i < cols; i++) {
-            leftMargin = i * (sqSizeInPixels * 2);
-            // create a vertical linear layout for each column to stack the squares in
-            LinearLayout inner_ll = new LinearLayout(context);
-            inner_ll.setOrientation(LinearLayout.VERTICAL);
-
-            //RelativeLayout.LayoutParams relativeParams = (RelativeLayout.LayoutParams) inner_rl.getLayoutParams();
-            //RelativeLayout.LayoutParams relativeParams = new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-            //        ViewGroup.LayoutParams.MATCH_PARENT);
-            //relativeParams.setMargins(leftMargin, 0, 0, 0);  // left, top, right, bottom
-            //inner_rl.setLayoutParams(relativeParams);
-
-            LinearLayout.LayoutParams LLParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT);
-            LLParams.setMargins(leftMargin,0,0,0);
-            inner_ll.setLayoutParams(LLParams);
-            rl.addView(inner_ll);
-
+            leftMargin = i * sqSizeInPixels;
             for (int j = 0; j < rows; j++) {
-                if (graphicArray[i][j]) {
-                    // Calculate the row number starting at the bottom of the graphic (invert the number)
-                    invertedRowNum = rows - j;
-                    // Add a NON-blank square since this is part of the graphic
-                    addColoredSquare(graphicArray, i, j, context, inner_ll, sqSizeInPixels, invertedRowNum);
-                } else {
-                    // Add a blank square since nothing should be in this position
-                    addSquare(context, inner_ll, imageResourceEmpty, sqSizeInPixels, invertedRowNum);
-                }
+                topMargin = j * sqSizeInPixels;
+                // Calculate the row number starting at the bottom of the graphic (invert the number)
+                invertedRowNum = rows - j;
+                // Add a NON-blank square since this is part of the graphic
+                addColoredSquare(graphicArray, i, j, context, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout);
             }
         }
     }
