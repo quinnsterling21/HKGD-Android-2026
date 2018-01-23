@@ -137,6 +137,7 @@ public class SweaterOutline extends AppCompatActivity {
             );
             tvparams.addRule(RelativeLayout.ALIGN_LEFT, viewId);
             tvparams.addRule(RelativeLayout.ALIGN_BOTTOM, viewId);
+            tvparams.setMargins(10, 0, 10, 0);
             textView.setLayoutParams(tvparams);
             textView.setTextSize(18);
             textView.setPadding(5, 0, 5, 0);
