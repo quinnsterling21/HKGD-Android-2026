@@ -608,10 +608,17 @@ public class SweaterOutline extends AppCompatActivity {
                 }
             }
         }
-        // Now add all the textviews with text on top of image
+        // Now add all the row value textviews with text on top of image
         for (TextView item: tvArray) {
             relativeLayout.addView(item);
         }
+        // Now add all of the stitch (column) count numbers
+        addStitchColumnCountTextviews(graphicArray, context, sqSizeInPixels, relativeLayout);
+    }
+
+    private static void addStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels,
+                                                      RelativeLayout relativeLayout) {
+        asdf
     }
 
     private static int armholeStsToDrop(Project project) {
