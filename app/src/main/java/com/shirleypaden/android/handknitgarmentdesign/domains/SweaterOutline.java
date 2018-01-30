@@ -80,39 +80,39 @@ public class SweaterOutline extends AppCompatActivity {
 
             switch (squareLabel) {
                 case "0bb":
-                    tv = addSquare(context, square_0bb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(graphicArray, context, square_0bb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
                     break;
                 case "0br":
-                    tv = addSquare(context, square_0br, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(graphicArray, context, square_0br, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
                     break;
                 case "0rb":
-                    tv = addSquare(context, square_0rb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(graphicArray, context, square_0rb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
                     break;
                 case "0rr":
-                    tv = addSquare(context, square_0rr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(graphicArray, context, square_0rr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
                     break;
                 case "rbb":
-                    tv = addSquare(context, square_rbb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(graphicArray, context, square_rbb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
                     break;
                 case "rbr":
-                    tv = addSquare(context, square_rbr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(graphicArray, context, square_rbr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
                     break;
                 case "rrb":
-                    tv = addSquare(context, square_rrb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(graphicArray, context, square_rrb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
                     break;
                 case "rrr":
-                    tv = addSquare(context, square_rrr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(graphicArray, context, square_rrr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
                     break;
                 default:
                     // set the default case to 0bb so we can see it
-                    tv = addSquare(context, square_0bb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(graphicArray, context, square_0bb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
                     break;
             }
         }
         return tv;
     }
 
-    private static TextView addSquare(Context context, int imgResource, int sqSizeInPixels, int rowNum,
+    private static TextView addSquare(boolean[][] graphicArray, Context context, int imgResource, int sqSizeInPixels, int rowNum,
                                   int leftMargin, int topMargin, RelativeLayout relativeLayout, int col, int row) {
         // Puts the square defined by imgResource into the Relative Layout
 
@@ -130,9 +130,10 @@ public class SweaterOutline extends AppCompatActivity {
 
         relativeLayout.addView(image);
 
-        if (imgResource == square_rbb || imgResource == square_0br) {
+        // OLD - if (imgResource == square_rbb || imgResource == square_0br) {
+        if ((imgResource == square_rbb) && (col != 0)) {
+            // We're not in the first row and have a square that we want the number to align its left edge to
             TextView textView = new TextView(context);
-            //LinearLayout.LayoutParams params = new LinearLayout.LayoutParams((sqSizeInPixels * 2), (sqSizeInPixels * 2));
             RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT
@@ -146,7 +147,24 @@ public class SweaterOutline extends AppCompatActivity {
             textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
             textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
             textView.setText(Integer.toString(rowNum));
-            //relativeLayout.addView(textView);
+            // We need to return this textview so we can add it at the end so it is on top.
+            return textView;
+        } else if ((imgResource == square_0br) && (col != (graphicArray.length - 1))) {
+            // We're not in the last row and have a square that we want the number to align its right edge to
+            TextView textView = new TextView(context);
+            RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+            );
+            tvparams.addRule(RelativeLayout.ALIGN_RIGHT, viewId);
+            tvparams.addRule(RelativeLayout.ALIGN_BOTTOM, viewId);
+            tvparams.setMargins(10, 0, 10, 0);
+            textView.setLayoutParams(tvparams);
+            textView.setTextSize(18);
+            textView.setPadding(5, 0, 5, 0);
+            textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
+            textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
+            textView.setText(Integer.toString(rowNum));
             // We need to return this textview so we can add it at the end so it is on top.
             return textView;
         }
