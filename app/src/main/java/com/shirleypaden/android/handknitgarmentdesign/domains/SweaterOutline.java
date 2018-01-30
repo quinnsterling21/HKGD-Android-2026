@@ -1,9 +1,11 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
 import android.content.Context;
+import android.graphics.Color;
 import android.graphics.Typeface;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -185,8 +187,10 @@ public class SweaterOutline extends AppCompatActivity {
         // helper to make graphic
         int totalGraphicRows;
         if (neckRowsDropped > shoulderRowsDropped) {
+            // TODO - totalGraphicRows = Math.max(0, neckRowsDropped) + 4 + 2;
             totalGraphicRows = Math.max(0, neckRowsDropped) + 4;
         } else {
+            // TODO - totalGraphicRows = Math.max(0, shoulderRowsDropped) + 4 + 2;
             totalGraphicRows = Math.max(0, shoulderRowsDropped) + 4;
         }
 
@@ -218,6 +222,7 @@ public class SweaterOutline extends AppCompatActivity {
 
     private static void leftShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
                                           int totalRows, boolean[][] array) {
+        // TODO - int hiddenSquares = 2 + Math.max(0, (shoulderRowsDropped - 2));
         int hiddenSquares = Math.max(0, (shoulderRowsDropped - 2));
         int colCounter = 0;
         ArrayList<Integer> stitchDrops = figureOutLinearStitchDropOrder(shoulderStsWide, shoulderRowsDropped);
@@ -241,6 +246,7 @@ public class SweaterOutline extends AppCompatActivity {
 
         // Left third of neck section
         // Set initial hidden squares to show. Subtract 4 to allow for 4 squares at bottom.
+        // TODO - hiddenSquares = totalRows - (stitchDrops.size() * 2) - 4 + 2;
         hiddenSquares = totalRows - (stitchDrops.size() * 2) - 4;
 
         // we need a counter to count the neck section columns
@@ -278,6 +284,7 @@ public class SweaterOutline extends AppCompatActivity {
     private static void rightShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
                                            int totalRows, int neckStsWide, boolean[][] array) {
 
+        // TODO - int hiddenSquares = 0 + 2;
         int hiddenSquares = 0;
         int colCounter = 0;
         boolean firstDropDone = false;
@@ -618,7 +625,116 @@ public class SweaterOutline extends AppCompatActivity {
 
     private static void addStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels,
                                                       RelativeLayout relativeLayout) {
-        asdf
+        int cols = graphicArray.length;
+        int rows = graphicArray[0].length;
+        int lastColBlankCount = rows;
+        int currentColBlankCount = 0;
+
+        int[] topOfGraphic;
+        topOfGraphic = new int[cols];
+
+        // Find the top edge of the graphic
+        for (int i = 0; i < cols; i++) {
+
+            for (int j = 0; j < rows; j++) {
+                // Find the first square that is true
+                if (graphicArray[i][j]) {
+                    topOfGraphic[i] = j;
+                    break;
+                }
+            }
+        }
+
+        //printMyArray(topOfGraphic);
+
+        int startCol = 0;
+        int endCol = 1;
+        int row = topOfGraphic[0];
+        ArrayList<int[]> listOfShelves = new ArrayList<>();
+        int[] shelfItem = new int[3];
+
+        for (int i = 1; i < topOfGraphic.length; i++) {
+            if (topOfGraphic[i] == topOfGraphic[i-1]) {
+                // Update the last column to the current column
+                endCol = i + 1;
+
+            } else {
+                shelfItem[0] = startCol;
+                shelfItem[1] = endCol;
+                shelfItem[2] = row;
+                listOfShelves.add(shelfItem);
+
+
+                shelfItem = new int[3];
+                startCol = i;
+                endCol = i + 1;
+                row = topOfGraphic[i];
+            }
+        }
+        // Add the last array
+        shelfItem[0] = startCol;
+        shelfItem[1] = endCol;
+        shelfItem[2] = row;
+        listOfShelves.add(shelfItem);
+
+        /*for (int i = 0; i < listOfShelves.size(); i++) {
+            printMyArray(listOfShelves.get(i));
+        } */
+
+        // Put textviews where we have at least 3 columns wide
+        int squaresWide = 0;
+        for (int i = 0; i < listOfShelves.size(); i++) {
+            squaresWide = listOfShelves.get(i)[1] - listOfShelves.get(i)[0];
+            if (squaresWide > 2) {
+                // Add shelf textview with the width
+                addShelfTextView(context, relativeLayout, sqSizeInPixels, listOfShelves.get(i)[0], squaresWide,
+                        listOfShelves.get(i)[2], rows);
+            }
+        }
+    }
+
+    private static void addShelfTextView(Context context, RelativeLayout relativeLayout, int sqSizeInPixels, int leftSquareCount,
+                                         int squaresWide, int rowOfShelf, int totalRows) {
+        int leftMargin = leftSquareCount * sqSizeInPixels;
+        int topMargin = 0;
+        if (rowOfShelf > 1) {
+            topMargin = (rowOfShelf - 2) * sqSizeInPixels;
+        } else if (rowOfShelf > 0) {
+            topMargin = (rowOfShelf - 1) * sqSizeInPixels;
+        } else {
+            topMargin = rowOfShelf * sqSizeInPixels;
+        }
+        int bottomMargin = (totalRows - rowOfShelf) * sqSizeInPixels;
+        TextView textView = new TextView(context);
+        RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        );
+        tvparams.setMargins(leftMargin, topMargin, 0, bottomMargin);
+        tvparams.width = squaresWide * sqSizeInPixels;
+        textView.setLayoutParams(tvparams);
+        textView.setTextSize(18);
+        textView.setTextColor(Color.parseColor("#000000"));
+        textView.setGravity(Gravity.CENTER);
+        textView.setPadding(5, 0, 5, 0);
+        textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
+        //textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
+        textView.setText(Integer.toString(squaresWide));
+
+        relativeLayout.addView(textView);
+    }
+
+    private static void printMyArray(int[] myArray) {
+        // Create string from array
+        String myArrayString = "";
+        for (int i = 0; i < myArray.length; i++) {
+            if (i > 0) {
+                myArrayString += ", ";
+            }
+            myArrayString += myArray[i];
+        }
+
+        Log.i("My array top", myArrayString);
     }
 
     private static int armholeStsToDrop(Project project) {
@@ -773,7 +889,7 @@ public class SweaterOutline extends AppCompatActivity {
         // Create whole array of stitch drops
         // **********************************
         int centerCapArrayCols = (2 * firstDrop) + stsInFinalBindOff + stsToBeBoundOffInTopSlope + totalStitchesToDropInCenterCap;
-        int centerCapArrayRows = 2 + 2 + (rowsToWorkTheFinalBindOffs) + (centerCapStsDrops.size());
+        int centerCapArrayRows = 1 + 2 + 2 + (rowsToWorkTheFinalBindOffs) + (centerCapStsDrops.size());
         int colNum = 0;
         int hiddenSquares = centerCapArrayRows;
 
