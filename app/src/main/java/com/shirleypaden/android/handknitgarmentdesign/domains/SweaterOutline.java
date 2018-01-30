@@ -187,11 +187,9 @@ public class SweaterOutline extends AppCompatActivity {
         // helper to make graphic
         int totalGraphicRows;
         if (neckRowsDropped > shoulderRowsDropped) {
-            // TODO - totalGraphicRows = Math.max(0, neckRowsDropped) + 4 + 2;
-            totalGraphicRows = Math.max(0, neckRowsDropped) + 4;
+            totalGraphicRows = Math.max(0, neckRowsDropped) + 4 + 2;
         } else {
-            // TODO - totalGraphicRows = Math.max(0, shoulderRowsDropped) + 4 + 2;
-            totalGraphicRows = Math.max(0, shoulderRowsDropped) + 4;
+            totalGraphicRows = Math.max(0, shoulderRowsDropped) + 4 + 2;
         }
 
         // Create 2D array that contains the hidden and shown squares for the graphic
@@ -215,15 +213,15 @@ public class SweaterOutline extends AppCompatActivity {
             testOutput = testOutput + "\n";
         }
 
-        Log.i("FrontNeckGraphicArray", testOutput);
+        //Log.i("FrontNeckGraphicArray", testOutput);
+        largeLog("FrontNeckGraphicArray", testOutput);
 
         return frontNeckAndShouldersGraphicArray;
     }
 
     private static void leftShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
                                           int totalRows, boolean[][] array) {
-        // TODO - int hiddenSquares = 2 + Math.max(0, (shoulderRowsDropped - 2));
-        int hiddenSquares = Math.max(0, (shoulderRowsDropped - 2));
+        int hiddenSquares = 2 + Math.max(0, (shoulderRowsDropped - 2));
         int colCounter = 0;
         ArrayList<Integer> stitchDrops = figureOutLinearStitchDropOrder(shoulderStsWide, shoulderRowsDropped);
         for (int stitchDropItem: stitchDrops) {
@@ -246,7 +244,6 @@ public class SweaterOutline extends AppCompatActivity {
 
         // Left third of neck section
         // Set initial hidden squares to show. Subtract 4 to allow for 4 squares at bottom.
-        // TODO - hiddenSquares = totalRows - (stitchDrops.size() * 2) - 4 + 2;
         hiddenSquares = totalRows - (stitchDrops.size() * 2) - 4;
 
         // we need a counter to count the neck section columns
@@ -284,8 +281,7 @@ public class SweaterOutline extends AppCompatActivity {
     private static void rightShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
                                            int totalRows, int neckStsWide, boolean[][] array) {
 
-        // TODO - int hiddenSquares = 0 + 2;
-        int hiddenSquares = 0;
+        int hiddenSquares = 0 + 2;
         int colCounter = 0;
         boolean firstDropDone = false;
 
