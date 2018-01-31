@@ -10,11 +10,13 @@ public class ViewAndPosition {
     private TextView textView;
     private int row;
     private int column;
+    private boolean visible;
 
-    public ViewAndPosition(TextView textView, int row, int column) {
+    public ViewAndPosition(TextView textView, int row, int column, boolean visible) {
         this.textView = textView;
         this.row = row;
         this.column = column;
+        this.visible = visible;
     }
 
     public TextView getTextView() {
@@ -27,5 +29,13 @@ public class ViewAndPosition {
 
     public int getColumn() {
         return column;
+    }
+
+    public boolean isVisible() {
+        return visible;
+    }
+
+    public void setVisible(boolean visible) {
+        this.visible = visible;
     }
 }

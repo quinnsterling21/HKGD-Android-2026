@@ -612,7 +612,7 @@ public class SweaterOutline extends AppCompatActivity {
         int invertedRowNum = 0;
         int leftMargin = 0;
         int topMargin = 0;
-        ArrayList<TextView> tvArray = new ArrayList<TextView>();
+        ArrayList<ViewAndPosition> tvArray = new ArrayList<>();
         TextView tv;
 
         //for (int i = 0; i < 1; i++) {
@@ -625,14 +625,14 @@ public class SweaterOutline extends AppCompatActivity {
                 // Add a NON-blank square since this is part of the graphic
                 tv = addColoredSquare(graphicArray, i, j, context, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout);
                 if (tv != null) {
-                    tvArray.add(tv);
+                    // Create a new object that contains the row, column and textview
+                    ViewAndPosition obj = new ViewAndPosition(tv, j, i, true);
+                    tvArray.add(obj);
                 }
             }
         }
         // Now add all the row value textviews with text on top of image
-        for (TextView item: tvArray) {
-            relativeLayout.addView(item);
-        }
+        addRowCountTextviews(tvArray, relativeLayout);
         // Now add all of the stitch (column) count numbers
         addStitchColumnCountTextviews(graphicArray, context, sqSizeInPixels, relativeLayout);
     }
@@ -703,6 +703,55 @@ public class SweaterOutline extends AppCompatActivity {
                 // Add shelf textview with the width
                 addShelfTextView(context, relativeLayout, sqSizeInPixels, listOfShelves.get(i)[0], squaresWide,
                         listOfShelves.get(i)[2], rows);
+            }
+        }
+    }
+
+    private static void addRowCountTextviews(ArrayList<ViewAndPosition> tvArray, RelativeLayout relativeLayout) {
+        int numItems = tvArray.size();
+        int rowDiff = 0;
+        int colDiff = 0;
+        boolean skipNextCounter = false;
+        // Figure out if there is another textview within 3 positions
+        // First extract positions to another array
+        int positions[][] = new int[numItems][2];
+        for (int i = 0; i < numItems; i++) {
+            positions[i][0] = tvArray.get(i).getRow();
+            positions[i][0] = tvArray.get(i).getColumn();
+        }
+        Log.i("TOTAL TVs", numItems + "");
+        for (int i = 0; i < numItems; i++) {
+            if (skipNextCounter) {
+                skipNextCounter = false;
+            } else {
+                //Log.i("Position 0", "" + positions[i][0]);
+                //Log.i("Position 1", "" + positions[i][1]);
+                for (int j = i + 1; j < numItems; j++) {
+                    rowDiff = Math.abs(tvArray.get(i).getRow() - tvArray.get(j).getRow());
+                    colDiff = Math.abs(tvArray.get(i).getColumn() - tvArray.get(j).getColumn());
+                    //if (((rowDiff < 2) && (colDiff < 2)) || ((rowDiff < 2) && (colDiff < 3))) {
+                    if (((rowDiff < 2) && (colDiff < 3))) {
+                        // Mark textview as not visible
+                        Log.i("REMOVE", "Removing item.");
+                        tvArray.get(j).setVisible(false);
+                        skipNextCounter = true;
+                    }
+                }
+            }
+        }
+
+        int counter = 0;
+        for (ViewAndPosition vap: tvArray) {
+            if (vap.isVisible()) {
+                counter++;
+            }
+        }
+        Log.i("UPDATED TVs", "" + counter);
+
+        // Now add remaining TextViews
+        for (ViewAndPosition item: tvArray) {
+            if (item.isVisible()) {
+                relativeLayout.addView(item.getTextView());
             }
         }
     }
