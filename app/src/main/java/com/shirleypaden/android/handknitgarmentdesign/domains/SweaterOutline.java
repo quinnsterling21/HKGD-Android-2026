@@ -144,7 +144,7 @@ public class SweaterOutline extends AppCompatActivity {
             tvparams.setMargins(10, 0, 10, 0);
             textView.setLayoutParams(tvparams);
             textView.setTextSize(18);
-            textView.setPadding(5, 0, 5, 0);
+            textView.setPadding(10, 0, 10, 0);
             textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
             textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
             textView.setText(Integer.toString(rowNum));
@@ -163,7 +163,7 @@ public class SweaterOutline extends AppCompatActivity {
             tvparams.setMargins(10, 0, 10, 0);
             textView.setLayoutParams(tvparams);
             textView.setTextSize(18);
-            textView.setPadding(5, 0, 5, 0);
+            textView.setPadding(10, 0, 10, 0);
             textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
             textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
             textView.setText(Integer.toString(rowNum));
