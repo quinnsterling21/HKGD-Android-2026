@@ -11,7 +11,6 @@ import android.support.v7.widget.LinearLayoutManager;
 import android.support.v7.widget.RecyclerView;
 import android.support.v7.widget.Toolbar;
 import android.view.View;
-import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.adapters.MainProjectsAdapter;
 import com.shirleypaden.android.handknitgarmentdesign.adapters.RecyclerItemClickListener;
@@ -71,15 +70,13 @@ public class PreviousDesignsActivity extends AppCompatActivity {
                 new RecyclerItemClickListener.OnItemClickListener() {
                     @Override
                     public void onItemClick(View view, int position) {
-                        Toast.makeText(getBaseContext(), "Click on item " + position + "!",
-                                Toast.LENGTH_SHORT).show();
+                        //Toast.makeText(getBaseContext(), "Click on item " + position + "!", Toast.LENGTH_SHORT).show();
                         goToMeasurementActivity(false, allProjects.get(position).getProjId());
                     }
                     @Override
                     public void onLongItemClick(View view, int position) {
                         // Use this to allow deleting of project
-                        Toast.makeText(getBaseContext(), "Long click on item " + position + "!",
-                                Toast.LENGTH_SHORT).show();
+                        //Toast.makeText(getBaseContext(), "Long click on item " + position + "!", Toast.LENGTH_SHORT).show();
                         Dialog dialog = createDialog(allProjects.get(position).getProjId(),
                                 allProjects.get(position).getProjName());
                         dialog.show();
