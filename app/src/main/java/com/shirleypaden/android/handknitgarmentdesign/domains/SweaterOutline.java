@@ -131,7 +131,8 @@ public class SweaterOutline extends AppCompatActivity {
         relativeLayout.addView(image);
 
         // OLD - if (imgResource == square_rbb || imgResource == square_0br) {
-        if ((imgResource == square_rbb) && (col != 0)) {
+        //if ((imgResource == square_rbb) && (col != 0)) {
+        if (imgResource == square_rbb) {
             // We're not in the first row and have a square that we want the number to align its left edge to
             TextView textView = new TextView(context);
             RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
@@ -149,7 +150,8 @@ public class SweaterOutline extends AppCompatActivity {
             textView.setText(Integer.toString(rowNum));
             // We need to return this textview so we can add it at the end so it is on top.
             return textView;
-        } else if ((imgResource == square_0br) && (col != (graphicArray.length - 1))) {
+        //} else if ((imgResource == square_0br) && (col != (graphicArray.length - 1))) {
+        } else if (imgResource == square_0br) {
             // We're not in the last row and have a square that we want the number to align its right edge to
             TextView textView = new TextView(context);
             RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
