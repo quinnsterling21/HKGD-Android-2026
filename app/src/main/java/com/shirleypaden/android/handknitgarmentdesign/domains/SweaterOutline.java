@@ -1,8 +1,11 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
 import android.content.Context;
+import android.graphics.Color;
+import android.graphics.Typeface;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -34,95 +37,140 @@ public class SweaterOutline extends AppCompatActivity {
     private static int square_0br = R.drawable.square_0br;
     private static int square_0bb = R.drawable.square_0bb;
 
-    private static void addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
-                                  LinearLayout linearLayout, int sqSizeInPixels, int invertedRowNum) {
-        String squareLabel = "";
+    private static TextView addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
+                                         int sqSizeInPixels, int invertedRowNum, int leftMargin,
+                                         int topMargin, RelativeLayout relativeLayout) {
+        TextView tv = null;
 
-        // Check left side
-        if ((col - 1) < 0 || !graphicArray[col - 1][row]) {
-            // left edge is red
-            squareLabel += "r";
-        } else if (graphicArray[col - 1][row]) {
-            // left edge is 0 (nothing, i.e. blank)
-            squareLabel += "0";
-        } else {
-            // should never hit this
+        if (graphicArray[col][row]) {
+            String squareLabel = "";
+
+            // Check left side
+            if ((col - 1) < 0 || !graphicArray[col - 1][row]) {
+                // left edge is red
+                squareLabel += "r";
+            } else if (graphicArray[col - 1][row]) {
+                // left edge is 0 (nothing, i.e. blank)
+                squareLabel += "0";
+            } else {
+                // should never hit this
+            }
+
+            // Check top side
+            if ((row - 1) < 0 || !graphicArray[col][row - 1]) {
+                // top edge is red
+                squareLabel += "r";
+            } else if (graphicArray[col][row - 1]) {
+                // top edge is black
+                squareLabel += "b";
+            } else {
+                // should never hit this
+            }
+
+            // Check right side
+            if ((col + 1) > (graphicArray.length - 1) || !graphicArray[col + 1][row]) {
+                // right edge is red
+                squareLabel += "r";
+            } else if (graphicArray[col + 1][row]) {
+                // right edge is black
+                squareLabel += "b";
+            } else {
+                // should never hit this
+            }
+
+            switch (squareLabel) {
+                case "0bb":
+                    tv = addSquare(graphicArray, context, square_0bb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    break;
+                case "0br":
+                    tv = addSquare(graphicArray, context, square_0br, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    break;
+                case "0rb":
+                    tv = addSquare(graphicArray, context, square_0rb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    break;
+                case "0rr":
+                    tv = addSquare(graphicArray, context, square_0rr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    break;
+                case "rbb":
+                    tv = addSquare(graphicArray, context, square_rbb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    break;
+                case "rbr":
+                    tv = addSquare(graphicArray, context, square_rbr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    break;
+                case "rrb":
+                    tv = addSquare(graphicArray, context, square_rrb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    break;
+                case "rrr":
+                    tv = addSquare(graphicArray, context, square_rrr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    break;
+                default:
+                    // set the default case to 0bb so we can see it
+                    tv = addSquare(graphicArray, context, square_0bb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    break;
+            }
         }
-
-        // Check top side
-        if ((row - 1) < 0 || !graphicArray[col][row -1]) {
-            // top edge is red
-            squareLabel += "r";
-        } else if (graphicArray[col][row -1]) {
-            // top edge is black
-            squareLabel += "b";
-        } else {
-            // should never hit this
-        }
-
-        // Check right side
-        if ((col + 1) > (graphicArray.length - 1) || !graphicArray[col + 1][row]) {
-            // right edge is red
-            squareLabel += "r";
-        } else if (graphicArray[col + 1][row]) {
-            // right edge is black
-            squareLabel += "b";
-        } else {
-            // should never hit this
-        }
-
-        //Log.i("AddSquare", squareLabel);
-
-        switch (squareLabel) {
-            case "0bb":
-                addSquare(context, linearLayout, square_0bb, sqSizeInPixels, invertedRowNum);
-                break;
-            case "0br":
-                addSquare(context, linearLayout, square_0br, sqSizeInPixels, invertedRowNum);
-                break;
-            case "0rb":
-                addSquare(context, linearLayout, square_0rb, sqSizeInPixels, invertedRowNum);
-                break;
-            case "0rr":
-                addSquare(context, linearLayout, square_0rr, sqSizeInPixels, invertedRowNum);
-                break;
-            case "rbb":
-                addSquare(context, linearLayout, square_rbb, sqSizeInPixels, invertedRowNum);
-                break;
-            case "rbr":
-                addSquare(context, linearLayout, square_rbr, sqSizeInPixels, invertedRowNum);
-                break;
-            case "rrb":
-                addSquare(context, linearLayout, square_rrb, sqSizeInPixels, invertedRowNum);
-                break;
-            case "rrr":
-                addSquare(context, linearLayout, square_rrr, sqSizeInPixels, invertedRowNum);
-                break;
-            default:
-                // set the default case to 0bb so we can see it
-                addSquare(context, linearLayout, square_0bb, sqSizeInPixels, invertedRowNum);
-                break;
-        }
+        return tv;
     }
 
-    private static void addSquare(Context context, LinearLayout ll, int imgResource,
-                                  int sqSizeInPixels, int rowNum) {
-        // Puts the square defined by imgResource into the LinearLayout ll
+    private static TextView addSquare(boolean[][] graphicArray, Context context, int imgResource, int sqSizeInPixels, int rowNum,
+                                  int leftMargin, int topMargin, RelativeLayout relativeLayout, int col, int row) {
+        // Puts the square defined by imgResource into the Relative Layout
 
-        TextView image = new TextView(context);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams((sqSizeInPixels * 2), (sqSizeInPixels * 2));
-        //LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        ImageView image = new ImageView(context);
+        int viewId = image.generateViewId();
+        image.setId(viewId);
+        image.setBackgroundResource(imgResource);
+
+        RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(
+                RelativeLayout.LayoutParams.WRAP_CONTENT,
+                RelativeLayout.LayoutParams.WRAP_CONTENT
+        );
+        params.setMargins(leftMargin, topMargin, 0, 0);
         image.setLayoutParams(params);
 
-        if (imgResource == square_rbb || imgResource == square_0br) {
-            //Log.i("TEXT SIZE", "" + image.getTextSize());
-            image.setTextSize(14);
-            image.setText(Integer.toString(rowNum));
-        }
+        relativeLayout.addView(image);
 
-        //ImageView image = new ImageView(context);
-        image.setBackgroundResource(imgResource);
-        ll.addView(image);
+        // OLD - if (imgResource == square_rbb || imgResource == square_0br) {
+        //if ((imgResource == square_rbb) && (col != 0)) {
+        if (imgResource == square_rbb) {
+            // We're not in the first row and have a square that we want the number to align its left edge to
+            TextView textView = new TextView(context);
+            RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+            );
+            tvparams.addRule(RelativeLayout.ALIGN_LEFT, viewId);
+            tvparams.addRule(RelativeLayout.ALIGN_BOTTOM, viewId);
+            tvparams.setMargins(10, 0, 10, 0);
+            textView.setLayoutParams(tvparams);
+            textView.setTextSize(18);
+            textView.setPadding(5, 0, 5, 0);
+            textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
+            textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
+            textView.setText(Integer.toString(rowNum));
+            // We need to return this textview so we can add it at the end so it is on top.
+            return textView;
+        //} else if ((imgResource == square_0br) && (col != (graphicArray.length - 1))) {
+        } else if (imgResource == square_0br) {
+            // We're not in the last row and have a square that we want the number to align its right edge to
+            TextView textView = new TextView(context);
+            RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+            );
+            tvparams.addRule(RelativeLayout.ALIGN_RIGHT, viewId);
+            tvparams.addRule(RelativeLayout.ALIGN_BOTTOM, viewId);
+            tvparams.setMargins(10, 0, 10, 0);
+            textView.setLayoutParams(tvparams);
+            textView.setTextSize(18);
+            textView.setPadding(5, 0, 5, 0);
+            textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
+            textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
+            textView.setText(Integer.toString(rowNum));
+            // We need to return this textview so we can add it at the end so it is on top.
+            return textView;
+        }
+        return null;
     }
 
     private static void addSquareOriginal(Context context, LinearLayout ll, int imgResource) {
@@ -159,9 +207,9 @@ public class SweaterOutline extends AppCompatActivity {
         // helper to make graphic
         int totalGraphicRows;
         if (neckRowsDropped > shoulderRowsDropped) {
-            totalGraphicRows = Math.max(0, neckRowsDropped) + 4;
+            totalGraphicRows = Math.max(0, neckRowsDropped) + 4 + 2;
         } else {
-            totalGraphicRows = Math.max(0, shoulderRowsDropped) + 4;
+            totalGraphicRows = Math.max(0, shoulderRowsDropped) + 4 + 2;
         }
 
         // Create 2D array that contains the hidden and shown squares for the graphic
@@ -185,14 +233,15 @@ public class SweaterOutline extends AppCompatActivity {
             testOutput = testOutput + "\n";
         }
 
-        Log.i("FrontNeckGraphicArray", testOutput);
+        //Log.i("FrontNeckGraphicArray", testOutput);
+        largeLog("FrontNeckGraphicArray", testOutput);
 
         return frontNeckAndShouldersGraphicArray;
     }
 
     private static void leftShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
                                           int totalRows, boolean[][] array) {
-        int hiddenSquares = Math.max(0, (shoulderRowsDropped - 2));
+        int hiddenSquares = 2 + Math.max(0, (shoulderRowsDropped - 2));
         int colCounter = 0;
         ArrayList<Integer> stitchDrops = figureOutLinearStitchDropOrder(shoulderStsWide, shoulderRowsDropped);
         for (int stitchDropItem: stitchDrops) {
@@ -252,7 +301,7 @@ public class SweaterOutline extends AppCompatActivity {
     private static void rightShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
                                            int totalRows, int neckStsWide, boolean[][] array) {
 
-        int hiddenSquares = 0;
+        int hiddenSquares = 0 + 2;
         int colCounter = 0;
         boolean firstDropDone = false;
 
@@ -535,7 +584,7 @@ public class SweaterOutline extends AppCompatActivity {
         int imageResourceEmpty = R.drawable.square_empty;
         //int imageResourceEmpty = R.drawable.square_black_small;
         boolean[][] graphicArray;
-        RelativeLayout rl = (RelativeLayout) rootView.findViewById(R.id.rl_image_display);;
+        RelativeLayout relativeLayout = (RelativeLayout) rootView.findViewById(R.id.rl_image_display);;
 
         switch (viewName) {
             case "ARMHOLE":
@@ -564,38 +613,193 @@ public class SweaterOutline extends AppCompatActivity {
         int rows = graphicArray[0].length;
         int invertedRowNum = 0;
         int leftMargin = 0;
+        int topMargin = 0;
+        ArrayList<ViewAndPosition> tvArray = new ArrayList<>();
+        TextView tv;
 
         //for (int i = 0; i < 1; i++) {
         for (int i = 0; i < cols; i++) {
-            leftMargin = i * (sqSizeInPixels * 2);
-            // create a vertical linear layout for each column to stack the squares in
-            LinearLayout inner_ll = new LinearLayout(context);
-            inner_ll.setOrientation(LinearLayout.VERTICAL);
-
-            //RelativeLayout.LayoutParams relativeParams = (RelativeLayout.LayoutParams) inner_rl.getLayoutParams();
-            //RelativeLayout.LayoutParams relativeParams = new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-            //        ViewGroup.LayoutParams.MATCH_PARENT);
-            //relativeParams.setMargins(leftMargin, 0, 0, 0);  // left, top, right, bottom
-            //inner_rl.setLayoutParams(relativeParams);
-
-            LinearLayout.LayoutParams LLParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT);
-            LLParams.setMargins(leftMargin,0,0,0);
-            inner_ll.setLayoutParams(LLParams);
-            rl.addView(inner_ll);
-
+            leftMargin = i * sqSizeInPixels;
             for (int j = 0; j < rows; j++) {
-                if (graphicArray[i][j]) {
-                    // Calculate the row number starting at the bottom of the graphic (invert the number)
-                    invertedRowNum = rows - j;
-                    // Add a NON-blank square since this is part of the graphic
-                    addColoredSquare(graphicArray, i, j, context, inner_ll, sqSizeInPixels, invertedRowNum);
-                } else {
-                    // Add a blank square since nothing should be in this position
-                    addSquare(context, inner_ll, imageResourceEmpty, sqSizeInPixels, invertedRowNum);
+                topMargin = j * sqSizeInPixels;
+                // Calculate the row number starting at the bottom of the graphic (invert the number)
+                invertedRowNum = rows - j;
+                // Add a NON-blank square since this is part of the graphic
+                tv = addColoredSquare(graphicArray, i, j, context, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout);
+                if (tv != null) {
+                    // Create a new object that contains the row, column and textview
+                    ViewAndPosition obj = new ViewAndPosition(tv, j, i, true);
+                    tvArray.add(obj);
                 }
             }
         }
+        // Now add all the row value textviews with text on top of image
+        addRowCountTextviews(tvArray, relativeLayout);
+        // Now add all of the stitch (column) count numbers
+        addStitchColumnCountTextviews(graphicArray, context, sqSizeInPixels, relativeLayout);
+    }
+
+    private static void addStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels,
+                                                      RelativeLayout relativeLayout) {
+        int cols = graphicArray.length;
+        int rows = graphicArray[0].length;
+        int lastColBlankCount = rows;
+        int currentColBlankCount = 0;
+
+        int[] topOfGraphic;
+        topOfGraphic = new int[cols];
+
+        // Find the top edge of the graphic
+        for (int i = 0; i < cols; i++) {
+
+            for (int j = 0; j < rows; j++) {
+                // Find the first square that is true
+                if (graphicArray[i][j]) {
+                    topOfGraphic[i] = j;
+                    break;
+                }
+            }
+        }
+
+        //printMyArray(topOfGraphic);
+
+        int startCol = 0;
+        int endCol = 1;
+        int row = topOfGraphic[0];
+        ArrayList<int[]> listOfShelves = new ArrayList<>();
+        int[] shelfItem = new int[3];
+
+        for (int i = 1; i < topOfGraphic.length; i++) {
+            if (topOfGraphic[i] == topOfGraphic[i-1]) {
+                // Update the last column to the current column
+                endCol = i + 1;
+
+            } else {
+                shelfItem[0] = startCol;
+                shelfItem[1] = endCol;
+                shelfItem[2] = row;
+                listOfShelves.add(shelfItem);
+
+
+                shelfItem = new int[3];
+                startCol = i;
+                endCol = i + 1;
+                row = topOfGraphic[i];
+            }
+        }
+        // Add the last array
+        shelfItem[0] = startCol;
+        shelfItem[1] = endCol;
+        shelfItem[2] = row;
+        listOfShelves.add(shelfItem);
+
+        /*for (int i = 0; i < listOfShelves.size(); i++) {
+            printMyArray(listOfShelves.get(i));
+        } */
+
+        // Put textviews where we have at least 3 columns wide
+        int squaresWide = 0;
+        for (int i = 0; i < listOfShelves.size(); i++) {
+            squaresWide = listOfShelves.get(i)[1] - listOfShelves.get(i)[0];
+            if (squaresWide > 2) {
+                // Add shelf textview with the width
+                addShelfTextView(context, relativeLayout, sqSizeInPixels, listOfShelves.get(i)[0], squaresWide,
+                        listOfShelves.get(i)[2], rows);
+            }
+        }
+    }
+
+    private static void addRowCountTextviews(ArrayList<ViewAndPosition> tvArray, RelativeLayout relativeLayout) {
+        int numItems = tvArray.size();
+        int rowDiff = 0;
+        int colDiff = 0;
+        boolean skipNextCounter = false;
+        // Figure out if there is another textview within 3 positions
+        // First extract positions to another array
+        int positions[][] = new int[numItems][2];
+        for (int i = 0; i < numItems; i++) {
+            positions[i][0] = tvArray.get(i).getRow();
+            positions[i][0] = tvArray.get(i).getColumn();
+        }
+        Log.i("TOTAL TVs", numItems + "");
+        for (int i = 0; i < numItems; i++) {
+            if (skipNextCounter) {
+                skipNextCounter = false;
+            } else {
+                //Log.i("Position 0", "" + positions[i][0]);
+                //Log.i("Position 1", "" + positions[i][1]);
+                for (int j = i + 1; j < numItems; j++) {
+                    rowDiff = Math.abs(tvArray.get(i).getRow() - tvArray.get(j).getRow());
+                    colDiff = Math.abs(tvArray.get(i).getColumn() - tvArray.get(j).getColumn());
+                    //if (((rowDiff < 2) && (colDiff < 2)) || ((rowDiff < 2) && (colDiff < 3))) {
+                    if (((rowDiff < 2) && (colDiff < 3))) {
+                        // Mark textview as not visible
+                        Log.i("REMOVE", "Removing item.");
+                        tvArray.get(j).setVisible(false);
+                        skipNextCounter = true;
+                    }
+                }
+            }
+        }
+
+        int counter = 0;
+        for (ViewAndPosition vap: tvArray) {
+            if (vap.isVisible()) {
+                counter++;
+            }
+        }
+        Log.i("UPDATED TVs", "" + counter);
+
+        // Now add remaining TextViews
+        for (ViewAndPosition item: tvArray) {
+            if (item.isVisible()) {
+                relativeLayout.addView(item.getTextView());
+            }
+        }
+    }
+
+    private static void addShelfTextView(Context context, RelativeLayout relativeLayout, int sqSizeInPixels, int leftSquareCount,
+                                         int squaresWide, int rowOfShelf, int totalRows) {
+        int leftMargin = leftSquareCount * sqSizeInPixels;
+        int topMargin = 0;
+        if (rowOfShelf > 1) {
+            topMargin = (rowOfShelf - 2) * sqSizeInPixels;
+        } else if (rowOfShelf > 0) {
+            topMargin = (rowOfShelf - 1) * sqSizeInPixels;
+        } else {
+            topMargin = rowOfShelf * sqSizeInPixels;
+        }
+        int bottomMargin = (totalRows - rowOfShelf) * sqSizeInPixels;
+        TextView textView = new TextView(context);
+        RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        );
+        tvparams.setMargins(leftMargin, topMargin, 0, bottomMargin);
+        tvparams.width = squaresWide * sqSizeInPixels;
+        textView.setLayoutParams(tvparams);
+        textView.setTextSize(18);
+        textView.setTextColor(Color.parseColor("#000000"));
+        textView.setGravity(Gravity.CENTER);
+        textView.setPadding(5, 0, 5, 0);
+        textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
+        //textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
+        textView.setText(Integer.toString(squaresWide));
+
+        relativeLayout.addView(textView);
+    }
+
+    private static void printMyArray(int[] myArray) {
+        // Create string from array
+        String myArrayString = "";
+        for (int i = 0; i < myArray.length; i++) {
+            if (i > 0) {
+                myArrayString += ", ";
+            }
+            myArrayString += myArray[i];
+        }
+
+        Log.i("My array top", myArrayString);
     }
 
     private static int armholeStsToDrop(Project project) {
@@ -750,7 +954,7 @@ public class SweaterOutline extends AppCompatActivity {
         // Create whole array of stitch drops
         // **********************************
         int centerCapArrayCols = (2 * firstDrop) + stsInFinalBindOff + stsToBeBoundOffInTopSlope + totalStitchesToDropInCenterCap;
-        int centerCapArrayRows = 2 + 2 + (rowsToWorkTheFinalBindOffs) + (centerCapStsDrops.size());
+        int centerCapArrayRows = 1 + 2 + 2 + (rowsToWorkTheFinalBindOffs) + (centerCapStsDrops.size());
         int colNum = 0;
         int hiddenSquares = centerCapArrayRows;
 
