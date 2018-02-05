@@ -96,5 +96,5 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:scaleType="centerCrop"
-        android:src="@drawable/full_book_image" />
+        android:src="@drawable/book_image_header" />
 </LinearLayout>

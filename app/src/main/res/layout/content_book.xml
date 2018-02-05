@@ -38,7 +38,7 @@
                 android:layout_gravity="center_horizontal"
                 android:adjustViewBounds="true"
                 android:scaleType="centerInside"
-                android:src="@drawable/book_low_res"
+                android:src="@drawable/book_image_low_res"
                 android:contentDescription="@string/book_image_desc" />
 
             <TextView
