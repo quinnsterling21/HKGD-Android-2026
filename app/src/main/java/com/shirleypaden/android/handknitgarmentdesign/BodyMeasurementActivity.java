@@ -94,7 +94,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private EditText etNeckToWrist;
     private LinearLayout measTab;
     private ScrollView descTab;
-    private LinearLayout imageTab;
+    private ScrollView imageTab;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -111,7 +111,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         BottomNavigationView bottomNav = (BottomNavigationView) findViewById(R.id.bottom_nav);
         measTab = (LinearLayout) findViewById(R.id.body_meas_meas_tab);
         descTab = (ScrollView) findViewById(R.id.body_meas_desc_tab);
-        imageTab = (LinearLayout) findViewById(R.id.body_meas_image_tab);
+        imageTab = (ScrollView) findViewById(R.id.body_meas_image_tab);
 
         // Set the listener on the bottom nav
         bottomNav.setOnNavigationItemSelectedListener(mOnNavigationItemSelectedListener);
