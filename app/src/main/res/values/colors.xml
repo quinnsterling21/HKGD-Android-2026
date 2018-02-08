@@ -20,7 +20,13 @@
     <color name="fab_button_b">#0000ff</color>
     <color name="fab_button_b_pressed">#000099</color>
     <color name="black">#000000</color>
+    <!-- New? colors
+    <color name="sp_background">#e5a535</color>
+    <color name="sp_toolbar">#4f310e</color>
+    <color name="sp_font">#9f2c1c</color>
+    -->
     <color name="sp_background">#efe9d1</color>
     <color name="sp_toolbar">#ddd4c4</color>
     <color name="sp_font">#912d00</color>
+
 </resources>
