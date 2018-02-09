@@ -9,7 +9,6 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -65,6 +64,7 @@ public class SweaterOutline extends AppCompatActivity {
                 squareLabel += "b";
             } else {
                 // should never hit this
+                Log.d("Problem", "We should never have hit this else statement.");
             }
 
             // Check right side
@@ -76,6 +76,7 @@ public class SweaterOutline extends AppCompatActivity {
                 squareLabel += "b";
             } else {
                 // should never hit this
+                Log.d("Problem", "We should never have hit this else statement.");
             }
 
             switch (squareLabel) {
@@ -173,12 +174,12 @@ public class SweaterOutline extends AppCompatActivity {
         return null;
     }
 
-    private static void addSquareOriginal(Context context, LinearLayout ll, int imgResource) {
+    /*private static void addSquareOriginal(Context context, LinearLayout ll, int imgResource) {
         // Puts the square defined by imgResource into the LinearLayout ll
         ImageView image = new ImageView(context);
         image.setBackgroundResource(imgResource);
         ll.addView(image);
-    }
+    }*/
 
     public static boolean[][] frontNeckAndShouldersArray(Project project) {
         // [#1 Shoulder Width] * [swatch stitches per inch]
@@ -220,21 +221,21 @@ public class SweaterOutline extends AppCompatActivity {
         frontNeckArray(neckStsWide, neckRowsDropped, totalGraphicRows, shoulderStsWide);
         rightShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows, neckStsWide, frontNeckAndShouldersGraphicArray);
 
-        String testOutput = "";
+        StringBuilder testOutput = new StringBuilder();
         for (int i = 0; i < totalGraphicRows; i++) {
             for (int j = 0; j < ((shoulderStsWide * 2) + neckStsWide); j++) {
                 //testOutput = testOutput + graphicArray[j][i] + " ";
                 if (frontNeckAndShouldersGraphicArray[j][i]) {
-                    testOutput = testOutput + "1 ";
+                    testOutput.append("1 ");
                 } else {
-                    testOutput = testOutput + "0 ";
+                    testOutput.append("0 ");
                 }
             }
-            testOutput = testOutput + "\n";
+            testOutput.append("\n");
         }
 
         //Log.i("FrontNeckGraphicArray", testOutput);
-        largeLog("FrontNeckGraphicArray", testOutput);
+        largeLog("FrontNeckGraphicArray", testOutput.toString());
 
         return frontNeckAndShouldersGraphicArray;
     }
@@ -289,7 +290,7 @@ public class SweaterOutline extends AppCompatActivity {
         // right third of neck
         Collections.reverse(stitchDrops);
         for (int l = 0; l < stitchDrops.size(); l++) {
-            int numStitches = (int) stitchDrops.get(l);
+            int numStitches = stitchDrops.get(l);
             for (int m = 0; m < numStitches; m++) {
                 graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
                 neckColCounter++;
@@ -300,8 +301,8 @@ public class SweaterOutline extends AppCompatActivity {
 
     private static void rightShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
                                            int totalRows, int neckStsWide, boolean[][] array) {
-
-        int hiddenSquares = 0 + 2;
+        // 0 + 2
+        int hiddenSquares = 2;
         int colCounter = 0;
         boolean firstDropDone = false;
 
@@ -356,7 +357,7 @@ public class SweaterOutline extends AppCompatActivity {
         // right quarter of neck
         Collections.reverse(stitchDrops);
         for (int l = 0; l < stitchDrops.size(); l++) {
-            int numStitches = (int) stitchDrops.get(l);
+            int numStitches = stitchDrops.get(l);
             for (int m = 0; m < numStitches; m++) {
                 graphicArrayColumn(backNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
                 neckColCounter++;
@@ -367,19 +368,15 @@ public class SweaterOutline extends AppCompatActivity {
 
     private static void graphicArrayColumn(boolean[][] graphicArray, int columnNumber, int hiddenSquares, int totalSquares) {
         for (int i = 0; i < totalSquares; i++) {
-            if (i < hiddenSquares) {
-                graphicArray[columnNumber][i] = false;
-            } else {
-                graphicArray[columnNumber][i] = true;
-            }
+            graphicArray[columnNumber][i] = i >= hiddenSquares;
         }
     }
 
-    private static ArrayList figureOutStitchDropOrder(int stitchesToDrop, int rowsToDropOver) {
+    private static ArrayList<Integer> figureOutStitchDropOrder(int stitchesToDrop, int rowsToDropOver) {
         // This figures out the order of stitch drops for the front neck round and armhole
         int stitchesLeft = stitchesToDrop;
         int currentHighestDrop = 0;
-        ArrayList<Integer> stitchDrops = new ArrayList<Integer>();
+        ArrayList<Integer> stitchDrops = new ArrayList<>();
         int stitchDropItem;
 
         // Standard (generic) way (should be the way used most)
@@ -476,13 +473,12 @@ public class SweaterOutline extends AppCompatActivity {
         }
     }
 
-    private static ArrayList figureOutLinearStitchDropOrder(int stitchesToDrop, int rowsToDropOver) {
+    private static ArrayList<Integer> figureOutLinearStitchDropOrder(int stitchesToDrop, int rowsToDropOver) {
         // This figures out the order of stitch drops for a linear drop order
         int stitchesLeft = stitchesToDrop;
-        int currentHighestDrop = 0;
-        ArrayList<Integer> stitchDrops = new ArrayList<Integer>();
+        ArrayList<Integer> stitchDrops = new ArrayList<>();
         int stitchDropItem;
-        int numberOfDrops = 0;
+        int numberOfDrops;
 
         numberOfDrops = rowsToDropOver / 2;
 
@@ -561,59 +557,65 @@ public class SweaterOutline extends AppCompatActivity {
             hiddenSquares = hiddenSquares + (2 * factorRowsPerStitchDropItem);
         }
 
-        String testOutput = "";
+        StringBuilder testOutput = new StringBuilder();
         for (int l = 0; l < graphicRows; l++) {
             for (int m = 0; m < graphicCols; m++) {
                 //testOutput = testOutput + graphicArray[j][i] + " ";
                 if (armholeGraphicArray[m][l]) {
-                    testOutput = testOutput + "1 ";
+                    testOutput.append("1 ");
                 } else {
-                    testOutput = testOutput + "0 ";
+                    testOutput.append("0 ");
                 }
             }
-            testOutput = testOutput + "\n";
+            testOutput.append("\n");
         }
 
-        Log.i("TestArmholeArray", testOutput);
+        Log.i("TestArmholeArray", testOutput.toString());
 
         return armholeGraphicArray;
     }
 
+    public static boolean[][] dtLowerBodyArray(Project project) {
+        boolean[][] dtLowerBodyGraphicArray = new boolean[centerCapArrayCols][centerCapArrayRows];
+
+
+
+        outputGraphicToLogcat(centerCapArrayRows, centerCapArrayCols, centerCapGraphicArray);
+
+        return dtLowerBodyGraphicArray;
+    }
+
     public static void createGraphicViews(String viewName, Project project,
                                           Context context, View rootView, int sqSizeInPixels) {
-        int imageResourceEmpty = R.drawable.square_empty;
-        //int imageResourceEmpty = R.drawable.square_black_small;
         boolean[][] graphicArray;
-        RelativeLayout relativeLayout = (RelativeLayout) rootView.findViewById(R.id.rl_image_display);;
+        RelativeLayout relativeLayout = (RelativeLayout) rootView.findViewById(R.id.rl_image_display);
 
         switch (viewName) {
             case "ARMHOLE":
                 graphicArray = armholeArray(project);
-                //ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
             case "FRONTNECK":
                 graphicArray = frontNeckAndShouldersArray(project);
-                //ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
             case "BACKNECK":
                 graphicArray = backNeckAndShouldersArray(project);
-                //ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
             case "SLEEVECAP":
                 graphicArray = sleeveCapArray(project);
-                //ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
+                break;
+            case "DTLOWERBODY":
+                graphicArray = dtLowerBodyArray(project);
                 break;
             default:
                 graphicArray = armholeArray(project);
-                //ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
         }
 
         int cols = graphicArray.length;
         int rows = graphicArray[0].length;
-        int invertedRowNum = 0;
-        int leftMargin = 0;
-        int topMargin = 0;
+        int invertedRowNum;
+        int leftMargin;
+        int topMargin;
         ArrayList<ViewAndPosition> tvArray = new ArrayList<>();
         TextView tv;
 
@@ -643,8 +645,8 @@ public class SweaterOutline extends AppCompatActivity {
                                                       RelativeLayout relativeLayout) {
         int cols = graphicArray.length;
         int rows = graphicArray[0].length;
-        int lastColBlankCount = rows;
-        int currentColBlankCount = 0;
+        //int lastColBlankCount = rows;
+        //int currentColBlankCount = 0;
 
         int[] topOfGraphic;
         topOfGraphic = new int[cols];
@@ -698,7 +700,7 @@ public class SweaterOutline extends AppCompatActivity {
         } */
 
         // Put textviews where we have at least 3 columns wide
-        int squaresWide = 0;
+        int squaresWide;
         for (int i = 0; i < listOfShelves.size(); i++) {
             squaresWide = listOfShelves.get(i)[1] - listOfShelves.get(i)[0];
             if (squaresWide > 2) {
@@ -711,17 +713,20 @@ public class SweaterOutline extends AppCompatActivity {
 
     private static void addRowCountTextviews(ArrayList<ViewAndPosition> tvArray, RelativeLayout relativeLayout) {
         int numItems = tvArray.size();
-        int rowDiff = 0;
-        int colDiff = 0;
+        int rowDiff;
+        int colDiff;
         boolean skipNextCounter = false;
         // Figure out if there is another textview within 3 positions
+
         // First extract positions to another array
-        int positions[][] = new int[numItems][2];
+        /*int positions[][] = new int[numItems][2];
         for (int i = 0; i < numItems; i++) {
             positions[i][0] = tvArray.get(i).getRow();
             positions[i][0] = tvArray.get(i).getColumn();
-        }
-        Log.i("TOTAL TVs", numItems + "");
+        }*/
+
+        //Log.i("TOTAL TVs", numItems + "");
+
         for (int i = 0; i < numItems; i++) {
             if (skipNextCounter) {
                 skipNextCounter = false;
@@ -761,7 +766,7 @@ public class SweaterOutline extends AppCompatActivity {
     private static void addShelfTextView(Context context, RelativeLayout relativeLayout, int sqSizeInPixels, int leftSquareCount,
                                          int squaresWide, int rowOfShelf, int totalRows) {
         int leftMargin = leftSquareCount * sqSizeInPixels;
-        int topMargin = 0;
+        int topMargin;
         if (rowOfShelf > 1) {
             topMargin = (rowOfShelf - 2) * sqSizeInPixels;
         } else if (rowOfShelf > 0) {
@@ -789,18 +794,18 @@ public class SweaterOutline extends AppCompatActivity {
         relativeLayout.addView(textView);
     }
 
-    private static void printMyArray(int[] myArray) {
+    /*private static void printMyArray(int[] myArray) {
         // Create string from array
-        String myArrayString = "";
+        StringBuilder myArrayString = new StringBuilder();
         for (int i = 0; i < myArray.length; i++) {
             if (i > 0) {
-                myArrayString += ", ";
+                myArrayString.append(", ");
             }
-            myArrayString += myArray[i];
+            myArrayString.append(myArray[i]);
         }
 
-        Log.i("My array top", myArrayString);
-    }
+        Log.i("My array top", myArrayString.toString());
+    }*/
 
     private static int armholeStsToDrop(Project project) {
             /* From pg 24 of DMCH
@@ -862,20 +867,20 @@ public class SweaterOutline extends AppCompatActivity {
         rightShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows, neckStsWide,
                 backNeckAndShouldersGraphicArray);
 
-        String testOutput = "";
+        StringBuilder testOutput = new StringBuilder();
         for (int i = 0; i < totalGraphicRows; i++) {
             for (int j = 0; j < ((shoulderStsWide * 2) + neckStsWide); j++) {
                 //testOutput = testOutput + graphicArray[j][i] + " ";
                 if (backNeckAndShouldersGraphicArray[j][i]) {
-                    testOutput = testOutput + "1 ";
+                    testOutput.append("1 ");
                 } else {
-                    testOutput = testOutput + "0 ";
+                    testOutput.append("0 ");
                 }
             }
-            testOutput = testOutput + "\n";
+            testOutput.append("\n");
         }
 
-        Log.i("BackNeckGraphicArray", testOutput);
+        Log.i("BackNeckGraphicArray", testOutput.toString());
 
         return backNeckAndShouldersGraphicArray;
     }
@@ -1029,19 +1034,19 @@ public class SweaterOutline extends AppCompatActivity {
 
     private static void outputGraphicToLogcat(int centerCapArrayRows, int centerCapArrayCols,
                                        boolean[][] centerCapGraphicArray) {
-        String testOutput = "";
+        StringBuilder testOutput = new StringBuilder();
         for (int i = 0; i < centerCapArrayRows; i++) {
             for (int j = 0; j < centerCapArrayCols; j++) {
                 if (centerCapGraphicArray[j][i]) {
-                    testOutput = testOutput + "1 ";
+                    testOutput.append("1 ");
                 } else {
-                    testOutput = testOutput + "0 ";
+                    testOutput.append("0 ");
                 }
             }
-            testOutput = testOutput + "\n";
+            testOutput.append("\n");
         }
 
-        largeLog("CenterCapGraphicArray", testOutput);
+        largeLog("CenterCapGraphicArray", testOutput.toString());
     }
 
     private static ArrayList<Integer> shapingFormula(int divisor, int dividend) {
@@ -1050,7 +1055,7 @@ public class SweaterOutline extends AppCompatActivity {
 
         int quotient = dividend / divisor;
         int remainder = dividend % divisor;
-        ArrayList<Integer> stsList = new ArrayList<Integer>();
+        ArrayList<Integer> stsList = new ArrayList<>();
 
         int stsCounter = 0;
         int safetyCounter = 0; // TODO - figure out better way to handle this.  Don't want an infinite loop here.
@@ -1102,11 +1107,7 @@ public class SweaterOutline extends AppCompatActivity {
     private static boolean isUpperArmStitchCountEven(Project project) {
         int upperArmStitchCount = (int) (Math.round((project.getBodyUpperArm()
                 + project.getBodyUpperArmEase()) * project.getSwStsPerInch()));
-        if (upperArmStitchCount % 2 == 0) {
-            return true;
-        } else {
-            return false;
-        }
+        return upperArmStitchCount % 2 == 0;
     }
 
     private static void largeLog(String tag, String content) {
