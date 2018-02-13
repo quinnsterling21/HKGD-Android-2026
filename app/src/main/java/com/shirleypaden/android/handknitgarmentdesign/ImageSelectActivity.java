@@ -32,6 +32,7 @@ public class ImageSelectActivity extends AppCompatActivity {
         final Button btnArmhole = (Button) findViewById(R.id.btn_armhole);
         final Button btnBackNeck = (Button) findViewById(R.id.btn_back_neck);
         final Button btnFrontNeck = (Button) findViewById(R.id.btn_front_neck);
+        final Button btnDtLowerBody = (Button) findViewById(R.id.btn_dt_lower_body);
 
         // Add button click listeners
         btnCap.setOnClickListener(new View.OnClickListener() {
@@ -71,6 +72,16 @@ public class ImageSelectActivity extends AppCompatActivity {
                 Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
                 intent.putExtras(bundle);
                 intent.putExtra(IMAGE_TYPE, "NECK_FRONT");
+                startActivity(intent);
+            }
+        });
+        btnDtLowerBody.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Bundle bundle = new Bundle();
+                bundle.putParcelable("PROJECT", project);
+                Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
+                intent.putExtras(bundle);
+                intent.putExtra(IMAGE_TYPE, "DTLOWERBODY");
                 startActivity(intent);
             }
         });
