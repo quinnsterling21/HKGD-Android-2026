@@ -488,9 +488,10 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         classicEtListEase = new ArrayList<>(Arrays.asList(etShoulderWidthEase, etChestBustEase, etArmholeDepthEase,
                 etRaglanDepthEase, etNeckDepthEase, etUpperArmEase));
 
-        // TODO - finish setting up the double taper lists
-        doubleTaperEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth));
-        doubleTaperEtListEase = new ArrayList<>(Arrays.asList(etShoulderWidthEase));
+        doubleTaperEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth, etRaglanDepth,
+                etNeckDepth, etUpperArm, etWaist, etHips, etLenWaistToHip, etLenWaistToUnderarm));
+        doubleTaperEtListEase = new ArrayList<>(Arrays.asList(etShoulderWidthEase, etChestBustEase, etArmholeDepthEase,
+                etRaglanDepthEase, etNeckDepthEase, etUpperArmEase, etWaistEase, etHipsEase, etLenWaistToHipEase, etLenWaistToUnderarm));
     }
 
     private void showHideReqdFields(List<EditText> currentEtList) {
