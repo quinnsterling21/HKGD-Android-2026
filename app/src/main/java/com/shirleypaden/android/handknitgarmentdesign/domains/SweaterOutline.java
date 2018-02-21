@@ -576,13 +576,147 @@ public class SweaterOutline extends AppCompatActivity {
     }
 
     public static boolean[][] dtLowerBodyArray(Project project) {
-        boolean[][] dtLowerBodyGraphicArray = new boolean[centerCapArrayCols][centerCapArrayRows];
+        // This will help us with the graphic for the Double Taper lower body (the "hourglass" shape)
+        // Swatch
+        double rpi = project.getSwRowsPerInch();
+        double spi = project.getSwStsPerInch();
+        int selvSts = project.getSwSelvedgeSts();
+
+        // Horizontal measurements
+        double measBustTotal = project.getBodyChestBust() + project.getBodyChestBustEase();
+        double measWaistTotal = project.getBodyWaist() + project.getBodyWaistEase();
+        double measHipsTotal = project.getBodyHips() + project.getBodyWaistEase();
+
+        // Vertical measurements
+        double measWaistToHip = project.getBodyLenWaistToHip() + project.getBodyLenWaistToHipEase();
+        // Per Shirley's email on 2/12/18, this is waist to bust measurement
+        double measWaistToBust = project.getBodyLenWaistToUnderarm();
+        // Per Shirley's email on 2/12/18, use 1.5 inches for this measurement
+        double measWaistHeight = 1.5;
+        // Per Craftsy class, work even for 3 inches from the bottom, then start decreasing
+        double measLowerWorkEven = 3.0;
+        double measLowerShapingArea = measWaistToHip - measLowerWorkEven - measWaistHeight;
+        while ((measLowerShapingArea < 0.0) && (measLowerWorkEven > 0.0)) {
+            measLowerWorkEven = measLowerWorkEven - 1.0;
+            measLowerShapingArea = measWaistToHip - measLowerWorkEven - measWaistHeight;
+        }
+        // If the user puts in bad measurements (i.e. measWaistToHip is less than 1.5) we will end
+        // this loop with the shaping area as a negative, so we must set a default value to avoid crash
+        if (measLowerShapingArea < 0.0) {
+            measLowerShapingArea = 1.0;
+        }
+
+        double measUpperWorkEven = 2.5;
+        double measUpperShapingArea = measWaistToBust - measUpperWorkEven;
+        // Handle cases where user puts in impossible measurements
+        if (measUpperShapingArea < 0) {
+            measUpperWorkEven = 1.0;
+            measUpperShapingArea = measWaistToBust - measUpperWorkEven;
+        }
+        // Check one more time
+        if (measUpperShapingArea < 0) {
+            measUpperWorkEven = 0.0;
+            measUpperShapingArea = measWaistToBust - measUpperWorkEven;
+        }
+
+        // Calculate stitches across each major measurement
+        // Rounding up or down here is according to pg 108 of Knitwear Design Workshop
+        int stsBust = roundDownToNearestOdd(((measBustTotal / 2.0) * spi) + selvSts);
+        int stsWaist = roundUpToNearestOdd(((measWaistTotal / 2.0) * spi) + selvSts);
+        int stsHips = roundDownToNearestOdd(((measHipsTotal / 2.0) * spi) + selvSts);
+
+        // Calculate rows between the major measurements
+        // Rounding up or down here is according to pg 108 of Knitwear Design Workshop
+        int rowsUpperWorkEven = roundUpToNearestEven(rpi * measUpperWorkEven);
+        int rowsUpperShapingArea = roundDownToNearestEven(rpi * measUpperShapingArea);
+        int rowsWaist = roundDownToNearestEven(rpi * measWaistHeight);
+        int rowsLowerWorkEven = roundDownToNearestEven(rpi * measLowerWorkEven);
+        int rowsLowerShapingArea = roundUpToNearestEven(rpi * measLowerShapingArea);
+
+        // Figure out values for lower shaping area
+        // Per class and book, remove one stitch and one row since we do the first stitch decrease immediately.
+        int stitchesToDropLowerShaping = ((stsHips - stsWaist) / 2) - 1;
+        int rowsToDropOverLowerShaping = rowsLowerShapingArea - 1;
+
+        // Since we start immediately with removing a stitch, we don't need to remove the initial stitch?
+        //int stitchesToDropLowerShaping = ((stsHips - stsWaist) / 2);
+        //int rowsToDropOverLowerShaping = rowsLowerShapingArea;
+
+        ArrayList<Integer> dtLowerShapingStsDrops = shapingFormula(stitchesToDropLowerShaping, rowsToDropOverLowerShaping);
+        Log.i("LowerSHAPING", stitchesToDropLowerShaping + ", " + rowsToDropOverLowerShaping);
+        Log.i("LowerSHAPING", dtLowerShapingStsDrops.toString());
+
+        // Total height of lower part of graphic
+        int totalRowsLowerPart = rowsLowerWorkEven + rowsLowerShapingArea;
+        // Lower Shaping Area
+        boolean[][] dtLowerBodyGraphicArray = new boolean[stsHips][totalRowsLowerPart];
+
+        // Lower work even and lower shaping area
+        int shownSquares = rowsLowerWorkEven;
+        //shownSquares = 0;
+        int colNum = 1;
+        int totalStsDrops = 0;
+        // TODO - Deal with cases where waist is bigger than hips
+        // Left side
+        // TODO - add initial dropping of one stitch before the for loop
+        for (int i = 0; i < dtLowerShapingStsDrops.size(); i++) {
+            if (dtLowerShapingStsDrops.get(i) == 0) {
+                shownSquares++;
+            } else {
+                Log.i("TEST", "" + (totalRowsLowerPart - shownSquares) + " | " + totalRowsLowerPart);
+                graphicArrayColumn(dtLowerBodyGraphicArray, colNum, totalRowsLowerPart - shownSquares, totalRowsLowerPart);
+                colNum++;
+            }
+        }
+
+        // Middle section
+        /*int middleCols = stsHips - (2 * totalStsDrops);
+        for (int i = 0; i < middleCols; i++) {
+            graphicArrayColumn(dtLowerBodyGraphicArray, colNum, totalRowsLowerPart - shownSquares, totalRowsLowerPart);
+            colNum++;
+        }*/
+        // Right section
+        // Reverse the stitch drops
+        Collections.reverse(dtLowerShapingStsDrops);
 
 
 
-        outputGraphicToLogcat(centerCapArrayRows, centerCapArrayCols, centerCapGraphicArray);
+
+        //outputGraphicToLogcat(centerCapArrayRows, centerCapArrayCols, centerCapGraphicArray);
 
         return dtLowerBodyGraphicArray;
+    }
+
+    private static int roundDownToNearestOdd(double numToRound) {
+        int roundedNum = (int) numToRound;
+        if (roundedNum % 2 == 0) {
+            roundedNum = roundedNum - 1;
+        }
+        return roundedNum;
+    }
+
+    private static int roundUpToNearestOdd(double numToRound) {
+        int roundedNum = (int) numToRound + 1;
+        if (roundedNum % 2 == 0) {
+            roundedNum = roundedNum + 1;
+        }
+        return roundedNum;
+    }
+
+    private static int roundDownToNearestEven(double numToRound) {
+        int roundedNum = (int) numToRound;
+        if (roundedNum % 2 == 1) {
+            roundedNum = roundedNum - 1;
+        }
+        return roundedNum;
+    }
+
+    private static int roundUpToNearestEven(double numToRound) {
+        int roundedNum = (int) numToRound + 1;
+        if (roundedNum % 2 == 1) {
+            roundedNum = roundedNum + 1;
+        }
+        return roundedNum;
     }
 
     public static void createGraphicViews(String viewName, Project project,
@@ -739,7 +873,7 @@ public class SweaterOutline extends AppCompatActivity {
                     //if (((rowDiff < 2) && (colDiff < 2)) || ((rowDiff < 2) && (colDiff < 3))) {
                     if (((rowDiff < 2) && (colDiff < 3))) {
                         // Mark textview as not visible
-                        Log.i("REMOVE", "Removing item.");
+                        //Log.i("REMOVE", "Removing item.");
                         tvArray.get(j).setVisible(false);
                         skipNextCounter = true;
                     }
@@ -949,7 +1083,8 @@ public class SweaterOutline extends AppCompatActivity {
         int totalStitchesToDropInCenterCap = stsInUpperArm - (2 * firstDrop) - stsToBeBoundOffInTopSlope - stsInFinalBindOff;
         int totalRowsToDropOverCenterCap = totalRowsInCenterCap - 2 - rowsToWorkTheFinalBindOffs;
 
-        ArrayList<Integer> centerCapStsDrops = shapingFormula(totalRowsToDropOverCenterCap, totalStitchesToDropInCenterCap);
+        // TODO - change this to the new shaping formula
+        ArrayList<Integer> centerCapStsDrops = shapingFormulaOld(totalRowsToDropOverCenterCap, totalStitchesToDropInCenterCap);
         // TODO: 4/25/17 Deal with arraylist with odd number of members
         // If this ArrayList contains an odd number of items, do we need to split the last item in half and add the other half to
         // the front of the array, so it has an even size, and can thus be split in half so we can put half of the drops on each side?
@@ -1050,6 +1185,46 @@ public class SweaterOutline extends AppCompatActivity {
     }
 
     private static ArrayList<Integer> shapingFormula(int divisor, int dividend) {
+        /*
+         * @param   divisor     The divisor represents the stitches to drop/add
+         * @param   dividend    The dividend represents the number of rows to drop/add over
+         * @return              An array with the sts to drop per row
+         */
+
+        // The quotient is the number of stitches in the first decrease (or increase) interval
+        int quotient = dividend / divisor;
+        // The remainder is the number of stitches in the second decrease (or increase) interval
+        int remainder = dividend % divisor;
+
+        ArrayList<Integer> stsList = new ArrayList<>();
+
+        int expandedRemainder = divisor - remainder;
+        int expandedQuotient = quotient + 1;
+
+        /*
+         * Add/drop one stitch every <quotient> rows <expanded remainder> times,
+         * then add/drop one stitch every <expanded quotient> rows <remainder> times
+         */
+
+        for (int i = 0; i < expandedRemainder; i++) {
+            for (int j = 0; j < (quotient - 1); j++) {
+                stsList.add(0);
+            }
+            stsList.add(1);
+        }
+
+        for (int k = 0; k < remainder; k++) {
+            for (int m = 0; m < (expandedQuotient - 1); m++) {
+                stsList.add(0);
+            }
+            stsList.add(1);
+        }
+
+        Log.i("shaping formula", stsList.toString());
+        return stsList;
+    }
+
+    private static ArrayList<Integer> shapingFormulaOld(int divisor, int dividend) {
         // The divisor represents the rows to drop over
         // The dividend represents the stitches to drop over those rows
 
