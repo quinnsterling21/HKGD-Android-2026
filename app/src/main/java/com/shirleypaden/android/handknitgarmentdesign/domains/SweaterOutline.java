@@ -648,70 +648,121 @@ public class SweaterOutline extends AppCompatActivity {
         int rowsLowerWorkEven = roundDownToNearestEven(rpi * measLowerWorkEven);
         int rowsLowerShapingArea = roundUpToNearestEven(rpi * measLowerShapingArea);
 
-        // Figure out values for lower shaping area
+        // Figure out stitch drop input values for lower shaping area
         // Per class and book, remove one stitch and one row since we do the first stitch decrease immediately.
         int stitchesToDropLowerShaping = ((stsHips - stsWaist) / 2) - 1;
         int rowsToDropOverLowerShaping = rowsLowerShapingArea - 1;
 
+        // Figure out stitch drop input values for upper shaping area
+        // Per class and book, remove one stitch and one row since we do the first stitch decrease immediately.
+        int stitchesToDropUpperShaping = ((stsBust - stsWaist) / 2);
+        int rowsToDropOverUpperShaping = rowsUpperShapingArea;
+
+        // Figure out the stitch drop order
         ArrayList<Integer> dtLowerShapingStsDrops = shapingFormula(stitchesToDropLowerShaping, rowsToDropOverLowerShaping);
+        ArrayList<Integer> dtUpperShapingStsDrops = shapingFormula(stitchesToDropUpperShaping, rowsToDropOverUpperShaping);
+
         // Add back the initially dropped stitch and row from above
         dtLowerShapingStsDrops.add(0, 1);
         Log.i("LowerSHAPING", stitchesToDropLowerShaping + ", " + rowsToDropOverLowerShaping);
         Log.i("LowerSHAPING", dtLowerShapingStsDrops.toString());
+        Log.i("UpperSHAPING", stitchesToDropUpperShaping + ", " + rowsToDropOverUpperShaping);
+        Log.i("UpperSHAPING", dtUpperShapingStsDrops.toString());
 
-        // Total height of lower part of graphic
+        // Total height of lower and upper parts of graphic
         int totalRowsLowerPart = rowsLowerWorkEven + rowsLowerShapingArea + rowsWaist;
-        // Lower Shaping Area
-        boolean[][] dtLowerBodyGraphicArray = new boolean[totalCols][totalRowsLowerPart];
+        int totalRowsUpperPart = rowsUpperWorkEven + rowsUpperShapingArea;
 
-        // Lower work even and lower shaping area
-        int shownSquares = rowsLowerWorkEven;
-        //shownSquares = 0;
-        int colNum = 0;
-        int totalStsDrops = 0;
+        // Two section arrays
+        boolean[][] dtLowerBodyGraphicArray = new boolean[totalCols][totalRowsLowerPart];
+        boolean[][] dtUpperBodyGraphicArray = new boolean[totalCols][totalRowsUpperPart];
+        // And one final combined array
+        boolean[][] dtFullBodyGraphicArray = new boolean[totalCols][totalRowsUpperPart + totalRowsLowerPart];
 
         // TODO - Deal with cases where waist is bigger than hips
+        // Lower Shaping Area
+        dtLowerBodyTaper(false, rowsLowerWorkEven, totalRowsLowerPart, stsWaist, dtLowerShapingStsDrops,
+                dtLowerBodyGraphicArray, true, rowsWaist);
+        // Upper Shaping Area
+        dtLowerBodyTaper(true, rowsUpperWorkEven, totalRowsUpperPart, stsWaist, dtUpperShapingStsDrops,
+                dtUpperBodyGraphicArray, false, 0);
+
+        // Combine the two arrays into one
+        for (int i = 0; i < totalCols; i++) {
+            for (int j = 0; j < totalRowsUpperPart; j++) {
+                dtFullBodyGraphicArray[i][j] = dtUpperBodyGraphicArray[i][j];
+            }
+            for (int k = 0; k < totalRowsLowerPart; k++) {
+                dtFullBodyGraphicArray[i][totalRowsUpperPart + k] = dtLowerBodyGraphicArray[i][k];
+            }
+        }
+
+        // Output to logcat
+        //outputGraphicToLogcat(totalRowsUpperPart, totalCols, dtUpperBodyGraphicArray);
+        //outputGraphicToLogcat(totalRowsLowerPart, totalCols, dtLowerBodyGraphicArray);
+
+        return dtFullBodyGraphicArray;
+    }
+
+    private static void dtLowerBodyTaper(boolean invert, int rowsWorkEven, int totalRows, int stsMiddleCols,
+                                         ArrayList<Integer> stsDrops, boolean[][] graphicArray,
+                                         boolean includeWaist, int rowsWaist) {
+        // Lower work even and lower shaping area
+        Log.i("RowsWorkEven", "" + rowsWorkEven);
+        int shownSquares = rowsWorkEven;
+        int colNum = 0;
+        int lastIndex = stsDrops.size() - 1;
+
         // Left side
         // Lower shaping area increases
-        for (int i = 0; i < dtLowerShapingStsDrops.size(); i++) {
-            if (dtLowerShapingStsDrops.get(i) == 0) {
-                shownSquares++;
-            } else {
-                Log.i("TEST", "" + (totalRowsLowerPart - shownSquares) + " | " + totalRowsLowerPart);
-                graphicArrayColumn(dtLowerBodyGraphicArray, colNum, totalRowsLowerPart - shownSquares, totalRowsLowerPart);
+        for (int i = 0; i < stsDrops.size(); i++) {
+            if (stsDrops.get(i) != 0) {
+                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
                 colNum++;
+            }
+            if (i < lastIndex) {
+                shownSquares++;
             }
         }
 
         // Middle section
-        shownSquares = shownSquares + rowsWaist;
-        for (int i = 0; i < stsWaist; i++) {
-            graphicArrayColumn(dtLowerBodyGraphicArray, colNum, totalRowsLowerPart - shownSquares, totalRowsLowerPart);
+        if (includeWaist) {
+            // If we are including the waist rows add them here
+            shownSquares = shownSquares + rowsWaist;
+        }
+        for (int i = 0; i < stsMiddleCols; i++) {
+            graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
             colNum++;
         }
-        // Next, drop the waist rows so we can start the lower shaping area increases
-        shownSquares = shownSquares - rowsWaist;
+        if (includeWaist) {
+            // If we are including the waist, we need to drop the waist rows so we can start the lower shaping area increases
+            shownSquares = shownSquares - rowsWaist;
+        }
 
         // Right section
         // First reverse the stitch drops
-        Collections.reverse(dtLowerShapingStsDrops);
+        Collections.reverse(stsDrops);
         // Lower shaping area increases
-        for (int j = 0; j < dtLowerShapingStsDrops.size(); j++) {
-            if (dtLowerShapingStsDrops.get(j) == 0) {
-                shownSquares--;
-            } else {
-                Log.i("TEST", "" + (totalRowsLowerPart - shownSquares) + " | " + totalRowsLowerPart);
-                graphicArrayColumn(dtLowerBodyGraphicArray, colNum, totalRowsLowerPart - shownSquares, totalRowsLowerPart);
+        for (int j = 0; j < stsDrops.size(); j++) {
+            if (stsDrops.get(j) != 0) {
+                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
                 colNum++;
+            }
+            if (j < lastIndex) {
+                shownSquares--;
             }
         }
 
-
-
-
-        outputGraphicToLogcat(totalRowsLowerPart, totalCols, dtLowerBodyGraphicArray);
-
-        return dtLowerBodyGraphicArray;
+        if (invert) {
+            // Invert the array about the horizontal axis (put the bottom to the top and vice versa)
+            for(int k = 0; k < graphicArray.length; k++) {
+                for (int m = 0; m < graphicArray[k].length / 2; m++) {
+                    boolean temp = graphicArray[k][m];
+                    graphicArray[k][m] = graphicArray[k][graphicArray[k].length - m - 1];
+                    graphicArray[k][graphicArray[k].length - m - 1] = temp;
+                }
+            }
+        }
     }
 
     private static int roundDownToNearestOdd(double numToRound) {
