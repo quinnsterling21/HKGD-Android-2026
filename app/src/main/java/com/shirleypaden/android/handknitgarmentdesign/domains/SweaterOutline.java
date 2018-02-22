@@ -596,6 +596,7 @@ public class SweaterOutline extends AppCompatActivity {
         // Per Craftsy class, work even for 3 inches from the bottom, then start decreasing
         double measLowerWorkEven = 3.0;
         double measLowerShapingArea = measWaistToHip - measLowerWorkEven - measWaistHeight;
+        // Handle cases where the user inputs bad measurements
         while ((measLowerShapingArea < 0.0) && (measLowerWorkEven > 0.0)) {
             measLowerWorkEven = measLowerWorkEven - 1.0;
             measLowerShapingArea = measWaistToHip - measLowerWorkEven - measWaistHeight;
@@ -606,6 +607,7 @@ public class SweaterOutline extends AppCompatActivity {
             measLowerShapingArea = 1.0;
         }
 
+        // Per Shirley's email on 2/12/18, use 2.5 inches for this measurement
         double measUpperWorkEven = 2.5;
         double measUpperShapingArea = measWaistToBust - measUpperWorkEven;
         // Handle cases where user puts in impossible measurements
@@ -618,12 +620,25 @@ public class SweaterOutline extends AppCompatActivity {
             measUpperWorkEven = 0.0;
             measUpperShapingArea = measWaistToBust - measUpperWorkEven;
         }
+        // And add a default value if measUpperShapingArea is still negative so we avoid a crash
+        if (measUpperShapingArea < 0) {
+            measUpperShapingArea = 1.0;
+        }
 
         // Calculate stitches across each major measurement
         // Rounding up or down here is according to pg 108 of Knitwear Design Workshop
         int stsBust = roundDownToNearestOdd(((measBustTotal / 2.0) * spi) + selvSts);
         int stsWaist = roundUpToNearestOdd(((measWaistTotal / 2.0) * spi) + selvSts);
         int stsHips = roundDownToNearestOdd(((measHipsTotal / 2.0) * spi) + selvSts);
+
+        // Figure out widest stitch count
+        int totalCols = stsHips;
+        if (stsWaist > totalCols) {
+            totalCols = stsWaist;
+        }
+        if (stsBust > totalCols) {
+            totalCols = stsBust;
+        }
 
         // Calculate rows between the major measurements
         // Rounding up or down here is according to pg 108 of Knitwear Design Workshop
@@ -638,27 +653,26 @@ public class SweaterOutline extends AppCompatActivity {
         int stitchesToDropLowerShaping = ((stsHips - stsWaist) / 2) - 1;
         int rowsToDropOverLowerShaping = rowsLowerShapingArea - 1;
 
-        // Since we start immediately with removing a stitch, we don't need to remove the initial stitch?
-        //int stitchesToDropLowerShaping = ((stsHips - stsWaist) / 2);
-        //int rowsToDropOverLowerShaping = rowsLowerShapingArea;
-
         ArrayList<Integer> dtLowerShapingStsDrops = shapingFormula(stitchesToDropLowerShaping, rowsToDropOverLowerShaping);
+        // Add back the initially dropped stitch and row from above
+        dtLowerShapingStsDrops.add(0, 1);
         Log.i("LowerSHAPING", stitchesToDropLowerShaping + ", " + rowsToDropOverLowerShaping);
         Log.i("LowerSHAPING", dtLowerShapingStsDrops.toString());
 
         // Total height of lower part of graphic
-        int totalRowsLowerPart = rowsLowerWorkEven + rowsLowerShapingArea;
+        int totalRowsLowerPart = rowsLowerWorkEven + rowsLowerShapingArea + rowsWaist;
         // Lower Shaping Area
-        boolean[][] dtLowerBodyGraphicArray = new boolean[stsHips][totalRowsLowerPart];
+        boolean[][] dtLowerBodyGraphicArray = new boolean[totalCols][totalRowsLowerPart];
 
         // Lower work even and lower shaping area
         int shownSquares = rowsLowerWorkEven;
         //shownSquares = 0;
-        int colNum = 1;
+        int colNum = 0;
         int totalStsDrops = 0;
+
         // TODO - Deal with cases where waist is bigger than hips
         // Left side
-        // TODO - add initial dropping of one stitch before the for loop
+        // Lower shaping area increases
         for (int i = 0; i < dtLowerShapingStsDrops.size(); i++) {
             if (dtLowerShapingStsDrops.get(i) == 0) {
                 shownSquares++;
@@ -670,19 +684,32 @@ public class SweaterOutline extends AppCompatActivity {
         }
 
         // Middle section
-        /*int middleCols = stsHips - (2 * totalStsDrops);
-        for (int i = 0; i < middleCols; i++) {
+        shownSquares = shownSquares + rowsWaist;
+        for (int i = 0; i < stsWaist; i++) {
             graphicArrayColumn(dtLowerBodyGraphicArray, colNum, totalRowsLowerPart - shownSquares, totalRowsLowerPart);
             colNum++;
-        }*/
+        }
+        // Next, drop the waist rows so we can start the lower shaping area increases
+        shownSquares = shownSquares - rowsWaist;
+
         // Right section
-        // Reverse the stitch drops
+        // First reverse the stitch drops
         Collections.reverse(dtLowerShapingStsDrops);
+        // Lower shaping area increases
+        for (int j = 0; j < dtLowerShapingStsDrops.size(); j++) {
+            if (dtLowerShapingStsDrops.get(j) == 0) {
+                shownSquares--;
+            } else {
+                Log.i("TEST", "" + (totalRowsLowerPart - shownSquares) + " | " + totalRowsLowerPart);
+                graphicArrayColumn(dtLowerBodyGraphicArray, colNum, totalRowsLowerPart - shownSquares, totalRowsLowerPart);
+                colNum++;
+            }
+        }
 
 
 
 
-        //outputGraphicToLogcat(centerCapArrayRows, centerCapArrayCols, centerCapGraphicArray);
+        outputGraphicToLogcat(totalRowsLowerPart, totalCols, dtLowerBodyGraphicArray);
 
         return dtLowerBodyGraphicArray;
     }
