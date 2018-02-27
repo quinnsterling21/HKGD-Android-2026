@@ -676,8 +676,6 @@ public class SweaterOutline extends AppCompatActivity {
         // Two section arrays
         boolean[][] dtLowerBodyGraphicArray = new boolean[totalCols][totalRowsLowerPart];
         boolean[][] dtUpperBodyGraphicArray = new boolean[totalCols][totalRowsUpperPart];
-        // And one final combined array
-        boolean[][] dtFullBodyGraphicArray = new boolean[totalCols][totalRowsUpperPart + totalRowsLowerPart];
 
         // TODO - Deal with cases where waist is bigger than hips
         // Lower Shaping Area
@@ -687,7 +685,15 @@ public class SweaterOutline extends AppCompatActivity {
         dtLowerBodyTaper(true, rowsUpperWorkEven, totalRowsUpperPart, stsWaist, dtUpperShapingStsDrops,
                 dtUpperBodyGraphicArray, false, 0);
 
+        // Remove rows on the top and bottom that are all false
+        dtLowerBodyGraphicArray = dtRemoveBlankRows(dtLowerBodyGraphicArray);
+        totalRowsLowerPart = dtLowerBodyGraphicArray[0].length;
+        dtUpperBodyGraphicArray = dtRemoveBlankRows(dtUpperBodyGraphicArray);
+        totalRowsUpperPart = dtUpperBodyGraphicArray[0].length;
+
         // Combine the two arrays into one
+        // The combined array
+        boolean[][] dtFullBodyGraphicArray = new boolean[totalCols][totalRowsUpperPart + totalRowsLowerPart];
         for (int i = 0; i < totalCols; i++) {
             for (int j = 0; j < totalRowsUpperPart; j++) {
                 dtFullBodyGraphicArray[i][j] = dtUpperBodyGraphicArray[i][j];
@@ -763,6 +769,86 @@ public class SweaterOutline extends AppCompatActivity {
                 }
             }
         }
+    }
+
+    private static boolean[][] dtRemoveBlankRows(boolean[][] graphicArray) {
+        boolean removeRow;
+        ArrayList<Integer> rowsToKeep = new ArrayList<>();
+        for (int i = 0; i < graphicArray[0].length; i++) {
+            // Look at each row (i in this case represents the row)
+            removeRow = true;
+            for (int j = 0; j < graphicArray.length; j++) {
+                // j in this case represents the column
+                if (graphicArray[j][i]) {
+                    removeRow = false;
+                }
+            }
+            if (!removeRow) {
+                // keep this row
+                rowsToKeep.add(i);
+            }
+        }
+
+        boolean[][] trimmedGraphicArray = new boolean[graphicArray.length][rowsToKeep.size()];
+        for (int p = 0; p < graphicArray.length; p++) {
+            for (int q = 0; q < rowsToKeep.size(); q++) {
+                trimmedGraphicArray[p][q] = graphicArray[p][rowsToKeep.get(q)];
+            }
+        }
+
+        // Make sure graphics are centered horizontally
+        boolean[][] trimmedAndCenteredGraphicArray = dtCenterHorizontally(trimmedGraphicArray);
+
+        return trimmedAndCenteredGraphicArray;
+    }
+
+    private static boolean[][] dtCenterHorizontally(boolean[][] graphicArray) {
+        boolean emptyCol;
+        int emptyColCount = 0;
+        boolean[][] shiftedGraphicArray;
+
+        // Count the number of columns that have every row equal to false
+        for (int i = 0; i < graphicArray.length; i++) {
+            emptyCol = true;
+            for (int j = 0; j < graphicArray[0].length; j++) {
+                if (graphicArray[i][j]) {
+                    emptyCol = false;
+                }
+            }
+            if (emptyCol) {
+                emptyColCount++;
+            }
+        }
+
+        // Divide the [false columns count] by two using integer math
+        int leadingColCount = emptyColCount / 2;
+
+        Log.i("EmptyColCount", "" + emptyColCount);
+        Log.i("EmptyColCountHalf", "" + leadingColCount);
+
+        // Insert half of the false columns at the front of the columns, and remove this many from the end
+        int newColNum;
+        int totalCols = graphicArray.length;
+        Log.i("TotalCols", "" + totalCols);
+        if (leadingColCount > 0) {
+            // Make an array that we use for copying
+            shiftedGraphicArray = new boolean[graphicArray.length][graphicArray[0].length];
+            for (int k = 0; k < totalCols; k++) {
+                newColNum = k + leadingColCount;
+                if (newColNum > (totalCols - 1)) {
+                    newColNum = newColNum - totalCols;
+                }
+                Log.i("NewColNum", "" + newColNum);
+                shiftedGraphicArray[newColNum] = graphicArray[k];
+                //graphicArray[newColNum] = graphicArray[k];
+            }
+            // graphicArray = shiftedGraphicArray;
+        } else {
+            shiftedGraphicArray = graphicArray;
+        }
+
+        // TODO - finish this method
+        return shiftedGraphicArray;
     }
 
     private static int roundDownToNearestOdd(double numToRound) {
