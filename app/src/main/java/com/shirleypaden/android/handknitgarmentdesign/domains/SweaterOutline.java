@@ -846,8 +846,6 @@ public class SweaterOutline extends AppCompatActivity {
         } else {
             shiftedGraphicArray = graphicArray;
         }
-
-        // TODO - finish this method
         return shiftedGraphicArray;
     }
 
