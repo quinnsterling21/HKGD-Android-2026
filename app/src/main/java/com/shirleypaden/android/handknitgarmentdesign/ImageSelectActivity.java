@@ -12,6 +12,11 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 public class ImageSelectActivity extends AppCompatActivity {
     public static final String IMAGE_TYPE = "ImageType";
     private static Project project;
+    private Button btnCap;
+    private Button btnArmhole;
+    private Button btnBackNeck;
+    private Button btnFrontNeck;
+    private Button btnDtLowerBody;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,10 +33,11 @@ public class ImageSelectActivity extends AppCompatActivity {
             project = (Project) data.getParcelable("PROJECT");
         }
 
-        final Button btnCap = (Button) findViewById(R.id.btn_sleeve_cap);
-        final Button btnArmhole = (Button) findViewById(R.id.btn_armhole);
-        final Button btnBackNeck = (Button) findViewById(R.id.btn_back_neck);
-        final Button btnFrontNeck = (Button) findViewById(R.id.btn_front_neck);
+        btnCap = (Button) findViewById(R.id.btn_sleeve_cap);
+        btnArmhole = (Button) findViewById(R.id.btn_armhole);
+        btnBackNeck = (Button) findViewById(R.id.btn_back_neck);
+        btnFrontNeck = (Button) findViewById(R.id.btn_front_neck);
+        btnDtLowerBody = (Button) findViewById(R.id.btn_dt_lower_body);
 
         // Add button click listeners
         btnCap.setOnClickListener(new View.OnClickListener() {
@@ -74,6 +80,35 @@ public class ImageSelectActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+        btnDtLowerBody.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Bundle bundle = new Bundle();
+                bundle.putParcelable("PROJECT", project);
+                Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
+                intent.putExtras(bundle);
+                intent.putExtra(IMAGE_TYPE, "DTLOWERBODY");
+                startActivity(intent);
+            }
+        });
+
+        // Show and hide the correct buttons
+        showCorrectButtons();
+    }
+
+    private void showCorrectButtons() {
+        if (project.getProjType().equals("Classic")) {
+            btnCap.setVisibility(View.VISIBLE);
+            btnArmhole.setVisibility(View.VISIBLE);
+            btnBackNeck.setVisibility(View.VISIBLE);
+            btnFrontNeck.setVisibility(View.VISIBLE);
+            btnDtLowerBody.setVisibility(View.GONE);
+        } else if (project.getProjType().equals("Double Taper")) {
+            btnCap.setVisibility(View.VISIBLE);
+            btnArmhole.setVisibility(View.VISIBLE);
+            btnBackNeck.setVisibility(View.VISIBLE);
+            btnFrontNeck.setVisibility(View.VISIBLE);
+            btnDtLowerBody.setVisibility(View.VISIBLE);
+        }
     }
 
 }

@@ -92,6 +92,10 @@ public class ImageFragment extends Fragment {
                     // Neck and shoulders
                     SweaterOutline.createGraphicViews("FRONTNECK", project, getActivity(), rootView, sqSizeInPixels);
                     break;
+                case "DTLOWERBODY":
+                    // Neck and shoulders
+                    SweaterOutline.createGraphicViews("DTLOWERBODY", project, getActivity(), rootView, sqSizeInPixels);
+                    break;
                 default:
                     break;
             }

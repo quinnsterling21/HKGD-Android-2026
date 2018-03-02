@@ -20,7 +20,7 @@ public class BodyMeasurementValidatorEase extends TextValidator implements View.
             textView.setText("0");
             return false;
         } else if (Double.parseDouble(textView.getText().toString()) < 0d) {
-            textView.setError("Measurement must be greater than zero.");
+            textView.setError("Measurement must be greater than or equal to zero.");
             return false;
         } else {
             textView.setError(null);

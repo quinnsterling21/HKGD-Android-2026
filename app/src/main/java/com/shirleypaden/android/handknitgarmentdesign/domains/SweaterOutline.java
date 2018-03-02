@@ -9,7 +9,6 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -65,6 +64,7 @@ public class SweaterOutline extends AppCompatActivity {
                 squareLabel += "b";
             } else {
                 // should never hit this
+                Log.d("Problem", "We should never have hit this else statement.");
             }
 
             // Check right side
@@ -76,6 +76,7 @@ public class SweaterOutline extends AppCompatActivity {
                 squareLabel += "b";
             } else {
                 // should never hit this
+                Log.d("Problem", "We should never have hit this else statement.");
             }
 
             switch (squareLabel) {
@@ -173,12 +174,12 @@ public class SweaterOutline extends AppCompatActivity {
         return null;
     }
 
-    private static void addSquareOriginal(Context context, LinearLayout ll, int imgResource) {
+    /*private static void addSquareOriginal(Context context, LinearLayout ll, int imgResource) {
         // Puts the square defined by imgResource into the LinearLayout ll
         ImageView image = new ImageView(context);
         image.setBackgroundResource(imgResource);
         ll.addView(image);
-    }
+    }*/
 
     public static boolean[][] frontNeckAndShouldersArray(Project project) {
         // [#1 Shoulder Width] * [swatch stitches per inch]
@@ -220,21 +221,21 @@ public class SweaterOutline extends AppCompatActivity {
         frontNeckArray(neckStsWide, neckRowsDropped, totalGraphicRows, shoulderStsWide);
         rightShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows, neckStsWide, frontNeckAndShouldersGraphicArray);
 
-        String testOutput = "";
+        StringBuilder testOutput = new StringBuilder();
         for (int i = 0; i < totalGraphicRows; i++) {
             for (int j = 0; j < ((shoulderStsWide * 2) + neckStsWide); j++) {
                 //testOutput = testOutput + graphicArray[j][i] + " ";
                 if (frontNeckAndShouldersGraphicArray[j][i]) {
-                    testOutput = testOutput + "1 ";
+                    testOutput.append("1 ");
                 } else {
-                    testOutput = testOutput + "0 ";
+                    testOutput.append("0 ");
                 }
             }
-            testOutput = testOutput + "\n";
+            testOutput.append("\n");
         }
 
         //Log.i("FrontNeckGraphicArray", testOutput);
-        largeLog("FrontNeckGraphicArray", testOutput);
+        largeLog("FrontNeckGraphicArray", testOutput.toString());
 
         return frontNeckAndShouldersGraphicArray;
     }
@@ -289,7 +290,7 @@ public class SweaterOutline extends AppCompatActivity {
         // right third of neck
         Collections.reverse(stitchDrops);
         for (int l = 0; l < stitchDrops.size(); l++) {
-            int numStitches = (int) stitchDrops.get(l);
+            int numStitches = stitchDrops.get(l);
             for (int m = 0; m < numStitches; m++) {
                 graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
                 neckColCounter++;
@@ -300,8 +301,8 @@ public class SweaterOutline extends AppCompatActivity {
 
     private static void rightShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
                                            int totalRows, int neckStsWide, boolean[][] array) {
-
-        int hiddenSquares = 0 + 2;
+        // 0 + 2
+        int hiddenSquares = 2;
         int colCounter = 0;
         boolean firstDropDone = false;
 
@@ -356,7 +357,7 @@ public class SweaterOutline extends AppCompatActivity {
         // right quarter of neck
         Collections.reverse(stitchDrops);
         for (int l = 0; l < stitchDrops.size(); l++) {
-            int numStitches = (int) stitchDrops.get(l);
+            int numStitches = stitchDrops.get(l);
             for (int m = 0; m < numStitches; m++) {
                 graphicArrayColumn(backNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
                 neckColCounter++;
@@ -367,19 +368,15 @@ public class SweaterOutline extends AppCompatActivity {
 
     private static void graphicArrayColumn(boolean[][] graphicArray, int columnNumber, int hiddenSquares, int totalSquares) {
         for (int i = 0; i < totalSquares; i++) {
-            if (i < hiddenSquares) {
-                graphicArray[columnNumber][i] = false;
-            } else {
-                graphicArray[columnNumber][i] = true;
-            }
+            graphicArray[columnNumber][i] = i >= hiddenSquares;
         }
     }
 
-    private static ArrayList figureOutStitchDropOrder(int stitchesToDrop, int rowsToDropOver) {
+    private static ArrayList<Integer> figureOutStitchDropOrder(int stitchesToDrop, int rowsToDropOver) {
         // This figures out the order of stitch drops for the front neck round and armhole
         int stitchesLeft = stitchesToDrop;
         int currentHighestDrop = 0;
-        ArrayList<Integer> stitchDrops = new ArrayList<Integer>();
+        ArrayList<Integer> stitchDrops = new ArrayList<>();
         int stitchDropItem;
 
         // Standard (generic) way (should be the way used most)
@@ -476,13 +473,12 @@ public class SweaterOutline extends AppCompatActivity {
         }
     }
 
-    private static ArrayList figureOutLinearStitchDropOrder(int stitchesToDrop, int rowsToDropOver) {
+    private static ArrayList<Integer> figureOutLinearStitchDropOrder(int stitchesToDrop, int rowsToDropOver) {
         // This figures out the order of stitch drops for a linear drop order
         int stitchesLeft = stitchesToDrop;
-        int currentHighestDrop = 0;
-        ArrayList<Integer> stitchDrops = new ArrayList<Integer>();
+        ArrayList<Integer> stitchDrops = new ArrayList<>();
         int stitchDropItem;
-        int numberOfDrops = 0;
+        int numberOfDrops;
 
         numberOfDrops = rowsToDropOver / 2;
 
@@ -561,59 +557,635 @@ public class SweaterOutline extends AppCompatActivity {
             hiddenSquares = hiddenSquares + (2 * factorRowsPerStitchDropItem);
         }
 
-        String testOutput = "";
+        StringBuilder testOutput = new StringBuilder();
         for (int l = 0; l < graphicRows; l++) {
             for (int m = 0; m < graphicCols; m++) {
                 //testOutput = testOutput + graphicArray[j][i] + " ";
                 if (armholeGraphicArray[m][l]) {
-                    testOutput = testOutput + "1 ";
+                    testOutput.append("1 ");
                 } else {
-                    testOutput = testOutput + "0 ";
+                    testOutput.append("0 ");
                 }
             }
-            testOutput = testOutput + "\n";
+            testOutput.append("\n");
         }
 
-        Log.i("TestArmholeArray", testOutput);
+        Log.i("TestArmholeArray", testOutput.toString());
 
         return armholeGraphicArray;
     }
 
+    public static boolean[][] dtLowerBodyArray(Project project) {
+        // This will help us with the graphic for the Double Taper lower body (the "hourglass" shape)
+        // Swatch
+        double rpi = project.getSwRowsPerInch();
+        double spi = project.getSwStsPerInch();
+        int selvSts = project.getSwSelvedgeSts();
+
+        // Horizontal measurements
+        double measBustTotal = project.getBodyChestBust() + project.getBodyChestBustEase();
+        double measWaistTotal = project.getBodyWaist() + project.getBodyWaistEase();
+        double measHipsTotal = project.getBodyHips() + project.getBodyWaistEase();
+
+        // Vertical measurements
+        double measWaistToHip = project.getBodyLenWaistToHip() + project.getBodyLenWaistToHipEase();
+        // Per Shirley's email on 2/12/18, this is waist to bust measurement
+        double measWaistToBust = project.getBodyLenWaistToUnderarm();
+        // Per Shirley's email on 2/12/18, use 1.5 inches for this measurement
+        double measWaistHeight = 1.5;
+        // Per Craftsy class, work even for 3 inches from the bottom, then start decreasing
+        double measLowerWorkEven = 3.0;
+        double measLowerShapingArea = measWaistToHip - measLowerWorkEven - measWaistHeight;
+        // Handle cases where the user inputs bad measurements
+        while ((measLowerShapingArea < 0.0) && (measLowerWorkEven > 0.0)) {
+            measLowerWorkEven = measLowerWorkEven - 1.0;
+            measLowerShapingArea = measWaistToHip - measLowerWorkEven - measWaistHeight;
+        }
+        // If the user puts in bad measurements (i.e. measWaistToHip is less than 1.5) we will end
+        // this loop with the shaping area as a negative, so we must set a default value to avoid crash
+        if (measLowerShapingArea < 0.0) {
+            measLowerShapingArea = 1.0;
+        }
+
+        // Per Shirley's email on 2/12/18, use 2.5 inches for this measurement
+        double measUpperWorkEven = 2.5;
+        double measUpperShapingArea = measWaistToBust - measUpperWorkEven;
+        // Handle cases where user puts in impossible measurements
+        if (measUpperShapingArea < 0) {
+            measUpperWorkEven = 1.0;
+            measUpperShapingArea = measWaistToBust - measUpperWorkEven;
+        }
+        // Check one more time
+        if (measUpperShapingArea < 0) {
+            measUpperWorkEven = 0.0;
+            measUpperShapingArea = measWaistToBust - measUpperWorkEven;
+        }
+        // And add a default value if measUpperShapingArea is still negative so we avoid a crash
+        if (measUpperShapingArea < 0) {
+            measUpperShapingArea = 1.0;
+        }
+
+        // Calculate stitches across each major measurement
+        // Rounding up or down here is according to pg 108 of Knitwear Design Workshop
+        int stsBust = roundDownToNearestOdd(((measBustTotal / 2.0) * spi) + selvSts);
+        int stsWaist = roundUpToNearestOdd(((measWaistTotal / 2.0) * spi) + selvSts);
+        int stsHips = roundDownToNearestOdd(((measHipsTotal / 2.0) * spi) + selvSts);
+
+        // Figure out widest stitch count
+        int totalCols = stsHips;
+        if (stsWaist > totalCols) {
+            totalCols = stsWaist;
+        }
+        if (stsBust > totalCols) {
+            totalCols = stsBust;
+        }
+
+        // Calculate rows between the major measurements
+        // Rounding up or down here is according to pg 108 of Knitwear Design Workshop
+        int rowsUpperWorkEven = roundUpToNearestEven(rpi * measUpperWorkEven);
+        int rowsUpperShapingArea = roundDownToNearestEven(rpi * measUpperShapingArea);
+        int rowsWaist = roundDownToNearestEven(rpi * measWaistHeight);
+        int rowsLowerWorkEven = roundDownToNearestEven(rpi * measLowerWorkEven);
+        int rowsLowerShapingArea = roundUpToNearestEven(rpi * measLowerShapingArea);
+
+        // Figure out stitch drop input values for lower shaping area
+        // Per class and book, remove one stitch and one row since we do the first stitch decrease immediately.
+        int stitchesToDropLowerShaping = (Math.abs(stsHips - stsWaist) / 2) - 1;
+        if (stitchesToDropLowerShaping < 0) {
+            stitchesToDropLowerShaping = 0;
+        }
+        int rowsToDropOverLowerShaping = rowsLowerShapingArea - 1;
+
+        // Figure out stitch drop input values for upper shaping area
+        // Per class and book, remove one stitch and one row since we do the first stitch decrease immediately.
+        int stitchesToDropUpperShaping = (Math.abs(stsBust - stsWaist) / 2);
+        int rowsToDropOverUpperShaping = rowsUpperShapingArea;
+
+        // Figure out the stitch drop order
+        ArrayList<Integer> dtLowerShapingStsDrops = shapingFormula(stitchesToDropLowerShaping, rowsToDropOverLowerShaping);
+        ArrayList<Integer> dtUpperShapingStsDrops = shapingFormula(stitchesToDropUpperShaping, rowsToDropOverUpperShaping);
+
+        // Add back the initially dropped stitch and row from above, if needed
+        if (stitchesToDropLowerShaping != 0) {
+            // We want the initial drop at the beginning
+            dtLowerShapingStsDrops.add(0, 1);
+        }
+
+        // Total height of lower and upper parts of graphic
+        int totalRowsLowerPart = rowsLowerWorkEven + rowsLowerShapingArea + rowsWaist;
+        int totalRowsUpperPart = rowsUpperWorkEven + rowsUpperShapingArea;
+
+        // Two section arrays
+        boolean[][] dtLowerBodyGraphicArray = new boolean[totalCols][totalRowsLowerPart];
+        boolean[][] dtUpperBodyGraphicArray = new boolean[totalCols][totalRowsUpperPart];
+
+        // Lower Shaping Area
+        if (stsWaist < stsHips) {
+            dtLowerBodyTaperBottomWaistSmaller(rowsLowerWorkEven, totalRowsLowerPart, stsWaist, dtLowerShapingStsDrops,
+                    dtLowerBodyGraphicArray, rowsWaist);
+        } else if (stsWaist > stsHips) {
+            dtLowerBodyTaperBottomWaistBigger(rowsLowerWorkEven, totalRowsLowerPart, stsHips, dtLowerShapingStsDrops,
+                    dtLowerBodyGraphicArray, rowsWaist);
+        } else {
+            // No increase or decrease, just stright up
+            dtLowerBodyTaperNoTaper(dtLowerBodyGraphicArray, stsWaist, totalRowsLowerPart);
+        }
+
+        // Upper Shaping Area
+        if (stsWaist < stsBust) {
+            dtLowerBodyTaperTopWaistSmaller(rowsUpperWorkEven, totalRowsUpperPart, stsWaist, dtUpperShapingStsDrops,
+                    dtUpperBodyGraphicArray);
+        } else if (stsWaist > stsBust) {
+            dtLowerBodyTaperTopWaistBigger(rowsUpperWorkEven, totalRowsUpperPart, stsBust, dtUpperShapingStsDrops,
+                    dtUpperBodyGraphicArray);
+        } else {
+            // No increase or decrease, just stright up
+            dtLowerBodyTaperNoTaper(dtUpperBodyGraphicArray, stsWaist, totalRowsUpperPart);
+        }
+
+        // Remove rows on the top and bottom that are all false
+        dtLowerBodyGraphicArray = dtRemoveBlankRows(dtLowerBodyGraphicArray);
+        totalRowsLowerPart = dtLowerBodyGraphicArray[0].length;
+        dtUpperBodyGraphicArray = dtRemoveBlankRows(dtUpperBodyGraphicArray);
+        totalRowsUpperPart = dtUpperBodyGraphicArray[0].length;
+
+        // Combine the two arrays into one
+        // The combined array
+        boolean[][] dtFullBodyGraphicArray = new boolean[totalCols][totalRowsUpperPart + totalRowsLowerPart];
+        for (int i = 0; i < totalCols; i++) {
+            for (int j = 0; j < totalRowsUpperPart; j++) {
+                dtFullBodyGraphicArray[i][j] = dtUpperBodyGraphicArray[i][j];
+            }
+            for (int k = 0; k < totalRowsLowerPart; k++) {
+                dtFullBodyGraphicArray[i][totalRowsUpperPart + k] = dtLowerBodyGraphicArray[i][k];
+            }
+        }
+
+        // Output to logcat
+        //outputGraphicToLogcat(totalRowsUpperPart, totalCols, dtUpperBodyGraphicArray);
+        //outputGraphicToLogcat(totalRowsLowerPart, totalCols, dtLowerBodyGraphicArray);
+
+        return dtFullBodyGraphicArray;
+    }
+
+    private static void dtLowerBodyTaperTopWaistSmaller(int rowsWorkEven, int totalRows, int stsMiddleCols,
+                                                        ArrayList<Integer> stsDrops, boolean[][] graphicArray) {
+        // Since we will invert this one, we start off showing the upperWorkEven squares
+        int shownSquares = rowsWorkEven;
+        int colNum = 0;
+
+        // Reverse stsDrops since we are going to invert the image
+        Collections.reverse(stsDrops);
+        int lastIndex = stsDrops.size() - 1;
+
+        // Left side
+        // Lower shaping area increases
+        for (int i = 0; i < stsDrops.size(); i++) {
+            if (stsDrops.get(i) != 0) {
+                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+                if (colNum < (graphicArray.length - 1)) {
+                    // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                    colNum++;
+                }
+            }
+            if (i < lastIndex) {
+                shownSquares++;
+            }
+        }
+
+        // Middle section
+        for (int i = 0; i < stsMiddleCols; i++) {
+            graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+            if (colNum < (graphicArray.length - 1)) {
+                // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                colNum++;
+            }
+        }
+
+        // Right section
+        // First reverse the stitch drops
+        Collections.reverse(stsDrops);
+        // Lower shaping area increases
+        for (int j = 0; j < stsDrops.size(); j++) {
+            if (stsDrops.get(j) != 0) {
+                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+                if (colNum < (graphicArray.length - 1)) {
+                    // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                    colNum++;
+                }
+            }
+            if (j < lastIndex) {
+                shownSquares--;
+            }
+        }
+
+        // Invert the array about the horizontal axis (put the bottom to the top and vice versa)
+        for(int k = 0; k < graphicArray.length; k++) {
+            for (int m = 0; m < graphicArray[k].length / 2; m++) {
+                boolean temp = graphicArray[k][m];
+                graphicArray[k][m] = graphicArray[k][graphicArray[k].length - m - 1];
+                graphicArray[k][graphicArray[k].length - m - 1] = temp;
+            }
+        }
+    }
+
+    private static void dtLowerBodyTaperTopWaistBigger(int rowsWorkEven, int totalRows, int stsMiddleCols,
+                                                       ArrayList<Integer> stsDrops, boolean[][] graphicArray) {
+        int shownSquares = 0;
+        int colNum = 0;
+        int lastIndex = stsDrops.size() - 1;
+
+        // Left side
+        // Lower shaping area increases
+        for (int i = 0; i < stsDrops.size(); i++) {
+            if (stsDrops.get(i) != 0) {
+                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+                if (colNum < (graphicArray.length - 1)) {
+                    // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                    colNum++;
+                }
+            }
+            if (i < lastIndex) {
+                shownSquares++;
+            }
+        }
+
+        // Middle section
+        // Since we are including the waist rows add them here
+        shownSquares = shownSquares + rowsWorkEven;
+
+        for (int i = 0; i < stsMiddleCols; i++) {
+            graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+            if (colNum < (graphicArray.length - 1)) {
+                // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                colNum++;
+            }
+        }
+
+        // Since we are including the waist, we need to drop the waist rows so we can start the lower shaping area increases
+        shownSquares = shownSquares - rowsWorkEven;
+
+
+        // Right section
+        // First reverse the stitch drops
+        Collections.reverse(stsDrops);
+        // Lower shaping area increases
+        for (int j = 0; j < stsDrops.size(); j++) {
+            if (stsDrops.get(j) != 0) {
+                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+                if (colNum < (graphicArray.length - 1)) {
+                    // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                    colNum++;
+                }
+            }
+            if (j < lastIndex) {
+                shownSquares--;
+            }
+        }
+    }
+
+    private static void dtLowerBodyTaperNoTaper(boolean[][] graphicArray, int stsWaist, int rowsTotal) {
+        for (int i = 0; i < stsWaist; i++) {
+            graphicArrayColumn(graphicArray, i, 0, rowsTotal);
+        }
+    }
+
+    private static void dtLowerBodyTaperBottomWaistSmaller(int rowsWorkEven, int totalRows,
+                                                          int stsMiddleCols, ArrayList<Integer> stsDrops,
+                                                          boolean[][] graphicArray, int rowsWaist) {
+        // Lower work even and lower shaping area
+        int shownSquares = rowsWorkEven;
+        int colNum = 0;
+        int lastIndex = stsDrops.size() - 1;
+
+        // Left side
+        // Lower shaping area increases
+        for (int i = 0; i < stsDrops.size(); i++) {
+            if (stsDrops.get(i) != 0) {
+                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+                if (colNum < (graphicArray.length - 1)) {
+                    // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                    colNum++;
+                }
+            }
+            if (i < lastIndex) {
+                shownSquares++;
+            }
+        }
+
+        // Middle section
+        // Since we are including the waist rows add them here
+        shownSquares = shownSquares + rowsWaist;
+
+        for (int i = 0; i < stsMiddleCols; i++) {
+            graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+            if (colNum < (graphicArray.length - 1)) {
+                // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                colNum++;
+            }
+        }
+
+        // Since we are including the waist, we need to drop the waist rows so we can start the lower shaping area increases
+        shownSquares = shownSquares - rowsWaist;
+
+
+        // Right section
+        // First reverse the stitch drops
+        Collections.reverse(stsDrops);
+        // Lower shaping area increases
+        for (int j = 0; j < stsDrops.size(); j++) {
+            if (stsDrops.get(j) != 0) {
+                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+                if (colNum < (graphicArray.length - 1)) {
+                    // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                    colNum++;
+                }
+            }
+            if (j < lastIndex) {
+                shownSquares--;
+            }
+        }
+    }
+
+    private static void dtLowerBodyTaperBottomWaistBigger(int rowsWorkEven, int totalRows,
+                                                 int stsMiddleCols, ArrayList<Integer> stsDrops,
+                                                 boolean[][] graphicArray, int rowsWaist) {
+        // waist
+        int shownSquares = rowsWaist;
+        int colNum = 0;
+
+        // Reverse stsDrops since we are going to invert the image
+        Collections.reverse(stsDrops);
+        int lastIndex = stsDrops.size() - 1;
+
+        // Left side
+        // Lower shaping area increases
+        for (int i = 0; i < stsDrops.size(); i++) {
+            if (stsDrops.get(i) != 0) {
+                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+                if (colNum < (graphicArray.length - 1)) {
+                    // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                    colNum++;
+                }
+            }
+            if (i < lastIndex) {
+                shownSquares++;
+            }
+        }
+
+        // Middle section
+        // Since we are starting off inverted (since waist is bigger), we now need to add the lower work even squares
+        shownSquares = shownSquares + rowsWorkEven;
+
+        for (int i = 0; i < stsMiddleCols; i++) {
+            graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+            if (colNum < (graphicArray.length - 1)) {
+                // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                colNum++;
+            }
+        }
+
+        // Since we are starting off inverted (since waist is bigger), we now need to drop the lower work even squares
+        shownSquares = shownSquares - rowsWorkEven;
+
+        // Right section
+        // First reverse the stitch drops
+        Collections.reverse(stsDrops);
+        // Lower shaping area increases
+        for (int j = 0; j < stsDrops.size(); j++) {
+            if (stsDrops.get(j) != 0) {
+                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+                if (colNum < (graphicArray.length - 1)) {
+                    // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                    colNum++;
+                }
+            }
+            if (j < lastIndex) {
+                shownSquares--;
+            }
+        }
+
+        // Invert the array about the horizontal axis (put the bottom to the top and vice versa)
+        for(int k = 0; k < graphicArray.length; k++) {
+            for (int m = 0; m < graphicArray[k].length / 2; m++) {
+                boolean temp = graphicArray[k][m];
+                graphicArray[k][m] = graphicArray[k][graphicArray[k].length - m - 1];
+                graphicArray[k][graphicArray[k].length - m - 1] = temp;
+            }
+        }
+    }
+
+    private static void dtLowerBodyTaperOriginal(boolean invert, int rowsWorkEven, int totalRows,
+                                                           int stsMiddleCols, ArrayList<Integer> stsDrops,
+                                                           boolean[][] graphicArray, boolean includeWaist,
+                                                           int rowsWaist) {
+        // Lower work even and lower shaping area
+        Log.i("RowsWorkEven", "" + rowsWorkEven);
+        int shownSquares = rowsWorkEven;
+        int colNum = 0;
+        int lastIndex = stsDrops.size() - 1;
+
+        // Left side
+        // Lower shaping area increases
+        for (int i = 0; i < stsDrops.size(); i++) {
+            if (stsDrops.get(i) != 0) {
+                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+                if (colNum < (graphicArray.length - 1)) {
+                    // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                    colNum++;
+                }
+            }
+            if (i < lastIndex) {
+                shownSquares++;
+            }
+        }
+
+        // Middle section
+        if (includeWaist) {
+            // If we are including the waist rows add them here
+            shownSquares = shownSquares + rowsWaist;
+        }
+        for (int i = 0; i < stsMiddleCols; i++) {
+            graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+            if (colNum < (graphicArray.length - 1)) {
+                // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                colNum++;
+            }
+        }
+        if (includeWaist) {
+            // If we are including the waist, we need to drop the waist rows so we can start the lower shaping area increases
+            shownSquares = shownSquares - rowsWaist;
+        }
+
+        // Right section
+        // First reverse the stitch drops
+        Collections.reverse(stsDrops);
+        // Lower shaping area increases
+        for (int j = 0; j < stsDrops.size(); j++) {
+            if (stsDrops.get(j) != 0) {
+                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+                if (colNum < (graphicArray.length - 1)) {
+                    // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                    colNum++;
+                }
+            }
+            if (j < lastIndex) {
+                shownSquares--;
+            }
+        }
+
+        if (invert) {
+            // Invert the array about the horizontal axis (put the bottom to the top and vice versa)
+            for(int k = 0; k < graphicArray.length; k++) {
+                for (int m = 0; m < graphicArray[k].length / 2; m++) {
+                    boolean temp = graphicArray[k][m];
+                    graphicArray[k][m] = graphicArray[k][graphicArray[k].length - m - 1];
+                    graphicArray[k][graphicArray[k].length - m - 1] = temp;
+                }
+            }
+        }
+    }
+
+    private static boolean[][] dtRemoveBlankRows(boolean[][] graphicArray) {
+        boolean removeRow;
+        ArrayList<Integer> rowsToKeep = new ArrayList<>();
+        for (int i = 0; i < graphicArray[0].length; i++) {
+            // Look at each row (i in this case represents the row)
+            removeRow = true;
+            for (int j = 0; j < graphicArray.length; j++) {
+                // j in this case represents the column
+                if (graphicArray[j][i]) {
+                    removeRow = false;
+                }
+            }
+            if (!removeRow) {
+                // keep this row
+                rowsToKeep.add(i);
+            }
+        }
+
+        boolean[][] trimmedGraphicArray = new boolean[graphicArray.length][rowsToKeep.size()];
+        for (int p = 0; p < graphicArray.length; p++) {
+            for (int q = 0; q < rowsToKeep.size(); q++) {
+                trimmedGraphicArray[p][q] = graphicArray[p][rowsToKeep.get(q)];
+            }
+        }
+
+        // Make sure graphics are centered horizontally
+        boolean[][] trimmedAndCenteredGraphicArray = dtCenterHorizontally(trimmedGraphicArray);
+
+        return trimmedAndCenteredGraphicArray;
+    }
+
+    private static boolean[][] dtCenterHorizontally(boolean[][] graphicArray) {
+        boolean emptyCol;
+        int emptyColCount = 0;
+        boolean[][] shiftedGraphicArray;
+
+        // Count the number of columns that have every row equal to false
+        for (int i = 0; i < graphicArray.length; i++) {
+            emptyCol = true;
+            for (int j = 0; j < graphicArray[0].length; j++) {
+                if (graphicArray[i][j]) {
+                    emptyCol = false;
+                }
+            }
+            if (emptyCol) {
+                emptyColCount++;
+            }
+        }
+
+        // Divide the [false columns count] by two using integer math
+        int leadingColCount = emptyColCount / 2;
+
+        Log.i("EmptyColCount", "" + emptyColCount);
+        Log.i("EmptyColCountHalf", "" + leadingColCount);
+
+        // Insert half of the false columns at the front of the columns, and remove this many from the end
+        int newColNum;
+        int totalCols = graphicArray.length;
+        Log.i("TotalCols", "" + totalCols);
+        if (leadingColCount > 0) {
+            // Make an array that we use for copying
+            shiftedGraphicArray = new boolean[graphicArray.length][graphicArray[0].length];
+            for (int k = 0; k < totalCols; k++) {
+                newColNum = k + leadingColCount;
+                if (newColNum > (totalCols - 1)) {
+                    newColNum = newColNum - totalCols;
+                }
+                shiftedGraphicArray[newColNum] = graphicArray[k];
+                //graphicArray[newColNum] = graphicArray[k];
+            }
+            // graphicArray = shiftedGraphicArray;
+        } else {
+            shiftedGraphicArray = graphicArray;
+        }
+        return shiftedGraphicArray;
+    }
+
+    private static int roundDownToNearestOdd(double numToRound) {
+        int roundedNum = (int) numToRound;
+        if (roundedNum % 2 == 0) {
+            roundedNum = roundedNum - 1;
+        }
+        return roundedNum;
+    }
+
+    private static int roundUpToNearestOdd(double numToRound) {
+        int roundedNum = (int) numToRound + 1;
+        if (roundedNum % 2 == 0) {
+            roundedNum = roundedNum + 1;
+        }
+        return roundedNum;
+    }
+
+    private static int roundDownToNearestEven(double numToRound) {
+        int roundedNum = (int) numToRound;
+        if (roundedNum % 2 == 1) {
+            roundedNum = roundedNum - 1;
+        }
+        return roundedNum;
+    }
+
+    private static int roundUpToNearestEven(double numToRound) {
+        int roundedNum = (int) numToRound + 1;
+        if (roundedNum % 2 == 1) {
+            roundedNum = roundedNum + 1;
+        }
+        return roundedNum;
+    }
+
     public static void createGraphicViews(String viewName, Project project,
                                           Context context, View rootView, int sqSizeInPixels) {
-        int imageResourceEmpty = R.drawable.square_empty;
-        //int imageResourceEmpty = R.drawable.square_black_small;
         boolean[][] graphicArray;
-        RelativeLayout relativeLayout = (RelativeLayout) rootView.findViewById(R.id.rl_image_display);;
+        RelativeLayout relativeLayout = (RelativeLayout) rootView.findViewById(R.id.rl_image_display);
 
         switch (viewName) {
             case "ARMHOLE":
                 graphicArray = armholeArray(project);
-                //ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
             case "FRONTNECK":
                 graphicArray = frontNeckAndShouldersArray(project);
-                //ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
             case "BACKNECK":
                 graphicArray = backNeckAndShouldersArray(project);
-                //ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
             case "SLEEVECAP":
                 graphicArray = sleeveCapArray(project);
-                //ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
+                break;
+            case "DTLOWERBODY":
+                graphicArray = dtLowerBodyArray(project);
                 break;
             default:
                 graphicArray = armholeArray(project);
-                //ll = (LinearLayout) rootView.findViewById(R.id.ll_image_display);
                 break;
         }
 
         int cols = graphicArray.length;
         int rows = graphicArray[0].length;
-        int invertedRowNum = 0;
-        int leftMargin = 0;
-        int topMargin = 0;
+        int invertedRowNum;
+        int leftMargin;
+        int topMargin;
         ArrayList<ViewAndPosition> tvArray = new ArrayList<>();
         TextView tv;
 
@@ -643,8 +1215,8 @@ public class SweaterOutline extends AppCompatActivity {
                                                       RelativeLayout relativeLayout) {
         int cols = graphicArray.length;
         int rows = graphicArray[0].length;
-        int lastColBlankCount = rows;
-        int currentColBlankCount = 0;
+        //int lastColBlankCount = rows;
+        //int currentColBlankCount = 0;
 
         int[] topOfGraphic;
         topOfGraphic = new int[cols];
@@ -698,7 +1270,7 @@ public class SweaterOutline extends AppCompatActivity {
         } */
 
         // Put textviews where we have at least 3 columns wide
-        int squaresWide = 0;
+        int squaresWide;
         for (int i = 0; i < listOfShelves.size(); i++) {
             squaresWide = listOfShelves.get(i)[1] - listOfShelves.get(i)[0];
             if (squaresWide > 2) {
@@ -711,17 +1283,20 @@ public class SweaterOutline extends AppCompatActivity {
 
     private static void addRowCountTextviews(ArrayList<ViewAndPosition> tvArray, RelativeLayout relativeLayout) {
         int numItems = tvArray.size();
-        int rowDiff = 0;
-        int colDiff = 0;
+        int rowDiff;
+        int colDiff;
         boolean skipNextCounter = false;
         // Figure out if there is another textview within 3 positions
+
         // First extract positions to another array
-        int positions[][] = new int[numItems][2];
+        /*int positions[][] = new int[numItems][2];
         for (int i = 0; i < numItems; i++) {
             positions[i][0] = tvArray.get(i).getRow();
             positions[i][0] = tvArray.get(i).getColumn();
-        }
-        Log.i("TOTAL TVs", numItems + "");
+        }*/
+
+        //Log.i("TOTAL TVs", numItems + "");
+
         for (int i = 0; i < numItems; i++) {
             if (skipNextCounter) {
                 skipNextCounter = false;
@@ -734,7 +1309,7 @@ public class SweaterOutline extends AppCompatActivity {
                     //if (((rowDiff < 2) && (colDiff < 2)) || ((rowDiff < 2) && (colDiff < 3))) {
                     if (((rowDiff < 2) && (colDiff < 3))) {
                         // Mark textview as not visible
-                        Log.i("REMOVE", "Removing item.");
+                        //Log.i("REMOVE", "Removing item.");
                         tvArray.get(j).setVisible(false);
                         skipNextCounter = true;
                     }
@@ -761,7 +1336,7 @@ public class SweaterOutline extends AppCompatActivity {
     private static void addShelfTextView(Context context, RelativeLayout relativeLayout, int sqSizeInPixels, int leftSquareCount,
                                          int squaresWide, int rowOfShelf, int totalRows) {
         int leftMargin = leftSquareCount * sqSizeInPixels;
-        int topMargin = 0;
+        int topMargin;
         if (rowOfShelf > 1) {
             topMargin = (rowOfShelf - 2) * sqSizeInPixels;
         } else if (rowOfShelf > 0) {
@@ -789,18 +1364,18 @@ public class SweaterOutline extends AppCompatActivity {
         relativeLayout.addView(textView);
     }
 
-    private static void printMyArray(int[] myArray) {
+    /*private static void printMyArray(int[] myArray) {
         // Create string from array
-        String myArrayString = "";
+        StringBuilder myArrayString = new StringBuilder();
         for (int i = 0; i < myArray.length; i++) {
             if (i > 0) {
-                myArrayString += ", ";
+                myArrayString.append(", ");
             }
-            myArrayString += myArray[i];
+            myArrayString.append(myArray[i]);
         }
 
-        Log.i("My array top", myArrayString);
-    }
+        Log.i("My array top", myArrayString.toString());
+    }*/
 
     private static int armholeStsToDrop(Project project) {
             /* From pg 24 of DMCH
@@ -862,20 +1437,20 @@ public class SweaterOutline extends AppCompatActivity {
         rightShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows, neckStsWide,
                 backNeckAndShouldersGraphicArray);
 
-        String testOutput = "";
+        StringBuilder testOutput = new StringBuilder();
         for (int i = 0; i < totalGraphicRows; i++) {
             for (int j = 0; j < ((shoulderStsWide * 2) + neckStsWide); j++) {
                 //testOutput = testOutput + graphicArray[j][i] + " ";
                 if (backNeckAndShouldersGraphicArray[j][i]) {
-                    testOutput = testOutput + "1 ";
+                    testOutput.append("1 ");
                 } else {
-                    testOutput = testOutput + "0 ";
+                    testOutput.append("0 ");
                 }
             }
-            testOutput = testOutput + "\n";
+            testOutput.append("\n");
         }
 
-        Log.i("BackNeckGraphicArray", testOutput);
+        Log.i("BackNeckGraphicArray", testOutput.toString());
 
         return backNeckAndShouldersGraphicArray;
     }
@@ -944,7 +1519,8 @@ public class SweaterOutline extends AppCompatActivity {
         int totalStitchesToDropInCenterCap = stsInUpperArm - (2 * firstDrop) - stsToBeBoundOffInTopSlope - stsInFinalBindOff;
         int totalRowsToDropOverCenterCap = totalRowsInCenterCap - 2 - rowsToWorkTheFinalBindOffs;
 
-        ArrayList<Integer> centerCapStsDrops = shapingFormula(totalRowsToDropOverCenterCap, totalStitchesToDropInCenterCap);
+        // TODO - change this to the new shaping formula
+        ArrayList<Integer> centerCapStsDrops = shapingFormulaOld(totalRowsToDropOverCenterCap, totalStitchesToDropInCenterCap);
         // TODO: 4/25/17 Deal with arraylist with odd number of members
         // If this ArrayList contains an odd number of items, do we need to split the last item in half and add the other half to
         // the front of the array, so it has an even size, and can thus be split in half so we can put half of the drops on each side?
@@ -1029,28 +1605,69 @@ public class SweaterOutline extends AppCompatActivity {
 
     private static void outputGraphicToLogcat(int centerCapArrayRows, int centerCapArrayCols,
                                        boolean[][] centerCapGraphicArray) {
-        String testOutput = "";
+        StringBuilder testOutput = new StringBuilder();
         for (int i = 0; i < centerCapArrayRows; i++) {
             for (int j = 0; j < centerCapArrayCols; j++) {
                 if (centerCapGraphicArray[j][i]) {
-                    testOutput = testOutput + "1 ";
+                    testOutput.append("1 ");
                 } else {
-                    testOutput = testOutput + "0 ";
+                    testOutput.append("0 ");
                 }
             }
-            testOutput = testOutput + "\n";
+            testOutput.append("\n");
         }
 
-        largeLog("CenterCapGraphicArray", testOutput);
+        largeLog("CenterCapGraphicArray", testOutput.toString());
     }
 
     private static ArrayList<Integer> shapingFormula(int divisor, int dividend) {
+        /*
+         * @param   divisor     The divisor represents the stitches to drop/add
+         * @param   dividend    The dividend represents the number of rows to drop/add over
+         * @return              An array with the sts to drop per row
+         */
+
+        ArrayList<Integer> stsList = new ArrayList<>();
+
+        if (divisor != 0) {
+            // The quotient is the number of stitches in the first decrease (or increase) interval
+            int quotient = Math.abs(dividend) / Math.abs(divisor);
+            // The remainder is the number of stitches in the second decrease (or increase) interval
+            int remainder = Math.abs(dividend) % Math.abs(divisor);
+
+            int expandedRemainder = Math.abs(divisor) - remainder;
+            int expandedQuotient = quotient + 1;
+
+        /*
+         * Add/drop one stitch every <quotient> rows <expanded remainder> times,
+         * then add/drop one stitch every <expanded quotient> rows <remainder> times
+         */
+
+            for (int i = 0; i < expandedRemainder; i++) {
+                for (int j = 0; j < (quotient - 1); j++) {
+                    stsList.add(0);
+                }
+                stsList.add(1);
+            }
+
+            for (int k = 0; k < remainder; k++) {
+                for (int m = 0; m < (expandedQuotient - 1); m++) {
+                    stsList.add(0);
+                }
+                stsList.add(1);
+            }
+        }
+        Log.i("shaping formula", stsList.toString());
+        return stsList;
+    }
+
+    private static ArrayList<Integer> shapingFormulaOld(int divisor, int dividend) {
         // The divisor represents the rows to drop over
         // The dividend represents the stitches to drop over those rows
 
         int quotient = dividend / divisor;
         int remainder = dividend % divisor;
-        ArrayList<Integer> stsList = new ArrayList<Integer>();
+        ArrayList<Integer> stsList = new ArrayList<>();
 
         int stsCounter = 0;
         int safetyCounter = 0; // TODO - figure out better way to handle this.  Don't want an infinite loop here.
@@ -1102,11 +1719,7 @@ public class SweaterOutline extends AppCompatActivity {
     private static boolean isUpperArmStitchCountEven(Project project) {
         int upperArmStitchCount = (int) (Math.round((project.getBodyUpperArm()
                 + project.getBodyUpperArmEase()) * project.getSwStsPerInch()));
-        if (upperArmStitchCount % 2 == 0) {
-            return true;
-        } else {
-            return false;
-        }
+        return upperArmStitchCount % 2 == 0;
     }
 
     private static void largeLog(String tag, String content) {

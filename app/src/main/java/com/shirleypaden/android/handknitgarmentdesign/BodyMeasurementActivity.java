@@ -16,7 +16,6 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.Toast;
@@ -92,7 +91,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private EditText etCircumferenceOfGarment;
     private EditText etCircumferenceOfGarmentEase;
     private EditText etNeckToWrist;
-    private LinearLayout measTab;
+    private ScrollView measTab;
     private ScrollView descTab;
     private ScrollView imageTab;
 
@@ -109,7 +108,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
 
         // Grab all of the bottom nav pieces
         BottomNavigationView bottomNav = (BottomNavigationView) findViewById(R.id.bottom_nav);
-        measTab = (LinearLayout) findViewById(R.id.body_meas_meas_tab);
+        measTab = (ScrollView) findViewById(R.id.body_meas_meas_tab);
         descTab = (ScrollView) findViewById(R.id.body_meas_desc_tab);
         imageTab = (ScrollView) findViewById(R.id.body_meas_image_tab);
 
@@ -488,9 +487,10 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         classicEtListEase = new ArrayList<>(Arrays.asList(etShoulderWidthEase, etChestBustEase, etArmholeDepthEase,
                 etRaglanDepthEase, etNeckDepthEase, etUpperArmEase));
 
-        // TODO - finish setting up the double taper lists
-        doubleTaperEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth));
-        doubleTaperEtListEase = new ArrayList<>(Arrays.asList(etShoulderWidthEase));
+        doubleTaperEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth, etRaglanDepth,
+                etNeckDepth, etUpperArm, etWaist, etHips, etLenWaistToHip, etLenWaistToUnderarm));
+        doubleTaperEtListEase = new ArrayList<>(Arrays.asList(etShoulderWidthEase, etChestBustEase, etArmholeDepthEase,
+                etRaglanDepthEase, etNeckDepthEase, etUpperArmEase, etWaistEase, etHipsEase, etLenWaistToHipEase, etLenWaistToUnderarm));
     }
 
     private void showHideReqdFields(List<EditText> currentEtList) {
