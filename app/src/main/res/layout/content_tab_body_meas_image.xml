@@ -16,14 +16,14 @@
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:src="@drawable/meas_lady_front"
+                android:src="@drawable/meas_lady_front_nb"
                 android:layout_margin="0dp"
                 android:padding="0dp"
                 android:adjustViewBounds="true" />
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:src="@drawable/meas_lady_back"
+                android:src="@drawable/meas_lady_back_nb"
                 android:layout_margin="0dp"
                 android:padding="0dp"
                 android:adjustViewBounds="true" />
