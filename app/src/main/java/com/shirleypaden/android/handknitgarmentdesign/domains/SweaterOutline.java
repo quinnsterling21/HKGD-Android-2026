@@ -1364,19 +1364,6 @@ public class SweaterOutline extends AppCompatActivity {
         relativeLayout.addView(textView);
     }
 
-    /*private static void printMyArray(int[] myArray) {
-        // Create string from array
-        StringBuilder myArrayString = new StringBuilder();
-        for (int i = 0; i < myArray.length; i++) {
-            if (i > 0) {
-                myArrayString.append(", ");
-            }
-            myArrayString.append(myArray[i]);
-        }
-
-        Log.i("My array top", myArrayString.toString());
-    }*/
-
     private static int armholeStsToDrop(Project project) {
             /* From pg 24 of DMCH
               We divide the bust by 2 to get the width of the garment back or front (bust
@@ -1730,4 +1717,18 @@ public class SweaterOutline extends AppCompatActivity {
             Log.d(tag, content);
         }
     }
+
+
+    /*private static void printMyArray(int[] myArray) {
+        // Create string from array
+        StringBuilder myArrayString = new StringBuilder();
+        for (int i = 0; i < myArray.length; i++) {
+            if (i > 0) {
+                myArrayString.append(", ");
+            }
+            myArrayString.append(myArray[i]);
+        }
+
+        Log.i("My array top", myArrayString.toString());
+    }*/
 }
