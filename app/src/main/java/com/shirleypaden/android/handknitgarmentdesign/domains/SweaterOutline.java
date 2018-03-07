@@ -662,8 +662,8 @@ public class SweaterOutline extends AppCompatActivity {
         int rowsToDropOverUpperShaping = rowsUpperShapingArea;
 
         // Figure out the stitch drop order
-        ArrayList<Integer> dtLowerShapingStsDrops = shapingFormula(stitchesToDropLowerShaping, rowsToDropOverLowerShaping);
-        ArrayList<Integer> dtUpperShapingStsDrops = shapingFormula(stitchesToDropUpperShaping, rowsToDropOverUpperShaping);
+        ArrayList<Integer> dtLowerShapingStsDrops = shapingFormulaDoubleTaper(stitchesToDropLowerShaping, rowsToDropOverLowerShaping);
+        ArrayList<Integer> dtUpperShapingStsDrops = shapingFormulaDoubleTaper(stitchesToDropUpperShaping, rowsToDropOverUpperShaping);
 
         // Add back the initially dropped stitch and row from above, if needed
         if (stitchesToDropLowerShaping != 0) {
@@ -1444,6 +1444,8 @@ public class SweaterOutline extends AppCompatActivity {
 
     public static boolean[][] sleeveCapArray(Project project) {
         // From pg 84 in KDW:
+        // For a proper fit when the pieces are seamed, the cap must be a few inches shorter than the
+        // armhole depth (underarm to shoulder).
         // In general, the difference between the length of the sleeve cap and the length of the
         // armhole is based on the bust/chest circumference.  Typically, for bust/chest circumferences
         // <= 30" (76 cm), the difference is 2" (5 cm);
@@ -1460,8 +1462,8 @@ public class SweaterOutline extends AppCompatActivity {
         // From pg 85 of KDW:
         // First divide the upper arm width by 4, then subtract 1/4" (6 mm) from this number.
         double upperArmMeasurement = project.getBodyUpperArm() + project.getBodyUpperArmEase();
-        // TODO: 4/11/17 If we need to support metric, be sure to update the 0.25 below to be metric since this is hard-coded as inches
-        double finalBindOffWidth = (upperArmMeasurement / 4) - 0.25;
+        // TODO: If we need to support metric, be sure to update the 0.25 below to be metric since this is hard-coded as inches
+        double finalBindOffWidth = (upperArmMeasurement / 4.0) - 0.25;
         // Multiply by stitch gauge to get the number of stitches in this width
         // We round up to the nearest even/odd (based on if the upper arm stitch count is even or odd (per email to Shirley on 4/11/17)
         int stsInFinalBindOff = (int) Math.ceil(finalBindOffWidth * project.getSwStsPerInch());
@@ -1476,47 +1478,72 @@ public class SweaterOutline extends AppCompatActivity {
                 stsInFinalBindOff++;
             }
         }
+        Log.d("stsInFinalBindOff", "" + stsInFinalBindOff);
 
         // Section 3: Top Slope
         // From pg 86 of KDW
         // 2" of stitches (1" on each side) are bound off over this final 0.5" of rows
         int stsToBeBoundOffInTopSlope = ((int) Math.round(project.getSwStsPerInch())) * 2;
-        int rowsToWorkTheFinalBindOffs = ((int) Math.round(project.getSwRowsPerInch())) / 2;
-        int stsToBindOffPerRow = stsToBeBoundOffInTopSlope / rowsToWorkTheFinalBindOffs;
+        // The bind-off must occur over an even number of rows
+        int roundedRowsPerInch = (int) Math.round(project.getSwRowsPerInch());
+        if (roundedRowsPerInch % 2 != 0) {
+            roundedRowsPerInch++;
+        }
+        int rowsToWorkTheFinalBindOffs = roundedRowsPerInch / 2;
+        if (rowsToWorkTheFinalBindOffs % 2 != 0) {
+            rowsToWorkTheFinalBindOffs++;
+        }
+        //int stsToBindOffPerRow = stsToBeBoundOffInTopSlope / rowsToWorkTheFinalBindOffs;
+        ArrayList<Integer> topSlopeBindOffs = new ArrayList<>();
+        int stsBoundOffAlready = 0;
+        int avgDrop = stsToBeBoundOffInTopSlope / rowsToWorkTheFinalBindOffs;
+        for (int a = 0; a < (rowsToWorkTheFinalBindOffs / 2); a++) {
+            if (a == ((rowsToWorkTheFinalBindOffs / 2) - 1)) {
+                topSlopeBindOffs.add((stsToBeBoundOffInTopSlope / 2) - stsBoundOffAlready);
+            } else {
+                topSlopeBindOffs.add(avgDrop);
+                stsBoundOffAlready = stsBoundOffAlready + avgDrop;
+            }
+        }
+        Log.d("topSlopeBindOffs", "" + topSlopeBindOffs);
 
         // Section 2: Center Cap
         double halfOfFinalBindOffWidth = finalBindOffWidth / 2.0;
         double estCapLen;
         double bustMeasurement = project.getBodyChestBust() + project.getBodyChestBustEase();
-        // TODO: 4/20/17 Metric conversion handling needed
+        // TODO: Metric conversion handling needed
         if (bustMeasurement < 30) {
-            estCapLen = 2;
+            estCapLen = 2.0;
         } else if (bustMeasurement >= 30 && bustMeasurement <= 48) {
-            estCapLen = 3;
+            estCapLen = 3.0;
         } else {
-            estCapLen = 4;
+            estCapLen = 4.0;
         }
 
         double armholeDepth = project.getBodyArmholeDepth() + project.getBodyArmholeDepthEase();
-        double totalCapLen = armholeDepth - (estCapLen / 2) - halfOfFinalBindOffWidth;
-        // TODO: 4/20/17 Ask Shirley about "rounding up to an even 4 inches" in her example on pg 86.  Are we rounding up to the nearest whole inch? Even number?
-        int totalRowsInCenterCap = (int) (Math.round(totalCapLen) * project.getSwRowsPerInch());
+        double totalCapLen = armholeDepth - (estCapLen / 2.0) - halfOfFinalBindOffWidth;
+        int totalRowsInCenterCap = (int) (Math.ceil(totalCapLen) * project.getSwRowsPerInch());
 
         int stsInUpperArm = (int) Math.round(upperArmMeasurement * project.getSwStsPerInch());
         int totalStitchesToDropInCenterCap = stsInUpperArm - (2 * firstDrop) - stsToBeBoundOffInTopSlope - stsInFinalBindOff;
         int totalRowsToDropOverCenterCap = totalRowsInCenterCap - 2 - rowsToWorkTheFinalBindOffs;
 
-        // TODO - change this to the new shaping formula
-        ArrayList<Integer> centerCapStsDrops = shapingFormulaOld(totalRowsToDropOverCenterCap, totalStitchesToDropInCenterCap);
-        // TODO: 4/25/17 Deal with arraylist with odd number of members
-        // If this ArrayList contains an odd number of items, do we need to split the last item in half and add the other half to
-        // the front of the array, so it has an even size, and can thus be split in half so we can put half of the drops on each side?
+        ArrayList<Integer> centerCapStsDrops = shapingFormulaCenterCap(totalRowsToDropOverCenterCap, totalStitchesToDropInCenterCap);
+        Log.d("totalStitchesToDpCC", totalStitchesToDropInCenterCap + "");
+        Log.d("totalRowsToDropOverCC", "" + totalRowsToDropOverCenterCap);
         Log.d("centerCapStsDrops", centerCapStsDrops.toString());
 
         // **********************************
         // Create whole array of stitch drops
         // **********************************
+        Log.d("stsInUpperArm", "" + stsInUpperArm);
+        Log.d("(2 * firstDrop)", "" + (2 * firstDrop));
+        Log.d("stsInFinalBindOff", "" + stsInFinalBindOff);
+        Log.d("stsToBeBoundOffInTopSl", "" + stsToBeBoundOffInTopSlope);
+        Log.d("totalStitchesToDropInCC", "" + totalStitchesToDropInCenterCap);
+
         int centerCapArrayCols = (2 * firstDrop) + stsInFinalBindOff + stsToBeBoundOffInTopSlope + totalStitchesToDropInCenterCap;
+        Log.d("centerCapArrayCols", "" + centerCapArrayCols);
         int centerCapArrayRows = 1 + 2 + 2 + (rowsToWorkTheFinalBindOffs) + (centerCapStsDrops.size());
         int colNum = 0;
         int hiddenSquares = centerCapArrayRows;
@@ -1541,10 +1568,9 @@ public class SweaterOutline extends AppCompatActivity {
         }
 
         // Left top slope (#3)
-        // use half of the rows on this side, half on the other (thus [rowsToWorkTheFinalBindOffs / 2])
-        for(int l = 0; l < (rowsToWorkTheFinalBindOffs / 2); l++) {
+        for (int b = 0; b < topSlopeBindOffs.size(); b++) {
             hiddenSquares = hiddenSquares - 2;
-            for(int m = 0; m < stsToBindOffPerRow; m++) {
+            for (int m = 0; m < topSlopeBindOffs.get(b); m++) {
                 graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
                 colNum++;
             }
@@ -1558,10 +1584,10 @@ public class SweaterOutline extends AppCompatActivity {
         }
 
         // Right top slope (#3)
-        // use half of the rows on this side, half on the other (thus [rowsToWorkTheFinalBindOffs / 2])
-        for(int p = 0; p < (rowsToWorkTheFinalBindOffs / 2); p++) {
+        Collections.reverse(topSlopeBindOffs);
+        for (int c = 0; c < topSlopeBindOffs.size(); c++) {
             hiddenSquares = hiddenSquares + 2;
-            for(int q = 0; q < stsToBindOffPerRow; q++) {
+            for (int q = 0; q < topSlopeBindOffs.get(c); q++) {
                 graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
                 colNum++;
             }
@@ -1607,7 +1633,7 @@ public class SweaterOutline extends AppCompatActivity {
         largeLog("CenterCapGraphicArray", testOutput.toString());
     }
 
-    private static ArrayList<Integer> shapingFormula(int divisor, int dividend) {
+    private static ArrayList<Integer> shapingFormulaDoubleTaper(int divisor, int dividend) {
         /*
          * @param   divisor     The divisor represents the stitches to drop/add
          * @param   dividend    The dividend represents the number of rows to drop/add over
@@ -1648,7 +1674,7 @@ public class SweaterOutline extends AppCompatActivity {
         return stsList;
     }
 
-    private static ArrayList<Integer> shapingFormulaOld(int divisor, int dividend) {
+    private static ArrayList<Integer> shapingFormulaCenterCap(int divisor, int dividend) {
         // The divisor represents the rows to drop over
         // The dividend represents the stitches to drop over those rows
 
@@ -1659,11 +1685,17 @@ public class SweaterOutline extends AppCompatActivity {
         int stsCounter = 0;
         int safetyCounter = 0; // TODO - figure out better way to handle this.  Don't want an infinite loop here.
 
-        if (remainder != 0) {
+        if (remainder != 0 && quotient != 0) {
             int expandedRemainder = divisor - remainder;
             int expandedQuotient = quotient + 1;
             int remainderRatioFactor = remainder / expandedRemainder;
             int expandedRemainderRatioFactor = expandedRemainder / remainder;
+
+            Log.d("divisor", "" + divisor);
+            Log.d("remainder", "" + remainder);
+            Log.d("expandedRemainder", "" + expandedRemainder);
+            Log.d("remainderRatioFactor", "" + remainderRatioFactor);
+            Log.d("expandedRemainderRatFac", "" + expandedRemainderRatioFactor);
 
             if (remainderRatioFactor == 0) {
                 remainderRatioFactor = 1;
@@ -1687,8 +1719,7 @@ public class SweaterOutline extends AppCompatActivity {
                 }
                 safetyCounter++;
             }
-
-        } else {
+        } else if (remainder == 0) {
             while (stsCounter < dividend && safetyCounter < 100) {
                 for(int j = 0; j < divisor; j++) {
                     if ((stsCounter + quotient) <= dividend) {
@@ -1698,7 +1729,20 @@ public class SweaterOutline extends AppCompatActivity {
                 }
                 safetyCounter++;
             }
+            if (stsCounter != dividend) {
+                Log.e("SleeveCapERROR", "The stitch counter does not equal the total stitches to drop.");
+            }
         }
+
+        // If the arraylist size is odd, take the last item and split it into two, and insert one of the new halves right in the middle (for symmetry)
+        if (stsList.size() % 2 == 1) {
+            int lastItem = stsList.get(stsList.size() - 1);
+            int middlePosition = stsList.size() / 2;
+            lastItem = lastItem / 2;
+            stsList.set(stsList.size() - 1, lastItem);
+            stsList.add(middlePosition, lastItem);
+        }
+
         Log.i("shaping formula", stsList.toString());
         return stsList;
     }
