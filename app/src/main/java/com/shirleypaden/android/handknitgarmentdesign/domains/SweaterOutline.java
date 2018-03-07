@@ -234,7 +234,6 @@ public class SweaterOutline extends AppCompatActivity {
             testOutput.append("\n");
         }
 
-        //Log.i("FrontNeckGraphicArray", testOutput);
         largeLog("FrontNeckGraphicArray", testOutput.toString());
 
         return frontNeckAndShouldersGraphicArray;
@@ -261,7 +260,6 @@ public class SweaterOutline extends AppCompatActivity {
 
         //ArrayList stitchDrops = figureOutStitchDropOrderOriginal(leftRightThirds);
         ArrayList<Integer> stitchDrops = figureOutStitchDropOrder(leftRightThirds, neckDepthRows);
-        Log.i("leftthird neck", stitchDrops.toString());
 
         // Left third of neck section
         // Set initial hidden squares to show. Subtract 4 to allow for 4 squares at bottom.
@@ -396,7 +394,6 @@ public class SweaterOutline extends AppCompatActivity {
 
         double factorAvgStsToDropPerRow = avgStsToDropPerRow(stitchesToDrop, rowsToDropOver);
         int factorRowsPerStitchDropItem = rowsPerStitchDropItem(stitchDrops.size(), rowsToDropOver);
-        Log.i("stitchDrops: ", "factorRows is " + factorRowsPerStitchDropItem);
 
         if (factorRowsPerStitchDropItem == 0) {
             // here we need to redo stitchDrops from above to account for less rows than drops needed
@@ -570,7 +567,7 @@ public class SweaterOutline extends AppCompatActivity {
             testOutput.append("\n");
         }
 
-        Log.i("TestArmholeArray", testOutput.toString());
+        Log.i("ArmholeArray", testOutput.toString());
 
         return armholeGraphicArray;
     }
@@ -980,7 +977,6 @@ public class SweaterOutline extends AppCompatActivity {
                                                            boolean[][] graphicArray, boolean includeWaist,
                                                            int rowsWaist) {
         // Lower work even and lower shaping area
-        Log.i("RowsWorkEven", "" + rowsWorkEven);
         int shownSquares = rowsWorkEven;
         int colNum = 0;
         int lastIndex = stsDrops.size() - 1;
@@ -1098,13 +1094,9 @@ public class SweaterOutline extends AppCompatActivity {
         // Divide the [false columns count] by two using integer math
         int leadingColCount = emptyColCount / 2;
 
-        Log.i("EmptyColCount", "" + emptyColCount);
-        Log.i("EmptyColCountHalf", "" + leadingColCount);
-
         // Insert half of the false columns at the front of the columns, and remove this many from the end
         int newColNum;
         int totalCols = graphicArray.length;
-        Log.i("TotalCols", "" + totalCols);
         if (leadingColCount > 0) {
             // Make an array that we use for copying
             shiftedGraphicArray = new boolean[graphicArray.length][graphicArray[0].length];
@@ -1295,21 +1287,16 @@ public class SweaterOutline extends AppCompatActivity {
             positions[i][0] = tvArray.get(i).getColumn();
         }*/
 
-        //Log.i("TOTAL TVs", numItems + "");
-
         for (int i = 0; i < numItems; i++) {
             if (skipNextCounter) {
                 skipNextCounter = false;
             } else {
-                //Log.i("Position 0", "" + positions[i][0]);
-                //Log.i("Position 1", "" + positions[i][1]);
                 for (int j = i + 1; j < numItems; j++) {
                     rowDiff = Math.abs(tvArray.get(i).getRow() - tvArray.get(j).getRow());
                     colDiff = Math.abs(tvArray.get(i).getColumn() - tvArray.get(j).getColumn());
                     //if (((rowDiff < 2) && (colDiff < 2)) || ((rowDiff < 2) && (colDiff < 3))) {
                     if (((rowDiff < 2) && (colDiff < 3))) {
                         // Mark textview as not visible
-                        //Log.i("REMOVE", "Removing item.");
                         tvArray.get(j).setVisible(false);
                         skipNextCounter = true;
                     }
@@ -1323,7 +1310,6 @@ public class SweaterOutline extends AppCompatActivity {
                 counter++;
             }
         }
-        Log.i("UPDATED TVs", "" + counter);
 
         // Now add remaining TextViews
         for (ViewAndPosition item: tvArray) {
@@ -1478,7 +1464,6 @@ public class SweaterOutline extends AppCompatActivity {
                 stsInFinalBindOff++;
             }
         }
-        Log.d("stsInFinalBindOff", "" + stsInFinalBindOff);
 
         // Section 3: Top Slope
         // From pg 86 of KDW
@@ -1505,7 +1490,6 @@ public class SweaterOutline extends AppCompatActivity {
                 stsBoundOffAlready = stsBoundOffAlready + avgDrop;
             }
         }
-        Log.d("topSlopeBindOffs", "" + topSlopeBindOffs);
 
         // Section 2: Center Cap
         double halfOfFinalBindOffWidth = finalBindOffWidth / 2.0;
@@ -1529,21 +1513,11 @@ public class SweaterOutline extends AppCompatActivity {
         int totalRowsToDropOverCenterCap = totalRowsInCenterCap - 2 - rowsToWorkTheFinalBindOffs;
 
         ArrayList<Integer> centerCapStsDrops = shapingFormulaCenterCap(totalRowsToDropOverCenterCap, totalStitchesToDropInCenterCap);
-        Log.d("totalStitchesToDpCC", totalStitchesToDropInCenterCap + "");
-        Log.d("totalRowsToDropOverCC", "" + totalRowsToDropOverCenterCap);
-        Log.d("centerCapStsDrops", centerCapStsDrops.toString());
 
         // **********************************
         // Create whole array of stitch drops
         // **********************************
-        Log.d("stsInUpperArm", "" + stsInUpperArm);
-        Log.d("(2 * firstDrop)", "" + (2 * firstDrop));
-        Log.d("stsInFinalBindOff", "" + stsInFinalBindOff);
-        Log.d("stsToBeBoundOffInTopSl", "" + stsToBeBoundOffInTopSlope);
-        Log.d("totalStitchesToDropInCC", "" + totalStitchesToDropInCenterCap);
-
         int centerCapArrayCols = (2 * firstDrop) + stsInFinalBindOff + stsToBeBoundOffInTopSlope + totalStitchesToDropInCenterCap;
-        Log.d("centerCapArrayCols", "" + centerCapArrayCols);
         int centerCapArrayRows = 1 + 2 + 2 + (rowsToWorkTheFinalBindOffs) + (centerCapStsDrops.size());
         int colNum = 0;
         int hiddenSquares = centerCapArrayRows;
@@ -1670,7 +1644,6 @@ public class SweaterOutline extends AppCompatActivity {
                 stsList.add(1);
             }
         }
-        Log.i("shaping formula", stsList.toString());
         return stsList;
     }
 
@@ -1690,12 +1663,6 @@ public class SweaterOutline extends AppCompatActivity {
             int expandedQuotient = quotient + 1;
             int remainderRatioFactor = remainder / expandedRemainder;
             int expandedRemainderRatioFactor = expandedRemainder / remainder;
-
-            Log.d("divisor", "" + divisor);
-            Log.d("remainder", "" + remainder);
-            Log.d("expandedRemainder", "" + expandedRemainder);
-            Log.d("remainderRatioFactor", "" + remainderRatioFactor);
-            Log.d("expandedRemainderRatFac", "" + expandedRemainderRatioFactor);
 
             if (remainderRatioFactor == 0) {
                 remainderRatioFactor = 1;
@@ -1743,7 +1710,6 @@ public class SweaterOutline extends AppCompatActivity {
             stsList.add(middlePosition, lastItem);
         }
 
-        Log.i("shaping formula", stsList.toString());
         return stsList;
     }
 
