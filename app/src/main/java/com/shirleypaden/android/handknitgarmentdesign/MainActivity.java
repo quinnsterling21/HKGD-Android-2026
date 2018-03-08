@@ -196,10 +196,6 @@ public class MainActivity extends AppCompatActivity
     }
 
     private void sendShareMail() {
-
-
-
-
         String emailBody = "Check out Shirley Paden's Handknit Garment Design app: \n\n\n";
         String playStoreUrl = "http://play.google.com/store/apps/details?id=com.shirleypaden.android.handknitgarmentdesign";
         playStoreUrl = "<br><br><a href=\"" + playStoreUrl + "\">" + playStoreUrl + "</a>";
