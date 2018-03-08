@@ -10,12 +10,13 @@ import android.support.v7.app.ActionBarDrawerToggle;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.RecyclerView;
 import android.support.v7.widget.Toolbar;
-import android.util.Log;
+import android.text.Html;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
@@ -174,12 +175,10 @@ public class MainActivity extends AppCompatActivity
         int id = item.getItemId();
 
         if (id == R.id.nav_about) {
-            Log.i("Nav menu", "Clicked about page link");
             Intent intent = new Intent(this, AboutActivity.class);
             startActivity(intent);
         } else if (id == R.id.nav_book) {
             // Go to the book activity
-            Log.i("Nav menu", "Clicked book page link");
             Intent intent = new Intent(this, BookActivity.class);
             startActivity(intent);
         } else if (id == R.id.nav_website) {
@@ -187,11 +186,35 @@ public class MainActivity extends AppCompatActivity
             Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("http://www.shirleypaden.com/"));
             startActivity(browserIntent);
         } else if (id == R.id.nav_share) {
-
+            // Create email with link to app
+            sendShareMail();
         }
 
         DrawerLayout drawer = (DrawerLayout) findViewById(R.id.drawer_layout);
         drawer.closeDrawer(GravityCompat.START);
         return true;
+    }
+
+    private void sendShareMail() {
+
+
+
+
+        String emailBody = "Check out Shirley Paden's Handknit Garment Design app: \n\n\n";
+        String playStoreUrl = "http://play.google.com/store/apps/details?id=com.shirleypaden.android.handknitgarmentdesign";
+        playStoreUrl = "<br><br><a href=\"" + playStoreUrl + "\">" + playStoreUrl + "</a>";
+
+        emailBody = emailBody + playStoreUrl;
+        Intent i = new Intent(Intent.ACTION_SEND);
+        i.setType("message/rfc822");
+        //i.putExtra(Intent.EXTRA_EMAIL  , new String[]{"shirley@shirleypaden.com"});
+        i.putExtra(Intent.EXTRA_SUBJECT, "Shirley Paden's Handknit Garment Design app");
+        //i.putExtra(Intent.EXTRA_TEXT   , emailBody);
+        i.putExtra(Intent.EXTRA_TEXT, Html.fromHtml(emailBody));
+        try {
+            startActivity(Intent.createChooser(i, "Choose email client to send message..."));
+        } catch (android.content.ActivityNotFoundException ex) {
+            Toast.makeText(MainActivity.this, "There are no email clients installed.", Toast.LENGTH_SHORT).show();
+        }
     }
 }
