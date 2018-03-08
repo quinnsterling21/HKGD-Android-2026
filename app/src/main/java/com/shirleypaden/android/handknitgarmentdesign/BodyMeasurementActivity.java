@@ -8,7 +8,6 @@ import android.support.v4.app.NavUtils;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -170,7 +169,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     public void onItemSelected(AdapterView<?> parent, View view, int pos, long id) {
         // An item in the spinner was selected. Retrieve the selected item using
         // parent.getItemAtPosition(pos)
-        Log.i("Spinner", "position " + parent.getItemAtPosition(pos));
+        //Log.i("Spinner", "position " + parent.getItemAtPosition(pos));
         projType = parent.getItemAtPosition(pos).toString();
         if (projType.equals("Classic")) {
             //currentEtList = new ArrayList<>(classicEtList);

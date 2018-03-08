@@ -6,7 +6,6 @@ import android.database.Cursor;
 import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.AsyncTask;
-import android.util.Log;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 
@@ -173,7 +172,7 @@ public class ProjectsDataSource {
         values.put(MeasurementContract.Projects.COLUMN_BODYNECKTOWRIST, bodyNeckToWrist);
 
         long insertId = database.insert(MeasurementContract.Projects.TABLE_NAME, null, values);
-        Log.d("INSERT RESULT", "ID: " + insertId);
+        //Log.d("INSERT RESULT", "ID: " + insertId);
         Cursor cursor = database.query(MeasurementContract.Projects.TABLE_NAME,
                 allProjectColumns, "_id = " + insertId, null, null, null, null);
         cursor.moveToFirst();
@@ -233,7 +232,7 @@ public class ProjectsDataSource {
         values.put(MeasurementContract.Projects.COLUMN_BODYNECKTOWRIST, project.getBodyNeckToWrist());
 
         long insertId = database.insert(MeasurementContract.Projects.TABLE_NAME, null, values);
-        Log.d("INSERT RESULT", "ID: " + insertId);
+        //Log.d("INSERT RESULT", "ID: " + insertId);
         Cursor cursor = database.query(MeasurementContract.Projects.TABLE_NAME,
                 allProjectColumns, "_id = " + insertId, null, null, null, null);
         cursor.moveToFirst();

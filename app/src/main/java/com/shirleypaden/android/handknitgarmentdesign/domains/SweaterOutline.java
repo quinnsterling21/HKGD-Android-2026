@@ -4,7 +4,6 @@ import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.support.v7.app.AppCompatActivity;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -64,7 +63,7 @@ public class SweaterOutline extends AppCompatActivity {
                 squareLabel += "b";
             } else {
                 // should never hit this
-                Log.d("Problem", "We should never have hit this else statement.");
+                //Log.d("Problem", "We should never have hit this else statement.");
             }
 
             // Check right side
@@ -76,7 +75,7 @@ public class SweaterOutline extends AppCompatActivity {
                 squareLabel += "b";
             } else {
                 // should never hit this
-                Log.d("Problem", "We should never have hit this else statement.");
+                //Log.d("Problem", "We should never have hit this else statement.");
             }
 
             switch (squareLabel) {
@@ -567,7 +566,7 @@ public class SweaterOutline extends AppCompatActivity {
             testOutput.append("\n");
         }
 
-        Log.i("ArmholeArray", testOutput.toString());
+        //Log.i("ArmholeArray", testOutput.toString());
 
         return armholeGraphicArray;
     }
@@ -1423,7 +1422,7 @@ public class SweaterOutline extends AppCompatActivity {
             testOutput.append("\n");
         }
 
-        Log.i("BackNeckGraphicArray", testOutput.toString());
+        //Log.i("BackNeckGraphicArray", testOutput.toString());
 
         return backNeckAndShouldersGraphicArray;
     }
@@ -1697,7 +1696,7 @@ public class SweaterOutline extends AppCompatActivity {
                 safetyCounter++;
             }
             if (stsCounter != dividend) {
-                Log.e("SleeveCapERROR", "The stitch counter does not equal the total stitches to drop.");
+                //Log.e("SleeveCapERROR", "The stitch counter does not equal the total stitches to drop.");
             }
         }
 
@@ -1721,10 +1720,10 @@ public class SweaterOutline extends AppCompatActivity {
 
     private static void largeLog(String tag, String content) {
         if (content.length() > 4000) {
-            Log.d(tag, content.substring(0, 4000));
+            //Log.d(tag, content.substring(0, 4000));
             largeLog(tag, content.substring(4000));
         } else {
-            Log.d(tag, content);
+            //Log.d(tag, content);
         }
     }
 

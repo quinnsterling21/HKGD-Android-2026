@@ -88,13 +88,13 @@ class FlowTextHelper {
         ((Activity)ctx).getWindowManager().getDefaultDisplay().getMetrics(displaymetrics);
         int screenWidth = displaymetrics.widthPixels;
         int screenHeight = displaymetrics.heightPixels;
-        Log.i("DEBUG", "W: " + screenWidth + " | H: " + screenHeight);
+        //Log.i("DEBUG", "W: " + screenWidth + " | H: " + screenHeight);
         thumbnailView.measure(screenWidth, screenHeight);
         int height = thumbnailView.getMeasuredHeight();
         int width = thumbnailView.getMeasuredWidth();
-        Log.i("DEBUG", "W: " + width + " | H: " + height);
+        //Log.i("DEBUG", "W: " + width + " | H: " + height);
         float textLineHeight = messageView.getPaint().getTextSize();
-        Log.i("DEBUG", "Line Height: " + textLineHeight);
+        //Log.i("DEBUG", "Line Height: " + textLineHeight);
 
         // Set the span according to the number of lines and width of the image
         int lines = (int) Math.ceil(height / textLineHeight);
