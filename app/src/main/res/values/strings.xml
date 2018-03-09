@@ -31,6 +31,7 @@
     <string name="label_necktowrist">Neck to Wrist</string>
     <string name="action_print">Print</string>
     <string name="action_save">Save</string>
+    <string name="bm_type">Type</string>
     <string name="bm_title">Title</string>
     <string name="bm_title_hint">Enter a title for your project</string>
     <string name="bm_desc">Notes</string>
