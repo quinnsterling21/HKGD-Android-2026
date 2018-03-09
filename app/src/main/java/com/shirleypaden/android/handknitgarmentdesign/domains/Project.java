@@ -64,9 +64,9 @@ public class Project implements Parcelable {
     public Project() {
         // Generic project for using on new project listings
         this.projId = -1L;
-        this.projName = "New Project";
-        this.projDetail = "Description";
-        this.projType = "Classic";
+        this.projName = "";
+        this.projDetail = "";
+        this.projType = "";
         this.projCreated = getUnixTime();
         this.projModified = getUnixTime();
         this.swStsPerInch = 0d;

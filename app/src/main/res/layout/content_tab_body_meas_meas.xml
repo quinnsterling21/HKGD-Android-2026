@@ -50,7 +50,8 @@
                 android:id="@+id/et_proj_title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="6" />
+                android:layout_weight="6"
+                android:hint="@string/bm_title_hint" />
         </LinearLayout>
 
         <LinearLayout
@@ -74,7 +75,8 @@
                 android:id="@+id/et_proj_desc"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="6" />
+                android:layout_weight="6"
+                android:hint="@string/bm_desc_hint"/>
         </LinearLayout>
 
         <LinearLayout

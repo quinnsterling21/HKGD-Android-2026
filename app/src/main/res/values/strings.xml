@@ -32,7 +32,9 @@
     <string name="action_print">Print</string>
     <string name="action_save">Save</string>
     <string name="bm_title">Title</string>
+    <string name="bm_title_hint">Enter a title for your project</string>
     <string name="bm_desc">Notes</string>
+    <string name="bm_desc_hint">Enter a description</string>
     <string name="bm_sw_sts_per_inch">Stitches Per Inch</string>
     <string name="bm_sw_rows_per_inch">Rows Per Inch</string>
     <string name="bm_sw_selvedge_sts">Selvedge Stitches</string>
