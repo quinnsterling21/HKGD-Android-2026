@@ -17,7 +17,8 @@ public class BodyMeasurementValidatorEase extends TextValidator implements View.
     public boolean validate(TextView textView) {
         if (TextUtils.isEmpty(textView.getText().toString())) {
             // Set a default value of 0 if the user leave the Ease measurement blank
-            textView.setText("0");
+            //textView.setText("0");
+            textView.setError("Measurement is required.");
             return false;
         } else if (Double.parseDouble(textView.getText().toString()) < 0d) {
             textView.setError("Measurement must be greater than or equal to zero.");
