@@ -98,7 +98,8 @@
                 android:id="@+id/et_sw_sts_per_inch"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1" />
+                android:layout_weight="1"
+                android:inputType="number" />
         </LinearLayout>
 
         <LinearLayout
@@ -122,7 +123,8 @@
                 android:id="@+id/et_sw_rows_per_inch"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1" />
+                android:layout_weight="1"
+                android:inputType="number" />
         </LinearLayout>
 
         <LinearLayout
