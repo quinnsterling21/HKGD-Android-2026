@@ -38,13 +38,14 @@
                 android:layout_gravity="center_horizontal"
                 android:adjustViewBounds="true"
                 android:scaleType="centerInside"
-                android:src="@drawable/book_image_low_res"
+                android:src="@drawable/book_image_full"
                 android:contentDescription="@string/book_image_desc" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="10dp"
+                android:textSize="18sp"
                 android:text="@string/book_desc" />
         </LinearLayout>
     </ScrollView>
