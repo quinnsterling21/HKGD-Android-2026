@@ -85,7 +85,7 @@ public class ImageDisplayActivity extends AppCompatActivity
             fragContainer = R.id.rl_image_display;
             //getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
 
-            // Call asynctask here and remove the below to the task
+            // Call asynctask
             new CreateImageTask().execute();
         }
     }
@@ -196,6 +196,7 @@ public class ImageDisplayActivity extends AppCompatActivity
     private class CreateImageTask extends AsyncTask<Void, Void, ImageFragment> {
         RelativeLayout relativeLayout = (RelativeLayout) findViewById(fragContainer);
         ProgressBar progressBar = new ProgressBar(ImageDisplayActivity.this,null, android.R.attr.progressBarStyle);
+        //ProgressBar pb = (ProgressBar) findViewById(R.id.progressbar);
 
         @Override
         protected void onPreExecute() {
@@ -204,7 +205,7 @@ public class ImageDisplayActivity extends AppCompatActivity
             //RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(100,100);
             RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.MATCH_PARENT,
                     RelativeLayout.LayoutParams.MATCH_PARENT);
-            params.addRule(RelativeLayout.CENTER_IN_PARENT);
+            //params.addRule(RelativeLayout.CENTER_IN_PARENT);
 
             progressBar.setProgressTintList(ColorStateList.valueOf(getResources().getColor(R.color.sp_font)));
 
@@ -224,6 +225,7 @@ public class ImageDisplayActivity extends AppCompatActivity
             getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
 
             progressBar.setVisibility(View.GONE);     // To Hide ProgressBar
+            //pb.setVisibility(View.GONE);
         }
     }
 }
