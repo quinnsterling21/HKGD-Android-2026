@@ -1,8 +1,10 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.os.AsyncTask;
 import android.os.Bundle;
 import android.support.v4.app.NavUtils;
 import android.support.v4.print.PrintHelper;
@@ -14,6 +16,7 @@ import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.HorizontalScrollView;
+import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 
@@ -23,6 +26,7 @@ public class ImageDisplayActivity extends AppCompatActivity
         implements ImageFragment.OnFragmentInteractionListener {
     private static Project project;
     private static String imageType;
+    private int sqSizeInPixels;
     private float mx, my;
     private float curX, curY;
     private int fragContainer;
@@ -71,21 +75,28 @@ public class ImageDisplayActivity extends AppCompatActivity
         super.onResume(); // Always call the superclass method first
         if (imageRelativeLayout != null) {
             // Figure out how big the squares will be in pixels
-            int sqSizeInPixels = (int) getResources().getDimensionPixelSize(R.dimen.image_square_size_half);
+            sqSizeInPixels = (int) getResources().getDimensionPixelSize(R.dimen.image_square_size_half);
             sqSizeInPixels = 2 * sqSizeInPixels; // Double it since single is only half of the square size
 
             // Create a new Fragment to be placed in the activity layout
-            ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType, project, sqSizeInPixels);
+            //ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType, project, sqSizeInPixels);
 
             // Add the fragment to the 'll_image_display' LinearLayout
             fragContainer = R.id.rl_image_display;
-            getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
+            //getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
+
+            // Call asynctask here and remove the below to the task
+            new CreateImageTask().execute();
         }
     }
 
     @Override
     public void onPause() {
         super.onPause(); // Always call the superclass method first
+
+        // TODO - do we need to handle this: If the Asynctask is running, cancel it
+
+        // Remove the views
         imageRelativeLayout.removeAllViews();
     }
 
@@ -181,4 +192,40 @@ public class ImageDisplayActivity extends AppCompatActivity
         intent.putExtra("projId", projId);
         startActivity(intent);
     }
+
+    private class CreateImageTask extends AsyncTask<Void, Void, ImageFragment> {
+        RelativeLayout relativeLayout = (RelativeLayout) findViewById(fragContainer);
+        ProgressBar progressBar = new ProgressBar(ImageDisplayActivity.this,null, android.R.attr.progressBarStyle);
+
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+            //RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(100,100);
+            RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.MATCH_PARENT,
+                    RelativeLayout.LayoutParams.MATCH_PARENT);
+            params.addRule(RelativeLayout.CENTER_IN_PARENT);
+
+            progressBar.setProgressTintList(ColorStateList.valueOf(getResources().getColor(R.color.sp_font)));
+
+            relativeLayout.addView(progressBar, params);
+            progressBar.setVisibility(View.VISIBLE);  //To show ProgressBar
+        }
+
+        @Override
+        protected ImageFragment doInBackground(Void... params) {
+            ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType, project, sqSizeInPixels);
+            //getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
+            return frag;
+        }
+
+        @Override
+        protected void onPostExecute(ImageFragment frag) {
+            getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
+
+            progressBar.setVisibility(View.GONE);     // To Hide ProgressBar
+        }
+    }
 }
+
+
