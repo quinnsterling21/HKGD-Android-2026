@@ -81,8 +81,8 @@ public final class MeasurementContract {
                 COLUMN_PROJTYPE                             + TEXT_TYPE                 + COMMA_SEP +
                 COLUMN_PROJCREATED                          + BIGINT_TYPE               + COMMA_SEP +
                 COLUMN_PROJMODIFIED                         + BIGINT_TYPE               + COMMA_SEP +
-                COLUMN_SWSTS                                + INT_TYPE                  + COMMA_SEP +
-                COLUMN_SWROWS                               + INT_TYPE                  + COMMA_SEP +
+                COLUMN_SWSTS                                + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_SWROWS                               + DOUBLE_TYPE               + COMMA_SEP +
                 COLUMN_SWSELV                               + INT_TYPE                  + COMMA_SEP +
                 COLUMN_BODYSHOULDERWIDTH                    + DOUBLE_TYPE               + COMMA_SEP +
                 COLUMN_BODYSHOULDERWIDTHEASE                + DOUBLE_TYPE               + COMMA_SEP +
