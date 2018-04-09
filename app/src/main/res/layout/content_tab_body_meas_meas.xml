@@ -172,6 +172,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/body_meas_text_margin"
             android:layout_marginTop="@dimen/body_meas_text_margin"
+            android:paddingTop="10dp"
             android:background="@color/sp_background"
             android:gravity="center_horizontal"
             android:orientation="horizontal">
