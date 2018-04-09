@@ -10,7 +10,7 @@ import java.util.Date;
  */
 
 public class Project implements Parcelable {
-    // measured in inches
+    // NOTE: Measurements are always stored in inches
     // Taken from chart on pg 16 of Design Master Class handout
     private Long projId;
     private String projName;
@@ -844,7 +844,6 @@ public class Project implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
-        // TODO - start here
         if (projId == null) {
             dest.writeByte((byte) (0x00));
         } else {
