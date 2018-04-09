@@ -119,12 +119,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         newProject = intent.getBooleanExtra("newProject", true);
         projId = intent.getLongExtra("projId", -1);
 
-        //Toast.makeText(this, "New project: " + newProject + " | projId: " + projId,
-        //        Toast.LENGTH_SHORT).show();
-
-        // TODO - need to add mechanism to require certain fields to be filled with valid values based on project type chosen
-        // TODO - need to add mechanism that validates (no zeros, no negative numbers) measurements
-
         // Get database
         app = ApplicationSingleton.getInstance();
         projectsDataSource = app.getProjectDataSource();
