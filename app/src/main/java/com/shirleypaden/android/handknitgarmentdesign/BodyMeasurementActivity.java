@@ -1,6 +1,8 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.support.annotation.NonNull;
 import android.support.design.widget.BottomNavigationView;
@@ -18,6 +20,7 @@ import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ScrollView;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.customclasses.BodyMeasurementValidatorEase;
@@ -47,6 +50,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private List<EditText> classicEtListEase;
     private List<EditText> doubleTaperEtListMain;
     private List<EditText> doubleTaperEtListEase;
+    private TextView tvStsPerInch;
+    private TextView tvRowsPerInch;
+    private TextView tvUnits;
     private EditText etProjTitle;
     private EditText etProjDesc;
     private EditText etSwStsPerInch;
@@ -138,6 +144,30 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
 
         grabSpinner();
         setSpinnerSelection(project);
+
+        // Get our shared pref so we know if we are using metric
+        Context context = this;
+        SharedPreferences metricPref = context.getSharedPreferences(
+                getString(R.string.metric_preference_file_key), Context.MODE_PRIVATE);
+        boolean show_metric = metricPref.getBoolean(getString(R.string.saved_metric_pref_key), false);
+
+        // Grab our textviews that display units
+        tvStsPerInch = (TextView) findViewById(R.id.tv_sw_sts_per_inch);
+        tvRowsPerInch = (TextView) findViewById(R.id.tv_sw_rows_per_inch);
+        tvUnits = (TextView) findViewById(R.id.MeasurementUnits);
+
+        // Update our textview text based on metric preference
+        if (show_metric) {
+            // Show CM
+            tvStsPerInch.setText(R.string.bm_sw_sts_per_cm);
+            tvRowsPerInch.setText(R.string.bm_sw_rows_per_cm);
+            tvUnits.setText(R.string.label_meas_units_cm);
+        } else {
+            // Show inches
+            tvStsPerInch.setText(R.string.bm_sw_sts_per_inch);
+            tvRowsPerInch.setText(R.string.bm_sw_rows_per_inch);
+            tvUnits.setText(R.string.label_meas_units_inch);
+        }
     }
 
     private void setSpinnerSelection(Project project) {
