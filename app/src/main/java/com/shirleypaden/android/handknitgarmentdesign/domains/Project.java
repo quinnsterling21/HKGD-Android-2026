@@ -60,7 +60,7 @@ public class Project implements Parcelable {
     private double bodyCircumferenceOfGarment;
     private double bodyCircumferenceOfGarmentEase;
     private double bodyNeckToWrist; // no ease on this one
-    private double metricConversionFactor = 2.54;
+    private double metricConversionFactor = 2.54d;
 
     public Project() {
         // Generic project for using on new project listings
@@ -787,6 +787,8 @@ public class Project implements Parcelable {
     }
 
     public boolean convertToMetric() {
+        this.swStsPerInch = this.swStsPerInch / metricConversionFactor;
+        this.swRowsPerInch = this.swRowsPerInch / metricConversionFactor;
         this.bodyShoulderWidth = this.bodyShoulderWidth * metricConversionFactor;
         this.bodyShoulderWidthEase = this.bodyShoulderWidthEase * metricConversionFactor;
         this.bodyChestBust = this.bodyChestBust * metricConversionFactor;
@@ -830,6 +832,8 @@ public class Project implements Parcelable {
     }
 
     public boolean convertFromMetric() {
+        this.swStsPerInch = this.swStsPerInch * metricConversionFactor;
+        this.swRowsPerInch = this.swRowsPerInch * metricConversionFactor;
         this.bodyShoulderWidth = this.bodyShoulderWidth / metricConversionFactor;
         this.bodyShoulderWidthEase = this.bodyShoulderWidthEase / metricConversionFactor;
         this.bodyChestBust = this.bodyChestBust / metricConversionFactor;
