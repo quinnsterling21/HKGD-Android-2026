@@ -100,6 +100,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private ScrollView measTab;
     private ScrollView descTab;
     private ScrollView imageTab;
+    private boolean show_metric;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -135,6 +136,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         if (newProject) {
             project = new Project();
         } else if (projId > 0) {
+            // TODO - if the pref says metric, convert this to metric
             project = projectsDataSource.getProject(projId);
         }
         projName = project.getProjName();
@@ -149,7 +151,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         Context context = this;
         SharedPreferences metricPref = context.getSharedPreferences(
                 getString(R.string.metric_preference_file_key), Context.MODE_PRIVATE);
-        boolean show_metric = metricPref.getBoolean(getString(R.string.saved_metric_pref_key), false);
+        show_metric = metricPref.getBoolean(getString(R.string.saved_metric_pref_key), false);
 
         // Grab our textviews that display units
         tvStsPerInch = (TextView) findViewById(R.id.tv_sw_sts_per_inch);
@@ -256,6 +258,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     public void onClickSaveBtn(View v) {
         if (finalValidateMeasurementsMain(currentEtListMain) && finalValidateMeasurementsEase(currentEtListEase)) {
             if (getEditTextValues()) {
+                // TODO - make sure we are storing this in inches, so convert if needed
                 project = projectsDataSource.updateOrInsertProject(project);
                 gotoImageSelectActivity(project);
             }

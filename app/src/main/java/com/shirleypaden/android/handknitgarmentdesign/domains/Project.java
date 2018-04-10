@@ -60,6 +60,7 @@ public class Project implements Parcelable {
     private double bodyCircumferenceOfGarment;
     private double bodyCircumferenceOfGarmentEase;
     private double bodyNeckToWrist; // no ease on this one
+    private double metricConversionFactor = 2.54;
 
     public Project() {
         // Generic project for using on new project listings
@@ -783,6 +784,92 @@ public class Project implements Parcelable {
         } else {
             return false;
         }
+    }
+
+    public boolean convertToMetric() {
+        this.bodyShoulderWidth = this.bodyShoulderWidth * metricConversionFactor;
+        this.bodyShoulderWidthEase = this.bodyShoulderWidthEase * metricConversionFactor;
+        this.bodyChestBust = this.bodyChestBust * metricConversionFactor;
+        this.bodyChestBustEase = this.bodyChestBustEase * metricConversionFactor;
+        this.bodyArmholeDepth = this.bodyArmholeDepth * metricConversionFactor;
+        this.bodyArmholeDepthEase = this.bodyArmholeDepthEase * metricConversionFactor;
+        this.bodyRaglanDepth = this.bodyRaglanDepth * metricConversionFactor;
+        this.bodyRaglanDepthEase = this.bodyRaglanDepthEase * metricConversionFactor;
+        this.bodyWaist = this.bodyWaist * metricConversionFactor;
+        this.bodyWaistEase = this.bodyWaistEase * metricConversionFactor;
+        this.bodyHips = this.bodyHips * metricConversionFactor;
+        this.bodyHipsEase = this.bodyHipsEase * metricConversionFactor;
+        this.bodyNeckWidth = this.bodyNeckWidth * metricConversionFactor;
+        this.bodyNeckWidthEase = this.bodyNeckWidthEase * metricConversionFactor;
+        this.bodyNeckDepth = this.bodyNeckDepth * metricConversionFactor;
+        this.bodyNeckDepthEase = this.bodyNeckDepthEase * metricConversionFactor;
+        this.bodyLenAtBack = this.bodyLenAtBack * metricConversionFactor;
+        this.bodyLenAtBackEase = this.bodyLenAtBackEase * metricConversionFactor;
+        this.bodyLenAtFront = this.bodyLenAtFront * metricConversionFactor;
+        this.bodyLenAtFrontEase = this.bodyLenAtFrontEase * metricConversionFactor;
+        this.bodyLenArmholeToLowerFrontEdge = this.bodyLenArmholeToLowerFrontEdge * metricConversionFactor;
+        this.bodyLenArmholeToLowerFrontEdgeEase = this.bodyLenArmholeToLowerFrontEdgeEase * metricConversionFactor;
+        this.bodySleeveLength = this.bodySleeveLength * metricConversionFactor;
+        this.bodySleeveLengthEase = this.bodySleeveLengthEase * metricConversionFactor;
+        this.bodyUpperArm = this.bodyUpperArm * metricConversionFactor;
+        this.bodyUpperArmEase = this.bodyUpperArmEase * metricConversionFactor;
+        this.bodyWristBottom = this.bodyWristBottom * metricConversionFactor;
+        this.bodyWristBottomEase = this.bodyWristBottomEase * metricConversionFactor;
+        this.bodyLenWaistToUnderarm = this.bodyLenWaistToUnderarm * metricConversionFactor;
+        this.bodyLenWaistToUnderarmEase = this.bodyLenWaistToUnderarmEase * metricConversionFactor;
+        this.bodyLenShoulderToWaist = this.bodyLenShoulderToWaist * metricConversionFactor;
+        this.bodyLenShoulderToWaistEase = this.bodyLenShoulderToWaistEase * metricConversionFactor;
+        this.bodyLenWaistToHip = this.bodyLenWaistToHip * metricConversionFactor;
+        this.bodyLenWaistToHipEase = this.bodyLenWaistToHipEase * metricConversionFactor;
+        this.bodyLenWaistToBottomEdgeOfGarment = this.bodyLenWaistToBottomEdgeOfGarment * metricConversionFactor;
+        this.bodyLenWaistToBottomEdgeOfGarmentEase = this.bodyLenWaistToBottomEdgeOfGarmentEase * metricConversionFactor;
+        this.bodyCircumferenceOfGarment = this.bodyCircumferenceOfGarment * metricConversionFactor;
+        this.bodyCircumferenceOfGarmentEase = this.bodyCircumferenceOfGarmentEase * metricConversionFactor;
+        this.bodyNeckToWrist = this.bodyNeckToWrist * metricConversionFactor;
+        return true;
+    }
+
+    public boolean convertFromMetric() {
+        this.bodyShoulderWidth = this.bodyShoulderWidth / metricConversionFactor;
+        this.bodyShoulderWidthEase = this.bodyShoulderWidthEase / metricConversionFactor;
+        this.bodyChestBust = this.bodyChestBust / metricConversionFactor;
+        this.bodyChestBustEase = this.bodyChestBustEase / metricConversionFactor;
+        this.bodyArmholeDepth = this.bodyArmholeDepth / metricConversionFactor;
+        this.bodyArmholeDepthEase = this.bodyArmholeDepthEase / metricConversionFactor;
+        this.bodyRaglanDepth = this.bodyRaglanDepth / metricConversionFactor;
+        this.bodyRaglanDepthEase = this.bodyRaglanDepthEase / metricConversionFactor;
+        this.bodyWaist = this.bodyWaist / metricConversionFactor;
+        this.bodyWaistEase = this.bodyWaistEase / metricConversionFactor;
+        this.bodyHips = this.bodyHips / metricConversionFactor;
+        this.bodyHipsEase = this.bodyHipsEase / metricConversionFactor;
+        this.bodyNeckWidth = this.bodyNeckWidth / metricConversionFactor;
+        this.bodyNeckWidthEase = this.bodyNeckWidthEase / metricConversionFactor;
+        this.bodyNeckDepth = this.bodyNeckDepth / metricConversionFactor;
+        this.bodyNeckDepthEase = this.bodyNeckDepthEase / metricConversionFactor;
+        this.bodyLenAtBack = this.bodyLenAtBack / metricConversionFactor;
+        this.bodyLenAtBackEase = this.bodyLenAtBackEase / metricConversionFactor;
+        this.bodyLenAtFront = this.bodyLenAtFront / metricConversionFactor;
+        this.bodyLenAtFrontEase = this.bodyLenAtFrontEase / metricConversionFactor;
+        this.bodyLenArmholeToLowerFrontEdge = this.bodyLenArmholeToLowerFrontEdge / metricConversionFactor;
+        this.bodyLenArmholeToLowerFrontEdgeEase = this.bodyLenArmholeToLowerFrontEdgeEase / metricConversionFactor;
+        this.bodySleeveLength = this.bodySleeveLength / metricConversionFactor;
+        this.bodySleeveLengthEase = this.bodySleeveLengthEase / metricConversionFactor;
+        this.bodyUpperArm = this.bodyUpperArm / metricConversionFactor;
+        this.bodyUpperArmEase = this.bodyUpperArmEase / metricConversionFactor;
+        this.bodyWristBottom = this.bodyWristBottom / metricConversionFactor;
+        this.bodyWristBottomEase = this.bodyWristBottomEase / metricConversionFactor;
+        this.bodyLenWaistToUnderarm = this.bodyLenWaistToUnderarm / metricConversionFactor;
+        this.bodyLenWaistToUnderarmEase = this.bodyLenWaistToUnderarmEase / metricConversionFactor;
+        this.bodyLenShoulderToWaist = this.bodyLenShoulderToWaist / metricConversionFactor;
+        this.bodyLenShoulderToWaistEase = this.bodyLenShoulderToWaistEase / metricConversionFactor;
+        this.bodyLenWaistToHip = this.bodyLenWaistToHip / metricConversionFactor;
+        this.bodyLenWaistToHipEase = this.bodyLenWaistToHipEase / metricConversionFactor;
+        this.bodyLenWaistToBottomEdgeOfGarment = this.bodyLenWaistToBottomEdgeOfGarment / metricConversionFactor;
+        this.bodyLenWaistToBottomEdgeOfGarmentEase = this.bodyLenWaistToBottomEdgeOfGarmentEase / metricConversionFactor;
+        this.bodyCircumferenceOfGarment = this.bodyCircumferenceOfGarment / metricConversionFactor;
+        this.bodyCircumferenceOfGarmentEase = this.bodyCircumferenceOfGarmentEase / metricConversionFactor;
+        this.bodyNeckToWrist = this.bodyNeckToWrist / metricConversionFactor;
+        return true;
     }
 
     // Parcelling part
