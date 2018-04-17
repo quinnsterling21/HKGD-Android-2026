@@ -66,9 +66,9 @@
         "Knitter has listed her in their \"Who’s Who in North American Knitting.\" She was the "
         "2011 featured American Needlework Designer at the Danish Needlework Fair in Middelfart, "
         "Denmark. She is also the owner of Shirley Paden Custom Knits located in New York City "
-        "where Shirley designs an exclusive line of custom knit clothing.\n\n "
-        "To send an email to Shirley, please click the button below."
+        "where Shirley designs an exclusive line of custom knit clothing."
     </string>
+    <string name="about_shirley_email">"To send an email to Shirley, please click the button below."</string>
     <string name="nav_title_measurements">Measurements</string>
     <string name="nav_title_image">Images</string>
     <string name="nav_title_descriptions">Descriptions</string>
