@@ -33,6 +33,16 @@
                 android:layout_alignParentTop="true"
                 android:padding="10dp"
                 android:text="@string/about_shirley" />
+            <TextView
+                android:id="@+id/tv_about_shirley_email"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:layout_below="@id/tv_about_shirley"
+                android:paddingBottom="100dp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:text="@string/about_shirley_email" />
         </RelativeLayout>
     </ScrollView>
 </android.support.constraint.ConstraintLayout>

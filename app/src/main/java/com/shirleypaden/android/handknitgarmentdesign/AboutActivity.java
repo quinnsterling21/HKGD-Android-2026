@@ -3,6 +3,8 @@ package com.shirleypaden.android.handknitgarmentdesign;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.os.Build;
 import android.os.Bundle;
 import android.support.design.widget.FloatingActionButton;
@@ -11,7 +13,6 @@ import android.support.v7.widget.Toolbar;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.util.DisplayMetrics;
-import android.util.Log;
 import android.view.View;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -19,7 +20,11 @@ import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.customclasses.AboutShirleyLeadingMarginSpan2;
 
+import java.util.List;
+
 public class AboutActivity extends AppCompatActivity {
+
+    Intent emailIntent;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,25 +47,49 @@ public class AboutActivity extends AppCompatActivity {
             //FlowTextHelper.tryFlowText(text, thumbnailView, messageView, this);
         }
 
+        // Grab the items that we might hide
         FloatingActionButton fab = (FloatingActionButton) findViewById(R.id.fab);
-        fab.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                sendMail();
-            }
-        });
+        TextView tv_email = (TextView) findViewById(R.id.tv_about_shirley_email);
+
+        // Set up our intent so we can see if there is a proper handler for this intent
+        setupEmailIntent();
+
+        if (goodEmailIntentHandler()) {
+            // Add the onClickListener for the fab
+            fab.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    sendMail();
+                }
+            });
+        } else {
+            // Hide references to emailing since we don't have an email client
+            fab.setVisibility(View.GONE);
+            tv_email.setVisibility(View.GONE);
+        }
+    }
+
+    private boolean goodEmailIntentHandler() {
+        PackageManager packageManager = getPackageManager();
+        List<ResolveInfo> activities = packageManager.queryIntentActivities(emailIntent,
+                PackageManager.MATCH_DEFAULT_ONLY);
+        boolean isIntentSafe = activities.size() > 0;
+        return isIntentSafe;
+    }
+
+    private void setupEmailIntent() {
+        emailIntent = new Intent(Intent.ACTION_SEND);
+        emailIntent.setType("message/rfc822");
+        emailIntent.putExtra(Intent.EXTRA_EMAIL  , new String[]{"shirley@shirleypaden.com"});
+        emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Handknit garment design (Android)");
+        emailIntent.putExtra(Intent.EXTRA_TEXT   , "Hi Shirley, \n\n");
     }
 
     private void sendMail() {
-        Intent i = new Intent(Intent.ACTION_SEND);
-        i.setType("message/rfc822");
-        i.putExtra(Intent.EXTRA_EMAIL  , new String[]{"shirley@shirleypaden.com"});
-        i.putExtra(Intent.EXTRA_SUBJECT, "Handknit garment design (Android)");
-        i.putExtra(Intent.EXTRA_TEXT   , "Hi Shirley, \n\n");
         try {
-            startActivity(Intent.createChooser(i, "Choose email client to send message..."));
+            startActivity(Intent.createChooser(emailIntent, "Choose email client to send message..."));
         } catch (android.content.ActivityNotFoundException ex) {
-            Toast.makeText(AboutActivity.this, "There are no email clients installed.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(AboutActivity.this, "There are no email clients installed.", Toast.LENGTH_LONG).show();
         }
     }
 
