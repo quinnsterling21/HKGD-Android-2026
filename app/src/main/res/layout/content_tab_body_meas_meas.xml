@@ -172,23 +172,28 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/body_meas_text_margin"
             android:layout_marginTop="@dimen/body_meas_text_margin"
+            android:paddingTop="10dp"
             android:background="@color/sp_background"
             android:gravity="center_horizontal"
             android:orientation="horizontal">
 
-            <Space
-                android:id="@+id/saveBodyMeasurements"
+            <TextView
+                android:id="@+id/MeasurementUnits"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="@dimen/body_meas_text_margin"
                 android:layout_marginRight="@dimen/body_meas_text_margin"
-                android:layout_weight="@integer/body_meas_col_weight_left" />
+                android:layout_weight="@integer/body_meas_col_weight_left"
+                android:maxLines="1"
+                android:text="@string/label_meas_units_inch"
+                android:textAlignment="textEnd"
+                android:textSize="@dimen/body_meas_text_size"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/MeasurementLabel"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_gravity="bottom"
                 android:layout_marginLeft="@dimen/body_meas_text_margin"
                 android:layout_marginRight="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_mid"
@@ -202,7 +207,6 @@
                 android:id="@+id/EaseLabel"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_gravity="bottom"
                 android:layout_marginLeft="@dimen/body_meas_text_margin"
                 android:layout_marginRight="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"

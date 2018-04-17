@@ -1,6 +1,8 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 import android.support.design.widget.NavigationView;
@@ -14,6 +16,7 @@ import android.text.Html;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Toast;
@@ -33,6 +36,7 @@ public class MainActivity extends AppCompatActivity
     private RecyclerView.Adapter mAdapter;
     private RecyclerView.LayoutManager mLayoutManager;
     private boolean testFlag = false;
+    private CheckBox checkBox;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -92,6 +96,35 @@ public class MainActivity extends AppCompatActivity
             //app.deleteDb();
             app.setUpDbForTesting();
         }
+
+        // Load shared prefs for metric option
+        final Context context = this;
+        SharedPreferences metricPref = context.getSharedPreferences(
+                getString(R.string.metric_preference_file_key), Context.MODE_PRIVATE);
+        boolean show_metric = metricPref.getBoolean(getString(R.string.saved_metric_pref_key), false);
+        final SharedPreferences.Editor editor = metricPref.edit();
+
+        // Find our checkbox and check it if the user previously selected metric
+        checkBox = (CheckBox) findViewById(R.id.metric_checkbox);
+        checkBox.setChecked(show_metric);
+        // And add our onclicklistener
+        checkBox.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (checkBox.isChecked()) {
+                    // Checkbox is checked, so write this to shared prefs
+                    editor.putBoolean(getString(R.string.saved_metric_pref_key), true);
+                    editor.apply();
+                }
+                else {
+                    // Unchecked
+                    // Write this to shared prefs
+                    editor.putBoolean(getString(R.string.saved_metric_pref_key), false);
+                    editor.apply();
+                }
+            }
+        });
+
     }
 
     @Override
