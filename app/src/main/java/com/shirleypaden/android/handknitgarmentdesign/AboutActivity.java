@@ -80,7 +80,7 @@ public class AboutActivity extends AppCompatActivity {
     private void setupEmailIntent() {
         emailIntent = new Intent(Intent.ACTION_SEND);
         emailIntent.setType("message/rfc822");
-        emailIntent.putExtra(Intent.EXTRA_EMAIL  , new String[]{"shirley@shirleypaden.com"});
+        emailIntent.putExtra(Intent.EXTRA_EMAIL  , new String[]{"shirleypadenknits@gmail.com"});
         emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Handknit garment design (Android)");
         emailIntent.putExtra(Intent.EXTRA_TEXT   , "Hi Shirley, \n\n");
     }
