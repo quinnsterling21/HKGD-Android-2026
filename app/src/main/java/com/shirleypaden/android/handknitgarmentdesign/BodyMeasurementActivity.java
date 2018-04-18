@@ -108,7 +108,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar_activity_body_measurement);
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Measurements");
-        if(getSupportActionBar() != null) {
+        if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
@@ -172,6 +172,195 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             tvRowsPerInch.setText(R.string.bm_sw_rows_per_inch);
             tvUnits.setText(R.string.label_meas_units_inch);
         }
+
+        // Add long press tooltips to measurement names
+        addTextviewTooltips();
+    }
+
+    private void addTextviewTooltips() {
+        TextView shoulderWidth = (TextView) findViewById(R.id.ShoulderWidthLabel);
+        TextView chestBust = (TextView) findViewById(R.id.ChestBustLabel);
+        TextView armholeDepth = (TextView) findViewById(R.id.ArmholeDepthLabel);
+        TextView raglanDepth = (TextView) findViewById(R.id.RaglanDepthLabel);
+        TextView waist = (TextView) findViewById(R.id.WaistLabel);
+        TextView hips = (TextView) findViewById(R.id.HipsLabel);
+        TextView neckWidth = (TextView) findViewById(R.id.NeckWidthLabel);
+        TextView neckDepth = (TextView) findViewById(R.id.NeckDepthLabel);
+        TextView lenAtBack = (TextView) findViewById(R.id.LenAtBackLabel);
+        TextView lenAtFront = (TextView) findViewById(R.id.LenAtFrontLabel);
+        TextView lenArmholeToLowerFrontEdge = (TextView) findViewById(R.id.LenArmholeToLowerFrontEdgeLabel);
+        TextView sleeveLength = (TextView) findViewById(R.id.SleeveLengthLabel);
+        TextView upperArm = (TextView) findViewById(R.id.UpperArmLabel);
+        TextView wristBottom = (TextView) findViewById(R.id.WristBottomLabel);
+        TextView lenWaistToUnderarm = (TextView) findViewById(R.id.LenWaistToUnderarmLabel);
+        TextView lenShoulderToWaist = (TextView) findViewById(R.id.LenShoulderToWaistLabel);
+        TextView lenWaistToHip = (TextView) findViewById(R.id.LenWaistToHipLabel);
+        TextView lenWaistToBottomEdgeOfGarment = (TextView) findViewById(R.id.LenWaistToBottomEdgeOfGarmentLabel);
+        TextView circumferenceOfGarment = (TextView) findViewById(R.id.CircumferenceOfGarmentLabel);
+        TextView neckToWrist = (TextView) findViewById(R.id.NeckToWristLabel);
+
+        // TODO - start here
+
+        shoulderWidth.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_1,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        chestBust.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_2,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        armholeDepth.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_3,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        raglanDepth.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_4,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        waist.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_5,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        hips.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_6,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        neckWidth.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_7,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        neckDepth.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_8,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        lenAtBack.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_9,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        lenAtFront.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_10,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        lenArmholeToLowerFrontEdge.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_11,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        sleeveLength.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_12,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        upperArm.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_13,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        wristBottom.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_14,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        lenWaistToUnderarm.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_15,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        lenShoulderToWaist.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_16,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        lenWaistToHip.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_17,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        lenWaistToBottomEdgeOfGarment.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_18,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        circumferenceOfGarment.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_19,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        neckToWrist.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_20,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
     }
 
     private void setSpinnerSelection(Project project) {
@@ -350,11 +539,15 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         return Math.round(num * 1000.0) / 1000.0;
     }
 
+    private Double roundToTenth(Double num) {
+        return Math.round(num * 10.0) / 10.0;
+    }
+
     private void setEditTexts(Project project) {
         etProjTitle.setText(project.getProjName());
         etProjDesc.setText(project.getProjDetail());
-        etSwStsPerInch.setText(Double.toString(roundToThou(project.getSwStsPerInch())));
-        etSwRowsPerInch.setText(Double.toString(roundToThou(project.getSwRowsPerInch())));
+        etSwStsPerInch.setText(Double.toString(roundToTenth(project.getSwStsPerInch())));
+        etSwRowsPerInch.setText(Double.toString(roundToTenth(project.getSwRowsPerInch())));
         etSWSelvedgeSts.setText(Integer.toString(project.getSwSelvedgeSts()));
         etShoulderWidth.setText(Double.toString(roundToThou(project.getBodyShoulderWidth())));
         etShoulderWidthEase.setText(Double.toString(roundToThou(project.getBodyShoulderWidthEase())));
@@ -404,8 +597,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
 
         // Check that swatch values are correct
         try {
-            if (!project.setSwStsPerInch(roundToThou(Double.parseDouble(etSwStsPerInch.getText().toString()))) ||
-                    !project.setSwRowsPerInch(roundToThou(Double.parseDouble(etSwRowsPerInch.getText().toString()))) ||
+            if (!project.setSwStsPerInch(roundToTenth(Double.parseDouble(etSwStsPerInch.getText().toString()))) ||
+                    !project.setSwRowsPerInch(roundToTenth(Double.parseDouble(etSwRowsPerInch.getText().toString()))) ||
                     !project.setSwSelvedgeSts(Integer.parseInt(etSWSelvedgeSts.getText().toString()))) {
                 Toast.makeText(this, "Please enter valid values for your swatch.",
                         Toast.LENGTH_LONG).show();
