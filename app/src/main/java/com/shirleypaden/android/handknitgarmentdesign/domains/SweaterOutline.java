@@ -636,6 +636,15 @@ public class SweaterOutline extends AppCompatActivity {
             totalCols = stsBust;
         }
 
+        // And also figure out our narrowest columns
+        int narrowestCols = stsHips;
+        if (stsWaist < narrowestCols) {
+            narrowestCols = stsWaist;
+        }
+        if (stsBust < narrowestCols) {
+            narrowestCols = stsBust;
+        }
+
         // Calculate rows between the major measurements
         // Rounding up or down here is according to pg 108 of Knitwear Design Workshop
         int rowsUpperWorkEven = roundUpToNearestEven(rpi * measUpperWorkEven);
@@ -717,11 +726,42 @@ public class SweaterOutline extends AppCompatActivity {
             }
         }
 
+        // Remove the 'extra' middle columns
+        int colsToRemove = narrowestCols - 6;
+        boolean[][] dtSmallerBodyGraphicArray;
+        dtSmallerBodyGraphicArray = dtRemoveMiddleCols(dtFullBodyGraphicArray, colsToRemove);
+
         // Output to logcat
         //outputGraphicToLogcat(totalRowsUpperPart, totalCols, dtUpperBodyGraphicArray);
         //outputGraphicToLogcat(totalRowsLowerPart, totalCols, dtLowerBodyGraphicArray);
 
-        return dtFullBodyGraphicArray;
+        return dtSmallerBodyGraphicArray;
+    }
+
+    private static boolean[][] dtRemoveMiddleCols(boolean[][] dtFullBodyGraphicArray, int colsToRemove) {
+        int colsEachSide = (dtFullBodyGraphicArray.length - colsToRemove) / 2;
+        int numBlankCols = 4;
+        boolean[][] dtSmallerGraphicArray = new boolean[dtFullBodyGraphicArray.length - colsToRemove + numBlankCols][dtFullBodyGraphicArray[0].length];
+
+        // Left columns
+        for (int i = 0; i < colsEachSide; i++) {
+            dtSmallerGraphicArray[i] = dtFullBodyGraphicArray[i];
+        }
+
+        // Middle blank columns
+        for (int j = 0; j < numBlankCols; j++) {
+            for (int k = 0; k < dtFullBodyGraphicArray[0].length; k++) {
+                // Fill in the middle columns with blanks
+                dtSmallerGraphicArray[colsEachSide + j][k] = false;
+            }
+        }
+
+        // Right columns
+        for (int m = colsEachSide + colsToRemove; m < dtFullBodyGraphicArray.length; m++) {
+            dtSmallerGraphicArray[numBlankCols + m - colsToRemove] = dtFullBodyGraphicArray[m];
+        }
+
+        return dtSmallerGraphicArray;
     }
 
     private static void dtLowerBodyTaperTopWaistSmaller(int rowsWorkEven, int totalRows, int stsMiddleCols,
