@@ -34,6 +34,7 @@ public class SweaterOutline extends AppCompatActivity {
     private static int square_0rb = R.drawable.square_0rb;
     private static int square_0br = R.drawable.square_0br;
     private static int square_0bb = R.drawable.square_0bb;
+    private static int dt_top_cols;
 
     private static TextView addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
                                          int sqSizeInPixels, int invertedRowNum, int leftMargin,
@@ -731,6 +732,9 @@ public class SweaterOutline extends AppCompatActivity {
         boolean[][] dtSmallerBodyGraphicArray;
         dtSmallerBodyGraphicArray = dtRemoveMiddleCols(dtFullBodyGraphicArray, colsToRemove);
 
+        // Store colsToRemove value
+        dt_top_cols = colsToRemove;
+
         // Output to logcat
         //outputGraphicToLogcat(totalRowsUpperPart, totalCols, dtUpperBodyGraphicArray);
         //outputGraphicToLogcat(totalRowsLowerPart, totalCols, dtLowerBodyGraphicArray);
@@ -1238,8 +1242,45 @@ public class SweaterOutline extends AppCompatActivity {
         }
         // Now add all the row value textviews with text on top of image
         addRowCountTextviews(tvArray, relativeLayout);
-        // Now add all of the stitch (column) count numbers
-        addStitchColumnCountTextviews(graphicArray, context, sqSizeInPixels, relativeLayout);
+        // Now add all of the stitch (column) count numbers (except on the double taper)
+        if (viewName.equals("DTLOWERBODY")) {
+            dtAddRemovedColCount(graphicArray, context, sqSizeInPixels, relativeLayout);
+        } else {
+            addStitchColumnCountTextviews(graphicArray, context, sqSizeInPixels, relativeLayout);
+        }
+    }
+
+    private static void dtAddRemovedColCount(boolean[][] graphicArray, Context context, int sqSizeInPixels,
+                                                      RelativeLayout relativeLayout) {
+        boolean emptyCol;
+        int startCol = 0;
+        int endCol = 0;
+
+        // Find the start and end of the gap
+        for (int i = 0; i < graphicArray.length; i++) {
+            emptyCol = true;
+            for (int j = 0; j < graphicArray[0].length; j++) {
+                // Loop through every row in the column, and if we hit a true then set emptyCol to false and break out
+                if (graphicArray[i][j] == true) {
+                    emptyCol = false;
+                    break;
+                }
+            }
+            if (emptyCol) {
+                if (startCol == 0) {
+                    startCol = i;
+                    endCol = i;
+                } else {
+                    if (i > endCol) {
+                        endCol = i;
+                    }
+                }
+            }
+        }
+
+        // Add shelf textview with the width of the missing rows
+        addShelfTextView(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
+                5, graphicArray[0].length, dt_top_cols);
     }
 
     private static void addStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels,
@@ -1249,6 +1290,7 @@ public class SweaterOutline extends AppCompatActivity {
         //int lastColBlankCount = rows;
         //int currentColBlankCount = 0;
 
+        // This array stores the row at which we have the first true (shown square) for each column
         int[] topOfGraphic;
         topOfGraphic = new int[cols];
 
@@ -1264,8 +1306,6 @@ public class SweaterOutline extends AppCompatActivity {
             }
         }
 
-        //printMyArray(topOfGraphic);
-
         int startCol = 0;
         int endCol = 1;
         int row = topOfGraphic[0];
@@ -1276,14 +1316,14 @@ public class SweaterOutline extends AppCompatActivity {
             if (topOfGraphic[i] == topOfGraphic[i-1]) {
                 // Update the last column to the current column
                 endCol = i + 1;
-
             } else {
+                // The row of the first true for this column has changed, so the current shelf has ended.  We need to add that shelf to the list
                 shelfItem[0] = startCol;
                 shelfItem[1] = endCol;
                 shelfItem[2] = row;
                 listOfShelves.add(shelfItem);
 
-
+                // And now start the new 'shelf' array
                 shelfItem = new int[3];
                 startCol = i;
                 endCol = i + 1;
@@ -1307,7 +1347,7 @@ public class SweaterOutline extends AppCompatActivity {
             if (squaresWide > 2) {
                 // Add shelf textview with the width
                 addShelfTextView(context, relativeLayout, sqSizeInPixels, listOfShelves.get(i)[0], squaresWide,
-                        listOfShelves.get(i)[2], rows);
+                        listOfShelves.get(i)[2], rows, squaresWide);
             }
         }
     }
@@ -1359,7 +1399,7 @@ public class SweaterOutline extends AppCompatActivity {
     }
 
     private static void addShelfTextView(Context context, RelativeLayout relativeLayout, int sqSizeInPixels, int leftSquareCount,
-                                         int squaresWide, int rowOfShelf, int totalRows) {
+                                         int squaresWide, int rowOfShelf, int totalRows, int tvText) {
         int leftMargin = leftSquareCount * sqSizeInPixels;
         int topMargin;
         if (rowOfShelf > 1) {
@@ -1384,7 +1424,7 @@ public class SweaterOutline extends AppCompatActivity {
         textView.setPadding(5, 0, 5, 0);
         textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
         //textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
-        textView.setText(Integer.toString(squaresWide));
+        textView.setText(Integer.toString(tvText));
 
         relativeLayout.addView(textView);
     }
