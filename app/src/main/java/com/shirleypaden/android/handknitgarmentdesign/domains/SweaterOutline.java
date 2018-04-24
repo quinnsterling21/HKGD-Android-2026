@@ -28,12 +28,22 @@ public class SweaterOutline extends AppCompatActivity {
     private static int square_empty = R.drawable.square_empty;
     private static int square_rrr = R.drawable.square_rrr;
     private static int square_rbr = R.drawable.square_rbr;
+    private static int square_rbr_tt = R.drawable.square_rbr_thick_top;
     private static int square_rrb = R.drawable.square_rrb;
+    private static int square_rrb_tr = R.drawable.square_rrb_thick_right;
     private static int square_rbb = R.drawable.square_rbb;
+    private static int square_rbb_tb = R.drawable.square_rbb_thick_both;
+    private static int square_rbb_tr = R.drawable.square_rbb_thick_right;
+    private static int square_rbb_tt = R.drawable.square_rbb_thick_top;
     private static int square_0rr = R.drawable.square_0rr;
     private static int square_0rb = R.drawable.square_0rb;
+    private static int square_0rb_tr = R.drawable.square_0rb_thick_right;
     private static int square_0br = R.drawable.square_0br;
+    private static int square_0br_tt = R.drawable.square_0br_thick_top;
     private static int square_0bb = R.drawable.square_0bb;
+    private static int square_0bb_tb = R.drawable.square_0bb_thick_both;
+    private static int square_0bb_tr = R.drawable.square_0bb_thick_right;
+    private static int square_0bb_tt = R.drawable.square_0bb_thick_top;
     private static int dt_top_cols;
 
     private static TextView addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
@@ -79,6 +89,20 @@ public class SweaterOutline extends AppCompatActivity {
                 //Log.d("Problem", "We should never have hit this else statement.");
             }
 
+            // Figure out if we need thick lines
+            if ((invertedRowNum % 10 == 0 && (col + 1) % 10 == 0) && (squareLabel.equals("rbb") || squareLabel.equals("0bb"))) {
+                // We need the top of this row to be thick, and the right side to be thick
+                squareLabel += "_tb";
+            } else if (invertedRowNum % 10 == 0 && (squareLabel.equals("rbr") || squareLabel.equals("rbb")
+                    || squareLabel.equals("0br") || squareLabel.equals("0bb"))) {
+                // We need the top of this row to be thick
+                squareLabel += "_tt";
+            } else if ((col + 1) % 10 == 0 && (squareLabel.equals("rrb") || squareLabel.equals("rbb")
+                    || squareLabel.equals("0rb") || squareLabel.equals("0bb"))) {
+                // We need the right side to be thick
+                squareLabel += "_tr";
+            }
+
             switch (squareLabel) {
                 case "0bb":
                     tv = addSquare(context, square_0bb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
@@ -103,6 +127,36 @@ public class SweaterOutline extends AppCompatActivity {
                     break;
                 case "rrr":
                     tv = addSquare(context, square_rrr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rbb_tb":
+                    tv = addSquare(context, square_rbb_tb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0bb_tb":
+                    tv = addSquare(context, square_0bb_tb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rbr_tt":
+                    tv = addSquare(context, square_rbr_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rbb_tt":
+                    tv = addSquare(context, square_rbb_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0br_tt":
+                    tv = addSquare(context, square_0br_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0bb_tt":
+                    tv = addSquare(context, square_0bb_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rrb_tr":
+                    tv = addSquare(context, square_rrb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rbb_tr":
+                    tv = addSquare(context, square_rbb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0rb_tr":
+                    tv = addSquare(context, square_0rb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0bb_tr":
+                    tv = addSquare(context, square_0bb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 default:
                     // set the default case to 0bb so we can see it
