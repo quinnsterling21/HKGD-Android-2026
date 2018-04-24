@@ -81,42 +81,41 @@ public class SweaterOutline extends AppCompatActivity {
 
             switch (squareLabel) {
                 case "0bb":
-                    tv = addSquare(graphicArray, context, square_0bb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_0bb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 case "0br":
-                    tv = addSquare(graphicArray, context, square_0br, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_0br, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 case "0rb":
-                    tv = addSquare(graphicArray, context, square_0rb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_0rb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 case "0rr":
-                    tv = addSquare(graphicArray, context, square_0rr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_0rr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 case "rbb":
-                    tv = addSquare(graphicArray, context, square_rbb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_rbb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 case "rbr":
-                    tv = addSquare(graphicArray, context, square_rbr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_rbr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 case "rrb":
-                    tv = addSquare(graphicArray, context, square_rrb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_rrb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 case "rrr":
-                    tv = addSquare(graphicArray, context, square_rrr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_rrr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 default:
                     // set the default case to 0bb so we can see it
-                    tv = addSquare(graphicArray, context, square_0bb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_0bb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
             }
         }
         return tv;
     }
 
-    private static TextView addSquare(boolean[][] graphicArray, Context context, int imgResource, int sqSizeInPixels, int rowNum,
-                                  int leftMargin, int topMargin, RelativeLayout relativeLayout, int col, int row) {
-        // Puts the square defined by imgResource into the Relative Layout
-
+    private static TextView addSquare(Context context, int imgResource, int rowNum, int colNum, int totalCols,
+                                  int leftMargin, int topMargin, RelativeLayout relativeLayout) {
+        // Put the square defined by imgResource into the Relative Layout
         ImageView image = new ImageView(context);
         int viewId = image.generateViewId();
         image.setId(viewId);
@@ -131,10 +130,14 @@ public class SweaterOutline extends AppCompatActivity {
 
         relativeLayout.addView(image);
 
-        // OLD - if (imgResource == square_rbb || imgResource == square_0br) {
-        //if ((imgResource == square_rbb) && (col != 0)) {
-        if (imgResource == square_rbb) {
-            // We're not in the first row and have a square that we want the number to align its left edge to
+        // Now add the row number containing textview where appropriate
+        /* NOTE:
+         * Odd numbered row numbers are on the right side, and even row numbers are on the left side
+         */
+        // Flag to tell if we are on the left half of the graphic image or not
+        boolean leftSide = totalCols / 2 > colNum;
+        if ((imgResource == square_rbb || imgResource == square_rrb) && leftSide && rowNum % 2 == 0) {
+            // We have a square that we want the number to align its left edge to (a left side row number to display)
             TextView textView = new TextView(context);
             RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -144,16 +147,15 @@ public class SweaterOutline extends AppCompatActivity {
             tvparams.addRule(RelativeLayout.ALIGN_BOTTOM, viewId);
             tvparams.setMargins(10, 0, 10, 0);
             textView.setLayoutParams(tvparams);
-            textView.setTextSize(18);
+            textView.setTextSize(12);
             textView.setPadding(10, 0, 10, 0);
             textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
             textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
             textView.setText(Integer.toString(rowNum));
             // We need to return this textview so we can add it at the end so it is on top.
             return textView;
-        //} else if ((imgResource == square_0br) && (col != (graphicArray.length - 1))) {
-        } else if (imgResource == square_0br) {
-            // We're not in the last row and have a square that we want the number to align its right edge to
+        } else if ((imgResource == square_0br || imgResource == square_0rr) && !leftSide && rowNum % 2 == 1) {
+            // We have a square that we want the number to align its right edge to (a right side row number)
             TextView textView = new TextView(context);
             RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -163,7 +165,7 @@ public class SweaterOutline extends AppCompatActivity {
             tvparams.addRule(RelativeLayout.ALIGN_BOTTOM, viewId);
             tvparams.setMargins(10, 0, 10, 0);
             textView.setLayoutParams(tvparams);
-            textView.setTextSize(18);
+            textView.setTextSize(12);
             textView.setPadding(10, 0, 10, 0);
             textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
             textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
@@ -195,11 +197,13 @@ public class SweaterOutline extends AppCompatActivity {
         int neckStsWide = totalStsWide - (shoulderStsWide * 2);
 
         // ([#4 Raglan depth] - [#3 armhole depth]) * [swatch rows per inch]
-        // TODO - make sure this is never <0
         int shoulderRowsDropped = (int) (((project.getBodyRaglanDepth() +
                 project.getBodyRaglanDepthEase()) -
                 (project.getBodyArmholeDepth() + project.getBodyArmholeDepthEase())) *
                 project.getSwRowsPerInch());
+        if (shoulderRowsDropped < 0) {
+            shoulderRowsDropped = 0;
+        }
 
         // [#8 Neck depth] * [swatch rows per inch]
         int neckRowsDropped = (int) ((project.getBodyNeckDepth() +
@@ -1357,14 +1361,8 @@ public class SweaterOutline extends AppCompatActivity {
         int rowDiff;
         int colDiff;
         boolean skipNextCounter = false;
-        // Figure out if there is another textview within 3 positions
-
-        // First extract positions to another array
-        /*int positions[][] = new int[numItems][2];
-        for (int i = 0; i < numItems; i++) {
-            positions[i][0] = tvArray.get(i).getRow();
-            positions[i][0] = tvArray.get(i).getColumn();
-        }*/
+        // Figure out if there is another textview within 3 positions (column-wise) or 2 positions (row-wise)
+        // This method will hide the ones that are two close to each other, and then not add the hidden ones to the view
 
         for (int i = 0; i < numItems; i++) {
             if (skipNextCounter) {
@@ -1380,13 +1378,6 @@ public class SweaterOutline extends AppCompatActivity {
                         skipNextCounter = true;
                     }
                 }
-            }
-        }
-
-        int counter = 0;
-        for (ViewAndPosition vap: tvArray) {
-            if (vap.isVisible()) {
-                counter++;
             }
         }
 
@@ -1460,15 +1451,16 @@ public class SweaterOutline extends AppCompatActivity {
         int neckStsWide = totalStsWide - (shoulderStsWide * 2);
 
         // ([#4 Raglan depth] - [#3 armhole depth]) * [swatch rows per inch]
-        // TODO - make sure this is never <0
         int shoulderRowsDropped = (int) (((project.getBodyRaglanDepth() +
                 project.getBodyRaglanDepthEase()) -
                 (project.getBodyArmholeDepth() + project.getBodyArmholeDepthEase())) *
                 project.getSwRowsPerInch());
+        if (shoulderRowsDropped < 0) {
+            shoulderRowsDropped = 0;
+        }
 
         // [3/4 inch] * [swatch rows per inch]
         // From pg 80 of KDW, "shape the back neck over 3/4", using the one-half initial bind-off method"
-        // TODO - should we round here or do what we are doing (floor)
         int neckRowsDropped = (int) (0.75 * project.getSwRowsPerInch());
 
         // helper to make graphic
@@ -1527,7 +1519,6 @@ public class SweaterOutline extends AppCompatActivity {
         // From pg 85 of KDW:
         // First divide the upper arm width by 4, then subtract 1/4" (6 mm) from this number.
         double upperArmMeasurement = project.getBodyUpperArm() + project.getBodyUpperArmEase();
-        // TODO: If we need to support metric, be sure to update the 0.25 below to be metric since this is hard-coded as inches
         double finalBindOffWidth = (upperArmMeasurement / 4.0) - 0.25;
         // Multiply by stitch gauge to get the number of stitches in this width
         // We round up to the nearest even/odd (based on if the upper arm stitch count is even or odd (per email to Shirley on 4/11/17)
@@ -1574,7 +1565,6 @@ public class SweaterOutline extends AppCompatActivity {
         double halfOfFinalBindOffWidth = finalBindOffWidth / 2.0;
         double estCapLen;
         double bustMeasurement = project.getBodyChestBust() + project.getBodyChestBustEase();
-        // TODO: Metric conversion handling needed
         if (bustMeasurement < 30) {
             estCapLen = 2.0;
         } else if (bustMeasurement >= 30 && bustMeasurement <= 48) {
@@ -1735,7 +1725,7 @@ public class SweaterOutline extends AppCompatActivity {
         ArrayList<Integer> stsList = new ArrayList<>();
 
         int stsCounter = 0;
-        int safetyCounter = 0; // TODO - figure out better way to handle this.  Don't want an infinite loop here.
+        int safetyCounter = 0;
 
         if (remainder != 0 && quotient != 0) {
             int expandedRemainder = divisor - remainder;
