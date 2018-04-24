@@ -197,11 +197,13 @@ public class SweaterOutline extends AppCompatActivity {
         int neckStsWide = totalStsWide - (shoulderStsWide * 2);
 
         // ([#4 Raglan depth] - [#3 armhole depth]) * [swatch rows per inch]
-        // TODO - make sure this is never <0
         int shoulderRowsDropped = (int) (((project.getBodyRaglanDepth() +
                 project.getBodyRaglanDepthEase()) -
                 (project.getBodyArmholeDepth() + project.getBodyArmholeDepthEase())) *
                 project.getSwRowsPerInch());
+        if (shoulderRowsDropped < 0) {
+            shoulderRowsDropped = 0;
+        }
 
         // [#8 Neck depth] * [swatch rows per inch]
         int neckRowsDropped = (int) ((project.getBodyNeckDepth() +
@@ -1449,15 +1451,16 @@ public class SweaterOutline extends AppCompatActivity {
         int neckStsWide = totalStsWide - (shoulderStsWide * 2);
 
         // ([#4 Raglan depth] - [#3 armhole depth]) * [swatch rows per inch]
-        // TODO - make sure this is never <0
         int shoulderRowsDropped = (int) (((project.getBodyRaglanDepth() +
                 project.getBodyRaglanDepthEase()) -
                 (project.getBodyArmholeDepth() + project.getBodyArmholeDepthEase())) *
                 project.getSwRowsPerInch());
+        if (shoulderRowsDropped < 0) {
+            shoulderRowsDropped = 0;
+        }
 
         // [3/4 inch] * [swatch rows per inch]
         // From pg 80 of KDW, "shape the back neck over 3/4", using the one-half initial bind-off method"
-        // TODO - should we round here or do what we are doing (floor)
         int neckRowsDropped = (int) (0.75 * project.getSwRowsPerInch());
 
         // helper to make graphic
@@ -1722,7 +1725,7 @@ public class SweaterOutline extends AppCompatActivity {
         ArrayList<Integer> stsList = new ArrayList<>();
 
         int stsCounter = 0;
-        int safetyCounter = 0; // TODO - figure out better way to handle this.  Don't want an infinite loop here.
+        int safetyCounter = 0;
 
         if (remainder != 0 && quotient != 0) {
             int expandedRemainder = divisor - remainder;
