@@ -28,12 +28,22 @@ public class SweaterOutline extends AppCompatActivity {
     private static int square_empty = R.drawable.square_empty;
     private static int square_rrr = R.drawable.square_rrr;
     private static int square_rbr = R.drawable.square_rbr;
+    private static int square_rbr_tt = R.drawable.square_rbr_thick_top;
     private static int square_rrb = R.drawable.square_rrb;
+    private static int square_rrb_tr = R.drawable.square_rrb_thick_right;
     private static int square_rbb = R.drawable.square_rbb;
+    private static int square_rbb_tb = R.drawable.square_rbb_thick_both;
+    private static int square_rbb_tr = R.drawable.square_rbb_thick_right;
+    private static int square_rbb_tt = R.drawable.square_rbb_thick_top;
     private static int square_0rr = R.drawable.square_0rr;
     private static int square_0rb = R.drawable.square_0rb;
+    private static int square_0rb_tr = R.drawable.square_0rb_thick_right;
     private static int square_0br = R.drawable.square_0br;
+    private static int square_0br_tt = R.drawable.square_0br_thick_top;
     private static int square_0bb = R.drawable.square_0bb;
+    private static int square_0bb_tb = R.drawable.square_0bb_thick_both;
+    private static int square_0bb_tr = R.drawable.square_0bb_thick_right;
+    private static int square_0bb_tt = R.drawable.square_0bb_thick_top;
     private static int dt_top_cols;
 
     private static TextView addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
