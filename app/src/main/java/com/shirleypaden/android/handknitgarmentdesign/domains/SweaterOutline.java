@@ -89,6 +89,20 @@ public class SweaterOutline extends AppCompatActivity {
                 //Log.d("Problem", "We should never have hit this else statement.");
             }
 
+            // Figure out if we need thick lines
+            if ((invertedRowNum % 10 == 0 && (col + 1) % 10 == 0) && (squareLabel.equals("rbb") || squareLabel.equals("0bb"))) {
+                // We need the top of this row to be thick, and the right side to be thick
+                squareLabel += "_tb";
+            } else if (invertedRowNum % 10 == 0 && (squareLabel.equals("rbr") || squareLabel.equals("rbb")
+                    || squareLabel.equals("0br") || squareLabel.equals("0bb"))) {
+                // We need the top of this row to be thick
+                squareLabel += "_tt";
+            } else if ((col + 1) % 10 == 0 && (squareLabel.equals("rrb") || squareLabel.equals("rbb")
+                    || squareLabel.equals("0rb") || squareLabel.equals("0bb"))) {
+                // We need the right side to be thick
+                squareLabel += "_tr";
+            }
+
             switch (squareLabel) {
                 case "0bb":
                     tv = addSquare(context, square_0bb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
@@ -113,6 +127,36 @@ public class SweaterOutline extends AppCompatActivity {
                     break;
                 case "rrr":
                     tv = addSquare(context, square_rrr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rbb_tb":
+                    tv = addSquare(context, square_rbb_tb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0bb_tb":
+                    tv = addSquare(context, square_0bb_tb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rbr_tt":
+                    tv = addSquare(context, square_rbr_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rbb_tt":
+                    tv = addSquare(context, square_rbb_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0br_tt":
+                    tv = addSquare(context, square_0br_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0bb_tt":
+                    tv = addSquare(context, square_0bb_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rrb_tr":
+                    tv = addSquare(context, square_rrb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rbb_tr":
+                    tv = addSquare(context, square_rbb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0rb_tr":
+                    tv = addSquare(context, square_0rb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0bb_tr":
+                    tv = addSquare(context, square_0bb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 default:
                     // set the default case to 0bb so we can see it
