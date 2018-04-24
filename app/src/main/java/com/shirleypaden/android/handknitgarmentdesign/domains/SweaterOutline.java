@@ -81,40 +81,40 @@ public class SweaterOutline extends AppCompatActivity {
 
             switch (squareLabel) {
                 case "0bb":
-                    tv = addSquare(graphicArray, context, square_0bb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_0bb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 case "0br":
-                    tv = addSquare(graphicArray, context, square_0br, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_0br, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 case "0rb":
-                    tv = addSquare(graphicArray, context, square_0rb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_0rb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 case "0rr":
-                    tv = addSquare(graphicArray, context, square_0rr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_0rr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 case "rbb":
-                    tv = addSquare(graphicArray, context, square_rbb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_rbb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 case "rbr":
-                    tv = addSquare(graphicArray, context, square_rbr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_rbr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 case "rrb":
-                    tv = addSquare(graphicArray, context, square_rrb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_rrb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 case "rrr":
-                    tv = addSquare(graphicArray, context, square_rrr, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_rrr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 default:
                     // set the default case to 0bb so we can see it
-                    tv = addSquare(graphicArray, context, square_0bb, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, col, row);
+                    tv = addSquare(context, square_0bb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
             }
         }
         return tv;
     }
 
-    private static TextView addSquare(boolean[][] graphicArray, Context context, int imgResource, int sqSizeInPixels, int rowNum,
-                                  int leftMargin, int topMargin, RelativeLayout relativeLayout, int col, int row) {
+    private static TextView addSquare(Context context, int imgResource, int rowNum, int colNum, int totalCols,
+                                  int leftMargin, int topMargin, RelativeLayout relativeLayout) {
         // Puts the square defined by imgResource into the Relative Layout
 
         ImageView image = new ImageView(context);
@@ -131,9 +131,8 @@ public class SweaterOutline extends AppCompatActivity {
 
         relativeLayout.addView(image);
 
-        // OLD - if (imgResource == square_rbb || imgResource == square_0br) {
-        //if ((imgResource == square_rbb) && (col != 0)) {
-        if (imgResource == square_rbb) {
+        boolean leftSide = totalCols / 2 > colNum;
+        if (imgResource == square_rbb && leftSide && rowNum % 2 == 0) {
             // We're not in the first row and have a square that we want the number to align its left edge to
             TextView textView = new TextView(context);
             RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
@@ -152,7 +151,7 @@ public class SweaterOutline extends AppCompatActivity {
             // We need to return this textview so we can add it at the end so it is on top.
             return textView;
         //} else if ((imgResource == square_0br) && (col != (graphicArray.length - 1))) {
-        } else if (imgResource == square_0br) {
+        } else if (imgResource == square_0br && !leftSide && rowNum % 2 == 1) {
             // We're not in the last row and have a square that we want the number to align its right edge to
             TextView textView = new TextView(context);
             RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
@@ -1241,6 +1240,7 @@ public class SweaterOutline extends AppCompatActivity {
             }
         }
         // Now add all the row value textviews with text on top of image
+        // TODO - Fix the odd/even left/right issue
         addRowCountTextviews(tvArray, relativeLayout);
         // Now add all of the stitch (column) count numbers (except on the double taper)
         if (viewName.equals("DTLOWERBODY")) {
@@ -1366,6 +1366,10 @@ public class SweaterOutline extends AppCompatActivity {
             positions[i][0] = tvArray.get(i).getColumn();
         }*/
 
+        /* NOTE:
+         * Odd numbers are on the right side, and even row numbers are one the left side
+         */
+
         for (int i = 0; i < numItems; i++) {
             if (skipNextCounter) {
                 skipNextCounter = false;
@@ -1383,12 +1387,12 @@ public class SweaterOutline extends AppCompatActivity {
             }
         }
 
-        int counter = 0;
+        /*int counter = 0;
         for (ViewAndPosition vap: tvArray) {
             if (vap.isVisible()) {
                 counter++;
             }
-        }
+        }*/
 
         // Now add remaining TextViews
         for (ViewAndPosition item: tvArray) {
