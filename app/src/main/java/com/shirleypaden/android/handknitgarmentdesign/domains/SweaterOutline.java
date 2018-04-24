@@ -132,7 +132,7 @@ public class SweaterOutline extends AppCompatActivity {
         relativeLayout.addView(image);
 
         boolean leftSide = totalCols / 2 > colNum;
-        if (imgResource == square_rbb && leftSide && rowNum % 2 == 0) {
+        if ((imgResource == square_rbb || imgResource == square_rrb) && leftSide && rowNum % 2 == 0) {
             // We're not in the first row and have a square that we want the number to align its left edge to
             TextView textView = new TextView(context);
             RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
@@ -143,7 +143,7 @@ public class SweaterOutline extends AppCompatActivity {
             tvparams.addRule(RelativeLayout.ALIGN_BOTTOM, viewId);
             tvparams.setMargins(10, 0, 10, 0);
             textView.setLayoutParams(tvparams);
-            textView.setTextSize(18);
+            textView.setTextSize(12);
             textView.setPadding(10, 0, 10, 0);
             textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
             textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
@@ -151,7 +151,7 @@ public class SweaterOutline extends AppCompatActivity {
             // We need to return this textview so we can add it at the end so it is on top.
             return textView;
         //} else if ((imgResource == square_0br) && (col != (graphicArray.length - 1))) {
-        } else if (imgResource == square_0br && !leftSide && rowNum % 2 == 1) {
+        } else if ((imgResource == square_0br || imgResource == square_0rr) && !leftSide && rowNum % 2 == 1) {
             // We're not in the last row and have a square that we want the number to align its right edge to
             TextView textView = new TextView(context);
             RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
@@ -162,7 +162,7 @@ public class SweaterOutline extends AppCompatActivity {
             tvparams.addRule(RelativeLayout.ALIGN_BOTTOM, viewId);
             tvparams.setMargins(10, 0, 10, 0);
             textView.setLayoutParams(tvparams);
-            textView.setTextSize(18);
+            textView.setTextSize(12);
             textView.setPadding(10, 0, 10, 0);
             textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
             textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
@@ -1240,7 +1240,6 @@ public class SweaterOutline extends AppCompatActivity {
             }
         }
         // Now add all the row value textviews with text on top of image
-        // TODO - Fix the odd/even left/right issue
         addRowCountTextviews(tvArray, relativeLayout);
         // Now add all of the stitch (column) count numbers (except on the double taper)
         if (viewName.equals("DTLOWERBODY")) {
@@ -1531,7 +1530,6 @@ public class SweaterOutline extends AppCompatActivity {
         // From pg 85 of KDW:
         // First divide the upper arm width by 4, then subtract 1/4" (6 mm) from this number.
         double upperArmMeasurement = project.getBodyUpperArm() + project.getBodyUpperArmEase();
-        // TODO: If we need to support metric, be sure to update the 0.25 below to be metric since this is hard-coded as inches
         double finalBindOffWidth = (upperArmMeasurement / 4.0) - 0.25;
         // Multiply by stitch gauge to get the number of stitches in this width
         // We round up to the nearest even/odd (based on if the upper arm stitch count is even or odd (per email to Shirley on 4/11/17)
@@ -1578,7 +1576,6 @@ public class SweaterOutline extends AppCompatActivity {
         double halfOfFinalBindOffWidth = finalBindOffWidth / 2.0;
         double estCapLen;
         double bustMeasurement = project.getBodyChestBust() + project.getBodyChestBustEase();
-        // TODO: Metric conversion handling needed
         if (bustMeasurement < 30) {
             estCapLen = 2.0;
         } else if (bustMeasurement >= 30 && bustMeasurement <= 48) {
