@@ -1484,15 +1484,6 @@ public class SweaterOutline extends AppCompatActivity {
     }
 
     public static boolean[][] sleeveCapArray(Project project) {
-        // From pg 84 in KDW:
-        // For a proper fit when the pieces are seamed, the cap must be a few inches shorter than the
-        // armhole depth (underarm to shoulder).
-        // In general, the difference between the length of the sleeve cap and the length of the
-        // armhole is based on the bust/chest circumference.  Typically, for bust/chest circumferences
-        // <= 30" (76 cm), the difference is 2" (5 cm);
-        // between 30" and 48" (76 and 122 cm), the difference is 3" (7.5 cm);
-        // > 48" (122 cm), the difference is 4" (10 cm);
-
         // Section 1: Armhole Bond-Off Match
         ArrayList<Integer> armholeStitchDrops = armholeStitchDropsArrayList(project);
         // Reverse it so the largest drop is first
@@ -1549,6 +1540,14 @@ public class SweaterOutline extends AppCompatActivity {
         double halfOfFinalBindOffWidth = finalBindOffWidth / 2.0;
         double estCapLen;
         double bustMeasurement = project.getBodyChestBust() + project.getBodyChestBustEase();
+        /* From pg 84 in KDW:
+         * For a proper fit when the pieces are seamed, the cap must be a few inches shorter than the
+         * armhole depth (underarm to shoulder).
+         * In general, the difference between the length of the sleeve cap and the length of the
+         * armhole is based on the bust/chest circumference.  Typically, for bust/chest circumferences
+         * <= 30" (76 cm), the difference is 2" (5 cm);
+         * between 30" and 48" (76 and 122 cm), the difference is 3" (7.5 cm);
+         * > 48" (122 cm), the difference is 4" (10 cm); */
         if (bustMeasurement < 30) {
             estCapLen = 2.0;
         } else if (bustMeasurement >= 30 && bustMeasurement <= 48) {
