@@ -1753,7 +1753,7 @@ public class SweaterOutline extends AppCompatActivity {
             // We encounter this case whenever the totalStitchesToDropInCenterCap is less than the totalRowsToDropOverCenterCap
             /* First we need to figure out how many "extra" rows we will have by simply
              * subtracting the stitches to drop from the rows to drop over. This will tell us how
-             * many zeroes we will have to add to our arraylist.*/
+             * many zeroes we will have to add to our arraylist. */
             int extraRows = divisor - dividend;
             // Divide the arraylist length by the number of zeroes we need to put in so we know where to put them.
             int arrayListSectionLength = Math.round((float) remainder / extraRows);
@@ -1785,9 +1785,39 @@ public class SweaterOutline extends AppCompatActivity {
                     stsList.add(0);
                 }
             }
+
+            // Now we need to organize our arraylist better
+            // First find how many zeroes and ones there are
+            int zeroCount = 0;
+            int oneCount = 0;
+            for (int i = 0; i < stsList.size(); i++) {
+                if (stsList.get(i) == 0) {
+                    zeroCount++;
+                } else {
+                    oneCount++;
+                }
+            }
+
+            // If the arraylist is even, let's make sure it mirrors over its center
+            if (zeroCount % 2 == 0 && oneCount % 2 == 0) {
+                // Both are even
+                ArrayList<Integer> stsListHalf = new ArrayList<>();
+                for (int i = 0; i < (stsList.size() / 2); i++) {
+                    // Get the left half of the arraylist
+                    stsListHalf.add(stsList.get(i));
+                }
+                // Clear the current stsList
+                stsList.clear();
+                // Add the left half
+                stsList.addAll(stsListHalf);
+                // Add the right (mirrored) half
+                Collections.reverse(stsListHalf);
+                stsList.addAll(stsListHalf);
+            }
         }
 
-        // If the arraylist size is odd, take the last item and split it into two, and insert one of the new halves right in the middle (for symmetry)
+        /* If the arraylist size is odd, take the last item and split it into two,
+         * and insert one of the new halves right in the middle (for symmetry). */
         if (stsList.size() % 2 == 1) {
             int lastItem = stsList.get(stsList.size() - 1);
             int middlePosition = stsList.size() / 2;
