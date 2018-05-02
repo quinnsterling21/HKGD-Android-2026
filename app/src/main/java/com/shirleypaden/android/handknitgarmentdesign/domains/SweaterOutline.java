@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.support.v7.app.AppCompatActivity;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -1564,7 +1565,10 @@ public class SweaterOutline extends AppCompatActivity {
         int totalStitchesToDropInCenterCap = stsInUpperArm - (2 * firstDrop) - stsToBeBoundOffInTopSlope - stsInFinalBindOff;
         int totalRowsToDropOverCenterCap = totalRowsInCenterCap - 2 - rowsToWorkTheFinalBindOffs;
 
+        Log.i("SLEEVECAP", "totalRowsToDropOverCenterCap: " + totalRowsToDropOverCenterCap);
+        Log.i("SLEEVECAP", "totalStitchesToDropInCenterCap: " + totalStitchesToDropInCenterCap);
         ArrayList<Integer> centerCapStsDrops = shapingFormulaCenterCap(totalRowsToDropOverCenterCap, totalStitchesToDropInCenterCap);
+        Log.i("SLEEVECAP", "centerCapStsDrops: " + centerCapStsDrops.toString());
 
         // **********************************
         // Create whole array of stitch drops
@@ -1578,6 +1582,7 @@ public class SweaterOutline extends AppCompatActivity {
 
         // Left armhole bind-off match (#1)
         hiddenSquares = hiddenSquares - 2;
+        Log.i("SLEEVECAP", "firstDrop: " + firstDrop);
         for(int i = 0; i < firstDrop; i++) {
             graphicArrayColumn(centerCapGraphicArray, i, hiddenSquares, centerCapArrayRows);
             colNum++;
@@ -1585,6 +1590,7 @@ public class SweaterOutline extends AppCompatActivity {
 
         // Left half of center cap (#2)
         int halfSizeOfCenterCapStsDrops = centerCapStsDrops.size() / 2;
+        Log.i("SLEEVECAP", "halfSizeOfCenterCapStsDrops: " + halfSizeOfCenterCapStsDrops);
         for(int j = 0; j < halfSizeOfCenterCapStsDrops; j++) {
             hiddenSquares = hiddenSquares - 2;
             for(int k = 0; k < centerCapStsDrops.get(j); k++) {
@@ -1594,8 +1600,10 @@ public class SweaterOutline extends AppCompatActivity {
         }
 
         // Left top slope (#3)
+        Log.i("SLEEVECAP", "topSlopeBindOffs.size(): " + topSlopeBindOffs.size());
         for (int b = 0; b < topSlopeBindOffs.size(); b++) {
             hiddenSquares = hiddenSquares - 2;
+            Log.i("SLEEVECAP", "topSlopeBindOffs.get(b): " + topSlopeBindOffs.get(b));
             for (int m = 0; m < topSlopeBindOffs.get(b); m++) {
                 graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
                 colNum++;
@@ -1604,6 +1612,7 @@ public class SweaterOutline extends AppCompatActivity {
 
         // Final bind-off (#4)
         hiddenSquares = hiddenSquares - 1;
+        Log.i("SLEEVECAP", "stsInFinalBindOff: " + stsInFinalBindOff);
         for(int n = 0; n < stsInFinalBindOff; n++) {
             graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
             colNum++;
@@ -1750,6 +1759,45 @@ public class SweaterOutline extends AppCompatActivity {
             }
             if (stsCounter != dividend) {
                 //Log.e("SleeveCapERROR", "The stitch counter does not equal the total stitches to drop.");
+            }
+        } else {
+            // We encounter this case whenever the totalStitchesToDropInCenterCap is less than the totalRowsToDropOverCenterCap
+            /* First we need to figure out how many "extra" rows we will have by simply
+             * subtracting the stitches to drop from the rows to drop over. This will tell us how
+             * many zeroes we will have to add to our arraylist.*/
+            int extraRows = divisor - dividend;
+            // Divide the arraylist length by the number of zeroes we need to put in so we know where to put them.
+            int arrayListSectionLength = Math.round((float) remainder / extraRows);
+
+            Log.i("SLEEVECAP", "extraRows: " + extraRows);
+            Log.i("SLEEVECAP", "arrayListSectionLength: " + arrayListSectionLength);
+
+            // Counters
+            int countOfOne = 0;
+            int countOfZero = 0;
+            boolean insertZero = false;
+
+            for (int i = 0; i < divisor; i++) {
+                /* Since the quotient will always be 0 in this case, the expanded quotient will always be 1.
+                 * This means that we bind off 1 stitch [remainder] times, and insert zeroes where they are
+                 * needed so we get enough rows. */
+                // First test if it is time to add a zero.
+                try {
+                    insertZero = (i + 1) % arrayListSectionLength == 0;
+                } catch (Exception exception) {
+                    Log.d("SLEEVECAP", "arrayListSectionLength is zero: " + exception);
+                    insertZero = false;
+                }
+
+                if(insertZero && countOfZero < extraRows) {
+                    stsList.add(0);
+                    countOfZero++;
+                } else if (countOfOne < remainder) {
+                    stsList.add(1);
+                    countOfOne++;
+                } else {
+                    stsList.add(0);
+                }
             }
         }
 
