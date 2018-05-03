@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.support.v7.app.AppCompatActivity;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -1620,11 +1621,11 @@ public class SweaterOutline extends AppCompatActivity {
         }
 
         // Right half of center cap (#2)
-        //int halfSizeOfCenterCapStsDrops = centerCapStsDrops.size() / 2;
-        for(int r = 0; r < halfSizeOfCenterCapStsDrops; r++) {
+        for (int r = 0; r < halfSizeOfCenterCapStsDrops; r++) {
             hiddenSquares = hiddenSquares + 2;
-            // Use [halfSizeOfCenterCapStsDrops + r] here so we start in the middle of the array and continue forward with the sts drops
-            for(int s = 0; s < centerCapStsDrops.get(centerCapStsDrops.size() - 1 - r); s++) {
+            /* Use [halfSizeOfCenterCapStsDrops + r] here so we start in the middle of the array
+             * and continue forward with the sts drops since we already mirrored this array. */
+            for(int s = 0; s < centerCapStsDrops.get(halfSizeOfCenterCapStsDrops + r); s++) {
                 graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
                 colNum++;
             }
@@ -1703,6 +1704,9 @@ public class SweaterOutline extends AppCompatActivity {
         // The divisor represents the rows to drop over
         // The dividend represents the stitches to drop over those rows
 
+        //Log.i("Counts", "Sts: " + dividend);
+        //Log.i("Counts", "Rows: " + divisor);
+
         int quotient = dividend / divisor;
         int remainder = dividend % divisor;
         ArrayList<Integer> stsList = new ArrayList<>();
@@ -1710,59 +1714,117 @@ public class SweaterOutline extends AppCompatActivity {
         int stsCounter = 0;
         int safetyCounter = 0;
 
-        if (remainder != 0 && quotient != 0) {
-            int expandedRemainder = divisor - remainder;
-            int expandedQuotient = quotient + 1;
-            int remainderRatioFactor = remainder / expandedRemainder;
-            int expandedRemainderRatioFactor = expandedRemainder / remainder;
+        if (divisor > 0) {
+            // Make sure we have rows to drop over, otherwise return an empty arraylist
+            if (remainder != 0 && quotient != 0) {
+                int expandedRemainder = divisor - remainder;
+                int expandedQuotient = quotient + 1;
+                int remainderRatioFactor = remainder / expandedRemainder;
+                int expandedRemainderRatioFactor = expandedRemainder / remainder;
 
-            if (remainderRatioFactor == 0) {
-                remainderRatioFactor = 1;
-            }
-            if (expandedRemainderRatioFactor == 0) {
-                expandedRemainderRatioFactor = 1;
-            }
+                if (remainderRatioFactor == 0) {
+                    remainderRatioFactor = 1;
+                }
+                if (expandedRemainderRatioFactor == 0) {
+                    expandedRemainderRatioFactor = 1;
+                }
 
-            while (stsCounter < dividend && safetyCounter < 100) {
-                for(int i = 0; i < remainderRatioFactor; i++) {
-                    if ((stsCounter + expandedQuotient) <= dividend) {
-                        stsList.add(expandedQuotient);
-                        stsCounter = stsCounter + expandedQuotient;
+                while (stsCounter < dividend && safetyCounter < 100) {
+                    for (int i = 0; i < remainderRatioFactor; i++) {
+                        if ((stsCounter + expandedQuotient) <= dividend) {
+                            stsList.add(expandedQuotient);
+                            stsCounter = stsCounter + expandedQuotient;
+                        }
+                    }
+                    for (int j = 0; j < expandedRemainderRatioFactor; j++) {
+                        if ((stsCounter + quotient) <= dividend) {
+                            stsList.add(quotient);
+                            stsCounter = stsCounter + quotient;
+                        }
+                    }
+                    safetyCounter++;
+                }
+            } else if (remainder == 0) {
+                // This by definition will be mirrored about its center
+                while (stsCounter < dividend && safetyCounter < 100) {
+                    for (int j = 0; j < divisor; j++) {
+                        if ((stsCounter + quotient) <= dividend) {
+                            stsList.add(quotient);
+                            stsCounter = stsCounter + quotient;
+                        }
+                    }
+                    safetyCounter++;
+                }
+            } else {
+                // We encounter this case whenever the totalStitchesToDropInCenterCap is less than the totalRowsToDropOverCenterCap
+                /* First we need to figure out how many "extra" rows we will have by simply
+                 * subtracting the stitches to drop from the rows to drop over. This will tell us how
+                 * many zeroes we will have to add to our arraylist. */
+                int extraRows = divisor - dividend;
+                // Divide the arraylist length by the number of zeroes we need to put in so we know where to put them.
+                int arrayListSectionLength = Math.round((float) remainder / extraRows);
+
+                // Counters
+                int countOfOne = 0;
+                int countOfZero = 0;
+                boolean insertZero;
+
+                for (int i = 0; i < divisor; i++) {
+                    /* Since the quotient will always be 0 in this case, the expanded quotient will always be 1.
+                     * This means that we bind off 1 stitch [remainder] times, and insert zeroes where they are
+                     * needed so we get enough rows. */
+                    // First test if it is time to add a zero.
+                    try {
+                        insertZero = (i + 1) % arrayListSectionLength == 0;
+                    } catch (Exception exception) {
+                        Log.d("SLEEVECAP", "arrayListSectionLength is zero: " + exception);
+                        insertZero = false;
+                    }
+
+                    if (insertZero && countOfZero < extraRows) {
+                        stsList.add(0);
+                        countOfZero++;
+                    } else if (countOfOne < remainder) {
+                        stsList.add(1);
+                        countOfOne++;
+                    } else {
+                        stsList.add(0);
                     }
                 }
-                for(int j = 0; j < expandedRemainderRatioFactor; j++) {
-                    if ((stsCounter + quotient) <= dividend) {
-                        stsList.add(quotient);
-                        stsCounter = stsCounter + quotient;
-                    }
-                }
-                safetyCounter++;
             }
-        } else if (remainder == 0) {
-            while (stsCounter < dividend && safetyCounter < 100) {
-                for(int j = 0; j < divisor; j++) {
-                    if ((stsCounter + quotient) <= dividend) {
-                        stsList.add(quotient);
-                        stsCounter = stsCounter + quotient;
-                    }
-                }
-                safetyCounter++;
-            }
-            if (stsCounter != dividend) {
-                //Log.e("SleeveCapERROR", "The stitch counter does not equal the total stitches to drop.");
-            }
+            stsList = mirrorCenterCapArraylist(stsList);
         }
-
-        // If the arraylist size is odd, take the last item and split it into two, and insert one of the new halves right in the middle (for symmetry)
-        if (stsList.size() % 2 == 1) {
-            int lastItem = stsList.get(stsList.size() - 1);
-            int middlePosition = stsList.size() / 2;
-            lastItem = lastItem / 2;
-            stsList.set(stsList.size() - 1, lastItem);
-            stsList.add(middlePosition, lastItem);
-        }
-
         return stsList;
+    }
+
+    private static ArrayList<Integer> mirrorCenterCapArraylist(ArrayList<Integer> arrayList) {
+        /* If the arraylist size is odd, take the last item and split it into two,
+         * and insert one of the new halves right in the middle (for symmetry). */
+        if (arrayList.size() % 2 == 1) {
+            int lastItem = arrayList.get(arrayList.size() - 1);
+            int middlePosition = arrayList.size() / 2;
+            lastItem = lastItem / 2;
+            arrayList.set(arrayList.size() - 1, lastItem);
+            arrayList.add(middlePosition, lastItem);
+        }
+
+        // If the arraylist is even, let's make sure it mirrors over its center
+        if (arrayList.size() % 2 == 0) {
+            ArrayList<Integer> stsListHalf = new ArrayList<>();
+            for (int i = 0; i < (arrayList.size() / 2); i++) {
+                // Get the left half of the arraylist
+                stsListHalf.add(arrayList.get(i));
+            }
+            // Clear the current stsList
+            arrayList.clear();
+            // Add the left half
+            arrayList.addAll(stsListHalf);
+            // Add the right (mirrored) half
+            Collections.reverse(stsListHalf);
+            arrayList.addAll(stsListHalf);
+        }
+
+        return arrayList;
     }
 
     private static boolean isUpperArmStitchCountEven(Project project) {
@@ -1771,12 +1833,12 @@ public class SweaterOutline extends AppCompatActivity {
         return upperArmStitchCount % 2 == 0;
     }
 
-    private static void largeLog(String tag, String content) {
+    private static void largeLog(String msgTag, String content) {
         if (content.length() > 4000) {
-            //Log.d(tag, content.substring(0, 4000));
-            largeLog(tag, content.substring(4000));
+            //Log.d(msgTag, content.substring(0, 4000));
+            largeLog(msgTag, content.substring(4000));
         } else {
-            //Log.d(tag, content);
+            //Log.d(msgTag, content);
         }
     }
 
