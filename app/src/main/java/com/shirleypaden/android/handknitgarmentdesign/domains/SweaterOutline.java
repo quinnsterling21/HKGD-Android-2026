@@ -1567,10 +1567,6 @@ public class SweaterOutline extends AppCompatActivity {
 
         ArrayList<Integer> centerCapStsDrops = shapingFormulaCenterCap(totalRowsToDropOverCenterCap, totalStitchesToDropInCenterCap);
 
-        // TODO - remove after testing this out
-        shapingFormulaCenterCap(20, 22);
-        shapingFormulaCenterCap(20, 40);
-
         // **********************************
         // Create whole array of stitch drops
         // **********************************
@@ -1625,12 +1621,11 @@ public class SweaterOutline extends AppCompatActivity {
         }
 
         // Right half of center cap (#2)
-        //int halfSizeOfCenterCapStsDrops = centerCapStsDrops.size() / 2;
         for (int r = 0; r < halfSizeOfCenterCapStsDrops; r++) {
             hiddenSquares = hiddenSquares + 2;
-            // Use [halfSizeOfCenterCapStsDrops + r] here so we start in the middle of the array and continue forward with the sts drops
-            // TODO - revisit this item.  We are sort of mirroring the drops by accident, which we don't want.  We are going to mirror this in the shaping formula method.
-            for(int s = 0; s < centerCapStsDrops.get(centerCapStsDrops.size() - 1 - r); s++) {
+            /* Use [halfSizeOfCenterCapStsDrops + r] here so we start in the middle of the array
+             * and continue forward with the sts drops since we already mirrored this array. */
+            for(int s = 0; s < centerCapStsDrops.get(halfSizeOfCenterCapStsDrops + r); s++) {
                 graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
                 colNum++;
             }
@@ -1709,8 +1704,8 @@ public class SweaterOutline extends AppCompatActivity {
         // The divisor represents the rows to drop over
         // The dividend represents the stitches to drop over those rows
 
-        Log.i("Counts", "Sts: " + dividend);
-        Log.i("Counts", "Rows: " + divisor);
+        //Log.i("Counts", "Sts: " + dividend);
+        //Log.i("Counts", "Rows: " + divisor);
 
         int quotient = dividend / divisor;
         int remainder = dividend % divisor;
@@ -1722,7 +1717,6 @@ public class SweaterOutline extends AppCompatActivity {
         if (divisor > 0) {
             // Make sure we have rows to drop over, otherwise return an empty arraylist
             if (remainder != 0 && quotient != 0) {
-                // TODO - we need to make this output arraylist mirror over its center
                 int expandedRemainder = divisor - remainder;
                 int expandedQuotient = quotient + 1;
                 int remainderRatioFactor = remainder / expandedRemainder;
@@ -1797,49 +1791,40 @@ public class SweaterOutline extends AppCompatActivity {
                         stsList.add(0);
                     }
                 }
-
-                // Now we need to organize our arraylist better
-                // First find how many zeroes and ones there are
-                int zeroCount = 0;
-                int oneCount = 0;
-                for (int i = 0; i < stsList.size(); i++) {
-                    if (stsList.get(i) == 0) {
-                        zeroCount++;
-                    } else {
-                        oneCount++;
-                    }
-                }
-
-                // If the arraylist is even, let's make sure it mirrors over its center
-                if (zeroCount % 2 == 0 && oneCount % 2 == 0) {
-                    // Both are even
-                    ArrayList<Integer> stsListHalf = new ArrayList<>();
-                    for (int i = 0; i < (stsList.size() / 2); i++) {
-                        // Get the left half of the arraylist
-                        stsListHalf.add(stsList.get(i));
-                    }
-                    // Clear the current stsList
-                    stsList.clear();
-                    // Add the left half
-                    stsList.addAll(stsListHalf);
-                    // Add the right (mirrored) half
-                    Collections.reverse(stsListHalf);
-                    stsList.addAll(stsListHalf);
-                }
             }
-
-            /* If the arraylist size is odd, take the last item and split it into two,
-             * and insert one of the new halves right in the middle (for symmetry). */
-            if (stsList.size() % 2 == 1) {
-                int lastItem = stsList.get(stsList.size() - 1);
-                int middlePosition = stsList.size() / 2;
-                lastItem = lastItem / 2;
-                stsList.set(stsList.size() - 1, lastItem);
-                stsList.add(middlePosition, lastItem);
-            }
+            stsList = mirrorCenterCapArraylist(stsList);
         }
-        Log.i("Counts", "stsList: " + stsList.toString());
         return stsList;
+    }
+
+    private static ArrayList<Integer> mirrorCenterCapArraylist(ArrayList<Integer> arrayList) {
+        /* If the arraylist size is odd, take the last item and split it into two,
+         * and insert one of the new halves right in the middle (for symmetry). */
+        if (arrayList.size() % 2 == 1) {
+            int lastItem = arrayList.get(arrayList.size() - 1);
+            int middlePosition = arrayList.size() / 2;
+            lastItem = lastItem / 2;
+            arrayList.set(arrayList.size() - 1, lastItem);
+            arrayList.add(middlePosition, lastItem);
+        }
+
+        // If the arraylist is even, let's make sure it mirrors over its center
+        if (arrayList.size() % 2 == 0) {
+            ArrayList<Integer> stsListHalf = new ArrayList<>();
+            for (int i = 0; i < (arrayList.size() / 2); i++) {
+                // Get the left half of the arraylist
+                stsListHalf.add(arrayList.get(i));
+            }
+            // Clear the current stsList
+            arrayList.clear();
+            // Add the left half
+            arrayList.addAll(stsListHalf);
+            // Add the right (mirrored) half
+            Collections.reverse(stsListHalf);
+            arrayList.addAll(stsListHalf);
+        }
+
+        return arrayList;
     }
 
     private static boolean isUpperArmStitchCountEven(Project project) {
