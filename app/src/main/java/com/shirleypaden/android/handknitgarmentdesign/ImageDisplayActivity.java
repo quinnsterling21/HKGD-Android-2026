@@ -170,8 +170,10 @@ public class ImageDisplayActivity extends AppCompatActivity
 
     private void printBitmap(Bitmap bitmap) {
         PrintHelper photoPrinter = new PrintHelper(this);
-        photoPrinter.setScaleMode(PrintHelper.SCALE_MODE_FIT);
-        photoPrinter.printBitmap("Shirley Paden Designs", bitmap);
+        if (photoPrinter.systemSupportsPrint()) {
+            photoPrinter.setScaleMode(PrintHelper.SCALE_MODE_FIT);
+            photoPrinter.printBitmap("Shirley Paden Designs", bitmap);
+        }
     }
 
     private Bitmap loadBitmapFromView(View v) {
