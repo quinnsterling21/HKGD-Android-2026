@@ -252,7 +252,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
@@ -293,7 +293,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
@@ -334,7 +334,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
@@ -375,7 +375,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
@@ -416,7 +416,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
@@ -457,7 +457,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
@@ -498,7 +498,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
@@ -539,7 +539,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
@@ -580,7 +580,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
@@ -621,7 +621,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
@@ -662,7 +662,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
@@ -703,7 +703,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
@@ -744,7 +744,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
@@ -785,7 +785,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
@@ -826,7 +826,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
@@ -867,7 +867,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
@@ -908,7 +908,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
@@ -949,7 +949,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
@@ -990,7 +990,7 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal"
+                android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
