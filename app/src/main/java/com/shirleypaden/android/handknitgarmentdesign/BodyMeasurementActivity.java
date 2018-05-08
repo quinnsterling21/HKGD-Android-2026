@@ -199,8 +199,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         TextView circumferenceOfGarment = (TextView) findViewById(R.id.CircumferenceOfGarmentLabel);
         TextView neckToWrist = (TextView) findViewById(R.id.NeckToWristLabel);
 
-        // TODO - start here
-
         shoulderWidth.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View v) {
@@ -397,7 +395,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             currentEtListEase = doubleTaperEtListEase;
         }
         addValidationMain(currentEtListMain);
-        addValidationEase(currentEtListEase);
+        addValidationEase(currentEtListEase, currentEtListMain);
 
         // We only have to do this with the main array list since we are actually hiding the parent, so the ease array list will be handled as well
         showHideReqdFields(currentEtListMain);
@@ -437,11 +435,15 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         }
     }
 
-    private void addValidationEase(List<EditText> etList) {
+    private void addValidationEase(List<EditText> etListEase, List<EditText> etListMain) {
         // For each EditText that we need filled in for this Project Type, add the validation
-        for (EditText et : etList) {
+        /*for (EditText et : etList) {
             et.addTextChangedListener(new BodyMeasurementValidatorEase(et));
             et.setOnFocusChangeListener(new BodyMeasurementValidatorEase(et));
+        }*/
+        for (int i = 0; i < etListEase.size(); i++) {
+            etListEase.get(i).addTextChangedListener(new BodyMeasurementValidatorEase(etListEase.get(i), etListMain.get(i)));
+            etListEase.get(i).setOnFocusChangeListener(new BodyMeasurementValidatorEase(etListEase.get(i), etListMain.get(i)));
         }
     }
 
