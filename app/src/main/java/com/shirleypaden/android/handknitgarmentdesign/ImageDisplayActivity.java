@@ -81,8 +81,9 @@ public class ImageDisplayActivity extends AppCompatActivity
             // Create a new Fragment to be placed in the activity layout
             //ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType, project, sqSizeInPixels);
 
-            // Add the fragment to the 'll_image_display' LinearLayout
+            // Get the ids of the containers for the fragments
             fragContainer = R.id.rl_image_display;
+
             //getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
 
             // Call asynctask
@@ -158,7 +159,6 @@ public class ImageDisplayActivity extends AppCompatActivity
     }
 
     public void clickPrint(View view) {
-        //View ll_view = findViewById(android.R.id.content);
         View content = findViewById(R.id.rl_image_display);
         if (content != null) {
             Bitmap bitmap = loadBitmapFromView(content);
@@ -176,16 +176,40 @@ public class ImageDisplayActivity extends AppCompatActivity
         }
     }
 
-    private Bitmap loadBitmapFromView(View v) {
+    private Bitmap loadBitmapFromView(View view) {
+        // This padding gives us approximately 0.5"
+        int paddingToAdd_x = 100;
+        int paddingToAdd_y = 100;
         try {
-            Bitmap b = Bitmap.createBitmap(v.getWidth(), v.getHeight(), Bitmap.Config.ARGB_8888);
-            Canvas c = new Canvas(b);
-            v.layout(0, 0, v.getLayoutParams().width, v.getLayoutParams().height);
-            v.draw(c);
-            return b;
+            Bitmap bitmap = Bitmap.createBitmap(
+                    view.getWidth(),
+                    view.getHeight(),
+                    Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bitmap);
+
+            view.layout(
+                    0,
+                    0,
+                    view.getLayoutParams().width,
+                    view.getLayoutParams().height);
+            view.draw(canvas);
+
+            // Now pad our bitmap and return it
+            return padBitmap(bitmap, paddingToAdd_x, paddingToAdd_y);
         } catch (Exception e) {
             return null;
         }
+    }
+
+    public Bitmap padBitmap(Bitmap Src, int padding_x, int padding_y) {
+        Bitmap outputImage = Bitmap.createBitmap(
+                Src.getWidth() + (2 * padding_x),
+                Src.getHeight() + (2 * padding_y),
+                Bitmap.Config.ARGB_8888);
+        Canvas can = new Canvas(outputImage);
+        can.drawARGB(0,0,0,0); //This represents "drawing" a clear background
+        can.drawBitmap(Src, padding_x, padding_y, null); // This will offset the image by x, y
+        return outputImage;
     }
 
     public void goToMeasurementActivity(boolean newProject, Long projId) {
@@ -227,7 +251,6 @@ public class ImageDisplayActivity extends AppCompatActivity
             getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
 
             progressBar.setVisibility(View.GONE);     // To Hide ProgressBar
-            //pb.setVisibility(View.GONE);
         }
     }
 }
