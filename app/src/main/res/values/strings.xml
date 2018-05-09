@@ -11,7 +11,7 @@
     <string name="label_measurement"><u>Measurement</u></string>
     <string name="label_ease"><u>Ease</u></string>
     <string name="label_shoulderwidth">Shoulder Width</string>
-    <string name="label_chestbust">Chest/Bust (circumference)</string>
+    <string name="label_chestbust">Chest/Bust (circum.)</string>
     <string name="label_armholedepth">Armhole Depth</string>
     <string name="label_raglandepth">Raglan Depth</string>
     <string name="label_waist">Waist (Narrowest)</string>

@@ -9,29 +9,33 @@ import android.widget.TextView;
  */
 
 public class BodyMeasurementValidatorEase extends TextValidator implements View.OnFocusChangeListener {
-    public BodyMeasurementValidatorEase(TextView textView) {
-        super(textView);
+    TextView etMain;
+
+    public BodyMeasurementValidatorEase(TextView textViewEase, TextView textViewMain) {
+        super(textViewEase);
+        this.etMain = textViewMain;
     }
 
     @Override
-    public boolean validate(TextView textView) {
-        if (TextUtils.isEmpty(textView.getText().toString())) {
-            // Set a default value of 0 if the user leave the Ease measurement blank
-            //textView.setText("0");
-            textView.setError("Measurement is required.");
+    public boolean validate(TextView textViewEase) {
+        if (TextUtils.isEmpty(textViewEase.getText().toString()) || textViewEase.getText().toString().equals("-")) {
+            // If the edittext is blank or just has a negative sign
+            textViewEase.setError("Measurement is required.");
             return false;
-        } else if (Double.parseDouble(textView.getText().toString()) < 0d) {
-            textView.setError("Measurement must be greater than or equal to zero.");
+        } else if ((Double.parseDouble(etMain.getText().toString()) + Double.parseDouble(textViewEase.getText().toString())) <= 0.001d) {
+            // This checks that the negative ease is not bigger than the measurement, thus making the garment overall measurement negative
+            textViewEase.setError("Overall measurement must be greater than zero.");
             return false;
         } else {
-            textView.setError(null);
+            // Removes the error message when everything is fine
+            textViewEase.setError(null);
             return true;
         }
     }
 
-    public void onFocusChange(View textView, boolean hasFocus) {
+    public void onFocusChange(View textViewEase, boolean hasFocus) {
         if (!hasFocus) {
-            validate((TextView) textView);
+            validate((TextView) textViewEase);
         }
     }
 }
