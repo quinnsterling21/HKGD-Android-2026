@@ -104,16 +104,28 @@
                 android:id="@+id/tv_sw_sts_per_inch"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:layout_weight="@integer/body_meas_col_weight_left"
+                android:layout_margin="@dimen/body_meas_text_margin"
                 android:labelFor="@id/et_sw_sts_per_inch"
-                android:text="@string/bm_sw_sts_per_inch" />
+                android:textAlignment="textEnd"
+                android:text="@string/bm_sw_sts_per_inch"
+                android:textSize="@dimen/body_meas_text_size" />
 
             <EditText
                 android:id="@+id/et_sw_sts_per_inch"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:inputType="number|numberDecimal" />
+                android:layout_weight="@integer/body_meas_col_weight_mid"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:textAlignment="center"
+                android:inputType="number|numberDecimal"
+                android:textSize="@dimen/body_meas_text_size" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:layout_weight="@integer/body_meas_col_weight_right" />
         </LinearLayout>
 
         <LinearLayout
@@ -129,16 +141,28 @@
                 android:id="@+id/tv_sw_rows_per_inch"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:layout_weight="@integer/body_meas_col_weight_left"
+                android:layout_margin="@dimen/body_meas_text_margin"
                 android:labelFor="@id/et_sw_rows_per_inch"
-                android:text="@string/bm_sw_rows_per_inch" />
+                android:textAlignment="textEnd"
+                android:text="@string/bm_sw_rows_per_inch"
+                android:textSize="@dimen/body_meas_text_size" />
 
             <EditText
                 android:id="@+id/et_sw_rows_per_inch"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:inputType="number|numberDecimal" />
+                android:layout_weight="@integer/body_meas_col_weight_mid"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:textAlignment="center"
+                android:inputType="number|numberDecimal"
+                android:textSize="@dimen/body_meas_text_size" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:layout_weight="@integer/body_meas_col_weight_right" />
         </LinearLayout>
 
         <LinearLayout
@@ -154,16 +178,28 @@
                 android:id="@+id/tv_sw_selvedge_sts"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:layout_weight="@integer/body_meas_col_weight_left"
+                android:layout_margin="@dimen/body_meas_text_margin"
                 android:labelFor="@id/et_sw_selvedge_sts"
-                android:text="@string/bm_sw_selvedge_sts" />
+                android:textAlignment="textEnd"
+                android:text="@string/bm_sw_selvedge_sts"
+                android:textSize="@dimen/body_meas_text_size" />
 
             <EditText
                 android:id="@+id/et_sw_selvedge_sts"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:inputType="number" />
+                android:layout_weight="@integer/body_meas_col_weight_mid"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:textAlignment="center"
+                android:inputType="number"
+                android:textSize="@dimen/body_meas_text_size" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:layout_weight="@integer/body_meas_col_weight_right" />
         </LinearLayout>
 
         <LinearLayout
