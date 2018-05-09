@@ -125,6 +125,14 @@ public class MainActivity extends AppCompatActivity
             }
         });
 
+        /* Something for a future update possibly:
+        *  If we want to autodetect whether the user should default to metric or imperial (on the
+        *  first run of the app only), we can use the class that we added, and detect which to use
+        *  with the following statement:
+        *
+        *  if (UnitLocale.getDefault() == UnitLocale.Imperial) convertToimperial();
+        *
+        *  */
     }
 
     @Override
