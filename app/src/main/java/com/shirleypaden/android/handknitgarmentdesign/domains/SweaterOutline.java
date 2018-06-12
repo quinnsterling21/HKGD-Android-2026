@@ -1267,9 +1267,16 @@ public class SweaterOutline extends AppCompatActivity {
             }
         }
 
-        // Add shelf textview with the width of the missing rows
+        // Add shelf textviews with the width of the missing rows
+        // At the top
         addShelfTextView(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
                 5, graphicArray[0].length, dt_top_cols);
+        // In the middle
+        addShelfTextView(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
+                graphicArray[0].length / 2, graphicArray[0].length, dt_top_cols);
+        // At the bottom
+        addShelfTextView(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
+                graphicArray[0].length - 5, graphicArray[0].length, dt_top_cols);
     }
 
     private static void addStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels,
