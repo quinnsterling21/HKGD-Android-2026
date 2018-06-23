@@ -683,6 +683,7 @@ public class SweaterOutline extends AppCompatActivity {
 
         // Calculate stitches across each major measurement
         // Rounding up or down here is according to pg 108 of Knitwear Design Workshop
+        // TODO - discuss this item with Shirley (6/23/18)
         int stsBust = roundDownToNearestOdd(((measBustTotal / 2.0) * spi) + selvSts);
         int stsWaist = roundUpToNearestOdd(((measWaistTotal / 2.0) * spi) + selvSts);
         int stsHips = roundDownToNearestOdd(((measHipsTotal / 2.0) * spi) + selvSts);
