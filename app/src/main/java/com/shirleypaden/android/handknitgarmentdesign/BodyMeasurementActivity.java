@@ -24,6 +24,8 @@ import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.customclasses.BodyMeasurementValidatorEase;
 import com.shirleypaden.android.handknitgarmentdesign.customclasses.BodyMeasurementValidatorMain;
+import com.shirleypaden.android.handknitgarmentdesign.customclasses.BodyMeasurementValidatorSelvedge;
+import com.shirleypaden.android.handknitgarmentdesign.customclasses.BodyMeasurementValidatorSwatch;
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 
@@ -49,6 +51,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private List<EditText> classicEtListEase;
     private List<EditText> doubleTaperEtListMain;
     private List<EditText> doubleTaperEtListEase;
+    private List<EditText> swatchEtList;
+    private List<EditText> selvedgeEtList;
     private TextView tvStsPerInch;
     private TextView tvRowsPerInch;
     private TextView tvUnits;
@@ -396,6 +400,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         }
         addValidationMain(currentEtListMain);
         addValidationEase(currentEtListEase, currentEtListMain);
+        addValidationSwatch(swatchEtList);
+        addValidationSelvedge(selvedgeEtList);
 
         // We only have to do this with the main array list since we are actually hiding the parent, so the ease array list will be handled as well
         showHideReqdFields(currentEtListMain);
@@ -444,6 +450,21 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         for (int i = 0; i < etListEase.size(); i++) {
             etListEase.get(i).addTextChangedListener(new BodyMeasurementValidatorEase(etListEase.get(i), etListMain.get(i)));
             etListEase.get(i).setOnFocusChangeListener(new BodyMeasurementValidatorEase(etListEase.get(i), etListMain.get(i)));
+        }
+    }
+
+    private void addValidationSwatch(List<EditText> etList) {
+        // For each swatch EditText, add the swatch validation
+        for (EditText et : etList) {
+            et.addTextChangedListener(new BodyMeasurementValidatorSwatch(et));
+            et.setOnFocusChangeListener(new BodyMeasurementValidatorSwatch(et));
+        }
+    }
+
+    private void addValidationSelvedge(List<EditText> etList) {
+        for (EditText et : etList) {
+            et.addTextChangedListener(new BodyMeasurementValidatorSelvedge(et));
+            et.setOnFocusChangeListener(new BodyMeasurementValidatorSelvedge(et));
         }
     }
 
@@ -722,6 +743,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         doubleTaperEtListEase = new ArrayList<>(Arrays.asList(etShoulderWidthEase, etChestBustEase, etArmholeDepthEase,
                 etRaglanDepthEase, etNeckDepthEase, etUpperArmEase, etWaistEase, etHipsEase, etLenWaistToHipEase,
                 etLenWaistToUnderarmEase));
+
+        swatchEtList = new ArrayList<>(Arrays.asList(etSwStsPerInch, etSwRowsPerInch));
+        selvedgeEtList = new ArrayList<>(Arrays.asList(etSWSelvedgeSts));
     }
 
     private void showHideReqdFields(List<EditText> currentEtList) {
