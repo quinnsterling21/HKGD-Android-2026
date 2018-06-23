@@ -1345,7 +1345,8 @@ public class SweaterOutline extends AppCompatActivity {
         int squaresWide;
         for (int i = 0; i < listOfShelves.size(); i++) {
             squaresWide = listOfShelves.get(i)[1] - listOfShelves.get(i)[0];
-            if (squaresWide > 2) {
+            // Set minimum column squares wide to show the column count textview
+            if (squaresWide > 0) {
                 // Add shelf textview with the width
                 addShelfTextView(context, relativeLayout, sqSizeInPixels, listOfShelves.get(i)[0], squaresWide,
                         listOfShelves.get(i)[2], rows, squaresWide);
