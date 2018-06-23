@@ -297,12 +297,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodyShoulderWidthEase(double bodyShoulderWidthEase) {
-        if (bodyShoulderWidthEase >= 0d) {
-            this.bodyShoulderWidthEase = bodyShoulderWidthEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodyShoulderWidthEase = bodyShoulderWidthEase;
+        return true;
     }
 
     public double getBodyChestBust() {
@@ -323,12 +319,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodyChestBustEase(double bodyChestBustEase) {
-        if (bodyChestBustEase >= 0d) {
-            this.bodyChestBustEase = bodyChestBustEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodyChestBustEase = bodyChestBustEase;
+        return true;
     }
 
     public double getBodyArmholeDepth() {
@@ -349,12 +341,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodyArmholeDepthEase(double bodyArmholeDepthEase) {
-        if (bodyArmholeDepthEase >= 0d) {
-            this.bodyArmholeDepthEase = bodyArmholeDepthEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodyArmholeDepthEase = bodyArmholeDepthEase;
+        return true;
     }
 
     public double getBodyRaglanDepth() {
@@ -375,12 +363,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodyRaglanDepthEase(double bodyRaglanDepthEase) {
-        if (bodyRaglanDepthEase >= 0d) {
-            this.bodyRaglanDepthEase = bodyRaglanDepthEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodyRaglanDepthEase = bodyRaglanDepthEase;
+        return true;
     }
 
     public double getBodyWaist() {
@@ -401,12 +385,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodyWaistEase(double bodyWaistEase) {
-        if (bodyWaistEase >= 0d) {
-            this.bodyWaistEase = bodyWaistEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodyWaistEase = bodyWaistEase;
+        return true;
     }
 
     public double getBodyHips() {
@@ -427,12 +407,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodyHipsEase(double bodyHipsEase) {
-        if (bodyHipsEase >= 0d) {
-            this.bodyHipsEase = bodyHipsEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodyHipsEase = bodyHipsEase;
+        return true;
     }
 
     public double getBodyNeckWidth() {
@@ -453,12 +429,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodyNeckWidthEase(double bodyNeckWidthEase) {
-        if (bodyNeckWidthEase >= 0d) {
-            this.bodyNeckWidthEase = bodyNeckWidthEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodyNeckWidthEase = bodyNeckWidthEase;
+        return true;
     }
 
     public double getBodyNeckDepth() {
@@ -479,12 +451,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodyNeckDepthEase(double bodyNeckDepthEase) {
-        if (bodyNeckDepthEase >= 0d) {
-            this.bodyNeckDepthEase = bodyNeckDepthEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodyNeckDepthEase = bodyNeckDepthEase;
+        return true;
     }
 
     public double getBodyLenAtBack() {
@@ -505,12 +473,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodyLenAtBackEase(double bodyLenAtBackEase) {
-        if (bodyLenAtBackEase >= 0d) {
-            this.bodyLenAtBackEase = bodyLenAtBackEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodyLenAtBackEase = bodyLenAtBackEase;
+        return true;
     }
 
     public double getBodyLenAtFront() {
@@ -531,12 +495,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodyLenAtFrontEase(double bodyLenAtFrontEase) {
-        if (bodyLenAtFrontEase >= 0d) {
-            this.bodyLenAtFrontEase = bodyLenAtFrontEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodyLenAtFrontEase = bodyLenAtFrontEase;
+        return true;
     }
 
     public double getBodyLenArmholeToLowerFrontEdge() {
@@ -557,12 +517,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodyLenArmholeToLowerFrontEdgeEase(double bodyLenArmholeToLowerFrontEdgeEase) {
-        if (bodyLenArmholeToLowerFrontEdgeEase >= 0d) {
-            this.bodyLenArmholeToLowerFrontEdgeEase = bodyLenArmholeToLowerFrontEdgeEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodyLenArmholeToLowerFrontEdgeEase = bodyLenArmholeToLowerFrontEdgeEase;
+        return true;
     }
 
     public double getBodySleeveLength() {
@@ -583,12 +539,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodySleeveLengthEase(double bodySleeveLengthEase) {
-        if (bodySleeveLengthEase >= 0d) {
-            this.bodySleeveLengthEase = bodySleeveLengthEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodySleeveLengthEase = bodySleeveLengthEase;
+        return true;
     }
 
     public double getBodyUpperArm() {
@@ -609,12 +561,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodyUpperArmEase(double bodyUpperArmEase) {
-        if (bodyUpperArmEase >= 0d) {
-            this.bodyUpperArmEase = bodyUpperArmEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodyUpperArmEase = bodyUpperArmEase;
+        return true;
     }
 
     public double getBodyWristBottom() {
@@ -635,12 +583,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodyWristBottomEase(double bodyWristBottomEase) {
-        if (bodyWristBottomEase >= 0d) {
-            this.bodyWristBottomEase = bodyWristBottomEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodyWristBottomEase = bodyWristBottomEase;
+        return true;
     }
 
     public double getBodyLenWaistToUnderarm() {
@@ -661,12 +605,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodyLenWaistToUnderarmEase(double bodyLenWaistToUnderarmEase) {
-        if (bodyLenWaistToUnderarmEase >= 0d) {
-            this.bodyLenWaistToUnderarmEase = bodyLenWaistToUnderarmEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodyLenWaistToUnderarmEase = bodyLenWaistToUnderarmEase;
+        return true;
     }
 
     public double getBodyLenShoulderToWaist() {
@@ -687,12 +627,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodyLenShoulderToWaistEase(double bodyLenShoulderToWaistEase) {
-        if (bodyLenShoulderToWaistEase >= 0d) {
-            this.bodyLenShoulderToWaistEase = bodyLenShoulderToWaistEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodyLenShoulderToWaistEase = bodyLenShoulderToWaistEase;
+        return true;
     }
 
     public double getBodyLenWaistToHip() {
@@ -713,12 +649,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodyLenWaistToHipEase(double bodyLenWaistToHipEase) {
-        if (bodyLenWaistToHipEase >= 0d) {
-            this.bodyLenWaistToHipEase = bodyLenWaistToHipEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodyLenWaistToHipEase = bodyLenWaistToHipEase;
+        return true;
     }
 
     public double getBodyLenWaistToBottomEdgeOfGarment() {
@@ -739,12 +671,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodyLenWaistToBottomEdgeOfGarmentEase(double bodyLenWaistToBottomEdgeOfGarmentEase) {
-        if (bodyLenWaistToBottomEdgeOfGarmentEase >= 0d) {
-            this.bodyLenWaistToBottomEdgeOfGarmentEase = bodyLenWaistToBottomEdgeOfGarmentEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodyLenWaistToBottomEdgeOfGarmentEase = bodyLenWaistToBottomEdgeOfGarmentEase;
+        return true;
     }
 
     public double getBodyCircumferenceOfGarment() {
@@ -765,12 +693,8 @@ public class Project implements Parcelable {
     }
 
     public boolean setBodyCircumferenceOfGarmentEase(double bodyCircumferenceOfGarmentEase) {
-        if (bodyCircumferenceOfGarmentEase >= 0d) {
-            this.bodyCircumferenceOfGarmentEase = bodyCircumferenceOfGarmentEase;
-            return true;
-        } else {
-            return false;
-        }
+        this.bodyCircumferenceOfGarmentEase = bodyCircumferenceOfGarmentEase;
+        return true;
     }
 
     public double getBodyNeckToWrist() {

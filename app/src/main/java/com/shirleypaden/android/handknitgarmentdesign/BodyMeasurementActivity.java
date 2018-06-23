@@ -479,7 +479,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         // Use this method to check the required fields just before saving and moving to image views
         // Check all of the EditTexts in the array that we set up for projType
         for (EditText et : ets) {
-            if (TextUtils.isEmpty(et.getText().toString()) || Double.parseDouble(et.getText().toString()) < 0d) {
+            if (TextUtils.isEmpty(et.getText().toString())) {
                 // If any of the checks fail, pop up a long toast, and return false
                 Toast.makeText(this, "Please enter valid ease measurements before proceeding.",
                         Toast.LENGTH_LONG).show();
