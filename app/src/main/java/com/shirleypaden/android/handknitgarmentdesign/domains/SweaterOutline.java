@@ -49,7 +49,7 @@ public class SweaterOutline extends AppCompatActivity {
 
     private static TextView addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
                                          int sqSizeInPixels, int invertedRowNum, int leftMargin,
-                                         int topMargin, RelativeLayout relativeLayout) {
+                                         int topMargin, RelativeLayout relativeLayout, int centerColumnOffset) {
         TextView tv = null;
 
         if (graphicArray[col][row]) {
@@ -90,15 +90,15 @@ public class SweaterOutline extends AppCompatActivity {
                 //Log.d("Problem", "We should never have hit this else statement.");
             }
 
-            // Figure out if we need thick lines
-            if ((invertedRowNum % 10 == 0 && (col + 1) % 10 == 0) && (squareLabel.equals("rbb") || squareLabel.equals("0bb"))) {
+            // Use (col + 1) here since col starts at 0 and we want to consider the first column as 1
+            if ((invertedRowNum % 10 == 0 && ((col + 1) - centerColumnOffset) % 10 == 0) && (squareLabel.equals("rbb") || squareLabel.equals("0bb"))) {
                 // We need the top of this row to be thick, and the right side to be thick
                 squareLabel += "_tb";
             } else if (invertedRowNum % 10 == 0 && (squareLabel.equals("rbr") || squareLabel.equals("rbb")
                     || squareLabel.equals("0br") || squareLabel.equals("0bb"))) {
                 // We need the top of this row to be thick
                 squareLabel += "_tt";
-            } else if ((col + 1) % 10 == 0 && (squareLabel.equals("rrb") || squareLabel.equals("rbb")
+            } else if (((col + 1) - centerColumnOffset) % 10 == 0 && (squareLabel.equals("rrb") || squareLabel.equals("rbb")
                     || squareLabel.equals("0rb") || squareLabel.equals("0bb"))) {
                 // We need the right side to be thick
                 squareLabel += "_tr";
@@ -1213,6 +1213,13 @@ public class SweaterOutline extends AppCompatActivity {
         ArrayList<ViewAndPosition> tvArray = new ArrayList<>();
         TextView tv;
 
+        // Figure out how to center the thick lines.  We don't want a thick line in the center, but offset 5 cols from the center
+        int centerColumnOffset = (graphicArray.length / 2) - 5;
+        // TODO - replace this while stmt with something that only keeps the digit in the ones position
+        while (centerColumnOffset >= 10) {
+            centerColumnOffset -= 10;
+        }
+
         //for (int i = 0; i < 1; i++) {
         for (int i = 0; i < cols; i++) {
             leftMargin = i * sqSizeInPixels;
@@ -1221,7 +1228,7 @@ public class SweaterOutline extends AppCompatActivity {
                 // Calculate the row number starting at the bottom of the graphic (invert the number)
                 invertedRowNum = rows - j;
                 // Add a NON-blank square since this is part of the graphic
-                tv = addColoredSquare(graphicArray, i, j, context, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout);
+                tv = addColoredSquare(graphicArray, i, j, context, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, centerColumnOffset);
                 if (tv != null) {
                     // Create a new object that contains the row, column and textview
                     ViewAndPosition obj = new ViewAndPosition(tv, j, i, true);
