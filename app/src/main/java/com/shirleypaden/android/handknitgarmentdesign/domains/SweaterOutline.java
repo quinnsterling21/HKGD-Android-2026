@@ -1215,10 +1215,7 @@ public class SweaterOutline extends AppCompatActivity {
 
         // Figure out how to center the thick lines.  We don't want a thick line in the center, but offset 5 cols from the center
         int centerColumnOffset = (graphicArray.length / 2) - 5;
-        // TODO - replace this while stmt with something that only keeps the digit in the ones position
-        while (centerColumnOffset >= 10) {
-            centerColumnOffset -= 10;
-        }
+        centerColumnOffset = centerColumnOffset % 10;
 
         //for (int i = 0; i < 1; i++) {
         for (int i = 0; i < cols; i++) {
