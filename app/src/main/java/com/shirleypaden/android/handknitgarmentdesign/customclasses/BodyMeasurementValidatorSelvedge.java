@@ -19,9 +19,9 @@ public class BodyMeasurementValidatorSelvedge extends TextValidator implements V
             textView.setError("Measurement is required.");
             return false;
         } else if ((int) (Double.parseDouble(textView.getText().toString())) < 0) {
-            textView.setError("Value must be positive.");
+            textView.setError("Value must not be less than zero.");
             return false;
-        } else if ((int) (Double.parseDouble(textView.getText().toString())) > 10) {
+        } else if ((int) (Double.parseDouble(textView.getText().toString())) > 4) {
             textView.setError("Value must be smaller.");
             return false;
         } else {
