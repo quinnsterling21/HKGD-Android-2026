@@ -155,6 +155,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         projDesc = project.getProjDetail();
 
         setEditTexts(project);
+        setEditTextSelectionToEnd();
 
         grabSpinner();
         setSpinnerSelection(project);
@@ -611,6 +612,21 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         etCircumferenceOfGarment.setText(Double.toString(roundToThou(project.getBodyCircumferenceOfGarment())));
         etCircumferenceOfGarmentEase.setText(Double.toString(roundToThou(project.getBodyCircumferenceOfGarmentEase())));
         etNeckToWrist.setText(Double.toString(roundToThou(project.getBodyNeckToWrist())));
+    }
+
+    private void setEditTextSelectionToEnd() {
+        // Make sure when we use the "next" button on the keyboard, the cursor is at the end and not the beginning of the text (which is default)
+        etProjTitle.setSelection(etProjTitle.length());
+        etProjDesc.setSelection(etProjDesc.length());
+        for (EditText et : swatchEtList) {
+            et.setSelection(et.length());
+        }
+        for (EditText et : selvedgeEtList) {
+            et.setSelection(et.length());
+        }
+        for (EditText et : allMeasEtList) {
+            et.setSelection(et.length());
+        }
     }
 
     private boolean getEditTextValues() {
