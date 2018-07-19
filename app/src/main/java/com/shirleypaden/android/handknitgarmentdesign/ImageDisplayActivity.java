@@ -86,8 +86,13 @@ public class ImageDisplayActivity extends AppCompatActivity
 
             //getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
 
-            // Call asynctask
-            new CreateImageTask().execute();
+            // Wrap in try/catch to prevent app crash when app is in background and Android kills the app and we try to reload this activity.
+            try {
+                // Call asynctask
+                new CreateImageTask().execute();
+            } catch (Exception exception) {
+                goToPrevDesignsActivity();
+            }
         }
     }
 
@@ -216,6 +221,11 @@ public class ImageDisplayActivity extends AppCompatActivity
         Intent intent = new Intent(this, BodyMeasurementActivity.class);
         intent.putExtra("newProject", newProject);
         intent.putExtra("projId", projId);
+        startActivity(intent);
+    }
+
+    public void goToPrevDesignsActivity() {
+        Intent intent = new Intent(this, PreviousDesignsActivity.class);
         startActivity(intent);
     }
 
