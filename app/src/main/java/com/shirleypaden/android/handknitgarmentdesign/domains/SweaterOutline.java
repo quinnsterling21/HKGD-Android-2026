@@ -575,7 +575,7 @@ public class SweaterOutline extends AppCompatActivity {
         // How many columns do we want for padding on the left side of the graphic?
         int paddingColumns = 1;
         // How many rows do we want as padding at the top (will only be shown on the left full columns?
-        int paddingRows = 10;
+        int paddingRows = 0;
 
         ArrayList<Integer> stitchDrops = armholeStitchDropsArrayList(project);
         int factorRowsPerStitchDropItem = rowsPerStitchDropItem(stitchDrops.size(), armholeRowsToDropOver(project));
@@ -597,11 +597,11 @@ public class SweaterOutline extends AppCompatActivity {
 
         // set padding columns to fully shown
         for (int n = 0; n < paddingColumns; n++) {
-            graphicArrayColumn(armholeGraphicArray, n, 0, graphicRows);
+            graphicArrayColumn(armholeGraphicArray, n, 2, graphicRows);
         }
 
         // set initial hidden squares to show to push curve down on graphic
-        int hiddenSquares = paddingRows;
+        int hiddenSquares = paddingRows + 2;
 
         // start column counter at paddingColumns to account for far left full columns added above
         int columnCounter = paddingColumns;
