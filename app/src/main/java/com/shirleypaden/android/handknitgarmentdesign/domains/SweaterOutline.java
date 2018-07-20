@@ -317,8 +317,7 @@ public class SweaterOutline extends AppCompatActivity {
         int leftRightThirds = (int) Math.floor(neckStsWide / 3.0);
         int middleThird = neckStsWide - (2 * leftRightThirds);
 
-        //ArrayList stitchDrops = figureOutStitchDropOrderOriginal(leftRightThirds);
-        ArrayList<Integer> stitchDrops = figureOutStitchDropOrder(leftRightThirds, neckDepthRows);
+        ArrayList<Integer> stitchDrops = figureOutStitchDropOrderFrontNeck(leftRightThirds, neckDepthRows);
 
         // Left third of neck section
         // Set initial hidden squares to show. Subtract 4 to allow for 4 squares at bottom.
@@ -429,7 +428,7 @@ public class SweaterOutline extends AppCompatActivity {
         }
     }
 
-    private static ArrayList<Integer> figureOutStitchDropOrder(int stitchesToDrop, int rowsToDropOver) {
+    private static ArrayList<Integer> figureOutStitchDropOrderFrontNeck(int stitchesToDrop, int rowsToDropOver) {
         // This figures out the order of stitch drops for the front neck round and armhole
         int stitchesLeft = stitchesToDrop;
         int currentHighestDrop = 0;
@@ -529,6 +528,38 @@ public class SweaterOutline extends AppCompatActivity {
         }
     }
 
+    private static ArrayList<Integer> figureOutStitchDropOrderArmhole(int stitchesToDrop, int rowsToDropOver, Project project) {
+        // This figures out the order of stitch drops for the armhole (and part of the sleeve cap)
+        // From KDW pg 75: "It usually begins with an initial bind off that measures 1/2" to 1" in width at each side,
+        // followed by successively fewer stitches bound off and ending with one or more single stitch bind offs."
+        // We'll use 0.75" for the initial bind off since it is right in the middle.
+        int stitchesLeft = stitchesToDrop;
+        ArrayList<Integer> stitchDrops = new ArrayList<>();
+        int initialBindOff = (int) (project.getSwStsPerInch() * 0.75);
+        //Log.i("Armhole", "Initial bind off: " + initialBindOff);
+
+        // Remove the initial bind-off from stitchesLeft
+        //Log.i("Armhole", "stitchesLeft: " + stitchesLeft);
+        stitchesLeft -= initialBindOff;
+        //Log.i("Armhole", "stitchesLeft: " + stitchesLeft);
+
+        int stsItem;
+        while (stitchesLeft > 0) {
+            stsItem = 1;
+            while ((stsItem < initialBindOff) && (stitchesLeft >= stsItem)) {
+                stitchDrops.add(stsItem);
+                stitchesLeft -= stsItem;
+                stsItem++;
+            }
+        }
+
+        // Sort first
+        Collections.sort(stitchDrops);
+        // Add back the initial bind off
+        stitchDrops.add(initialBindOff);
+        return stitchDrops;
+    }
+
     private static ArrayList<Integer> figureOutLinearStitchDropOrder(int stitchesToDrop, int rowsToDropOver) {
         // This figures out the order of stitch drops for a linear drop order
         int stitchesLeft = stitchesToDrop;
@@ -556,34 +587,36 @@ public class SweaterOutline extends AppCompatActivity {
         return rowsToDropOver / stitchDropArrayLen;
     }
 
-    private static ArrayList<Integer> armholeStitchDropsArrayList(Project project) {
+    private static ArrayList<Integer> armholeStitchDropsArrayList(Project project, int rowsToDropOver) {
         int stitchesToDrop = armholeStsToDrop(project);
-        int rowsToDropOver = armholeRowsToDropOver(project);
-
-        return figureOutStitchDropOrder(stitchesToDrop, rowsToDropOver);
+        //Log.i("Armhole", "Sts to drop: " + rowsToDropOver);
+        //Log.i("Armhole", "Sts drop order: " + figureOutStitchDropOrderArmhole(stitchesToDrop, rowsToDropOver, project));
+        return figureOutStitchDropOrderArmhole(stitchesToDrop, rowsToDropOver, project);
     }
 
     private static int armholeRowsToDropOver(Project project) {
-        // from DMCH: drop stitches over 1.5 inches
-        Double exactRowsToDropOverCalc = project.getSwRowsPerInch() * 1.5;
+        // from KDW pg 75: drop stitches over 1.5 to 3 inches, so let's use 2.25
+        Double exactRowsToDropOverCalc = project.getSwRowsPerInch() * 2.25;
+        //Log.i("Armhole", "Rows to drop over: " + exactRowsToDropOverCalc.intValue());
         return exactRowsToDropOverCalc.intValue();
     }
 
     public static boolean[][] armholeArray(Project project) {
         boolean armholeGraphicArray[][];
 
-        // How many columns do we want for padding on the left side of the graphic?
-        int paddingColumns = 1;
+        // How many blank columns do we want for padding on the left side of the graphic?
+        int paddingColumns = 4;
         // How many rows do we want as padding at the top (will only be shown on the left full columns?
         int paddingRows = 0;
 
-        ArrayList<Integer> stitchDrops = armholeStitchDropsArrayList(project);
-        int factorRowsPerStitchDropItem = rowsPerStitchDropItem(stitchDrops.size(), armholeRowsToDropOver(project));
+        int rowsToDropOver = armholeRowsToDropOver(project);
+
+        ArrayList<Integer> stitchDrops = armholeStitchDropsArrayList(project, rowsToDropOver);
 
         // add padding columns
         int graphicCols = paddingColumns;
         // add 2*paddingRows to allow for padding graphic on top and bottom
-        int graphicRows = (stitchDrops.size() * 2 * factorRowsPerStitchDropItem) + (2 * paddingRows);
+        int graphicRows = (stitchDrops.size() * 2) + (2 * paddingRows) + 3;
 
         for (int i = 0; i < stitchDrops.size(); i++) {
             // Here we add the value of each item since that represents the number of stitches per
@@ -606,13 +639,14 @@ public class SweaterOutline extends AppCompatActivity {
         // start column counter at paddingColumns to account for far left full columns added above
         int columnCounter = paddingColumns;
         for (int k = 0; k < stitchDrops.size(); k++) {
+            hiddenSquares = hiddenSquares + 2;
             for (int j = 0; j < (stitchDrops.get(k)); j++) {
                 graphicArrayColumn(armholeGraphicArray, columnCounter, hiddenSquares, graphicRows);
                 columnCounter++;
             }
-            hiddenSquares = hiddenSquares + (2 * factorRowsPerStitchDropItem);
         }
 
+        /*
         StringBuilder testOutput = new StringBuilder();
         for (int l = 0; l < graphicRows; l++) {
             for (int m = 0; m < graphicCols; m++) {
@@ -626,7 +660,8 @@ public class SweaterOutline extends AppCompatActivity {
             testOutput.append("\n");
         }
 
-        //Log.i("ArmholeArray", testOutput.toString());
+        Log.i("ArmholeArray", testOutput.toString());
+        */
 
         return armholeGraphicArray;
     }
@@ -1499,7 +1534,7 @@ public class SweaterOutline extends AppCompatActivity {
 
     public static boolean[][] sleeveCapArray(Project project) {
         // Section 1: Armhole Bond-Off Match
-        ArrayList<Integer> armholeStitchDrops = armholeStitchDropsArrayList(project);
+        ArrayList<Integer> armholeStitchDrops = armholeStitchDropsArrayList(project, armholeRowsToDropOver(project));
         // Reverse it so the largest drop is first
         Collections.reverse(armholeStitchDrops);
         int firstDrop = armholeStitchDrops.get(0);
