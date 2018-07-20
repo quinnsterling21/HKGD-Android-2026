@@ -602,7 +602,11 @@ public class SweaterOutline extends AppCompatActivity {
     }
 
     public static boolean[][] armholeArray(Project project) {
-        boolean armholeGraphicArray[][];
+        boolean combinedGraphicArray[][];
+        boolean armholeGraphicArrayRight[][];
+        boolean armholeGraphicArrayLeft[][];
+        boolean middleBlankCols[][];
+        int middleColCount = 5;
 
         // How many blank columns do we want for padding on the left side of the graphic?
         int paddingColumns = 4;
@@ -626,24 +630,57 @@ public class SweaterOutline extends AppCompatActivity {
 
         // Create 2D array that contains the hidden and shown squares for the graphic
         // armholeGraphicArray[columns][rows]
-        armholeGraphicArray = new boolean[graphicCols][graphicRows];
+        armholeGraphicArrayRight = new boolean[graphicCols][graphicRows];
+        armholeGraphicArrayLeft = new boolean[graphicCols][graphicRows];
+        middleBlankCols = new boolean[middleColCount][graphicRows];
+        combinedGraphicArray = new boolean[graphicCols + middleColCount + graphicCols][graphicRows];
+
+        // Set up middle blank columns
+        for (int i = 0; i < middleColCount; i++) {
+            graphicArrayColumn(middleBlankCols, i, graphicRows, graphicRows);
+        }
 
         // set padding columns to fully shown
         for (int n = 0; n < paddingColumns; n++) {
-            graphicArrayColumn(armholeGraphicArray, n, 2, graphicRows);
+            graphicArrayColumn(armholeGraphicArrayRight, n, 2, graphicRows);
+            graphicArrayColumn(armholeGraphicArrayLeft, n, 2, graphicRows);
         }
 
         // set initial hidden squares to show to push curve down on graphic
-        int hiddenSquares = paddingRows + 2;
+        int hiddenSquaresRight = paddingRows + 2;
+        int hiddenSquaresLeft = paddingRows + 2;
 
         // start column counter at paddingColumns to account for far left full columns added above
         int columnCounter = paddingColumns;
+        hiddenSquaresRight += 2;
+        hiddenSquaresLeft += 1;
         for (int k = 0; k < stitchDrops.size(); k++) {
-            hiddenSquares = hiddenSquares + 2;
             for (int j = 0; j < (stitchDrops.get(k)); j++) {
-                graphicArrayColumn(armholeGraphicArray, columnCounter, hiddenSquares, graphicRows);
+                graphicArrayColumn(armholeGraphicArrayRight, columnCounter, hiddenSquaresRight, graphicRows);
+                graphicArrayColumn(armholeGraphicArrayLeft, columnCounter, hiddenSquaresLeft, graphicRows);
                 columnCounter++;
             }
+            hiddenSquaresRight += 2;
+            hiddenSquaresLeft += 2;
+        }
+
+        // Reverse the left array
+        for(int i = 0; i < armholeGraphicArrayLeft.length / 2; i++)
+        {
+            boolean[] temp = armholeGraphicArrayLeft[i];
+            armholeGraphicArrayLeft[i] = armholeGraphicArrayLeft[armholeGraphicArrayLeft.length - i - 1];
+            armholeGraphicArrayLeft[armholeGraphicArrayLeft.length - i - 1] = temp;
+        }
+
+        // Combine all three arrays
+        for (int i = 0; i < armholeGraphicArrayLeft.length; i++) {
+            combinedGraphicArray[i] = armholeGraphicArrayLeft[i];
+        }
+        for (int i = 0; i < middleBlankCols.length; i++) {
+            combinedGraphicArray[armholeGraphicArrayLeft.length + i] = middleBlankCols[i];
+        }
+        for (int i = 0; i < armholeGraphicArrayRight.length; i++) {
+            combinedGraphicArray[armholeGraphicArrayLeft.length + middleBlankCols.length + i] = armholeGraphicArrayRight[i];
         }
 
         /*
@@ -651,7 +688,7 @@ public class SweaterOutline extends AppCompatActivity {
         for (int l = 0; l < graphicRows; l++) {
             for (int m = 0; m < graphicCols; m++) {
                 //testOutput = testOutput + graphicArray[j][i] + " ";
-                if (armholeGraphicArray[m][l]) {
+                if (armholeGraphicArrayLeft[m][l]) {
                     testOutput.append("1 ");
                 } else {
                     testOutput.append("0 ");
@@ -663,7 +700,7 @@ public class SweaterOutline extends AppCompatActivity {
         Log.i("ArmholeArray", testOutput.toString());
         */
 
-        return armholeGraphicArray;
+        return combinedGraphicArray;
     }
 
     public static boolean[][] dtLowerBodyArray(Project project) {
