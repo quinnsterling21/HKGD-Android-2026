@@ -685,10 +685,10 @@ public class SweaterOutline extends AppCompatActivity {
 
         /*
         StringBuilder testOutput = new StringBuilder();
-        for (int l = 0; l < graphicRows; l++) {
-            for (int m = 0; m < graphicCols; m++) {
+        for (int l = 0; l < combinedGraphicArray[0].length; l++) {
+            for (int m = 0; m < combinedGraphicArray.length; m++) {
                 //testOutput = testOutput + graphicArray[j][i] + " ";
-                if (armholeGraphicArrayLeft[m][l]) {
+                if (combinedGraphicArray[m][l]) {
                     testOutput.append("1 ");
                 } else {
                     testOutput.append("0 ");
@@ -1311,6 +1311,8 @@ public class SweaterOutline extends AppCompatActivity {
         // Now add all of the stitch (column) count numbers (except on the double taper)
         if (viewName.equals("DTLOWERBODY")) {
             dtAddRemovedColCount(graphicArray, context, sqSizeInPixels, relativeLayout);
+        } else if (viewName.equals("ARMHOLE")) {
+            addStitchColumnCountTextviewsArmhole(graphicArray, context, sqSizeInPixels, relativeLayout);
         } else {
             addStitchColumnCountTextviews(graphicArray, context, sqSizeInPixels, relativeLayout);
         }
@@ -1356,12 +1358,82 @@ public class SweaterOutline extends AppCompatActivity {
                 graphicArray[0].length - 5, graphicArray[0].length, dt_top_cols);
     }
 
+    private static void addStitchColumnCountTextviewsArmhole(boolean[][] graphicArray, Context context, int sqSizeInPixels,
+                                                      RelativeLayout relativeLayout) {
+        int cols = graphicArray.length;
+        int rows = graphicArray[0].length;
+
+        // This array stores the row at which we have the first true (shown square) for each column
+        int[] topOfGraphic;
+        topOfGraphic = new int[cols];
+
+        // Find the top edge of the graphic
+        int maxHeight = 1000;
+        for (int i = 0; i < cols; i++) {
+            for (int j = 0; j < rows; j++) {
+                // Find the first square that is true
+                if (graphicArray[i][j]) {
+                    topOfGraphic[i] = j;
+                    if (j < maxHeight) {
+                        maxHeight = j;
+                    }
+                    break;
+                }
+            }
+        }
+
+        //Log.i("Armhole", "topOfGraphic: " + Arrays.toString(topOfGraphic));
+
+        int startCol = 0;
+        int endCol = 1;
+        int row = topOfGraphic[0];
+        ArrayList<int[]> listOfShelves = new ArrayList<>();
+        int[] shelfItem = new int[3];
+
+        for (int i = 1; i < topOfGraphic.length; i++) {
+            if (topOfGraphic[i] == topOfGraphic[i-1]) {
+                // Update the last column to the current column
+                endCol = i + 1;
+            } else {
+                // The row of the first true for this column has changed, so the current shelf has ended.  We need to add that shelf to the list
+                if ((row != 0) && (row != maxHeight)) {
+                    shelfItem[0] = startCol;
+                    shelfItem[1] = endCol;
+                    shelfItem[2] = row;
+                    listOfShelves.add(shelfItem);
+                }
+
+
+                // And now start the new 'shelf' array
+                shelfItem = new int[3];
+                startCol = i;
+                endCol = i + 1;
+                row = topOfGraphic[i];
+            }
+        }
+        // Add the last array
+        shelfItem[0] = startCol;
+        shelfItem[1] = endCol;
+        shelfItem[2] = row;
+        listOfShelves.add(shelfItem);
+
+        // Put textviews where we have at least 3 columns wide
+        int squaresWide;
+        for (int i = 0; i < listOfShelves.size(); i++) {
+            squaresWide = listOfShelves.get(i)[1] - listOfShelves.get(i)[0];
+            // Set minimum column squares wide to show the column count textview
+            if (squaresWide > 0) {
+                // Add shelf textview with the width
+                addShelfTextView(context, relativeLayout, sqSizeInPixels, listOfShelves.get(i)[0], squaresWide,
+                        listOfShelves.get(i)[2], rows, squaresWide);
+            }
+        }
+    }
+
     private static void addStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels,
                                                       RelativeLayout relativeLayout) {
         int cols = graphicArray.length;
         int rows = graphicArray[0].length;
-        //int lastColBlankCount = rows;
-        //int currentColBlankCount = 0;
 
         // This array stores the row at which we have the first true (shown square) for each column
         int[] topOfGraphic;
@@ -1408,10 +1480,6 @@ public class SweaterOutline extends AppCompatActivity {
         shelfItem[1] = endCol;
         shelfItem[2] = row;
         listOfShelves.add(shelfItem);
-
-        /*for (int i = 0; i < listOfShelves.size(); i++) {
-            printMyArray(listOfShelves.get(i));
-        } */
 
         // Put textviews where we have at least 3 columns wide
         int squaresWide;
