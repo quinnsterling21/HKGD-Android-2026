@@ -6,7 +6,7 @@ import android.widget.RelativeLayout;
 import java.util.ArrayList;
 
 public class Armhole extends SweaterOutline {
-    boolean[][] armholeGraphicArray;
+    private boolean[][] armholeGraphicArray;
 
     public Armhole(Project project, int sqSizeInPixels, Context context, View rootView) {
         armholeGraphicArray = armholeArray(project);

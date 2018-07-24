@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 public class SleeveCap extends SweaterOutline {
-    boolean[][] sleeveCapGraphicArray;
+    private boolean[][] sleeveCapGraphicArray;
 
     public SleeveCap(Project project, int sqSizeInPixels, Context context, View rootView) {
         sleeveCapGraphicArray = sleeveCapArray(project);

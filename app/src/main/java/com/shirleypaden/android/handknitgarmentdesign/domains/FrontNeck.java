@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 public class FrontNeck extends SweaterOutline {
-    boolean[][] frontNeckAndShouldersGraphicArray;
+    private boolean[][] frontNeckAndShouldersGraphicArray;
 
     public FrontNeck(Project project, int sqSizeInPixels, Context context, View rootView) {
         frontNeckAndShouldersGraphicArray = frontNeckAndShouldersArray(project);

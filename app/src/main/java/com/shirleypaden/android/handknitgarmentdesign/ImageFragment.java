@@ -9,6 +9,7 @@ import android.view.ViewGroup;
 import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.Armhole;
+import com.shirleypaden.android.handknitgarmentdesign.domains.BackNeck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.SleeveCap;
@@ -88,7 +89,7 @@ public class ImageFragment extends Fragment {
                     break;
                 case "NECK_BACK":
                     // back neck
-                    // todo SweaterOutline.createGraphicViews("BACKNECK", project, getActivity(), rootView, sqSizeInPixels);
+                    new BackNeck(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 case "NECK_FRONT":
                     // Neck and shoulders
