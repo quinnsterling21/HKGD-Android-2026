@@ -21,9 +21,6 @@ import java.util.Collections;
  */
 
 public class SweaterOutline extends AppCompatActivity {
-    private static final String TAG = "SweaterOutline.java";
-
-    private static int square_empty = R.drawable.square_empty;
     private static int square_rrr = R.drawable.square_rrr;
     private static int square_rbr = R.drawable.square_rbr;
     private static int square_rbr_tt = R.drawable.square_rbr_thick_top;
@@ -42,32 +39,6 @@ public class SweaterOutline extends AppCompatActivity {
     private static int square_0bb_tb = R.drawable.square_0bb_thick_both;
     private static int square_0bb_tr = R.drawable.square_0bb_thick_right;
     private static int square_0bb_tt = R.drawable.square_0bb_thick_top;
-
-    public void createGraphicViews(String viewName, Project project,
-                                          Context context, View rootView, int sqSizeInPixels) {
-        switch (viewName) {
-            case "ARMHOLE":
-                // todo graphicArray = armholeArray(project);
-                //new Armhole(project, sqSizeInPixels, viewName, context, rootView);
-                break;
-            case "FRONTNECK":
-                //graphicArray = frontNeckAndShouldersArray(project);
-                //createGraphic(frontNeckAndShouldersArray(project), sqSizeInPixels, viewName, context, rootView);
-                break;
-            case "BACKNECK":
-                // todo graphicArray = backNeckAndShouldersArray(project);
-                break;
-            case "SLEEVECAP":
-                // todo graphicArray = sleeveCapArray(project);
-                break;
-            case "DTLOWERBODY":
-                // todo graphicArray = dtLowerBodyArray(project);
-                break;
-            default:
-                // todo graphicArray = armholeArray(project);
-                break;
-        }
-    }
 
     public void createGraphic(boolean[][] graphicArray, int sqSizeInPixels, Context context, View rootView) {
         RelativeLayout relativeLayout = (RelativeLayout) rootView.findViewById(R.id.rl_image_display);
@@ -234,7 +205,7 @@ public class SweaterOutline extends AppCompatActivity {
         return tv;
     }
 
-    private static TextView addSquare(Context context, int imgResource, int rowNum, int colNum, int totalCols,
+    private TextView addSquare(Context context, int imgResource, int rowNum, int colNum, int totalCols,
                                   int leftMargin, int topMargin, RelativeLayout relativeLayout) {
         // Put the square defined by imgResource into the Relative Layout
         ImageView image = new ImageView(context);
@@ -297,7 +268,7 @@ public class SweaterOutline extends AppCompatActivity {
         return null;
     }
 
-    public static void graphicArrayColumn(boolean[][] graphicArray, int columnNumber, int hiddenSquares, int totalSquares) {
+    public void graphicArrayColumn(boolean[][] graphicArray, int columnNumber, int hiddenSquares, int totalSquares) {
         for (int i = 0; i < totalSquares; i++) {
             graphicArray[columnNumber][i] = i >= hiddenSquares;
         }
@@ -400,7 +371,7 @@ public class SweaterOutline extends AppCompatActivity {
         }
     }
 
-    public static void addShelfTextView(Context context, RelativeLayout relativeLayout, int sqSizeInPixels, int leftSquareCount,
+    public void addShelfTextView(Context context, RelativeLayout relativeLayout, int sqSizeInPixels, int leftSquareCount,
                                          int squaresWide, int rowOfShelf, int totalRows, int tvText) {
         int leftMargin = leftSquareCount * sqSizeInPixels;
         int topMargin;
