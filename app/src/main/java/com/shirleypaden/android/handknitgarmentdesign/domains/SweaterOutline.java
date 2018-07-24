@@ -606,7 +606,7 @@ public class SweaterOutline extends AppCompatActivity {
         boolean armholeGraphicArrayRight[][];
         boolean armholeGraphicArrayLeft[][];
         boolean middleBlankCols[][];
-        int middleColCount = 5;
+        int middleColCount = 6;
 
         // How many blank columns do we want for padding on the left side of the graphic?
         int paddingColumns = 4;
