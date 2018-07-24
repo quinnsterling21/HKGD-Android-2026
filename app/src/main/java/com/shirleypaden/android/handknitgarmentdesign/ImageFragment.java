@@ -8,8 +8,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
+import com.shirleypaden.android.handknitgarmentdesign.domains.Armhole;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
-import com.shirleypaden.android.handknitgarmentdesign.domains.SweaterOutline;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -78,23 +78,24 @@ public class ImageFragment extends Fragment {
             switch (imageType) {
                 case "CAP":
                     // Cap shaping
-                    SweaterOutline.createGraphicViews("SLEEVECAP", project, getActivity(), rootView, sqSizeInPixels);
+                    // todo SweaterOutline.createGraphicViews("SLEEVECAP", project, getActivity(), rootView, sqSizeInPixels);
                     break;
                 case "ARMHOLE":
                     // Armhole
-                    SweaterOutline.createGraphicViews("ARMHOLE", project, getActivity(), rootView, sqSizeInPixels);
+                    //SweaterOutline.createGraphicViews("ARMHOLE", project, getActivity(), rootView, sqSizeInPixels);
+                    new Armhole(project, sqSizeInPixels, "ARMHOLE", getActivity(), rootView);
                     break;
                 case "NECK_BACK":
                     // back neck
-                    SweaterOutline.createGraphicViews("BACKNECK", project, getActivity(), rootView, sqSizeInPixels);
+                    // todo SweaterOutline.createGraphicViews("BACKNECK", project, getActivity(), rootView, sqSizeInPixels);
                     break;
                 case "NECK_FRONT":
                     // Neck and shoulders
-                    SweaterOutline.createGraphicViews("FRONTNECK", project, getActivity(), rootView, sqSizeInPixels);
+                    // todo SweaterOutline.createGraphicViews("FRONTNECK", project, getActivity(), rootView, sqSizeInPixels);
                     break;
                 case "DTLOWERBODY":
                     // Neck and shoulders
-                    SweaterOutline.createGraphicViews("DTLOWERBODY", project, getActivity(), rootView, sqSizeInPixels);
+                    // todo SweaterOutline.createGraphicViews("DTLOWERBODY", project, getActivity(), rootView, sqSizeInPixels);
                     break;
                 default:
                     break;
