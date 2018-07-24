@@ -10,6 +10,7 @@ import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.Armhole;
 import com.shirleypaden.android.handknitgarmentdesign.domains.BackNeck;
+import com.shirleypaden.android.handknitgarmentdesign.domains.DoubleTaperLowerBody;
 import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.SleeveCap;
@@ -88,17 +89,16 @@ public class ImageFragment extends Fragment {
                     new Armhole(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 case "NECK_BACK":
-                    // back neck
+                    // Back neck and shoulders
                     new BackNeck(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 case "NECK_FRONT":
-                    // Neck and shoulders
-                    // todo SweaterOutline.createGraphicViews("FRONTNECK", project, getActivity(), rootView, sqSizeInPixels);
+                    // Front neck and shoulders
                     new FrontNeck(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 case "DTLOWERBODY":
-                    // Neck and shoulders
-                    // todo SweaterOutline.createGraphicViews("DTLOWERBODY", project, getActivity(), rootView, sqSizeInPixels);
+                    // Double taper lower body
+                    new DoubleTaperLowerBody(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 default:
                     break;
