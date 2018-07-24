@@ -72,7 +72,7 @@ public class SweaterOutline extends AppCompatActivity {
             for (int j = 0; j < rows; j++) {
                 topMargin = j * sqSizeInPixels;
                 // Calculate the row number starting at the bottom of the graphic (invert the number)
-                invertedRowNum = rows - j;
+                invertedRowNum = rows - j - 1;
                 // Add a NON-blank square since this is part of the graphic
                 tv = addColoredSquare(graphicArray, i, j, context, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, centerColumnOffset);
                 if (tv != null) {
@@ -128,10 +128,10 @@ public class SweaterOutline extends AppCompatActivity {
             }
 
             // Use (col + 1) here since col starts at 0 and we want to consider the first column as 1
-            if ((invertedRowNum % 10 == 0 && ((col + 1) - centerColumnOffset) % 10 == 0) && (squareLabel.equals("rbb") || squareLabel.equals("0bb"))) {
+            if (((invertedRowNum + 1) % 10 == 0 && ((col + 1) - centerColumnOffset) % 10 == 0) && (squareLabel.equals("rbb") || squareLabel.equals("0bb"))) {
                 // We need the top of this row to be thick, and the right side to be thick
                 squareLabel += "_tb";
-            } else if (invertedRowNum % 10 == 0 && (squareLabel.equals("rbr") || squareLabel.equals("rbb")
+            } else if ((invertedRowNum + 1) % 10 == 0 && (squareLabel.equals("rbr") || squareLabel.equals("rbb")
                     || squareLabel.equals("0br") || squareLabel.equals("0bb"))) {
                 // We need the top of this row to be thick
                 squareLabel += "_tt";
@@ -228,7 +228,13 @@ public class SweaterOutline extends AppCompatActivity {
          */
         // Flag to tell if we are on the left half of the graphic image or not
         boolean leftSide = totalCols / 2 > colNum;
-        if ((imgResource == square_rbb || imgResource == square_rrb) && leftSide && rowNum % 2 == 0) {
+        if ((imgResource == square_rbb ||
+                imgResource == square_rbb_tt ||
+                imgResource == square_rbb_tr ||
+                imgResource == square_rbb_tb ||
+                imgResource == square_rrb ||
+                imgResource == square_rrb_tr)
+                && leftSide && rowNum % 2 == 0 && rowNum != 0) {
             // We have a square that we want the number to align its left edge to (a left side row number to display)
             TextView textView = new TextView(context);
             RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
@@ -237,16 +243,21 @@ public class SweaterOutline extends AppCompatActivity {
             );
             tvparams.addRule(RelativeLayout.ALIGN_LEFT, viewId);
             tvparams.addRule(RelativeLayout.ALIGN_BOTTOM, viewId);
-            tvparams.setMargins(10, 0, 10, 0);
+            tvparams.setMargins(4, 0, 0, 1);
             textView.setLayoutParams(tvparams);
             textView.setTextSize(12);
-            textView.setPadding(10, 0, 10, 0);
+            textView.setPadding(5, 0, 5, 0);
             textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
+            textView.setTextColor(context.getResources().getColor(R.color.bright_white));
             textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
+            textView.setIncludeFontPadding(false);
             textView.setText(Integer.toString(rowNum));
             // We need to return this textview so we can add it at the end so it is on top.
             return textView;
-        } else if ((imgResource == square_0br || imgResource == square_0rr) && !leftSide && rowNum % 2 == 1) {
+        } else if ((imgResource == square_0br ||
+                imgResource == square_0br_tt ||
+                imgResource == square_0rr)
+                && !leftSide && rowNum % 2 == 1 && rowNum != 0) {
             // We have a square that we want the number to align its right edge to (a right side row number)
             TextView textView = new TextView(context);
             RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
@@ -255,12 +266,14 @@ public class SweaterOutline extends AppCompatActivity {
             );
             tvparams.addRule(RelativeLayout.ALIGN_RIGHT, viewId);
             tvparams.addRule(RelativeLayout.ALIGN_BOTTOM, viewId);
-            tvparams.setMargins(10, 0, 10, 0);
+            tvparams.setMargins(0, 0, 4, 1);
             textView.setLayoutParams(tvparams);
             textView.setTextSize(12);
-            textView.setPadding(10, 0, 10, 0);
+            textView.setPadding(5, 0, 5, 0);
             textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
+            textView.setTextColor(context.getResources().getColor(R.color.bright_white));
             textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
+            textView.setIncludeFontPadding(false);
             textView.setText(Integer.toString(rowNum));
             // We need to return this textview so we can add it at the end so it is on top.
             return textView;
