@@ -4,7 +4,6 @@ import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.support.v7.app.AppCompatActivity;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -312,7 +311,7 @@ public class SweaterOutline extends AppCompatActivity {
         ll.addView(image);
     }*/
 
-    public static boolean[][] frontNeckAndShouldersArray(Project project) {
+    public boolean[][] frontNeckAndShouldersArray(Project project) {
         // [#1 Shoulder Width] * [swatch stitches per inch]
         int totalStsWide = (int) ((project.getBodyShoulderWidth() +
                 project.getBodyShoulderWidthEase()) * project.getSwStsPerInch());
@@ -1409,166 +1408,7 @@ public class SweaterOutline extends AppCompatActivity {
         return backNeckAndShouldersGraphicArray;
     }
 
-    public static boolean[][] sleeveCapArray(Project project) {
-        // Section 1: Armhole Bond-Off Match
-        // todo ArrayList<Integer> armholeStitchDrops = armholeStitchDropsArrayList(project, armholeRowsToDropOver(project));
-        // Reverse it so the largest drop is first
-        // todo Collections.reverse(armholeStitchDrops);
-        // todo int firstDrop = armholeStitchDrops.get(0);
-        int firstDrop = 1;
-        // Section 4: Final Bind-Off
-        // From pg 85 of KDW:
-        // First divide the upper arm width by 4, then subtract 1/4" (6 mm) from this number.
-        double upperArmMeasurement = project.getBodyUpperArm() + project.getBodyUpperArmEase();
-        double finalBindOffWidth = (upperArmMeasurement / 4.0) - 0.25;
-        // Multiply by stitch gauge to get the number of stitches in this width
-        // We round up to the nearest even/odd (based on if the upper arm stitch count is even or odd (per email to Shirley on 4/11/17)
-        int stsInFinalBindOff = (int) Math.ceil(finalBindOffWidth * project.getSwStsPerInch());
-        if (isUpperArmStitchCountEven(project)) {
-            // Make sure stsInFinalBindOff is even, if not add one to make it so
-            if (stsInFinalBindOff % 2 != 0) {
-                stsInFinalBindOff++;
-            }
-        } else {
-            // Make sure stsInFinalBindOff is odd, if not add one to make it so
-            if (stsInFinalBindOff % 2 == 0) {
-                stsInFinalBindOff++;
-            }
-        }
-
-        // Section 3: Top Slope
-        // From pg 86 of KDW
-        // 2" of stitches (1" on each side) are bound off over this final 0.5" of rows
-        int stsToBeBoundOffInTopSlope = ((int) Math.round(project.getSwStsPerInch())) * 2;
-        // The bind-off must occur over an even number of rows
-        int roundedRowsPerInch = (int) Math.round(project.getSwRowsPerInch());
-        if (roundedRowsPerInch % 2 != 0) {
-            roundedRowsPerInch++;
-        }
-        int rowsToWorkTheFinalBindOffs = roundedRowsPerInch / 2;
-        if (rowsToWorkTheFinalBindOffs % 2 != 0) {
-            rowsToWorkTheFinalBindOffs++;
-        }
-        //int stsToBindOffPerRow = stsToBeBoundOffInTopSlope / rowsToWorkTheFinalBindOffs;
-        ArrayList<Integer> topSlopeBindOffs = new ArrayList<>();
-        int stsBoundOffAlready = 0;
-        int avgDrop = stsToBeBoundOffInTopSlope / rowsToWorkTheFinalBindOffs;
-        for (int a = 0; a < (rowsToWorkTheFinalBindOffs / 2); a++) {
-            if (a == ((rowsToWorkTheFinalBindOffs / 2) - 1)) {
-                topSlopeBindOffs.add((stsToBeBoundOffInTopSlope / 2) - stsBoundOffAlready);
-            } else {
-                topSlopeBindOffs.add(avgDrop);
-                stsBoundOffAlready = stsBoundOffAlready + avgDrop;
-            }
-        }
-
-        // Section 2: Center Cap
-        double halfOfFinalBindOffWidth = finalBindOffWidth / 2.0;
-        double estCapLen;
-        double bustMeasurement = project.getBodyChestBust() + project.getBodyChestBustEase();
-        /* From pg 84 in KDW:
-         * For a proper fit when the pieces are seamed, the cap must be a few inches shorter than the
-         * armhole depth (underarm to shoulder).
-         * In general, the difference between the length of the sleeve cap and the length of the
-         * armhole is based on the bust/chest circumference.  Typically, for bust/chest circumferences
-         * <= 30" (76 cm), the difference is 2" (5 cm);
-         * between 30" and 48" (76 and 122 cm), the difference is 3" (7.5 cm);
-         * > 48" (122 cm), the difference is 4" (10 cm); */
-        if (bustMeasurement < 30) {
-            estCapLen = 2.0;
-        } else if (bustMeasurement >= 30 && bustMeasurement <= 48) {
-            estCapLen = 3.0;
-        } else {
-            estCapLen = 4.0;
-        }
-
-        double armholeDepth = project.getBodyArmholeDepth() + project.getBodyArmholeDepthEase();
-        double totalCapLen = armholeDepth - (estCapLen / 2.0) - halfOfFinalBindOffWidth;
-        int totalRowsInCenterCap = (int) (Math.ceil(totalCapLen) * project.getSwRowsPerInch());
-
-        int stsInUpperArm = (int) Math.round(upperArmMeasurement * project.getSwStsPerInch());
-        int totalStitchesToDropInCenterCap = stsInUpperArm - (2 * firstDrop) - stsToBeBoundOffInTopSlope - stsInFinalBindOff;
-        int totalRowsToDropOverCenterCap = totalRowsInCenterCap - 2 - rowsToWorkTheFinalBindOffs;
-
-        ArrayList<Integer> centerCapStsDrops = shapingFormulaCenterCap(totalRowsToDropOverCenterCap, totalStitchesToDropInCenterCap);
-
-        // **********************************
-        // Create whole array of stitch drops
-        // **********************************
-        int centerCapArrayCols = (2 * firstDrop) + stsInFinalBindOff + stsToBeBoundOffInTopSlope + totalStitchesToDropInCenterCap;
-        int centerCapArrayRows = 1 + 2 + 2 + (rowsToWorkTheFinalBindOffs) + (centerCapStsDrops.size());
-        int colNum = 0;
-        int hiddenSquares = centerCapArrayRows;
-
-        boolean[][] centerCapGraphicArray = new boolean[centerCapArrayCols][centerCapArrayRows];
-
-        // Left armhole bind-off match (#1)
-        hiddenSquares = hiddenSquares - 2;
-        for(int i = 0; i < firstDrop; i++) {
-            graphicArrayColumn(centerCapGraphicArray, i, hiddenSquares, centerCapArrayRows);
-            colNum++;
-        }
-
-        // Left half of center cap (#2)
-        int halfSizeOfCenterCapStsDrops = centerCapStsDrops.size() / 2;
-        for(int j = 0; j < halfSizeOfCenterCapStsDrops; j++) {
-            hiddenSquares = hiddenSquares - 2;
-            for(int k = 0; k < centerCapStsDrops.get(j); k++) {
-                graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
-                colNum++;
-            }
-        }
-
-        // Left top slope (#3)
-        for (int b = 0; b < topSlopeBindOffs.size(); b++) {
-            hiddenSquares = hiddenSquares - 2;
-            for (int m = 0; m < topSlopeBindOffs.get(b); m++) {
-                graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
-                colNum++;
-            }
-        }
-
-        // Final bind-off (#4)
-        hiddenSquares = hiddenSquares - 1;
-        for(int n = 0; n < stsInFinalBindOff; n++) {
-            graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
-            colNum++;
-        }
-
-        // Right top slope (#3)
-        Collections.reverse(topSlopeBindOffs);
-        for (int c = 0; c < topSlopeBindOffs.size(); c++) {
-            hiddenSquares = hiddenSquares + 2;
-            for (int q = 0; q < topSlopeBindOffs.get(c); q++) {
-                graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
-                colNum++;
-            }
-        }
-
-        // Right half of center cap (#2)
-        for (int r = 0; r < halfSizeOfCenterCapStsDrops; r++) {
-            hiddenSquares = hiddenSquares + 2;
-            /* Use [halfSizeOfCenterCapStsDrops + r] here so we start in the middle of the array
-             * and continue forward with the sts drops since we already mirrored this array. */
-            for(int s = 0; s < centerCapStsDrops.get(halfSizeOfCenterCapStsDrops + r); s++) {
-                graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
-                colNum++;
-            }
-        }
-
-        // Right armhole bind-off match (#1)
-        hiddenSquares = hiddenSquares + 2;
-        for(int i = 0; i < firstDrop; i++) {
-            graphicArrayColumn(centerCapGraphicArray, colNum, hiddenSquares, centerCapArrayRows);
-            colNum++;
-        }
-
-        outputGraphicToLogcat(centerCapArrayRows, centerCapArrayCols, centerCapGraphicArray);
-
-        return centerCapGraphicArray;
-    }
-
-    private static void outputGraphicToLogcat(int centerCapArrayRows, int centerCapArrayCols,
+    public void outputGraphicToLogcat(int centerCapArrayRows, int centerCapArrayCols,
                                        boolean[][] centerCapGraphicArray) {
         StringBuilder testOutput = new StringBuilder();
         for (int i = 0; i < centerCapArrayRows; i++) {
@@ -1625,140 +1465,13 @@ public class SweaterOutline extends AppCompatActivity {
         return stsList;
     }
 
-    private static ArrayList<Integer> shapingFormulaCenterCap(int divisor, int dividend) {
-        // The divisor represents the rows to drop over
-        // The dividend represents the stitches to drop over those rows
-
-        //Log.i("Counts", "Sts: " + dividend);
-        //Log.i("Counts", "Rows: " + divisor);
-
-        int quotient = dividend / divisor;
-        int remainder = dividend % divisor;
-        ArrayList<Integer> stsList = new ArrayList<>();
-
-        int stsCounter = 0;
-        int safetyCounter = 0;
-
-        if (divisor > 0) {
-            // Make sure we have rows to drop over, otherwise return an empty arraylist
-            if (remainder != 0 && quotient != 0) {
-                int expandedRemainder = divisor - remainder;
-                int expandedQuotient = quotient + 1;
-                int remainderRatioFactor = remainder / expandedRemainder;
-                int expandedRemainderRatioFactor = expandedRemainder / remainder;
-
-                if (remainderRatioFactor == 0) {
-                    remainderRatioFactor = 1;
-                }
-                if (expandedRemainderRatioFactor == 0) {
-                    expandedRemainderRatioFactor = 1;
-                }
-
-                while (stsCounter < dividend && safetyCounter < 100) {
-                    for (int i = 0; i < remainderRatioFactor; i++) {
-                        if ((stsCounter + expandedQuotient) <= dividend) {
-                            stsList.add(expandedQuotient);
-                            stsCounter = stsCounter + expandedQuotient;
-                        }
-                    }
-                    for (int j = 0; j < expandedRemainderRatioFactor; j++) {
-                        if ((stsCounter + quotient) <= dividend) {
-                            stsList.add(quotient);
-                            stsCounter = stsCounter + quotient;
-                        }
-                    }
-                    safetyCounter++;
-                }
-            } else if (remainder == 0) {
-                // This by definition will be mirrored about its center
-                while (stsCounter < dividend && safetyCounter < 100) {
-                    for (int j = 0; j < divisor; j++) {
-                        if ((stsCounter + quotient) <= dividend) {
-                            stsList.add(quotient);
-                            stsCounter = stsCounter + quotient;
-                        }
-                    }
-                    safetyCounter++;
-                }
-            } else {
-                // We encounter this case whenever the totalStitchesToDropInCenterCap is less than the totalRowsToDropOverCenterCap
-                /* First we need to figure out how many "extra" rows we will have by simply
-                 * subtracting the stitches to drop from the rows to drop over. This will tell us how
-                 * many zeroes we will have to add to our arraylist. */
-                int extraRows = divisor - dividend;
-                // Divide the arraylist length by the number of zeroes we need to put in so we know where to put them.
-                int arrayListSectionLength = Math.round((float) remainder / extraRows);
-
-                // Counters
-                int countOfOne = 0;
-                int countOfZero = 0;
-                boolean insertZero;
-
-                for (int i = 0; i < divisor; i++) {
-                    /* Since the quotient will always be 0 in this case, the expanded quotient will always be 1.
-                     * This means that we bind off 1 stitch [remainder] times, and insert zeroes where they are
-                     * needed so we get enough rows. */
-                    // First test if it is time to add a zero.
-                    try {
-                        insertZero = (i + 1) % arrayListSectionLength == 0;
-                    } catch (Exception exception) {
-                        Log.d("SLEEVECAP", "arrayListSectionLength is zero: " + exception);
-                        insertZero = false;
-                    }
-
-                    if (insertZero && countOfZero < extraRows) {
-                        stsList.add(0);
-                        countOfZero++;
-                    } else if (countOfOne < remainder) {
-                        stsList.add(1);
-                        countOfOne++;
-                    } else {
-                        stsList.add(0);
-                    }
-                }
-            }
-            stsList = mirrorCenterCapArraylist(stsList);
-        }
-        return stsList;
-    }
-
-    private static ArrayList<Integer> mirrorCenterCapArraylist(ArrayList<Integer> arrayList) {
-        /* If the arraylist size is odd, take the last item and split it into two,
-         * and insert one of the new halves right in the middle (for symmetry). */
-        if (arrayList.size() % 2 == 1) {
-            int lastItem = arrayList.get(arrayList.size() - 1);
-            int middlePosition = arrayList.size() / 2;
-            lastItem = lastItem / 2;
-            arrayList.set(arrayList.size() - 1, lastItem);
-            arrayList.add(middlePosition, lastItem);
-        }
-
-        // If the arraylist is even, let's make sure it mirrors over its center
-        if (arrayList.size() % 2 == 0) {
-            ArrayList<Integer> stsListHalf = new ArrayList<>();
-            for (int i = 0; i < (arrayList.size() / 2); i++) {
-                // Get the left half of the arraylist
-                stsListHalf.add(arrayList.get(i));
-            }
-            // Clear the current stsList
-            arrayList.clear();
-            // Add the left half
-            arrayList.addAll(stsListHalf);
-            // Add the right (mirrored) half
-            Collections.reverse(stsListHalf);
-            arrayList.addAll(stsListHalf);
-        }
-
-        return arrayList;
-    }
-
-    private static boolean isUpperArmStitchCountEven(Project project) {
+    public boolean isUpperArmStitchCountEven(Project project) {
         int upperArmStitchCount = (int) (Math.round((project.getBodyUpperArm()
                 + project.getBodyUpperArmEase()) * project.getSwStsPerInch()));
         return upperArmStitchCount % 2 == 0;
     }
 
-    private static void largeLog(String msgTag, String content) {
+    private void largeLog(String msgTag, String content) {
         if (content.length() > 4000) {
             //Log.d(msgTag, content.substring(0, 4000));
             largeLog(msgTag, content.substring(4000));
@@ -1767,17 +1480,64 @@ public class SweaterOutline extends AppCompatActivity {
         }
     }
 
+    public ArrayList<Integer> armholeStitchDropsArrayList(Project project) {
+        int stitchesToDrop = armholeStsToDrop(project);
+        return figureOutStitchDropOrderArmhole(stitchesToDrop, project);
+    }
 
-    /*private static void printMyArray(int[] myArray) {
-        // Create string from array
-        StringBuilder myArrayString = new StringBuilder();
-        for (int i = 0; i < myArray.length; i++) {
-            if (i > 0) {
-                myArrayString.append(", ");
+    private int armholeRowsToDropOver(Project project) {
+        // 7/24/18 - NO LONGER USING THIS. We just assume two rows per stitch drop
+        // from KDW pg 75: drop stitches over 1.5 to 3 inches, so let's use 2.25
+        Double exactRowsToDropOverCalc = project.getSwRowsPerInch() * 2.25;
+        //Log.i("Armhole", "Rows to drop over: " + exactRowsToDropOverCalc.intValue());
+        return exactRowsToDropOverCalc.intValue();
+    }
+
+    private ArrayList<Integer> figureOutStitchDropOrderArmhole(int stitchesToDrop, Project project) {
+        // This figures out the order of stitch drops for the armhole (and part of the sleeve cap)
+        // From KDW pg 75: "It usually begins with an initial bind off that measures 1/2" to 1" in width at each side,
+        // followed by successively fewer stitches bound off and ending with one or more single stitch bind offs."
+        // We'll use 0.75" for the initial bind off since it is right in the middle.
+        int stitchesLeft = stitchesToDrop;
+        ArrayList<Integer> stitchDrops = new ArrayList<>();
+        int initialBindOff = (int) (project.getSwStsPerInch() * 0.75);
+        //Log.i("Armhole", "Initial bind off: " + initialBindOff);
+
+        // Remove the initial bind-off from stitchesLeft
+        //Log.i("Armhole", "stitchesLeft: " + stitchesLeft);
+        stitchesLeft -= initialBindOff;
+        //Log.i("Armhole", "stitchesLeft: " + stitchesLeft);
+
+        int stsItem;
+        while (stitchesLeft > 0) {
+            stsItem = 1;
+            while ((stsItem < initialBindOff) && (stitchesLeft >= stsItem)) {
+                stitchDrops.add(stsItem);
+                stitchesLeft -= stsItem;
+                stsItem++;
             }
-            myArrayString.append(myArray[i]);
         }
 
-        Log.i("My array top", myArrayString.toString());
-    }*/
+        // Sort first
+        Collections.sort(stitchDrops);
+        // Add back the initial bind off
+        stitchDrops.add(initialBindOff);
+        return stitchDrops;
+    }
+
+    private int armholeStsToDrop(Project project) {
+            /* From pg 24 of DMCH
+              We divide the bust by 2 to get the width of the garment back or front (bust
+              is a circumference measurement). We then divide the difference between the garment
+              width and crossback by 2 to split the amount between both armholes.
+
+              ([#2 Bust / 2] - [#1 Shoulder Width (crossback)]) / 2
+             */
+
+        int bustSts = (int) ((project.getBodyChestBust() +
+                project.getBodyChestBustEase()) * project.getSwStsPerInch() / 2);
+        int shoulderWidthSts = (int) ((project.getBodyShoulderWidth() +
+                project.getBodyShoulderWidthEase()) * project.getSwStsPerInch());
+        return (bustSts - shoulderWidthSts) / 2;
+    }
 }

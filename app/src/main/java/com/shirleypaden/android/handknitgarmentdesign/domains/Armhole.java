@@ -4,7 +4,6 @@ import android.content.Context;
 import android.view.View;
 import android.widget.RelativeLayout;
 import java.util.ArrayList;
-import java.util.Collections;
 
 public class Armhole extends SweaterOutline {
     boolean[][] armholeGraphicArray;
@@ -14,7 +13,7 @@ public class Armhole extends SweaterOutline {
         createGraphic(armholeGraphicArray, sqSizeInPixels, viewName, context, rootView);
     }
 
-    public static boolean[][] armholeArray(Project project) {
+    public boolean[][] armholeArray(Project project) {
         boolean combinedGraphicArray[][];
         boolean armholeGraphicArrayRight[][];
         boolean armholeGraphicArrayLeft[][];
@@ -26,9 +25,7 @@ public class Armhole extends SweaterOutline {
         // How many rows do we want as padding at the top (will only be shown on the left full columns?
         int paddingRows = 0;
 
-        int rowsToDropOver = armholeRowsToDropOver(project);
-
-        ArrayList<Integer> stitchDrops = armholeStitchDropsArrayList(project, rowsToDropOver);
+        ArrayList<Integer> stitchDrops = armholeStitchDropsArrayList(project);
 
         // add padding columns
         int graphicCols = paddingColumns;
@@ -187,67 +184,5 @@ public class Armhole extends SweaterOutline {
                         listOfShelves.get(i)[2], rows, squaresWide);
             }
         }
-    }
-
-    private static ArrayList<Integer> armholeStitchDropsArrayList(Project project, int rowsToDropOver) {
-        int stitchesToDrop = armholeStsToDrop(project);
-        //Log.i("Armhole", "Sts to drop: " + rowsToDropOver);
-        //Log.i("Armhole", "Sts drop order: " + figureOutStitchDropOrderArmhole(stitchesToDrop, rowsToDropOver, project));
-        return figureOutStitchDropOrderArmhole(stitchesToDrop, rowsToDropOver, project);
-    }
-
-    private static int armholeRowsToDropOver(Project project) {
-        // from KDW pg 75: drop stitches over 1.5 to 3 inches, so let's use 2.25
-        Double exactRowsToDropOverCalc = project.getSwRowsPerInch() * 2.25;
-        //Log.i("Armhole", "Rows to drop over: " + exactRowsToDropOverCalc.intValue());
-        return exactRowsToDropOverCalc.intValue();
-    }
-
-    private static ArrayList<Integer> figureOutStitchDropOrderArmhole(int stitchesToDrop, int rowsToDropOver, Project project) {
-        // This figures out the order of stitch drops for the armhole (and part of the sleeve cap)
-        // From KDW pg 75: "It usually begins with an initial bind off that measures 1/2" to 1" in width at each side,
-        // followed by successively fewer stitches bound off and ending with one or more single stitch bind offs."
-        // We'll use 0.75" for the initial bind off since it is right in the middle.
-        int stitchesLeft = stitchesToDrop;
-        ArrayList<Integer> stitchDrops = new ArrayList<>();
-        int initialBindOff = (int) (project.getSwStsPerInch() * 0.75);
-        //Log.i("Armhole", "Initial bind off: " + initialBindOff);
-
-        // Remove the initial bind-off from stitchesLeft
-        //Log.i("Armhole", "stitchesLeft: " + stitchesLeft);
-        stitchesLeft -= initialBindOff;
-        //Log.i("Armhole", "stitchesLeft: " + stitchesLeft);
-
-        int stsItem;
-        while (stitchesLeft > 0) {
-            stsItem = 1;
-            while ((stsItem < initialBindOff) && (stitchesLeft >= stsItem)) {
-                stitchDrops.add(stsItem);
-                stitchesLeft -= stsItem;
-                stsItem++;
-            }
-        }
-
-        // Sort first
-        Collections.sort(stitchDrops);
-        // Add back the initial bind off
-        stitchDrops.add(initialBindOff);
-        return stitchDrops;
-    }
-
-    private static int armholeStsToDrop(Project project) {
-            /* From pg 24 of DMCH
-              We divide the bust by 2 to get the width of the garment back or front (bust
-              is a circumference measurement). We then divide the difference between the garment
-              width and crossback by 2 to split the amount between both armholes.
-
-              ([#2 Bust / 2] - [#1 Shoulder Width (crossback)]) / 2
-             */
-
-        int bustSts = (int) ((project.getBodyChestBust() +
-                project.getBodyChestBustEase()) * project.getSwStsPerInch() / 2);
-        int shoulderWidthSts = (int) ((project.getBodyShoulderWidth() +
-                project.getBodyShoulderWidthEase()) * project.getSwStsPerInch());
-        return (bustSts - shoulderWidthSts) / 2;
     }
 }

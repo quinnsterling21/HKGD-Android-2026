@@ -10,6 +10,7 @@ import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.Armhole;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
+import com.shirleypaden.android.handknitgarmentdesign.domains.SleeveCap;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -78,11 +79,10 @@ public class ImageFragment extends Fragment {
             switch (imageType) {
                 case "CAP":
                     // Cap shaping
-                    // todo SweaterOutline.createGraphicViews("SLEEVECAP", project, getActivity(), rootView, sqSizeInPixels);
+                    new SleeveCap(project, sqSizeInPixels, "SLEEVECAP", getActivity(), rootView);
                     break;
                 case "ARMHOLE":
                     // Armhole
-                    //SweaterOutline.createGraphicViews("ARMHOLE", project, getActivity(), rootView, sqSizeInPixels);
                     new Armhole(project, sqSizeInPixels, "ARMHOLE", getActivity(), rootView);
                     break;
                 case "NECK_BACK":
