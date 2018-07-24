@@ -18,7 +18,7 @@ public class Armhole extends SweaterOutline {
         boolean armholeGraphicArrayRight[][];
         boolean armholeGraphicArrayLeft[][];
         boolean middleBlankCols[][];
-        int middleColCount = 6;
+        int middleColCount = 4; // This is the count of columns in the middle of the graphic, separating the left and right sides
 
         // How many blank columns do we want for padding on the left side of the graphic?
         int paddingColumns = 4;
