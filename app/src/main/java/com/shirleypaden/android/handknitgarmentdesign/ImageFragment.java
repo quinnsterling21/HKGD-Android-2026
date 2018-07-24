@@ -9,6 +9,7 @@ import android.view.ViewGroup;
 import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.Armhole;
+import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.SleeveCap;
 
@@ -79,11 +80,11 @@ public class ImageFragment extends Fragment {
             switch (imageType) {
                 case "CAP":
                     // Cap shaping
-                    new SleeveCap(project, sqSizeInPixels, "SLEEVECAP", getActivity(), rootView);
+                    new SleeveCap(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 case "ARMHOLE":
                     // Armhole
-                    new Armhole(project, sqSizeInPixels, "ARMHOLE", getActivity(), rootView);
+                    new Armhole(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 case "NECK_BACK":
                     // back neck
@@ -92,6 +93,7 @@ public class ImageFragment extends Fragment {
                 case "NECK_FRONT":
                     // Neck and shoulders
                     // todo SweaterOutline.createGraphicViews("FRONTNECK", project, getActivity(), rootView, sqSizeInPixels);
+                    new FrontNeck(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 case "DTLOWERBODY":
                     // Neck and shoulders

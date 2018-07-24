@@ -23,7 +23,6 @@ import java.util.Collections;
 public class SweaterOutline extends AppCompatActivity {
     private static final String TAG = "SweaterOutline.java";
 
-    private static boolean frontNeckAndShouldersGraphicArray[][];
     private static boolean backNeckAndShouldersGraphicArray[][];
     private static int square_empty = R.drawable.square_empty;
     private static int square_rrr = R.drawable.square_rrr;
@@ -55,7 +54,7 @@ public class SweaterOutline extends AppCompatActivity {
                 break;
             case "FRONTNECK":
                 //graphicArray = frontNeckAndShouldersArray(project);
-                createGraphic(frontNeckAndShouldersArray(project), sqSizeInPixels, viewName, context, rootView);
+                //createGraphic(frontNeckAndShouldersArray(project), sqSizeInPixels, viewName, context, rootView);
                 break;
             case "BACKNECK":
                 // todo graphicArray = backNeckAndShouldersArray(project);
@@ -72,7 +71,7 @@ public class SweaterOutline extends AppCompatActivity {
         }
     }
 
-    public void createGraphic(boolean[][] graphicArray, int sqSizeInPixels, String viewName, Context context, View rootView) {
+    public void createGraphic(boolean[][] graphicArray, int sqSizeInPixels, Context context, View rootView) {
         RelativeLayout relativeLayout = (RelativeLayout) rootView.findViewById(R.id.rl_image_display);
         ArrayList<ViewAndPosition> tvArray = new ArrayList<>();
 
@@ -83,7 +82,8 @@ public class SweaterOutline extends AppCompatActivity {
         addRowCountTextviews(tvArray, relativeLayout);
 
         // Now add all of the stitch (column) count numbers (except on the double taper)
-        if (viewName.equals("DTLOWERBODY")) {
+        if (false) {
+        //if (viewName.equals("DTLOWERBODY")) {
             dtAddRemovedColCount(graphicArray, context, sqSizeInPixels, relativeLayout);
         } else {
             addStitchColumnCountTextviews(graphicArray, context, sqSizeInPixels, relativeLayout);
@@ -304,154 +304,6 @@ public class SweaterOutline extends AppCompatActivity {
         return null;
     }
 
-    /*private static void addSquareOriginal(Context context, LinearLayout ll, int imgResource) {
-        // Puts the square defined by imgResource into the LinearLayout ll
-        ImageView image = new ImageView(context);
-        image.setBackgroundResource(imgResource);
-        ll.addView(image);
-    }*/
-
-    public boolean[][] frontNeckAndShouldersArray(Project project) {
-        // [#1 Shoulder Width] * [swatch stitches per inch]
-        int totalStsWide = (int) ((project.getBodyShoulderWidth() +
-                project.getBodyShoulderWidthEase()) * project.getSwStsPerInch());
-
-        // DMC pg 25 states "use half for neck opening", so half of what is left for each shoulder
-        int shoulderStsWide = totalStsWide / 4;
-
-        /* Since we use integer arithmetic above, we need to figure out the remaining stitches by
-           subtracting what we used in both shoulders, thus [shoulderStsWide * 2].
-          */
-        int neckStsWide = totalStsWide - (shoulderStsWide * 2);
-
-        // ([#4 Raglan depth] - [#3 armhole depth]) * [swatch rows per inch]
-        int shoulderRowsDropped = (int) (((project.getBodyRaglanDepth() +
-                project.getBodyRaglanDepthEase()) -
-                (project.getBodyArmholeDepth() + project.getBodyArmholeDepthEase())) *
-                project.getSwRowsPerInch());
-        if (shoulderRowsDropped < 0) {
-            shoulderRowsDropped = 0;
-        }
-
-        // [#8 Neck depth] * [swatch rows per inch]
-        int neckRowsDropped = (int) ((project.getBodyNeckDepth() +
-                project.getBodyNeckDepthEase()) * project.getSwRowsPerInch());
-
-        // helper to make graphic
-        int totalGraphicRows;
-        if (neckRowsDropped > shoulderRowsDropped) {
-            totalGraphicRows = Math.max(0, neckRowsDropped) + 4 + 2;
-        } else {
-            totalGraphicRows = Math.max(0, shoulderRowsDropped) + 4 + 2;
-        }
-
-        // Create 2D array that contains the hidden and shown squares for the graphic
-        frontNeckAndShouldersGraphicArray = new boolean[(shoulderStsWide * 2) + neckStsWide][totalGraphicRows];
-
-        // Create the combined array of the 3 parts
-        leftShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows, frontNeckAndShouldersGraphicArray);
-        frontNeckArray(neckStsWide, neckRowsDropped, totalGraphicRows, shoulderStsWide);
-        rightShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows, neckStsWide, frontNeckAndShouldersGraphicArray);
-
-        StringBuilder testOutput = new StringBuilder();
-        for (int i = 0; i < totalGraphicRows; i++) {
-            for (int j = 0; j < ((shoulderStsWide * 2) + neckStsWide); j++) {
-                //testOutput = testOutput + graphicArray[j][i] + " ";
-                if (frontNeckAndShouldersGraphicArray[j][i]) {
-                    testOutput.append("1 ");
-                } else {
-                    testOutput.append("0 ");
-                }
-            }
-            testOutput.append("\n");
-        }
-
-        largeLog("FrontNeckGraphicArray", testOutput.toString());
-
-        return frontNeckAndShouldersGraphicArray;
-    }
-
-    private static void leftShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
-                                          int totalRows, boolean[][] array) {
-        int hiddenSquares = 2 + Math.max(0, (shoulderRowsDropped - 2));
-        int colCounter = 0;
-        ArrayList<Integer> stitchDrops = figureOutLinearStitchDropOrder(shoulderStsWide, shoulderRowsDropped);
-        for (int stitchDropItem: stitchDrops) {
-            for (int i = 0; i < stitchDropItem; i++) {
-                graphicArrayColumn(array, colCounter, hiddenSquares, totalRows);
-                colCounter++;
-            }
-            hiddenSquares = Math.max(0, (hiddenSquares - 2));
-        }
-    }
-
-    private static void frontNeckArray(int neckStsWide, int neckDepthRows, int totalRows, int shoulderStsWide) {
-        int hiddenSquares;
-        int leftRightThirds = (int) Math.floor(neckStsWide / 3.0);
-        int middleThird = neckStsWide - (2 * leftRightThirds);
-
-        ArrayList<Integer> stitchDrops = figureOutStitchDropOrderFrontNeck(leftRightThirds, neckDepthRows);
-
-        // Left third of neck section
-        // Set initial hidden squares to show. Subtract 4 to allow for 4 squares at bottom.
-        hiddenSquares = totalRows - (stitchDrops.size() * 2) - 4;
-
-        // we need a counter to count the neck section columns
-        int neckColCounter = 0;
-        for (int i = 0; i < stitchDrops.size(); i++) {
-            for (int j = 0; j < stitchDrops.get(i); j++) {
-                // Since this is the second section (after the left shoulder, we need to add shoulderStsWide to neckColCounter
-                graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
-                neckColCounter++;
-            }
-            hiddenSquares = hiddenSquares + 2;
-        }
-
-        // middle third of neck
-        for (int k = 0; k < middleThird; k++) {
-            graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
-            neckColCounter++;
-        }
-
-        // Subtract a hidden square for the first row addition (see graphic pg 21 of DMCH)
-        hiddenSquares--;
-
-        // right third of neck
-        Collections.reverse(stitchDrops);
-        for (int l = 0; l < stitchDrops.size(); l++) {
-            int numStitches = stitchDrops.get(l);
-            for (int m = 0; m < numStitches; m++) {
-                graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
-                neckColCounter++;
-            }
-            hiddenSquares = hiddenSquares - 2;
-        }
-    }
-
-    private static void rightShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
-                                           int totalRows, int neckStsWide, boolean[][] array) {
-        // 0 + 2
-        int hiddenSquares = 2;
-        int colCounter = 0;
-        boolean firstDropDone = false;
-
-        ArrayList<Integer> stitchDrops = figureOutLinearStitchDropOrder(shoulderStsWide, shoulderRowsDropped);
-        Collections.reverse(stitchDrops);
-
-        for (int stitchDropItem: stitchDrops) {
-            for (int i = 0; i < stitchDropItem; i++) {
-                graphicArrayColumn(array, shoulderStsWide + neckStsWide + colCounter, hiddenSquares, totalRows);
-                colCounter++;
-            }
-            if (firstDropDone) {
-                hiddenSquares = hiddenSquares + 2;
-            } else {
-                hiddenSquares = hiddenSquares + 3;
-                firstDropDone = true;
-            }
-        }
-    }
-
     private static void backNeckArray(int neckStsWide, int neckDepthRows, int totalRows, int shoulderStsWide) {
         int hiddenSquares;
         int leftRightQuarters = (int) Math.floor(neckStsWide / 4.0);
@@ -501,106 +353,6 @@ public class SweaterOutline extends AppCompatActivity {
         }
     }
 
-    private static ArrayList<Integer> figureOutStitchDropOrderFrontNeck(int stitchesToDrop, int rowsToDropOver) {
-        // This figures out the order of stitch drops for the front neck round and armhole
-        int stitchesLeft = stitchesToDrop;
-        int currentHighestDrop = 0;
-        ArrayList<Integer> stitchDrops = new ArrayList<>();
-        int stitchDropItem;
-
-        // Standard (generic) way (should be the way used most)
-        while (stitchesLeft > 0) {
-            stitchDropItem = 1;
-            while (stitchDropItem <= (currentHighestDrop + 1) && stitchesLeft > 0) {
-                if (stitchesLeft >= stitchDropItem) {
-                    stitchDrops.add(stitchDropItem);
-                    stitchesLeft = stitchesLeft - stitchDropItem;
-                } else {
-                    stitchDropItem = 0;
-                }
-                stitchDropItem++;
-            }
-            currentHighestDrop++;
-        }
-
-        double factorAvgStsToDropPerRow = avgStsToDropPerRow(stitchesToDrop, rowsToDropOver);
-        int factorRowsPerStitchDropItem = rowsPerStitchDropItem(stitchDrops.size(), rowsToDropOver);
-
-        if (factorRowsPerStitchDropItem == 0) {
-            // here we need to redo stitchDrops from above to account for less rows than drops needed
-            stitchDrops.clear();
-            stitchesLeft = stitchesToDrop;
-            int currentUpperStitchDrop = (int) (factorAvgStsToDropPerRow * 2);
-            int currentMidStitchDrop = (int) factorAvgStsToDropPerRow;
-            int currentLowerStitchDrop = (int) (factorAvgStsToDropPerRow * 0.5);
-            if (currentUpperStitchDrop < 1) {
-                currentUpperStitchDrop = 1;
-            }
-            if (currentMidStitchDrop < 1) {
-                currentMidStitchDrop = 1;
-            }
-            if (currentLowerStitchDrop < 1) {
-                currentLowerStitchDrop = 1;
-            }
-
-            while ((stitchesLeft > 0) && (stitchDrops.size() < rowsToDropOver)) {
-                if ((stitchesLeft >= currentUpperStitchDrop) && (stitchDrops.size() < rowsToDropOver)) {
-                    stitchDrops.add(currentUpperStitchDrop);
-                    stitchesLeft = stitchesLeft - currentUpperStitchDrop;
-                    if (currentUpperStitchDrop > 1) {
-                        currentUpperStitchDrop--;
-                    }
-                }
-                if ((stitchesLeft >= currentMidStitchDrop) && (stitchDrops.size() < rowsToDropOver)) {
-                    stitchDrops.add(currentMidStitchDrop);
-                    stitchesLeft = stitchesLeft - currentMidStitchDrop;
-                    if (currentMidStitchDrop > 1) {
-                        currentMidStitchDrop--;
-                    }
-                }
-                if ((stitchesLeft >= currentLowerStitchDrop) && (stitchDrops.size() < rowsToDropOver)) {
-                    stitchDrops.add(currentLowerStitchDrop);
-                    stitchesLeft = stitchesLeft - currentLowerStitchDrop;
-                    if (currentLowerStitchDrop > 1) {
-                        currentLowerStitchDrop--;
-                    }
-                }
-                if ((stitchesLeft < currentLowerStitchDrop) && (stitchesLeft > 0) && (stitchDrops.size() < rowsToDropOver)) {
-                    stitchDrops.add(stitchesLeft);
-                    stitchesLeft = 0;
-                }
-            }
-
-            Collections.sort(stitchDrops);
-            if (stitchesLeft > 0) {
-                int currentItem;
-                int factorAvgStitchesLeft = (int) Math.round((double) stitchesLeft / (double) rowsToDropOver);
-                if (factorAvgStitchesLeft < 1) {
-                    factorAvgStitchesLeft = 1;
-                }
-
-                for (int i = stitchDrops.size() - 1; i >= 0; i--) {
-                    if (stitchesLeft > 0) {
-                        currentItem = stitchDrops.get(i);
-                        if (stitchesLeft > factorAvgStitchesLeft) {
-                            stitchDrops.set(i, currentItem + factorAvgStitchesLeft);
-                            stitchesLeft = stitchesLeft - factorAvgStitchesLeft;
-                        } else {
-                            stitchDrops.set(i, currentItem + stitchesLeft);
-                            stitchesLeft = 0;
-                        }
-                    }
-                }
-            }
-            return stitchDrops;
-        } else {
-            // factorRowsPerStitchDropItem is 1, which is the standard case above
-            // Sort first
-            Collections.sort(stitchDrops);
-            return stitchDrops;
-        }
-    }
-
     private static ArrayList<Integer> figureOutLinearStitchDropOrder(int stitchesToDrop, int rowsToDropOver) {
         // This figures out the order of stitch drops for a linear drop order
         int stitchesLeft = stitchesToDrop;
@@ -618,14 +370,6 @@ public class SweaterOutline extends AppCompatActivity {
         }
 
         return stitchDrops;
-    }
-
-    private static double avgStsToDropPerRow(int stitchesToDrop, int rowsToDropOver) {
-        return ((double) stitchesToDrop) / ((double) rowsToDropOver);
-    }
-
-    private static int rowsPerStitchDropItem(int stitchDropArrayLen, int rowsToDropOver) {
-        return rowsToDropOver / stitchDropArrayLen;
     }
 
     public static boolean[][] dtLowerBodyArray(Project project) {
@@ -1345,7 +1089,7 @@ public class SweaterOutline extends AppCompatActivity {
         relativeLayout.addView(textView);
     }
 
-    public static boolean[][] backNeckAndShouldersArray(Project project) {
+    public boolean[][] backNeckAndShouldersArray(Project project) {
         // Use one-half initial bind off method (pg 78 of Knitwear Design Workshop)
         // [#1 Shoulder Width] * [swatch stitches per inch]
         int totalStsWide = (int) ((project.getBodyShoulderWidth() +
@@ -1471,7 +1215,7 @@ public class SweaterOutline extends AppCompatActivity {
         return upperArmStitchCount % 2 == 0;
     }
 
-    private void largeLog(String msgTag, String content) {
+    public void largeLog(String msgTag, String content) {
         if (content.length() > 4000) {
             //Log.d(msgTag, content.substring(0, 4000));
             largeLog(msgTag, content.substring(4000));
@@ -1539,5 +1283,43 @@ public class SweaterOutline extends AppCompatActivity {
         int shoulderWidthSts = (int) ((project.getBodyShoulderWidth() +
                 project.getBodyShoulderWidthEase()) * project.getSwStsPerInch());
         return (bustSts - shoulderWidthSts) / 2;
+    }
+
+    public void leftShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
+                                  int totalRows, boolean[][] array) {
+        int hiddenSquares = 2 + Math.max(0, (shoulderRowsDropped - 2));
+        int colCounter = 0;
+        ArrayList<Integer> stitchDrops = figureOutLinearStitchDropOrder(shoulderStsWide, shoulderRowsDropped);
+        for (int stitchDropItem: stitchDrops) {
+            for (int i = 0; i < stitchDropItem; i++) {
+                graphicArrayColumn(array, colCounter, hiddenSquares, totalRows);
+                colCounter++;
+            }
+            hiddenSquares = Math.max(0, (hiddenSquares - 2));
+        }
+    }
+
+    public void rightShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
+                                   int totalRows, int neckStsWide, boolean[][] array) {
+        // 0 + 2
+        int hiddenSquares = 2;
+        int colCounter = 0;
+        boolean firstDropDone = false;
+
+        ArrayList<Integer> stitchDrops = figureOutLinearStitchDropOrder(shoulderStsWide, shoulderRowsDropped);
+        Collections.reverse(stitchDrops);
+
+        for (int stitchDropItem: stitchDrops) {
+            for (int i = 0; i < stitchDropItem; i++) {
+                graphicArrayColumn(array, shoulderStsWide + neckStsWide + colCounter, hiddenSquares, totalRows);
+                colCounter++;
+            }
+            if (firstDropDone) {
+                hiddenSquares = hiddenSquares + 2;
+            } else {
+                hiddenSquares = hiddenSquares + 3;
+                firstDropDone = true;
+            }
+        }
     }
 }

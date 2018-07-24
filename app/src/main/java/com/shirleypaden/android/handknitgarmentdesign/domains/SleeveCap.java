@@ -10,9 +10,9 @@ import java.util.Collections;
 public class SleeveCap extends SweaterOutline {
     boolean[][] sleeveCapGraphicArray;
 
-    public SleeveCap(Project project, int sqSizeInPixels, String viewName, Context context, View rootView) {
+    public SleeveCap(Project project, int sqSizeInPixels, Context context, View rootView) {
         sleeveCapGraphicArray = sleeveCapArray(project);
-        createGraphic(sleeveCapGraphicArray, sqSizeInPixels, viewName, context, rootView);
+        createGraphic(sleeveCapGraphicArray, sqSizeInPixels, context, rootView);
     }
 
     public boolean[][] sleeveCapArray(Project project) {

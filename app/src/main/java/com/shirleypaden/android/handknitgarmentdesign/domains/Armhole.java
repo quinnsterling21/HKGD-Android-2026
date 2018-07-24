@@ -8,9 +8,9 @@ import java.util.ArrayList;
 public class Armhole extends SweaterOutline {
     boolean[][] armholeGraphicArray;
 
-    public Armhole(Project project, int sqSizeInPixels, String viewName, Context context, View rootView) {
+    public Armhole(Project project, int sqSizeInPixels, Context context, View rootView) {
         armholeGraphicArray = armholeArray(project);
-        createGraphic(armholeGraphicArray, sqSizeInPixels, viewName, context, rootView);
+        createGraphic(armholeGraphicArray, sqSizeInPixels, context, rootView);
     }
 
     public boolean[][] armholeArray(Project project) {
