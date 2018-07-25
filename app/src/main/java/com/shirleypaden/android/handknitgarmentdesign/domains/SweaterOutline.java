@@ -238,6 +238,8 @@ public class SweaterOutline extends AppCompatActivity {
         // Flag to tell if we are on the left half of the graphic image or not
         boolean leftSide = totalCols / 2 > colNum;
         if ((imgResource == square_rbb ||
+                imgResource == square_r0b ||
+                imgResource == square_r0b_tr ||
                 imgResource == square_rbb_tt ||
                 imgResource == square_rbb_tr ||
                 imgResource == square_rbb_tb ||
@@ -265,6 +267,7 @@ public class SweaterOutline extends AppCompatActivity {
             return textView;
         } else if ((imgResource == square_0br ||
                 imgResource == square_0br_tt ||
+                imgResource == square_00r ||
                 imgResource == square_0rr)
                 && !leftSide && rowNum % 2 == 1 && rowNum != 0) {
             // We have a square that we want the number to align its right edge to (a right side row number)

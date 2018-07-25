@@ -1,7 +1,6 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
 import android.content.Context;
-import android.util.Log;
 import android.view.View;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -321,12 +320,12 @@ public class Armhole extends SweaterOutline {
                     break;
                 default:
                     // set the default case to the test square so we can see it
-                    // TODO - change the default to something like a blank
-                    // tv = addSquare(context, square_000, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    tv = addSquare(context, square_000, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
 
                     // For testing
-                    Log.d("Armhole", "Missing square type: " + squareLabel);
-                    tv = addSquare(context, square_test, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    //Log.d("Armhole", "Missing square type: " + squareLabel);
+                    //tv = addSquare(context, square_test, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+
                     break;
             }
         }
