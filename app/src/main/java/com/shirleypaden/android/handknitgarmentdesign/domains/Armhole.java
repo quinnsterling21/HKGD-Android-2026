@@ -1,12 +1,22 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
 import android.content.Context;
+import android.util.Log;
 import android.view.View;
 import android.widget.RelativeLayout;
+import android.widget.TextView;
+
 import java.util.ArrayList;
 
 public class Armhole extends SweaterOutline {
     private boolean[][] armholeGraphicArray;
+    private int maxHeight = 1000;
+    private int middleColCount = 4; // Must be even! This is the count of columns in the middle of the graphic, separating the left and right sides
+    private int cols;
+    private int rows;
+
+    // This array stores the row at which we have the first true (shown square) for each column
+    int[] topOfGraphic;
 
     public Armhole(Project project, int sqSizeInPixels, Context context, View rootView) {
         armholeGraphicArray = armholeArray(project);
@@ -18,9 +28,8 @@ public class Armhole extends SweaterOutline {
         boolean armholeGraphicArrayRight[][];
         boolean armholeGraphicArrayLeft[][];
         boolean middleBlankCols[][];
-        int middleColCount = 4; // This is the count of columns in the middle of the graphic, separating the left and right sides
 
-        // How many blank columns do we want for padding on the left side of the graphic?
+        // How many blank columns do we want for padding on the high/middle side of the graphic?
         int paddingColumns = 4;
         // How many rows do we want as padding at the top (will only be shown on the left full columns?
         int paddingRows = 0;
@@ -93,42 +102,15 @@ public class Armhole extends SweaterOutline {
             combinedGraphicArray[armholeGraphicArrayLeft.length + middleBlankCols.length + i] = armholeGraphicArrayRight[i];
         }
 
-        /*
-        StringBuilder testOutput = new StringBuilder();
-        for (int l = 0; l < combinedGraphicArray[0].length; l++) {
-            for (int m = 0; m < combinedGraphicArray.length; m++) {
-                //testOutput = testOutput + graphicArray[j][i] + " ";
-                if (combinedGraphicArray[m][l]) {
-                    testOutput.append("1 ");
-                } else {
-                    testOutput.append("0 ");
-                }
-            }
-            testOutput.append("\n");
-        }
-
-        Log.i("ArmholeArray", testOutput.toString());
-        */
-
-        return combinedGraphicArray;
-    }
-
-    @Override
-    public void addStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels,
-                                                             RelativeLayout relativeLayout) {
-        int cols = graphicArray.length;
-        int rows = graphicArray[0].length;
-
-        // This array stores the row at which we have the first true (shown square) for each column
-        int[] topOfGraphic;
+        cols = combinedGraphicArray.length;
+        rows = combinedGraphicArray[0].length;
         topOfGraphic = new int[cols];
 
         // Find the top edge of the graphic
-        int maxHeight = 1000;
         for (int i = 0; i < cols; i++) {
             for (int j = 0; j < rows; j++) {
                 // Find the first square that is true
-                if (graphicArray[i][j]) {
+                if (combinedGraphicArray[i][j]) {
                     topOfGraphic[i] = j;
                     if (j < maxHeight) {
                         maxHeight = j;
@@ -138,8 +120,12 @@ public class Armhole extends SweaterOutline {
             }
         }
 
-        //Log.i("Armhole", "topOfGraphic: " + Arrays.toString(topOfGraphic));
+        return combinedGraphicArray;
+    }
 
+    @Override
+    public void addStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels,
+                                                             RelativeLayout relativeLayout) {
         int startCol = 0;
         int endCol = 1;
         int row = topOfGraphic[0];
@@ -184,5 +170,166 @@ public class Armhole extends SweaterOutline {
                         listOfShelves.get(i)[2], rows, squaresWide);
             }
         }
+    }
+
+    @Override
+    public TextView addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
+                                     int sqSizeInPixels, int invertedRowNum, int leftMargin,
+                                     int topMargin, RelativeLayout relativeLayout, int centerColumnOffset) {
+        TextView tv = null;
+
+        if (graphicArray[col][row]) {
+            String squareLabel = "";
+
+            // Check left side
+            if (col == ((graphicArray.length + middleColCount) / 2)) {
+                // This is the column that is on the left side of the right-hand armhole graphic, so we want it to start with a 0
+                squareLabel += "0";
+            } else if ((col - 1) < 0 || !graphicArray[col - 1][row]) {
+                // left edge is red
+                squareLabel += "r";
+            } else if (graphicArray[col - 1][row]) {
+                // left edge is 0 (nothing, i.e. blank)
+                squareLabel += "0";
+            }
+
+            // Check top side
+            if (row == maxHeight) {
+                // top edge is empty
+                squareLabel += "0";
+            } else if ((row - 1) < 0 || !graphicArray[col][row - 1]) {
+                // top edge is red
+                squareLabel += "r";
+            } else if (graphicArray[col][row - 1]) {
+                // top edge is black
+                squareLabel += "b";
+            }
+
+            // Check right side
+            if (col == ((graphicArray.length - middleColCount) / 2) - 1) {
+                // This is the column that is on the right side of the left-hand armhole graphic, so we want it to end with a 0
+                squareLabel += "0";
+            } else if ((col + 1) > (graphicArray.length - 1) || !graphicArray[col + 1][row]) {
+                // right edge is red
+                squareLabel += "r";
+            } else if (graphicArray[col + 1][row]) {
+                // right edge is black
+                squareLabel += "b";
+            }
+
+            // Use (col + 1) here since col starts at 0 and we want to consider the first column as 1
+            if (((invertedRowNum + 1) % 10 == 0 && ((col + 1) - centerColumnOffset) % 10 == 0) && (squareLabel.equals("rbb") || squareLabel.equals("0bb"))) {
+                // We need the top of this row to be thick, and the right side to be thick
+                squareLabel += "_tb";
+            } else if ((invertedRowNum + 1) % 10 == 0 &&
+                    (squareLabel.equals("rbr") ||
+                            squareLabel.equals("rbb") ||
+                            squareLabel.equals("0br") ||
+                            squareLabel.equals("0bb") ||
+                            squareLabel.equals("0b0"))) {
+                // We need the top of this row to be thick
+                squareLabel += "_tt";
+            } else if (((col + 1) - centerColumnOffset) % 10 == 0 &&
+                    (squareLabel.equals("rrb") ||
+                            squareLabel.equals("rbb") ||
+                            squareLabel.equals("0rb") ||
+                            squareLabel.equals("0bb") ||
+                            squareLabel.equals("00b") ||
+                            squareLabel.equals("r0b"))) {
+                // We need the right side to be thick
+                squareLabel += "_tr";
+            }
+
+            switch (squareLabel) {
+                case "0bb":
+                    tv = addSquare(context, square_0bb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0br":
+                    tv = addSquare(context, square_0br, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0rb":
+                    tv = addSquare(context, square_0rb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0rr":
+                    tv = addSquare(context, square_0rr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rbb":
+                    tv = addSquare(context, square_rbb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rbr":
+                    tv = addSquare(context, square_rbr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rrb":
+                    tv = addSquare(context, square_rrb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rrr":
+                    tv = addSquare(context, square_rrr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rbb_tb":
+                    tv = addSquare(context, square_rbb_tb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0bb_tb":
+                    tv = addSquare(context, square_0bb_tb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rbr_tt":
+                    tv = addSquare(context, square_rbr_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rbb_tt":
+                    tv = addSquare(context, square_rbb_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0br_tt":
+                    tv = addSquare(context, square_0br_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0bb_tt":
+                    tv = addSquare(context, square_0bb_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rrb_tr":
+                    tv = addSquare(context, square_rrb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "rbb_tr":
+                    tv = addSquare(context, square_rbb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0rb_tr":
+                    tv = addSquare(context, square_0rb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0bb_tr":
+                    tv = addSquare(context, square_0bb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "000": // This case was added 7/24/18
+                    tv = addSquare(context, square_000, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "00b": // This case was added 7/24/18
+                    tv = addSquare(context, square_00b, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "00b_tr": // This case was added 7/24/18
+                    tv = addSquare(context, square_00b_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "00r": // This case was added 7/24/18
+                    tv = addSquare(context, square_00r, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0b0": // This case was added 7/24/18
+                    tv = addSquare(context, square_0b0, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0b0_tt": // This case was added 7/24/18
+                    tv = addSquare(context, square_0b0_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "r0b": // This case was added 7/24/18
+                    tv = addSquare(context, square_r0b, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "r0b_tr": // This case was added 7/24/18
+                    tv = addSquare(context, square_r0b_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                default:
+                    // set the default case to the test square so we can see it
+                    // TODO - change the default to something like a blank
+                    // tv = addSquare(context, square_000, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+
+                    // For testing
+                    Log.d("Armhole", "Missing square type: " + squareLabel);
+                    tv = addSquare(context, square_test, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+            }
+        }
+        return tv;
     }
 }

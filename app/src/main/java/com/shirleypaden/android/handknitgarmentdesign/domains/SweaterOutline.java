@@ -21,6 +21,7 @@ import java.util.Collections;
  */
 
 public class SweaterOutline extends AppCompatActivity {
+    public static int square_test = R.drawable.square_test;
     public static int square_rrr = R.drawable.square_rrr;
     public static int square_rbr = R.drawable.square_rbr;
     public static int square_rbr_tt = R.drawable.square_rbr_thick_top;
@@ -39,6 +40,14 @@ public class SweaterOutline extends AppCompatActivity {
     public static int square_0bb_tb = R.drawable.square_0bb_thick_both;
     public static int square_0bb_tr = R.drawable.square_0bb_thick_right;
     public static int square_0bb_tt = R.drawable.square_0bb_thick_top;
+    public static int square_000 = R.drawable.square_000; // Added 7/24/18
+    public static int square_00b = R.drawable.square_00b; // Added 7/24/18
+    public static int square_00b_tr = R.drawable.square_00b_thick_right; // Added 7/24/18
+    public static int square_00r = R.drawable.square_00r; // Added 7/24/18
+    public static int square_0b0 = R.drawable.square_0b0; // Added 7/24/18
+    public static int square_0b0_tt = R.drawable.square_0b0_thick_top; // Added 7/24/18
+    public static int square_r0b = R.drawable.square_r0b; // Added 7/24/18
+    public static int square_r0b_tr = R.drawable.square_r0b_thick_right; // Added 7/24/18
 
     public void createGraphic(boolean[][] graphicArray, int sqSizeInPixels, Context context, View rootView) {
         RelativeLayout relativeLayout = (RelativeLayout) rootView.findViewById(R.id.rl_image_display);
