@@ -541,6 +541,8 @@ public class SweaterOutline extends AppCompatActivity {
 
     public void leftShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
                                   int totalRows, boolean[][] array) {
+        // KDW pg 79 - work over 1".  Divide by 2 to figure out how many drops we have (2 rows per drop)
+
         int hiddenSquares = 2 + Math.max(0, (shoulderRowsDropped - 2));
         int colCounter = 0;
         ArrayList<Integer> stitchDrops = figureOutLinearStitchDropOrder(shoulderStsWide, shoulderRowsDropped);
