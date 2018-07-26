@@ -19,6 +19,9 @@ public class FrontNeck extends SweaterOutline {
         int totalStsWide = (int) ((project.getBodyShoulderWidth() +
                 project.getBodyShoulderWidthEase()) * project.getSwStsPerInch());
 
+        // Add the selvedge stitches in
+        totalStsWide += project.getSwSelvedgeSts();
+
         // DMC pg 25 states "use half for neck opening", so half of what is left for each shoulder
         int shoulderStsWide = totalStsWide / 4;
 
