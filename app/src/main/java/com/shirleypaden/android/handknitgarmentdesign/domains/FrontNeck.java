@@ -45,9 +45,9 @@ public class FrontNeck extends SweaterOutline {
         // helper to make graphic
         int totalGraphicRows;
         if (neckRowsDropped > shoulderRowsDropped) {
-            totalGraphicRows = Math.max(0, neckRowsDropped) + 4 + 2;
+            totalGraphicRows = Math.max(0, neckRowsDropped) + 4 + 2 + 1;
         } else {
-            totalGraphicRows = Math.max(0, shoulderRowsDropped) + 4 + 2;
+            totalGraphicRows = Math.max(0, shoulderRowsDropped) + 4 + 2 + 1;
         }
 
         // Create 2D array that contains the hidden and shown squares for the graphic
