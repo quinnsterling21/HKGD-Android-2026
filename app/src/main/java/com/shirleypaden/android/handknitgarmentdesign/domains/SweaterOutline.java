@@ -444,12 +444,6 @@ public class SweaterOutline extends AppCompatActivity {
         largeLog("CenterCapGraphicArray", testOutput.toString());
     }
 
-    public boolean isUpperArmStitchCountEven(Project project) {
-        int upperArmStitchCount = (int) (Math.round((project.getBodyUpperArm()
-                + project.getBodyUpperArmEase()) * project.getSwStsPerInch()));
-        return upperArmStitchCount % 2 == 0;
-    }
-
     public void largeLog(String msgTag, String content) {
         if (content.length() > 4000) {
             //Log.d(msgTag, content.substring(0, 4000));

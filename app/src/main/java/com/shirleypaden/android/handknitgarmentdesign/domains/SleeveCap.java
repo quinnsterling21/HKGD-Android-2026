@@ -16,6 +16,9 @@ public class SleeveCap extends SweaterOutline {
     }
 
     public boolean[][] sleeveCapArray(Project project) {
+
+        // TODO - need to handle selvedge sts
+
         // Section 1: Armhole Bond-Off Match
         ArrayList<Integer> armholeStitchDrops = armholeStitchDropsArrayList(project);
         // Reverse it so the largest drop is first
@@ -45,6 +48,7 @@ public class SleeveCap extends SweaterOutline {
         // Section 3: Top Slope
         // From pg 86 of KDW
         // 2" of stitches (1" on each side) are bound off over this final 0.5" of rows
+        // Use the rounded stitch and row gauges so we end up with an even number (so we can evenly split it for both sides.
         int stsToBeBoundOffInTopSlope = ((int) Math.round(project.getSwStsPerInch())) * 2;
         // The bind-off must occur over an even number of rows
         int roundedRowsPerInch = (int) Math.round(project.getSwRowsPerInch());
@@ -55,7 +59,7 @@ public class SleeveCap extends SweaterOutline {
         if (rowsToWorkTheFinalBindOffs % 2 != 0) {
             rowsToWorkTheFinalBindOffs++;
         }
-        //int stsToBindOffPerRow = stsToBeBoundOffInTopSlope / rowsToWorkTheFinalBindOffs;
+
         ArrayList<Integer> topSlopeBindOffs = new ArrayList<>();
         int stsBoundOffAlready = 0;
         int avgDrop = stsToBeBoundOffInTopSlope / rowsToWorkTheFinalBindOffs;
@@ -273,13 +277,28 @@ public class SleeveCap extends SweaterOutline {
 
     private ArrayList<Integer> mirrorCenterCapArraylist(ArrayList<Integer> arrayList) {
         /* If the arraylist size is odd, take the last item and split it into two,
-         * and insert one of the new halves right in the middle (for symmetry). */
+         * and insert one of the new halves right in the middle (for symmetry),
+         * unless it is a 1 in which case we should take the first item and split it in two at the front.
+         */
         if (arrayList.size() % 2 == 1) {
-            int lastItem = arrayList.get(arrayList.size() - 1);
+            int itemToSplit = arrayList.get(arrayList.size() - 1);
             int middlePosition = arrayList.size() / 2;
-            lastItem = lastItem / 2;
-            arrayList.set(arrayList.size() - 1, lastItem);
-            arrayList.add(middlePosition, lastItem);
+            int newStsDrop1;
+            int newStsDrop2;
+
+            if (itemToSplit == 1) {
+                // We should instead take the first item
+                itemToSplit = arrayList.get(0);
+                newStsDrop1 = itemToSplit / 2;
+                newStsDrop2 = itemToSplit - newStsDrop1;
+                arrayList.set(0, newStsDrop1);
+                arrayList.add(middlePosition, newStsDrop2);
+            } else {
+                newStsDrop1 = itemToSplit / 2;
+                newStsDrop2 = itemToSplit - newStsDrop1;
+                arrayList.set(arrayList.size() - 1, newStsDrop1);
+                arrayList.add(middlePosition, newStsDrop2);
+            }
         }
 
         // If the arraylist is even, let's make sure it mirrors over its center
@@ -299,5 +318,11 @@ public class SleeveCap extends SweaterOutline {
         }
 
         return arrayList;
+    }
+
+    private boolean isUpperArmStitchCountEven(Project project) {
+        int upperArmStitchCount = (int) (Math.round((project.getBodyUpperArm()
+                + project.getBodyUpperArmEase()) * project.getSwStsPerInch()));
+        return upperArmStitchCount % 2 == 0;
     }
 }
