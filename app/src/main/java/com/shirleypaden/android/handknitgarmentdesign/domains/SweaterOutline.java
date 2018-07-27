@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.support.v7.app.AppCompatActivity;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -446,10 +447,10 @@ public class SweaterOutline extends AppCompatActivity {
 
     public void largeLog(String msgTag, String content) {
         if (content.length() > 4000) {
-            //Log.d(msgTag, content.substring(0, 4000));
+            Log.d(msgTag, content.substring(0, 4000));
             largeLog(msgTag, content.substring(4000));
         } else {
-            //Log.d(msgTag, content);
+            Log.d(msgTag, content);
         }
     }
 

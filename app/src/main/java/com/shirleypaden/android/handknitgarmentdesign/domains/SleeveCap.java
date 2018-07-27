@@ -33,6 +33,8 @@ public class SleeveCap extends SweaterOutline {
         // Multiply by stitch gauge to get the number of stitches in this width
         // We round up to the nearest even/odd (based on if the upper arm stitch count is even or odd (per email to Shirley on 4/11/17)
         int stsInFinalBindOff = (int) Math.ceil(finalBindOffWidth * project.getSwStsPerInch());
+        // Add the selvedge stitches here (will push out everything else away from the center
+        stsInFinalBindOff += project.getSwSelvedgeSts();
         if (isUpperArmStitchCountEven(project)) {
             // Make sure stsInFinalBindOff is even, if not add one to make it so
             if (stsInFinalBindOff % 2 != 0) {
@@ -97,7 +99,7 @@ public class SleeveCap extends SweaterOutline {
         int totalRowsInCenterCap = (int) (Math.ceil(totalCapLen) * project.getSwRowsPerInch());
 
         int stsInUpperArm = (int) Math.round(upperArmMeasurement * project.getSwStsPerInch());
-        int totalStitchesToDropInCenterCap = stsInUpperArm - (2 * firstDrop) - stsToBeBoundOffInTopSlope - stsInFinalBindOff;
+        int totalStitchesToDropInCenterCap = stsInUpperArm - (2 * firstDrop) - stsToBeBoundOffInTopSlope - stsInFinalBindOff + project.getSwSelvedgeSts();
         int totalRowsToDropOverCenterCap = totalRowsInCenterCap - 2 - rowsToWorkTheFinalBindOffs;
 
         ArrayList<Integer> centerCapStsDrops = shapingFormulaCenterCap(totalRowsToDropOverCenterCap, totalStitchesToDropInCenterCap);
@@ -173,7 +175,7 @@ public class SleeveCap extends SweaterOutline {
             colNum++;
         }
 
-        outputGraphicToLogcat(centerCapArrayRows, centerCapArrayCols, centerCapGraphicArray);
+        //outputGraphicToLogcat(centerCapArrayRows, centerCapArrayCols, centerCapGraphicArray);
 
         return centerCapGraphicArray;
     }
