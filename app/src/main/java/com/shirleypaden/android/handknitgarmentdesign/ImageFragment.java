@@ -8,8 +8,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
+import com.shirleypaden.android.handknitgarmentdesign.domains.Armhole;
+import com.shirleypaden.android.handknitgarmentdesign.domains.BackNeck;
+import com.shirleypaden.android.handknitgarmentdesign.domains.DoubleTaperLowerBody;
+import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
-import com.shirleypaden.android.handknitgarmentdesign.domains.SweaterOutline;
+import com.shirleypaden.android.handknitgarmentdesign.domains.SleeveCap;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -78,23 +82,23 @@ public class ImageFragment extends Fragment {
             switch (imageType) {
                 case "CAP":
                     // Cap shaping
-                    SweaterOutline.createGraphicViews("SLEEVECAP", project, getActivity(), rootView, sqSizeInPixels);
+                    new SleeveCap(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 case "ARMHOLE":
                     // Armhole
-                    SweaterOutline.createGraphicViews("ARMHOLE", project, getActivity(), rootView, sqSizeInPixels);
+                    new Armhole(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 case "NECK_BACK":
-                    // back neck
-                    SweaterOutline.createGraphicViews("BACKNECK", project, getActivity(), rootView, sqSizeInPixels);
+                    // Back neck and shoulders
+                    new BackNeck(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 case "NECK_FRONT":
-                    // Neck and shoulders
-                    SweaterOutline.createGraphicViews("FRONTNECK", project, getActivity(), rootView, sqSizeInPixels);
+                    // Front neck and shoulders
+                    new FrontNeck(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 case "DTLOWERBODY":
-                    // Neck and shoulders
-                    SweaterOutline.createGraphicViews("DTLOWERBODY", project, getActivity(), rootView, sqSizeInPixels);
+                    // Double taper lower body
+                    new DoubleTaperLowerBody(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 default:
                     break;
