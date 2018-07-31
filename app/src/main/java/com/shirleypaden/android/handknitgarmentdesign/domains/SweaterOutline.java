@@ -573,4 +573,8 @@ public class SweaterOutline extends AppCompatActivity {
             }
         }
     }
+
+    public long roundToNearestEven(double startVal) {
+        return Math.round(startVal / 2) * 2;
+    }
 }

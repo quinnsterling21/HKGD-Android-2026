@@ -51,12 +51,10 @@ public class SleeveCap extends SweaterOutline {
         // From pg 86 of KDW
         // 2" of stitches (1" on each side) are bound off over this final 0.5" of rows
         // Use the rounded stitch and row gauges so we end up with an even number (so we can evenly split it for both sides.
-        int stsToBeBoundOffInTopSlope = ((int) Math.round(project.getSwStsPerInch())) * 2;
+        // Per Shirley email 7/28/18, we must round the stitch gauge to the nearest even number in this calculation.
+        int stsToBeBoundOffInTopSlope = ((int) roundToNearestEven(project.getSwStsPerInch())) * 2;
         // The bind-off must occur over an even number of rows
-        int roundedRowsPerInch = (int) Math.round(project.getSwRowsPerInch());
-        if (roundedRowsPerInch % 2 != 0) {
-            roundedRowsPerInch++;
-        }
+        int roundedRowsPerInch = (int) roundToNearestEven(project.getSwRowsPerInch());
         int rowsToWorkTheFinalBindOffs = roundedRowsPerInch / 2;
         if (rowsToWorkTheFinalBindOffs % 2 != 0) {
             rowsToWorkTheFinalBindOffs++;
