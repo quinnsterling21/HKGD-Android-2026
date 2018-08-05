@@ -750,14 +750,14 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etCircumferenceOfGarmentEase, etNeckToWrist));
 
         classicEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth, etRaglanDepth,
-                etNeckDepth, etUpperArm));
+                etNeckDepth, etUpperArm, etWristBottom));
         classicEtListEase = new ArrayList<>(Arrays.asList(etShoulderWidthEase, etChestBustEase, etArmholeDepthEase,
-                etRaglanDepthEase, etNeckDepthEase, etUpperArmEase));
+                etRaglanDepthEase, etNeckDepthEase, etUpperArmEase, etWristBottomEase));
 
         doubleTaperEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth, etRaglanDepth,
-                etNeckDepth, etUpperArm, etWaist, etHips, etLenWaistToHip, etLenWaistToUnderarm));
+                etNeckDepth, etUpperArm, etWristBottom, etWaist, etHips, etLenWaistToHip, etLenWaistToUnderarm));
         doubleTaperEtListEase = new ArrayList<>(Arrays.asList(etShoulderWidthEase, etChestBustEase, etArmholeDepthEase,
-                etRaglanDepthEase, etNeckDepthEase, etUpperArmEase, etWaistEase, etHipsEase, etLenWaistToHipEase,
+                etRaglanDepthEase, etNeckDepthEase, etUpperArmEase, etWristBottomEase, etWaistEase, etHipsEase, etLenWaistToHipEase,
                 etLenWaistToUnderarmEase));
 
         swatchEtList = new ArrayList<>(Arrays.asList(etSwStsPerInch, etSwRowsPerInch));
