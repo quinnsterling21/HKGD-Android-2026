@@ -15,18 +15,25 @@ public class BodyMeasurementValidatorSwatch extends TextValidator implements Vie
 
     @Override
     public boolean validate(TextView textView) {
-        if (TextUtils.isEmpty(textView.getText().toString())) {
-            textView.setError("Measurement is required.");
+        try {
+            if (TextUtils.isEmpty(textView.getText().toString()) ||
+                    textView.getText().toString().equals(".") ||
+                    textView.getText().toString().equals(",")) {
+                textView.setError("Measurement is required.");
+                return false;
+            } else if ((int) (Double.parseDouble(textView.getText().toString())) < 1) {
+                textView.setError("Value must be greater than zero.");
+                return false;
+            } else if ((int) (Double.parseDouble(textView.getText().toString())) > 24) {
+                textView.setError("Value must be smaller.");
+                return false;
+            } else {
+                textView.setError(null);
+                return true;
+            }
+        } catch (NumberFormatException nfe) {
+            textView.setError("Value must be a number.");
             return false;
-        } else if ((int) (Double.parseDouble(textView.getText().toString())) < 1) {
-            textView.setError("Value must be greater than zero.");
-            return false;
-        } else if ((int) (Double.parseDouble(textView.getText().toString())) > 24) {
-            textView.setError("Value must be smaller.");
-            return false;
-        } else {
-            textView.setError(null);
-            return true;
         }
     }
 

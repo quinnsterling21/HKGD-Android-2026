@@ -15,18 +15,23 @@ public class BodyMeasurementValidatorSelvedge extends TextValidator implements V
 
     @Override
     public boolean validate(TextView textView) {
-        if (TextUtils.isEmpty(textView.getText().toString())) {
-            textView.setError("Measurement is required.");
+        try {
+            if (TextUtils.isEmpty(textView.getText().toString())) {
+                textView.setError("Measurement is required.");
+                return false;
+            } else if ((int) (Double.parseDouble(textView.getText().toString())) < 0) {
+                textView.setError("Value must not be less than zero.");
+                return false;
+            } else if ((int) (Double.parseDouble(textView.getText().toString())) > 4) {
+                textView.setError("Value must be smaller.");
+                return false;
+            } else {
+                textView.setError(null);
+                return true;
+            }
+        } catch (NumberFormatException nfe) {
+            textView.setError("Value must be a number.");
             return false;
-        } else if ((int) (Double.parseDouble(textView.getText().toString())) < 0) {
-            textView.setError("Value must not be less than zero.");
-            return false;
-        } else if ((int) (Double.parseDouble(textView.getText().toString())) > 4) {
-            textView.setError("Value must be smaller.");
-            return false;
-        } else {
-            textView.setError(null);
-            return true;
         }
     }
 

@@ -15,15 +15,22 @@ public class BodyMeasurementValidatorMain extends TextValidator implements View.
 
     @Override
     public boolean validate(TextView textView) {
-        if (TextUtils.isEmpty(textView.getText().toString())) {
-            textView.setError("Measurement is required.");
+        try {
+            if (TextUtils.isEmpty(textView.getText().toString()) ||
+                    textView.getText().toString().equals(".") ||
+                    textView.getText().toString().equals(",")) {
+                textView.setError("Measurement is required.");
+                return false;
+            } else if (Double.parseDouble(textView.getText().toString()) <= 0d) {
+                textView.setError("Measurement must be greater than zero.");
+                return false;
+            } else {
+                textView.setError(null);
+                return true;
+            }
+        } catch (NumberFormatException nfe) {
+            textView.setError("Value must be a number.");
             return false;
-        } else if (Double.parseDouble(textView.getText().toString()) <= 0d) {
-            textView.setError("Measurement must be greater than zero.");
-            return false;
-        } else {
-            textView.setError(null);
-            return true;
         }
     }
 
