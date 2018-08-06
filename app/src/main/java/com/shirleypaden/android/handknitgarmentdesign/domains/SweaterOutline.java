@@ -552,8 +552,7 @@ public class SweaterOutline extends AppCompatActivity {
 
     public void rightShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
                                    int totalRows, int neckStsWide, boolean[][] array) {
-        // 0 + 2
-        int hiddenSquares = 2 + 1;
+        int hiddenSquares = 2;
         int colCounter = 0;
         boolean firstDropDone = false;
 
