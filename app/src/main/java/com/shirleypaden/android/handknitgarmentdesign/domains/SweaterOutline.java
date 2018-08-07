@@ -49,10 +49,10 @@ public class SweaterOutline extends AppCompatActivity {
     public static int square_0b0_tt = R.drawable.square_0b0_thick_top; // Added 7/24/18
     public static int square_r0b = R.drawable.square_r0b; // Added 7/24/18
     public static int square_r0b_tr = R.drawable.square_r0b_thick_right; // Added 7/24/18
-    private int rowStartOffset; // This is the value that lets us start the first row number higher up on the graphic, perhaps in row 4
+    public int rowStartOffset; // This is the value that lets us start the first row number higher up on the graphic, perhaps in row 4
 
-    public void createGraphic(boolean[][] graphicArray, int sqSizeInPixels, Context context, View rootView, int rowStartOffset) {
-        this.rowStartOffset = rowStartOffset;
+    public void createGraphic(boolean[][] graphicArray, int sqSizeInPixels, Context context, View rootView) {
+        setRowStartOffset(graphicArray[0].length);
 
         RelativeLayout relativeLayout = (RelativeLayout) rootView.findViewById(R.id.rl_image_display);
         ArrayList<ViewAndPosition> tvArray = new ArrayList<>();
@@ -65,6 +65,10 @@ public class SweaterOutline extends AppCompatActivity {
 
         // Now add all of the stitch (column) count numbers
         addStitchColumnCountTextviews(graphicArray, context, sqSizeInPixels, relativeLayout);
+    }
+
+    public void setRowStartOffset(int arrayRowCount) {
+        this.rowStartOffset = 2;
     }
 
     public void addMainGraphicSquares(boolean[][] graphicArray, RelativeLayout relativeLayout, Context context, ArrayList<ViewAndPosition> tvArray, int sqSizeInPixels) {

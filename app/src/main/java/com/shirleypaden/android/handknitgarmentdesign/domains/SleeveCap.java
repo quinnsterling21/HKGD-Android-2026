@@ -12,7 +12,7 @@ public class SleeveCap extends SweaterOutline {
 
     public SleeveCap(Project project, int sqSizeInPixels, Context context, View rootView) {
         sleeveCapGraphicArray = sleeveCapArray(project);
-        createGraphic(sleeveCapGraphicArray, sqSizeInPixels, context, rootView, 2);
+        createGraphic(sleeveCapGraphicArray, sqSizeInPixels, context, rootView);
     }
 
     public boolean[][] sleeveCapArray(Project project) {

@@ -12,8 +12,17 @@ public class FrontNeck extends SweaterOutline {
 
     public FrontNeck(Project project, int sqSizeInPixels, Context context, View rootView) {
         frontNeckAndShouldersGraphicArray = frontNeckAndShouldersArray(project);
-        // TODO - we must figure out how to dynamically calculate the rowStartOffset.  Create a method in SweaterOutline.java that we override here.
-        createGraphic(frontNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView, bottomPadding + 1);
+        createGraphic(frontNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView);
+    }
+
+    @Override
+    public void setRowStartOffset(int arrayRowCount) {
+        // Initially set the start row offset to the bottomPadding
+        this.rowStartOffset = bottomPadding;
+        // If the row count is odd, offset this by one more so that the row numbers are placed next to the bind-offs
+        if (arrayRowCount % 2 == 1) {
+            this.rowStartOffset++;
+        }
     }
 
     private boolean[][] frontNeckAndShouldersArray(Project project) {
@@ -76,7 +85,7 @@ public class FrontNeck extends SweaterOutline {
             testOutput.append("\n");
         }
 
-        largeLog("FrontNeckGraphicArray", testOutput.toString());
+        //largeLog("FrontNeckGraphicArray", testOutput.toString());
 
         return frontNeckAndShouldersGraphicArray;
     }
