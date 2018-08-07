@@ -8,10 +8,12 @@ import java.util.Collections;
 
 public class BackNeck extends SweaterOutline {
     private boolean[][] backNeckAndShouldersGraphicArray;
+    int bottomPadding = 4;
 
     public BackNeck(Project project, int sqSizeInPixels, Context context, View rootView) {
         backNeckAndShouldersGraphicArray = backNeckAndShouldersArray(project);
-        createGraphic(backNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView, 0);
+        // TODO - we must figure out how to dynamically calculate the rowStartOffset.  Create a method in SweaterOutline.java that we override here.
+        createGraphic(backNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView, bottomPadding + 1);
     }
 
     private boolean[][] backNeckAndShouldersArray(Project project) {
@@ -49,9 +51,9 @@ public class BackNeck extends SweaterOutline {
         // helper to make graphic
         int totalGraphicRows;
         if (neckRowsDropped > shoulderRowsDropped) {
-            totalGraphicRows = Math.max(0, neckRowsDropped) + 4 + 1;
+            totalGraphicRows = Math.max(0, neckRowsDropped) + bottomPadding + 1;
         } else {
-            totalGraphicRows = Math.max(0, shoulderRowsDropped) + 4 + 1;
+            totalGraphicRows = Math.max(0, shoulderRowsDropped) + bottomPadding + 1;
         }
 
         // Create 2D array that contains the hidden and shown squares for the graphic
@@ -90,8 +92,8 @@ public class BackNeck extends SweaterOutline {
         ArrayList<Integer> stitchDrops = figureOutLinearStitchDropOrder(leftRightQuarters, neckDepthRows);
 
         // Left quarter of neck section
-        // Set initial hidden squares to show. Subtract 4 to allow for 4 squares at bottom.
-        hiddenSquares = totalRows - (stitchDrops.size() * 2) - 4;
+        // Set initial hidden squares to show. Subtract bottomPadding value to allow for <bottomPadding> squares at bottom.
+        hiddenSquares = totalRows - (stitchDrops.size() * 2) - bottomPadding;
 
         // we need a counter to count the neck section columns
         int neckColCounter = 0;

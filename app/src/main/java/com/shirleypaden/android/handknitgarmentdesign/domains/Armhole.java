@@ -19,7 +19,7 @@ public class Armhole extends SweaterOutline {
 
     public Armhole(Project project, int sqSizeInPixels, Context context, View rootView) {
         armholeGraphicArray = armholeArray(project);
-        createGraphic(armholeGraphicArray, sqSizeInPixels, context, rootView, 0);
+        createGraphic(armholeGraphicArray, sqSizeInPixels, context, rootView, 2);
     }
 
     public boolean[][] armholeArray(Project project) {

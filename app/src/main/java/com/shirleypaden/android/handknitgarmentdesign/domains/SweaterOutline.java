@@ -241,6 +241,7 @@ public class SweaterOutline extends AppCompatActivity {
          */
         // Flag to tell if we are on the left half of the graphic image or not
         boolean leftSide = totalCols / 2 > colNum;
+        int actualRowNum = rowNum - (rowStartOffset - 2);
         if ((imgResource == square_rbb ||
                 imgResource == square_r0b ||
                 imgResource == square_r0b_tr ||
@@ -248,8 +249,10 @@ public class SweaterOutline extends AppCompatActivity {
                 imgResource == square_rbb_tr ||
                 imgResource == square_rbb_tb ||
                 imgResource == square_rrb ||
-                imgResource == square_rrb_tr)
-                && leftSide && rowNum % 2 == 0 && rowNum != 0) {
+                imgResource == square_rrb_tr) &&
+                leftSide &&
+                actualRowNum % 2 == 0 &&
+                actualRowNum > 0) {
             // We have a square that we want the number to align its left edge to (a left side row number to display)
             TextView textView = new TextView(context);
             RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
@@ -266,14 +269,16 @@ public class SweaterOutline extends AppCompatActivity {
             textView.setTextColor(context.getResources().getColor(R.color.bright_white));
             textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
             textView.setIncludeFontPadding(false);
-            textView.setText(Integer.toString(rowNum));
+            textView.setText(Integer.toString(actualRowNum));
             // We need to return this textview so we can add it at the end so it is on top.
             return textView;
         } else if ((imgResource == square_0br ||
                 imgResource == square_0br_tt ||
                 imgResource == square_00r ||
-                imgResource == square_0rr)
-                && !leftSide && rowNum % 2 == 1 && rowNum != 0) {
+                imgResource == square_0rr) &&
+                !leftSide &&
+                actualRowNum % 2 == 1 &&
+                actualRowNum > 0) {
             // We have a square that we want the number to align its right edge to (a right side row number)
             TextView textView = new TextView(context);
             RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
@@ -290,7 +295,7 @@ public class SweaterOutline extends AppCompatActivity {
             textView.setTextColor(context.getResources().getColor(R.color.bright_white));
             textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
             textView.setIncludeFontPadding(false);
-            textView.setText(Integer.toString(rowNum));
+            textView.setText(Integer.toString(rowNum - (rowStartOffset - 2)));
             // We need to return this textview so we can add it at the end so it is on top.
             return textView;
         }
