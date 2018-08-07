@@ -13,7 +13,7 @@ public class DoubleTaperLowerBody extends SweaterOutline {
 
     public DoubleTaperLowerBody(Project project, int sqSizeInPixels, Context context, View rootView) {
         dtLowerBodyGraphicArray = dtLowerBodyArray(project);
-        createGraphic(dtLowerBodyGraphicArray, sqSizeInPixels, context, rootView);
+        createGraphic(dtLowerBodyGraphicArray, sqSizeInPixels, context, rootView, 0);
     }
 
     private boolean[][] dtLowerBodyArray(Project project) {

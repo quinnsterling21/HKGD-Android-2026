@@ -11,7 +11,7 @@ public class BackNeck extends SweaterOutline {
 
     public BackNeck(Project project, int sqSizeInPixels, Context context, View rootView) {
         backNeckAndShouldersGraphicArray = backNeckAndShouldersArray(project);
-        createGraphic(backNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView);
+        createGraphic(backNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView, 0);
     }
 
     private boolean[][] backNeckAndShouldersArray(Project project) {

@@ -49,8 +49,11 @@ public class SweaterOutline extends AppCompatActivity {
     public static int square_0b0_tt = R.drawable.square_0b0_thick_top; // Added 7/24/18
     public static int square_r0b = R.drawable.square_r0b; // Added 7/24/18
     public static int square_r0b_tr = R.drawable.square_r0b_thick_right; // Added 7/24/18
+    private int rowStartOffset; // This is the value that lets us start the first row number higher up on the graphic, perhaps in row 4
 
-    public void createGraphic(boolean[][] graphicArray, int sqSizeInPixels, Context context, View rootView) {
+    public void createGraphic(boolean[][] graphicArray, int sqSizeInPixels, Context context, View rootView, int rowStartOffset) {
+        this.rowStartOffset = rowStartOffset;
+
         RelativeLayout relativeLayout = (RelativeLayout) rootView.findViewById(R.id.rl_image_display);
         ArrayList<ViewAndPosition> tvArray = new ArrayList<>();
 
