@@ -12,6 +12,7 @@ public class SleeveCap extends SweaterOutline {
 
     public SleeveCap(Project project, int sqSizeInPixels, Context context, View rootView) {
         sleeveCapGraphicArray = sleeveCapArray(project);
+        //outputGraphicToLogcat(sleeveCapGraphicArray[0].length, sleeveCapGraphicArray.length, sleeveCapGraphicArray);
         createGraphic(sleeveCapGraphicArray, sqSizeInPixels, context, rootView);
     }
 
@@ -27,17 +28,13 @@ public class SleeveCap extends SweaterOutline {
         // First divide the upper arm width by 4, then subtract 1/4" (6 mm) from this number.
         // Final bind off is even or odd based on whether or not the wrist stitch count is even or odd
         double upperArmMeasurement = project.getBodyUpperArm() + project.getBodyUpperArmEase();
-        Log.d("SleeveCap", "upperArmMeasurement: " + upperArmMeasurement);
-        Log.d("SleeveCap", "upperArmMeasurement (sts): " + (upperArmMeasurement * project.getSwStsPerInch()));
         double finalBindOffWidth = (upperArmMeasurement / 4.0) - 0.25;
-        Log.d("SleeveCap", "finalBindOffWidth: " + finalBindOffWidth);
+
         // Multiply by stitch gauge to get the number of stitches in this width
         // We round up to the nearest even/odd (based on if the upper arm stitch count is even or odd (per email to Shirley on 4/11/17)
         int stsInFinalBindOff = (int) Math.ceil(finalBindOffWidth * project.getSwStsPerInch());
         // Add the selvedge stitches here (will push out everything else away from the center)
         stsInFinalBindOff += project.getSwSelvedgeSts();
-        Log.d("SleeveCap", "stsInFinalBindOff (before rounding): " + stsInFinalBindOff);
-        Log.d("Sleeve Cap", "isWristStitchCountEven: " + isWristStitchCountEven(project));
         if (isWristStitchCountEven(project)) {
             // Make sure stsInFinalBindOff is even, if not add one to make it so
             if (stsInFinalBindOff % 2 != 0) {
@@ -49,7 +46,6 @@ public class SleeveCap extends SweaterOutline {
                 stsInFinalBindOff++;
             }
         }
-        Log.d("SleeveCap", "stsInFinalBindOff (after rounding): " + stsInFinalBindOff);
 
         // Section 3: Top Slope
         // From pg 86 of KDW
@@ -57,15 +53,13 @@ public class SleeveCap extends SweaterOutline {
         // Use the rounded stitch and row gauges so we end up with an even number (so we can evenly split it for both sides.
         // Per Shirley email 7/28/18, we must round the stitch gauge to the nearest even number in this calculation.
         int stsToBeBoundOffInTopSlope = ((int) roundToNearestEven(project.getSwStsPerInch())) * 2;
-        Log.d("SleeveCap", "stsToBeBoundOffInTopSlope: " + stsToBeBoundOffInTopSlope);
+
         // The bind-off must occur over an even number of rows
         int roundedRowsPerInch = (int) roundToNearestEven(project.getSwRowsPerInch());
         int rowsToWorkTheFinalBindOffs = roundedRowsPerInch / 2;
-        Log.d("SleeveCap", "rowsToWorkTheFinalBindOffs (before rounding): " + rowsToWorkTheFinalBindOffs);
         if (rowsToWorkTheFinalBindOffs % 2 != 0) {
             rowsToWorkTheFinalBindOffs++;
         }
-        Log.d("SleeveCap", "rowsToWorkTheFinalBindOffs (after rounding): " + rowsToWorkTheFinalBindOffs);
 
         ArrayList<Integer> topSlopeBindOffs = new ArrayList<>();
         int stsBoundOffAlready = 0;
@@ -334,12 +328,8 @@ public class SleeveCap extends SweaterOutline {
     }
 
     private boolean isWristStitchCountEven(Project project) {
-        Log.d("SleeveCap", "getBodyWristBottom: " + project.getBodyWristBottom());
-        Log.d("SleeveCap", "getBodyWristBottomEase: " + project.getBodyWristBottomEase());
-
         int wristStitchCount = (int) (Math.round((project.getBodyWristBottom()
                 + project.getBodyWristBottomEase()) * project.getSwStsPerInch()));
-        Log.d("SleeveCap", "Wrist even? " + (wristStitchCount % 2 == 0));
 
         return wristStitchCount % 2 == 0;
     }

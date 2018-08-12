@@ -497,7 +497,9 @@ public class SweaterOutline extends AppCompatActivity {
         int stsItem;
         while (stitchesLeft > 0) {
             stsItem = 1;
-            while ((stsItem < initialBindOff) && (stitchesLeft >= stsItem)) {
+            // TODO - investigate changing < to <=
+            // TODO - fix back neck for mari crash measurements
+            while ((stsItem <= initialBindOff) && (stitchesLeft >= stsItem)) {
                 stitchDrops.add(stsItem);
                 stitchesLeft -= stsItem;
                 stsItem++;
