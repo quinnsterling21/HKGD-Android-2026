@@ -475,7 +475,6 @@ public class SweaterOutline extends AppCompatActivity {
         // 7/24/18 - NO LONGER USING THIS. We just assume two rows per stitch drop
         // from KDW pg 75: drop stitches over 1.5 to 3 inches, so let's use 2.25
         Double exactRowsToDropOverCalc = project.getSwRowsPerInch() * 2.25;
-        //Log.i("Armhole", "Rows to drop over: " + exactRowsToDropOverCalc.intValue());
         return exactRowsToDropOverCalc.intValue();
     }
 
@@ -487,18 +486,13 @@ public class SweaterOutline extends AppCompatActivity {
         int stitchesLeft = stitchesToDrop;
         ArrayList<Integer> stitchDrops = new ArrayList<>();
         int initialBindOff = (int) (project.getSwStsPerInch() * 0.75);
-        //Log.i("Armhole", "Initial bind off: " + initialBindOff);
 
         // Remove the initial bind-off from stitchesLeft
-        //Log.i("Armhole", "stitchesLeft: " + stitchesLeft);
         stitchesLeft -= initialBindOff;
-        //Log.i("Armhole", "stitchesLeft: " + stitchesLeft);
 
         int stsItem;
         while (stitchesLeft > 0) {
             stsItem = 1;
-            // TODO - investigate changing < to <=
-            // TODO - fix back neck for mari crash measurements
             while ((stsItem <= initialBindOff) && (stitchesLeft >= stsItem)) {
                 stitchDrops.add(stsItem);
                 stitchesLeft -= stsItem;
@@ -537,8 +531,11 @@ public class SweaterOutline extends AppCompatActivity {
         int numberOfDrops;
 
         numberOfDrops = rowsToDropOver / 2;
+        if (numberOfDrops < 1) {
+            numberOfDrops = 1;
+        }
 
-        stitchesLeft = stitchesToDrop;
+        //stitchesLeft = stitchesToDrop;
         for (int i = 0; i < numberOfDrops; i++) {
             stitchDropItem = stitchesLeft / (numberOfDrops - i);
             stitchDrops.add(stitchDropItem);
@@ -551,7 +548,6 @@ public class SweaterOutline extends AppCompatActivity {
     public void leftShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
                                   int totalRows, boolean[][] array) {
         // KDW pg 79 - work over 1".  Divide by 2 to figure out how many drops we have (2 rows per drop)
-
         int hiddenSquares = 2 + Math.max(0, (shoulderRowsDropped - 2));
         int colCounter = 0;
         ArrayList<Integer> stitchDrops = figureOutLinearStitchDropOrder(shoulderStsWide, shoulderRowsDropped);

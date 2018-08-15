@@ -12,6 +12,7 @@ public class BackNeck extends SweaterOutline {
 
     public BackNeck(Project project, int sqSizeInPixels, Context context, View rootView) {
         backNeckAndShouldersGraphicArray = backNeckAndShouldersArray(project);
+        //outputGraphicToLogcat(backNeckAndShouldersGraphicArray[0].length, backNeckAndShouldersGraphicArray.length, backNeckAndShouldersGraphicArray);
         createGraphic(backNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView);
     }
 
@@ -75,34 +76,29 @@ public class BackNeck extends SweaterOutline {
         rightShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows, neckStsWide,
                 backNeckAndShouldersGraphicArray);
 
-        StringBuilder testOutput = new StringBuilder();
-        for (int i = 0; i < totalGraphicRows; i++) {
-            for (int j = 0; j < ((shoulderStsWide * 2) + neckStsWide); j++) {
-                //testOutput = testOutput + graphicArray[j][i] + " ";
-                if (backNeckAndShouldersGraphicArray[j][i]) {
-                    testOutput.append("1 ");
-                } else {
-                    testOutput.append("0 ");
-                }
-            }
-            testOutput.append("\n");
-        }
-
-        //Log.i("BackNeckGraphicArray", testOutput.toString());
-
         return backNeckAndShouldersGraphicArray;
     }
 
     private void backNeckArray(int neckStsWide, int neckDepthRows, int totalRows, int shoulderStsWide) {
-        int hiddenSquares;
+        int hiddenSquares = 0;
         int leftRightQuarters = (int) Math.floor(neckStsWide / 4.0);
         int middleHalf = neckStsWide - (2 * leftRightQuarters);
 
         ArrayList<Integer> stitchDrops = figureOutLinearStitchDropOrder(leftRightQuarters, neckDepthRows);
 
         // Left quarter of neck section
-        // Set initial hidden squares to show. Subtract bottomPadding value to allow for <bottomPadding> squares at bottom.
-        hiddenSquares = totalRows - (stitchDrops.size() * 2) - bottomPadding;
+        // Look at hidden squares in last left shoulder column, and make it one more
+        while (!backNeckAndShouldersGraphicArray[shoulderStsWide - 1][hiddenSquares]) {
+            // We use hiddenSquares count here as a proxy for a counter
+            // Find hidden squares in last column of left shoulder
+            hiddenSquares++;
+        }
+        // Add one more hidden square, as we need to start the back neck drop one below the last left shoulder column
+        hiddenSquares++;
+        // A catchall to prevent array out of range
+        if (hiddenSquares > backNeckAndShouldersGraphicArray[shoulderStsWide - 1].length) {
+            hiddenSquares = backNeckAndShouldersGraphicArray[shoulderStsWide - 1].length;
+        }
 
         // we need a counter to count the neck section columns
         int neckColCounter = 0;
