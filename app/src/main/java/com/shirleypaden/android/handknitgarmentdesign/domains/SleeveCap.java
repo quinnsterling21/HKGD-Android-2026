@@ -106,7 +106,7 @@ public class SleeveCap extends SweaterOutline {
         // **********************************
         // Create whole array of stitch drops
         // **********************************
-        int centerCapArrayCols = (2 * firstDrop) + stsInFinalBindOff + stsToBeBoundOffInTopSlope + totalStitchesToDropInCenterCap + project.getSwSelvedgeSts();
+        int centerCapArrayCols = (2 * firstDrop) + stsInFinalBindOff + stsToBeBoundOffInTopSlope + totalStitchesToDropInCenterCap;
         int centerCapArrayRows = 1 + 2 + 2 + (rowsToWorkTheFinalBindOffs) + (centerCapStsDrops.size());
         int colNum = 0;
         int hiddenSquares = centerCapArrayRows;
