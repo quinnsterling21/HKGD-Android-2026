@@ -35,7 +35,7 @@ public class SleeveCap extends SweaterOutline {
         int stsInFinalBindOff = (int) Math.ceil(finalBindOffWidth * project.getSwStsPerInch());
         // Add the selvedge stitches here (will push out everything else away from the center)
         stsInFinalBindOff += project.getSwSelvedgeSts();
-        if (isWristStitchCountEven(project)) {
+        if (isStitchCountEven(project)) {
             // Make sure stsInFinalBindOff is even, if not add one to make it so
             if (stsInFinalBindOff % 2 != 0) {
                 stsInFinalBindOff++;
@@ -327,10 +327,10 @@ public class SleeveCap extends SweaterOutline {
         return upperArmStitchCount % 2 == 0;
     }
 
-    private boolean isWristStitchCountEven(Project project) {
-        int wristStitchCount = (int) (Math.round((project.getBodyWristBottom()
-                + project.getBodyWristBottomEase()) * project.getSwStsPerInch()));
+    private boolean isStitchCountEven(Project project) {
+        // TODO - replace this with the Odd/Even switch we are setting up
 
-        return wristStitchCount % 2 == 0;
+        // This is temporary
+        return false;
     }
 }
