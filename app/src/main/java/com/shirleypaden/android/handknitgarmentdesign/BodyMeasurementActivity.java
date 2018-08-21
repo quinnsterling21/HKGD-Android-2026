@@ -17,6 +17,7 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.RadioButton;
 import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -41,6 +42,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private Project project;
     private ArrayAdapter<CharSequence> adapter;
     private Spinner spinner;
+    private RadioButton radioEven;
+    private RadioButton radioOdd;
     private String projName;
     private String projDesc;
     private String projType;
@@ -157,6 +160,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
 
         grabSpinner();
         setSpinnerSelection(project);
+
+        grabAndSetRadioButtons(project);
 
         // Grab our textviews that display units
         tvStsPerInch = (TextView) findViewById(R.id.tv_sw_sts_per_inch);
@@ -374,6 +379,18 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         spinner.setOnItemSelectedListener(this);
         // Set the spinners adapter to the previously created one
         spinner.setAdapter(adapter);
+    }
+
+    private void grabAndSetRadioButtons(Project project) {
+        radioEven = (RadioButton) findViewById(R.id.rb_even);
+        radioOdd = (RadioButton) findViewById(R.id.rb_odd);
+        if (project.getBodyStsCountEven() == 1) {
+            radioEven.setChecked(true);
+            radioOdd.setChecked(false);
+        } else {
+            radioEven.setChecked(false);
+            radioOdd.setChecked(true);
+        }
     }
 
     public void onItemSelected(AdapterView<?> parent, View view, int pos, long id) {
@@ -757,6 +774,23 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         for (EditText et : currentEtList) {
             // Show these
             ((View) et.getParent()).setVisibility(View.VISIBLE);
+        }
+    }
+
+    public void onEvenOddRadioButtonClicked(View view) {
+        // Is the button now checked?
+        boolean checked = ((RadioButton) view).isChecked();
+
+        // Check which radio button was clicked
+        switch(view.getId()) {
+            case R.id.rb_even:
+                if (checked)
+                    project.setBodyStsCountEven(1);
+                    break;
+            case R.id.rb_odd:
+                if (checked)
+                    project.setBodyStsCountEven(0);
+                    break;
         }
     }
 }

@@ -130,14 +130,16 @@
                     android:text="@string/bm_even_sts_count"
                     android:textSize="@dimen/body_meas_text_size"
                     android:textColor="@color/sp_font"
-                    android:layout_marginEnd="@dimen/body_meas_text_margin" />
+                    android:layout_marginEnd="@dimen/body_meas_text_margin"
+                    android:onClick="onEvenOddRadioButtonClicked" />
                 <RadioButton android:id="@+id/rb_odd"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/bm_odd_sts_count"
                     android:textSize="@dimen/body_meas_text_size"
                     android:textColor="@color/sp_font"
-                    android:layout_marginStart="@dimen/body_meas_text_margin" />
+                    android:layout_marginStart="@dimen/body_meas_text_margin"
+                    android:onClick="onEvenOddRadioButtonClicked" />
             </RadioGroup>
 
             <Space
