@@ -329,6 +329,11 @@ public class SleeveCap extends SweaterOutline {
 
     private boolean isStitchCountEven(Project project) {
         // TODO - replace this with the Odd/Even switch we are setting up
+        /* TODO - we need to make sure the whole array column count matches whatever comes out of here
+            Right now if this is true, and we use the last project listed, we get an index out of bounds error
+         */
+
+
 
         // This is temporary
         return false;

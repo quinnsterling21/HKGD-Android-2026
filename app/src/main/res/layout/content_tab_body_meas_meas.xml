@@ -101,6 +101,42 @@
             android:orientation="horizontal">
 
             <TextView
+                android:id="@+id/tv_sts_count_even_odd"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="@integer/body_meas_col_weight_left"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:labelFor="@id/rb_even_odd"
+                android:textAlignment="textEnd"
+                android:text="@string/bm_odd_even_sts_count_label"
+                android:textSize="@dimen/body_meas_text_size" />
+
+            <RadioGroup xmlns:android="http://schemas.android.com/apk/res/android"
+                android:id="@+id/rb_even_odd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <RadioButton android:id="@+id/rb_even"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/bm_even_sts_count" />
+                <RadioButton android:id="@+id/rb_odd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/bm_odd_sts_count" />
+            </RadioGroup>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="5dp"
+            android:layout_marginRight="5dp"
+            android:background="@color/sp_background"
+            android:gravity="center_horizontal"
+            android:orientation="horizontal">
+
+            <TextView
                 android:id="@+id/tv_sw_sts_per_inch"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

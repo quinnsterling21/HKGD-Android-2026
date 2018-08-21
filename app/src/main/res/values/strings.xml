@@ -37,6 +37,9 @@
     <string name="bm_title_hint">Enter a title for your project</string>
     <string name="bm_desc">Notes</string>
     <string name="bm_desc_hint">Enter a description</string>
+    <string name="bm_odd_even_sts_count_label">Stitch Count</string>
+    <string name="bm_even_sts_count">Even</string>
+    <string name="bm_odd_sts_count">Odd</string>
     <string name="bm_sw_sts_per_inch">Stitches Per Inch</string>
     <string name="bm_sw_sts_per_cm">Stitches Per CM</string>
     <string name="bm_sw_rows_per_inch">Rows Per Inch</string>
