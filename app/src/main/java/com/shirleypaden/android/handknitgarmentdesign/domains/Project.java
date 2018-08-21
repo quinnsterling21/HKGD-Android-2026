@@ -21,6 +21,7 @@ public class Project implements Parcelable {
     private double swStsPerInch;
     private double swRowsPerInch;
     private int swSelvedgeSts;
+    private boolean bodyStsCountEven;
     private double bodyShoulderWidth;
     private double bodyShoulderWidthEase;
     private double bodyChestBust;
@@ -73,6 +74,7 @@ public class Project implements Parcelable {
         this.swStsPerInch = 0d;
         this.swRowsPerInch = 0d;
         this.swSelvedgeSts = 0;
+        this.bodyStsCountEven = true;
         this.bodyShoulderWidth = 0d;
         this.bodyShoulderWidthEase = 0d;
         this.bodyChestBust = 0d;
@@ -116,6 +118,7 @@ public class Project implements Parcelable {
 
     public Project(Long projId, String projName, String projDetail, String projType,
                    Long projCreated, Long projModified, double swStsPerInch, double swRowsPerInch, int swSelvedgeSts,
+                   boolean bodyStsCountEven,
                    double bodyShoulderWidth, double bodyShoulderWidthEase,
                    double bodyChestBust, double bodyChestBustEase, double bodyArmholeDepth,
                    double bodyArmholeDepthEase, double bodyRaglanDepth, double bodyRaglanDepthEase,
@@ -141,6 +144,7 @@ public class Project implements Parcelable {
         this.swStsPerInch = swStsPerInch;
         this.swRowsPerInch = swRowsPerInch;
         this.swSelvedgeSts = swSelvedgeSts;
+        this.bodyStsCountEven = bodyStsCountEven;
         this.bodyShoulderWidth = bodyShoulderWidth;
         this.bodyShoulderWidthEase = bodyShoulderWidthEase;
         this.bodyChestBust = bodyChestBust;
@@ -277,6 +281,14 @@ public class Project implements Parcelable {
         } else {
             return false;
         }
+    }
+
+    public boolean isBodyStsCountEven() {
+        return bodyStsCountEven;
+    }
+
+    public void setBodyStsCountEven(boolean bodyStsCountEven) {
+        this.bodyStsCountEven = bodyStsCountEven;
     }
 
     public double getBodyShoulderWidth() {
@@ -811,6 +823,7 @@ public class Project implements Parcelable {
         swStsPerInch = in.readDouble();
         swRowsPerInch = in.readDouble();
         swSelvedgeSts = in.readInt();
+        bodyStsCountEven = in.readByte() != 0;     //bodyStsCountEven == true if byte != 0
         bodyShoulderWidth = in.readDouble();
         bodyShoulderWidthEase = in.readDouble();
         bodyChestBust = in.readDouble();
@@ -873,6 +886,7 @@ public class Project implements Parcelable {
         dest.writeDouble(swStsPerInch);
         dest.writeDouble(swRowsPerInch);
         dest.writeInt(swSelvedgeSts);
+        dest.writeByte((byte) (bodyStsCountEven ? 1 : 0));     //if bodyStsCountEven == true, byte == 1
         dest.writeDouble(bodyShoulderWidth);
         dest.writeDouble(bodyShoulderWidthEase);
         dest.writeDouble(bodyChestBust);
