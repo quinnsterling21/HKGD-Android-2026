@@ -31,20 +31,15 @@ public class SleeveCap extends SweaterOutline {
         double finalBindOffWidth = (upperArmMeasurement / 4.0) - 0.25;
 
         // Multiply by stitch gauge to get the number of stitches in this width
-        // We round up to the nearest even/odd (based on if the upper arm stitch count is even or odd (per email to Shirley on 4/11/17)
-        int stsInFinalBindOff = (int) Math.ceil(finalBindOffWidth * project.getSwStsPerInch());
-        // Add the selvedge stitches here (will push out everything else away from the center)
-        stsInFinalBindOff += project.getSwSelvedgeSts();
+        // OLD - We round up to the nearest even/odd (based on if the upper arm stitch count is even or odd (per email to Shirley on 4/11/17)
+        // NEW - Round to the nearest even or odd depending on what the user selected for even/odd sts count
+        int stsInFinalBindOff; // = (int) Math.ceil(finalBindOffWidth * project.getSwStsPerInch());
         if (isStitchCountEven(project)) {
-            // Make sure stsInFinalBindOff is even, if not add one to make it so
-            if (stsInFinalBindOff % 2 != 0) {
-                stsInFinalBindOff++;
-            }
+            // Make sure stsInFinalBindOff is even
+            stsInFinalBindOff = (int) roundToNearestEven(finalBindOffWidth * project.getSwStsPerInch());
         } else {
-            // Make sure stsInFinalBindOff is odd, if not add one to make it so
-            if (stsInFinalBindOff % 2 == 0) {
-                stsInFinalBindOff++;
-            }
+            // Make sure stsInFinalBindOff is odd
+            stsInFinalBindOff = (int) roundToNearestOdd(finalBindOffWidth * project.getSwStsPerInch());
         }
 
         // Section 3: Top Slope
@@ -97,7 +92,20 @@ public class SleeveCap extends SweaterOutline {
         double totalCapLen = armholeDepth - (estCapLen / 2.0) - halfOfFinalBindOffWidth;
         int totalRowsInCenterCap = (int) (Math.ceil(totalCapLen) * project.getSwRowsPerInch());
 
-        int stsInUpperArm = (int) Math.round(upperArmMeasurement * project.getSwStsPerInch());
+        int stsInUpperArm = (int) Math.round(upperArmMeasurement * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
+        // We need to make sure that the stsInUpperArm minus stsInFinalBindOff is an even number, so both need to be odd or both need to be even.
+        if (isStitchCountEven(project)) {
+            // Make sure stsInFinalBindOff is even, if not add one to make it so
+            if (stsInUpperArm % 2 != 0) {
+                stsInUpperArm++;
+            }
+        } else {
+            // Make sure stsInFinalBindOff is odd, if not add one to make it so
+            if (stsInUpperArm % 2 == 0) {
+                stsInUpperArm++;
+            }
+        }
+
         int totalStitchesToDropInCenterCap = stsInUpperArm - (2 * firstDrop) - stsToBeBoundOffInTopSlope - stsInFinalBindOff;
         int totalRowsToDropOverCenterCap = totalRowsInCenterCap - 2 - rowsToWorkTheFinalBindOffs;
 
