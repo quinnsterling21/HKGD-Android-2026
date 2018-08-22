@@ -98,7 +98,7 @@ public class SleeveCap extends SweaterOutline {
         int totalRowsInCenterCap = (int) (Math.ceil(totalCapLen) * project.getSwRowsPerInch());
 
         int stsInUpperArm = (int) Math.round(upperArmMeasurement * project.getSwStsPerInch());
-        int totalStitchesToDropInCenterCap = stsInUpperArm - (2 * firstDrop) - stsToBeBoundOffInTopSlope - stsInFinalBindOff + project.getSwSelvedgeSts();
+        int totalStitchesToDropInCenterCap = stsInUpperArm - (2 * firstDrop) - stsToBeBoundOffInTopSlope - stsInFinalBindOff;
         int totalRowsToDropOverCenterCap = totalRowsInCenterCap - 2 - rowsToWorkTheFinalBindOffs;
 
         ArrayList<Integer> centerCapStsDrops = shapingFormulaCenterCap(totalRowsToDropOverCenterCap, totalStitchesToDropInCenterCap);
@@ -328,14 +328,13 @@ public class SleeveCap extends SweaterOutline {
     }
 
     private boolean isStitchCountEven(Project project) {
-        // TODO - replace this with the Odd/Even switch we are setting up
-        /* TODO - we need to make sure the whole array column count matches whatever comes out of here
-            Right now if this is true, and we use the last project listed, we get an index out of bounds error
-         */
+        boolean stsEven;
+        if (project.getBodyStsCountEven() == 1) {
+            stsEven = true;
+        } else {
+            stsEven = false;
+        }
 
-
-
-        // This is temporary
-        return false;
+        return stsEven;
     }
 }
