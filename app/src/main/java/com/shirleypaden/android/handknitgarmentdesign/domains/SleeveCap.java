@@ -50,11 +50,15 @@ public class SleeveCap extends SweaterOutline {
         int stsToBeBoundOffInTopSlope = ((int) roundToNearestEven(project.getSwStsPerInch())) * 2;
 
         // The bind-off must occur over an even number of rows
+        /* OLD (changed based on Mari's calculations
         int roundedRowsPerInch = (int) roundToNearestEven(project.getSwRowsPerInch());
         int rowsToWorkTheFinalBindOffs = roundedRowsPerInch / 2;
         if (rowsToWorkTheFinalBindOffs % 2 != 0) {
             rowsToWorkTheFinalBindOffs++;
-        }
+        } */
+
+        // The bind-off must occur over an even number of rows
+        int rowsToWorkTheFinalBindOffs = (int) roundToNearestEven(0.5 * project.getSwRowsPerInch());
 
         ArrayList<Integer> topSlopeBindOffs = new ArrayList<>();
         int stsBoundOffAlready = 0;
@@ -90,6 +94,7 @@ public class SleeveCap extends SweaterOutline {
 
         double armholeDepth = project.getBodyArmholeDepth() + project.getBodyArmholeDepthEase();
         double totalCapLen = armholeDepth - (estCapLen / 2.0) - halfOfFinalBindOffWidth;
+        // TODO - 8/22 - question to shirley - should we round totalCapLen, then multiply by rows per inch, or round after multiplying totalCapLen and rows per inch together
         int totalRowsInCenterCap = (int) (Math.ceil(totalCapLen) * project.getSwRowsPerInch());
 
         int stsInUpperArm = (int) Math.round(upperArmMeasurement * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
