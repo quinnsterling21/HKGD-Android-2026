@@ -94,8 +94,8 @@ public class SleeveCap extends SweaterOutline {
 
         double armholeDepth = project.getBodyArmholeDepth() + project.getBodyArmholeDepthEase();
         double totalCapLen = armholeDepth - (estCapLen / 2.0) - halfOfFinalBindOffWidth;
-        // TODO - 8/22 - question to shirley - should we round totalCapLen, then multiply by rows per inch, or round after multiplying totalCapLen and rows per inch together
-        int totalRowsInCenterCap = (int) (Math.ceil(totalCapLen) * project.getSwRowsPerInch());
+        // Round to nearest even after multiplying totalCapLen and rows per inch together
+        int totalRowsInCenterCap = (int) roundToNearestEven(totalCapLen * project.getSwRowsPerInch());
 
         int stsInUpperArm = (int) Math.round(upperArmMeasurement * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
         // We need to make sure that the stsInUpperArm minus stsInFinalBindOff is an even number, so both need to be odd or both need to be even.
@@ -211,8 +211,10 @@ public class SleeveCap extends SweaterOutline {
             if (remainder != 0 && quotient != 0) {
                 int expandedRemainder = divisor - remainder;
                 int expandedQuotient = quotient + 1;
-                int remainderRatioFactor = remainder / expandedRemainder;
-                int expandedRemainderRatioFactor = expandedRemainder / remainder;
+                double remainderRatioFactorFraction = (double) remainder / (double) expandedRemainder;
+                double expandedRemainderRatioFactorFraction = (double) expandedRemainder / (double) remainder;
+                int remainderRatioFactor = (int) Math.round(remainderRatioFactorFraction);
+                int expandedRemainderRatioFactor = (int) Math.round(expandedRemainderRatioFactorFraction);
 
                 if (remainderRatioFactor == 0) {
                     remainderRatioFactor = 1;
@@ -221,21 +223,57 @@ public class SleeveCap extends SweaterOutline {
                     expandedRemainderRatioFactor = 1;
                 }
 
-                while (stsCounter < dividend && safetyCounter < 100) {
+                int quotientCounter = 0;
+                int expandedQuotientCounter = 0;
+                // Set up first half of the array
+                while (stsCounter < (dividend / 2) && safetyCounter < 100) {
                     for (int i = 0; i < remainderRatioFactor; i++) {
-                        if ((stsCounter + expandedQuotient) <= dividend) {
+                        if (((stsCounter + expandedQuotient) <= (dividend / 2)) && (expandedQuotientCounter < (remainder / 2))) {
                             stsList.add(expandedQuotient);
+                            expandedQuotientCounter++;
                             stsCounter = stsCounter + expandedQuotient;
                         }
                     }
                     for (int j = 0; j < expandedRemainderRatioFactor; j++) {
-                        if ((stsCounter + quotient) <= dividend) {
+                        if (((stsCounter + quotient) <= (dividend / 2)) && (quotientCounter < (expandedRemainder / 2))) {
                             stsList.add(quotient);
+                            quotientCounter++;
                             stsCounter = stsCounter + quotient;
                         }
                     }
                     safetyCounter++;
                 }
+                // Now add the other half plus any left overs
+                if ((stsCounter * 2) != dividend) {
+                    // We have some leftover to add
+                    int leftOvers = dividend - (stsCounter * 2);
+                    int newStsCounter = 0;
+                    int quotientCounterAlt = 0;
+                    int expandedQuotientCounterAlt = 0;
+                    while (newStsCounter < leftOvers && safetyCounter < 10) {
+                        for (int i = 0; i < remainderRatioFactor; i++) {
+                            if (((newStsCounter + expandedQuotient) <= leftOvers) && (((expandedQuotientCounter * 2) + expandedQuotientCounterAlt) < remainder)) {
+                                stsList.add(expandedQuotient);
+                                expandedQuotientCounterAlt++;
+                                newStsCounter = newStsCounter + expandedQuotient;
+                            }
+                        }
+                        for (int j = 0; j < expandedRemainderRatioFactor; j++) {
+                            if (((newStsCounter + quotient) <= leftOvers) && (((quotientCounter * 2) + quotientCounterAlt) < expandedRemainder)) {
+                                stsList.add(quotient);
+                                quotientCounterAlt++;
+                                stsCounter = stsCounter + quotient;
+                            }
+                        }
+                        safetyCounter++;
+                    }
+                }
+                // Now add the other half
+                ArrayList<Integer> stsListOtherHalf = new ArrayList<>();
+                stsListOtherHalf = (ArrayList<Integer>) stsList.clone();
+                Collections.reverse(stsListOtherHalf);
+                stsList.addAll(stsListOtherHalf);
+
             } else if (remainder == 0) {
                 // This by definition will be mirrored about its center
                 while (stsCounter < dividend && safetyCounter < 100) {
@@ -284,7 +322,9 @@ public class SleeveCap extends SweaterOutline {
                     }
                 }
             }
-            stsList = mirrorCenterCapArraylist(stsList);
+
+            // TODO - remove this since it is not needed anymore?  See notes within method.
+            //stsList = mirrorCenterCapArraylist(stsList);
         }
         return stsList;
     }
@@ -294,6 +334,8 @@ public class SleeveCap extends SweaterOutline {
          * and insert one of the new halves right in the middle (for symmetry),
          * unless it is a 1 in which case we should take the first item and split it in two at the front.
          */
+        // TODO - take the one to split from the middle of the array
+        // TODO - we shouldn't hit this code anymore since we always have an even row count to drop over
         if (arrayList.size() % 2 == 1) {
             int itemToSplit = arrayList.get(arrayList.size() - 1);
             int middlePosition = arrayList.size() / 2;

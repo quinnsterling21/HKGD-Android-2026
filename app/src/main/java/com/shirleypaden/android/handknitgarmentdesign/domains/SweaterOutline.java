@@ -519,11 +519,11 @@ public class SweaterOutline extends AppCompatActivity {
         double bustMeasurement = project.getBodyChestBust() + project.getBodyChestBustEase();
         int initialBindOff;
         if (bustMeasurement < 30) {
-            initialBindOff = (int) (project.getSwStsPerInch() * 0.5);
+            initialBindOff = (int) Math.round(project.getSwStsPerInch() * 0.5);
         } else if (bustMeasurement >= 30 && bustMeasurement <= 48) {
-            initialBindOff = (int) (project.getSwStsPerInch() * 0.75);
+            initialBindOff = (int) Math.round(project.getSwStsPerInch() * 0.75);
         } else {
-            initialBindOff = (int) (project.getSwStsPerInch() * 1.0);
+            initialBindOff = (int) Math.round(project.getSwStsPerInch() * 1.0);
         }
 
         int stsItem;
