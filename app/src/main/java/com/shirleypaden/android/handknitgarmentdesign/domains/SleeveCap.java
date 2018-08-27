@@ -31,20 +31,15 @@ public class SleeveCap extends SweaterOutline {
         double finalBindOffWidth = (upperArmMeasurement / 4.0) - 0.25;
 
         // Multiply by stitch gauge to get the number of stitches in this width
-        // We round up to the nearest even/odd (based on if the upper arm stitch count is even or odd (per email to Shirley on 4/11/17)
-        int stsInFinalBindOff = (int) Math.ceil(finalBindOffWidth * project.getSwStsPerInch());
-        // Add the selvedge stitches here (will push out everything else away from the center)
-        stsInFinalBindOff += project.getSwSelvedgeSts();
-        if (isWristStitchCountEven(project)) {
-            // Make sure stsInFinalBindOff is even, if not add one to make it so
-            if (stsInFinalBindOff % 2 != 0) {
-                stsInFinalBindOff++;
-            }
+        // OLD - We round up to the nearest even/odd (based on if the upper arm stitch count is even or odd (per email to Shirley on 4/11/17)
+        // NEW - Round to the nearest even or odd depending on what the user selected for even/odd sts count
+        int stsInFinalBindOff; // = (int) Math.ceil(finalBindOffWidth * project.getSwStsPerInch());
+        if (isStitchCountEven(project)) {
+            // Make sure stsInFinalBindOff is even
+            stsInFinalBindOff = (int) roundToNearestEven(finalBindOffWidth * project.getSwStsPerInch());
         } else {
-            // Make sure stsInFinalBindOff is odd, if not add one to make it so
-            if (stsInFinalBindOff % 2 == 0) {
-                stsInFinalBindOff++;
-            }
+            // Make sure stsInFinalBindOff is odd
+            stsInFinalBindOff = (int) roundToNearestOdd(finalBindOffWidth * project.getSwStsPerInch());
         }
 
         // Section 3: Top Slope
@@ -55,11 +50,15 @@ public class SleeveCap extends SweaterOutline {
         int stsToBeBoundOffInTopSlope = ((int) roundToNearestEven(project.getSwStsPerInch())) * 2;
 
         // The bind-off must occur over an even number of rows
+        /* OLD (changed based on Mari's calculations
         int roundedRowsPerInch = (int) roundToNearestEven(project.getSwRowsPerInch());
         int rowsToWorkTheFinalBindOffs = roundedRowsPerInch / 2;
         if (rowsToWorkTheFinalBindOffs % 2 != 0) {
             rowsToWorkTheFinalBindOffs++;
-        }
+        } */
+
+        // The bind-off must occur over an even number of rows
+        int rowsToWorkTheFinalBindOffs = (int) roundToNearestEven(0.5 * project.getSwRowsPerInch());
 
         ArrayList<Integer> topSlopeBindOffs = new ArrayList<>();
         int stsBoundOffAlready = 0;
@@ -95,10 +94,24 @@ public class SleeveCap extends SweaterOutline {
 
         double armholeDepth = project.getBodyArmholeDepth() + project.getBodyArmholeDepthEase();
         double totalCapLen = armholeDepth - (estCapLen / 2.0) - halfOfFinalBindOffWidth;
-        int totalRowsInCenterCap = (int) (Math.ceil(totalCapLen) * project.getSwRowsPerInch());
+        // Round to nearest even after multiplying totalCapLen and rows per inch together
+        int totalRowsInCenterCap = (int) roundToNearestEven(totalCapLen * project.getSwRowsPerInch());
 
-        int stsInUpperArm = (int) Math.round(upperArmMeasurement * project.getSwStsPerInch());
-        int totalStitchesToDropInCenterCap = stsInUpperArm - (2 * firstDrop) - stsToBeBoundOffInTopSlope - stsInFinalBindOff + project.getSwSelvedgeSts();
+        int stsInUpperArm = (int) Math.round(upperArmMeasurement * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
+        // We need to make sure that the stsInUpperArm minus stsInFinalBindOff is an even number, so both need to be odd or both need to be even.
+        if (isStitchCountEven(project)) {
+            // Make sure stsInFinalBindOff is even, if not add one to make it so
+            if (stsInUpperArm % 2 != 0) {
+                stsInUpperArm++;
+            }
+        } else {
+            // Make sure stsInFinalBindOff is odd, if not add one to make it so
+            if (stsInUpperArm % 2 == 0) {
+                stsInUpperArm++;
+            }
+        }
+
+        int totalStitchesToDropInCenterCap = stsInUpperArm - (2 * firstDrop) - stsToBeBoundOffInTopSlope - stsInFinalBindOff;
         int totalRowsToDropOverCenterCap = totalRowsInCenterCap - 2 - rowsToWorkTheFinalBindOffs;
 
         ArrayList<Integer> centerCapStsDrops = shapingFormulaCenterCap(totalRowsToDropOverCenterCap, totalStitchesToDropInCenterCap);
@@ -198,8 +211,10 @@ public class SleeveCap extends SweaterOutline {
             if (remainder != 0 && quotient != 0) {
                 int expandedRemainder = divisor - remainder;
                 int expandedQuotient = quotient + 1;
-                int remainderRatioFactor = remainder / expandedRemainder;
-                int expandedRemainderRatioFactor = expandedRemainder / remainder;
+                double remainderRatioFactorFraction = (double) remainder / (double) expandedRemainder;
+                double expandedRemainderRatioFactorFraction = (double) expandedRemainder / (double) remainder;
+                int remainderRatioFactor = (int) Math.round(remainderRatioFactorFraction);
+                int expandedRemainderRatioFactor = (int) Math.round(expandedRemainderRatioFactorFraction);
 
                 if (remainderRatioFactor == 0) {
                     remainderRatioFactor = 1;
@@ -208,21 +223,57 @@ public class SleeveCap extends SweaterOutline {
                     expandedRemainderRatioFactor = 1;
                 }
 
-                while (stsCounter < dividend && safetyCounter < 100) {
+                int quotientCounter = 0;
+                int expandedQuotientCounter = 0;
+                // Set up first half of the array
+                while (stsCounter < (dividend / 2) && safetyCounter < 100) {
                     for (int i = 0; i < remainderRatioFactor; i++) {
-                        if ((stsCounter + expandedQuotient) <= dividend) {
+                        if (((stsCounter + expandedQuotient) <= (dividend / 2)) && (expandedQuotientCounter < (remainder / 2))) {
                             stsList.add(expandedQuotient);
+                            expandedQuotientCounter++;
                             stsCounter = stsCounter + expandedQuotient;
                         }
                     }
                     for (int j = 0; j < expandedRemainderRatioFactor; j++) {
-                        if ((stsCounter + quotient) <= dividend) {
+                        if (((stsCounter + quotient) <= (dividend / 2)) && (quotientCounter < (expandedRemainder / 2))) {
                             stsList.add(quotient);
+                            quotientCounter++;
                             stsCounter = stsCounter + quotient;
                         }
                     }
                     safetyCounter++;
                 }
+                // Now add the other half plus any left overs
+                if ((stsCounter * 2) != dividend) {
+                    // We have some leftover to add
+                    int leftOvers = dividend - (stsCounter * 2);
+                    int newStsCounter = 0;
+                    int quotientCounterAlt = 0;
+                    int expandedQuotientCounterAlt = 0;
+                    while (newStsCounter < leftOvers && safetyCounter < 10) {
+                        for (int i = 0; i < remainderRatioFactor; i++) {
+                            if (((newStsCounter + expandedQuotient) <= leftOvers) && (((expandedQuotientCounter * 2) + expandedQuotientCounterAlt) < remainder)) {
+                                stsList.add(expandedQuotient);
+                                expandedQuotientCounterAlt++;
+                                newStsCounter = newStsCounter + expandedQuotient;
+                            }
+                        }
+                        for (int j = 0; j < expandedRemainderRatioFactor; j++) {
+                            if (((newStsCounter + quotient) <= leftOvers) && (((quotientCounter * 2) + quotientCounterAlt) < expandedRemainder)) {
+                                stsList.add(quotient);
+                                quotientCounterAlt++;
+                                stsCounter = stsCounter + quotient;
+                            }
+                        }
+                        safetyCounter++;
+                    }
+                }
+                // Now add the other half
+                ArrayList<Integer> stsListOtherHalf = new ArrayList<>();
+                stsListOtherHalf = (ArrayList<Integer>) stsList.clone();
+                Collections.reverse(stsListOtherHalf);
+                stsList.addAll(stsListOtherHalf);
+
             } else if (remainder == 0) {
                 // This by definition will be mirrored about its center
                 while (stsCounter < dividend && safetyCounter < 100) {
@@ -271,7 +322,9 @@ public class SleeveCap extends SweaterOutline {
                     }
                 }
             }
-            stsList = mirrorCenterCapArraylist(stsList);
+
+            // TODO - remove this since it is not needed anymore?  See notes within method.
+            //stsList = mirrorCenterCapArraylist(stsList);
         }
         return stsList;
     }
@@ -281,6 +334,8 @@ public class SleeveCap extends SweaterOutline {
          * and insert one of the new halves right in the middle (for symmetry),
          * unless it is a 1 in which case we should take the first item and split it in two at the front.
          */
+        // TODO - take the one to split from the middle of the array
+        // TODO - we shouldn't hit this code anymore since we always have an even row count to drop over
         if (arrayList.size() % 2 == 1) {
             int itemToSplit = arrayList.get(arrayList.size() - 1);
             int middlePosition = arrayList.size() / 2;
@@ -327,10 +382,14 @@ public class SleeveCap extends SweaterOutline {
         return upperArmStitchCount % 2 == 0;
     }
 
-    private boolean isWristStitchCountEven(Project project) {
-        int wristStitchCount = (int) (Math.round((project.getBodyWristBottom()
-                + project.getBodyWristBottomEase()) * project.getSwStsPerInch()));
+    private boolean isStitchCountEven(Project project) {
+        boolean stsEven;
+        if (project.getBodyStsCountEven() == 1) {
+            stsEven = true;
+        } else {
+            stsEven = false;
+        }
 
-        return wristStitchCount % 2 == 0;
+        return stsEven;
     }
 }

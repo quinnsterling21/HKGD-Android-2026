@@ -478,6 +478,7 @@ public class SweaterOutline extends AppCompatActivity {
         return exactRowsToDropOverCalc.intValue();
     }
 
+    /* Original (replaced 8/23/18 based on new instructions from Shirley email dated 8/8/18 with subject "Testing 5X"
     private ArrayList<Integer> figureOutStitchDropOrderArmhole(int stitchesToDrop, Project project) {
         // This figures out the order of stitch drops for the armhole (and part of the sleeve cap)
         // From KDW pg 75: "It usually begins with an initial bind off that measures 1/2" to 1" in width at each side,
@@ -506,21 +507,113 @@ public class SweaterOutline extends AppCompatActivity {
         stitchDrops.add(initialBindOff);
         return stitchDrops;
     }
+    */
+
+    private ArrayList<Integer> figureOutStitchDropOrderArmhole(int stitchesToDrop, Project project) {
+        // This figures out the order of stitch drops for the armhole (and part of the sleeve cap)
+        // From KDW pg 75: "It usually begins with an initial bind off that measures 1/2" to 1" in width at each side,
+        // followed by successively fewer stitches bound off and ending with one or more single stitch bind offs."
+        int stitchesLeft = stitchesToDrop;
+        ArrayList<Integer> stitchDrops = new ArrayList<>();
+
+        double bustMeasurement = project.getBodyChestBust() + project.getBodyChestBustEase();
+        int initialBindOff;
+        if (bustMeasurement < 30) {
+            initialBindOff = (int) Math.round(project.getSwStsPerInch() * 0.5);
+        } else if (bustMeasurement >= 30 && bustMeasurement <= 48) {
+            initialBindOff = (int) Math.round(project.getSwStsPerInch() * 0.75);
+        } else {
+            initialBindOff = (int) Math.round(project.getSwStsPerInch() * 1.0);
+        }
+
+        int stsItem;
+        while (stitchesLeft > 0) {
+            stsItem = initialBindOff;
+            while (stsItem > 0) {
+                if (stsItem <= stitchesLeft) {
+                    stitchDrops.add(stsItem);
+                    stitchesLeft -= stsItem;
+                }
+                stsItem--;
+            }
+        }
+
+        // Sort first
+        Collections.sort(stitchDrops);
+
+        // Now make sure we are under 3.5" for the height of our armhole shaping
+        double armholeHeight = stitchDrops.size() * 2 / project.getSwRowsPerInch();
+        if (armholeHeight > 3.5) {
+            // We need to shorten the armhole height
+            int rowsToShorten = (int) Math.ceil((armholeHeight - 3.5) * project.getSwRowsPerInch());
+            // Make sure it is even, otherwise add one (since stitch drops happen every two rows on each side)
+            if (rowsToShorten % 2 != 0) {
+                rowsToShorten++;
+            }
+
+            // Number of pairs of stitch drops we need to replace with a single stitch drop (i.e. we are taking 4 rows out and replacing with 2)
+            int cycles = rowsToShorten / 2;
+            //cycles = 0; // Uncomment this to prevent this reshaping from happening
+
+            // stitchDrops item to start with
+            //int startPosition = 0;
+            int startPosition = (int) (stitchDrops.size() / 2);
+
+            boolean breakFlag;
+            for (int i = 0; i < cycles; i++) {
+                breakFlag = false;
+                for (int j = startPosition; j < stitchDrops.size(); j++) {
+                    // Find the drop that when added to the above equals initialBindOff (stitchDrops.get(j) + stitchDrops.get(k))
+                    for (int k = 0; k < stitchDrops.size(); k++) {
+                        if ((j != k) && ((stitchDrops.get(j) + stitchDrops.get(k)) == initialBindOff)) {
+                            // Remove both from the list and add the new one
+                            stitchDrops.remove(j);
+                            stitchDrops.remove(k);
+                            stitchDrops.add(initialBindOff);
+                            breakFlag = true;
+                        }
+                        if (breakFlag) {
+                            break;
+                        }
+                    }
+                    if (breakFlag) {
+                        break;
+                    }
+                }
+            }
+        }
+
+        // Sort again
+        Collections.sort(stitchDrops);
+
+        return stitchDrops;
+    }
 
     private int armholeStsToDrop(Project project) {
-            /* From pg 24 of DMCH
-              We divide the bust by 2 to get the width of the garment back or front (bust
-              is a circumference measurement). We then divide the difference between the garment
-              width and crossback by 2 to split the amount between both armholes.
+        /* From pg 24 of DMCH
+          We divide the bust by 2 to get the width of the garment back or front (bust
+          is a circumference measurement). We then divide the difference between the garment
+          width and crossback by 2 to split the amount between both armholes.
 
-              ([#2 Bust / 2] - [#1 Shoulder Width (crossback)]) / 2
-             */
+          ([#2 Bust / 2] - [#1 Shoulder Width (crossback)]) / 2
+         */
 
+        double bust = project.getBodyChestBust() + project.getBodyChestBustEase();
+        double garmentWidth = bust / 2;
+        double crossback = project.getBodyShoulderWidth() + project.getBodyShoulderWidthEase();
+        // Figure out difference between garment width and crossback, and then divide by 2 to split that measurement between each armhole
+        double halfOfDiff = (garmentWidth - crossback) / 2.0;
+        int stsToDrop = (int) (halfOfDiff * project.getSwStsPerInch());
+        return stsToDrop;
+
+        /* OLD WAY - replaced on 8/23/18 to make clearer, and do the int conversion at the end to eliminate rounding errors
         int bustSts = (int) ((project.getBodyChestBust() +
                 project.getBodyChestBustEase()) * project.getSwStsPerInch() / 2);
         int shoulderWidthSts = (int) ((project.getBodyShoulderWidth() +
                 project.getBodyShoulderWidthEase()) * project.getSwStsPerInch());
+        Log.d("Armhole", "armholeStsToDrop 2: " + ((bustSts - shoulderWidthSts) / 2));
         return (bustSts - shoulderWidthSts) / 2;
+        */
     }
 
     public ArrayList<Integer> figureOutLinearStitchDropOrder(int stitchesToDrop, int rowsToDropOver) {
@@ -585,5 +678,9 @@ public class SweaterOutline extends AppCompatActivity {
 
     public long roundToNearestEven(double startVal) {
         return Math.round(startVal / 2) * 2;
+    }
+
+    public long roundToNearestOdd(double startVal) {
+        return (Math.round((startVal - 1) / 2) * 2) + 1;
     }
 }

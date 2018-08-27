@@ -17,6 +17,7 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.RadioButton;
 import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -41,6 +42,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private Project project;
     private ArrayAdapter<CharSequence> adapter;
     private Spinner spinner;
+    private RadioButton radioEven;
+    private RadioButton radioOdd;
     private String projName;
     private String projDesc;
     private String projType;
@@ -87,8 +90,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private EditText etSleeveLengthEase;
     private EditText etUpperArm;
     private EditText etUpperArmEase;
-    private EditText etWristBottom;
-    private EditText etWristBottomEase;
     private EditText etLenWaistToUnderarm;
     private EditText etLenWaistToUnderarmEase;
     private EditText etLenShoulderToWaist;
@@ -160,6 +161,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         grabSpinner();
         setSpinnerSelection(project);
 
+        grabAndSetRadioButtons(project);
+
         // Grab our textviews that display units
         tvStsPerInch = (TextView) findViewById(R.id.tv_sw_sts_per_inch);
         tvRowsPerInch = (TextView) findViewById(R.id.tv_sw_rows_per_inch);
@@ -196,7 +199,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         TextView lenArmholeToLowerFrontEdge = (TextView) findViewById(R.id.LenArmholeToLowerFrontEdgeLabel);
         TextView sleeveLength = (TextView) findViewById(R.id.SleeveLengthLabel);
         TextView upperArm = (TextView) findViewById(R.id.UpperArmLabel);
-        TextView wristBottom = (TextView) findViewById(R.id.WristBottomLabel);
         TextView lenWaistToUnderarm = (TextView) findViewById(R.id.LenWaistToUnderarmLabel);
         TextView lenShoulderToWaist = (TextView) findViewById(R.id.LenShoulderToWaistLabel);
         TextView lenWaistToHip = (TextView) findViewById(R.id.LenWaistToHipLabel);
@@ -308,14 +310,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 return true;
             }
         });
-        wristBottom.setOnLongClickListener(new View.OnLongClickListener() {
-            @Override
-            public boolean onLongClick(View v) {
-                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_14,
-                        Toast.LENGTH_LONG).show();
-                return true;
-            }
-        });
         lenWaistToUnderarm.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View v) {
@@ -385,6 +379,18 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         spinner.setOnItemSelectedListener(this);
         // Set the spinners adapter to the previously created one
         spinner.setAdapter(adapter);
+    }
+
+    private void grabAndSetRadioButtons(Project project) {
+        radioEven = (RadioButton) findViewById(R.id.rb_even);
+        radioOdd = (RadioButton) findViewById(R.id.rb_odd);
+        if (project.getBodyStsCountEven() == 1) {
+            radioEven.setChecked(true);
+            radioOdd.setChecked(false);
+        } else {
+            radioEven.setChecked(false);
+            radioOdd.setChecked(true);
+        }
     }
 
     public void onItemSelected(AdapterView<?> parent, View view, int pos, long id) {
@@ -544,8 +550,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         etSleeveLengthEase = (EditText) findViewById(R.id.SleeveLengthEase);
         etUpperArm = (EditText) findViewById(R.id.UpperArm);
         etUpperArmEase = (EditText) findViewById(R.id.UpperArmEase);
-        etWristBottom = (EditText) findViewById(R.id.WristBottom);
-        etWristBottomEase = (EditText) findViewById(R.id.WristBottomEase);
         etLenWaistToUnderarm = (EditText) findViewById(R.id.LenWaistToUnderarm);
         etLenWaistToUnderarmEase = (EditText) findViewById(R.id.LenWaistToUnderarmEase);
         etLenShoulderToWaist = (EditText) findViewById(R.id.LenShoulderToWaist);
@@ -599,8 +603,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         etSleeveLengthEase.setText(Double.toString(roundToThou(project.getBodySleeveLengthEase())));
         etUpperArm.setText(Double.toString(roundToThou(project.getBodyUpperArm())));
         etUpperArmEase.setText(Double.toString(roundToThou(project.getBodyUpperArmEase())));
-        etWristBottom.setText(Double.toString(roundToThou(project.getBodyWristBottom())));
-        etWristBottomEase.setText(Double.toString(roundToThou(project.getBodyWristBottomEase())));
         etLenWaistToUnderarm.setText(Double.toString(roundToThou(project.getBodyLenWaistToUnderarm())));
         etLenWaistToUnderarmEase.setText(Double.toString(roundToThou(project.getBodyLenWaistToUnderarmEase())));
         etLenShoulderToWaist.setText(Double.toString(roundToThou(project.getBodyLenShoulderToWaist())));
@@ -677,8 +679,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                     !project.setBodySleeveLengthEase(roundToThou(Double.parseDouble(etSleeveLengthEase.getText().toString()))) ||
                     !project.setBodyUpperArm(roundToThou(Double.parseDouble(etUpperArm.getText().toString()))) ||
                     !project.setBodyUpperArmEase(roundToThou(Double.parseDouble(etUpperArmEase.getText().toString()))) ||
-                    !project.setBodyWristBottom(roundToThou(Double.parseDouble(etWristBottom.getText().toString()))) ||
-                    !project.setBodyWristBottomEase(roundToThou(Double.parseDouble(etWristBottomEase.getText().toString()))) ||
                     !project.setBodyLenWaistToUnderarm(roundToThou(Double.parseDouble(etLenWaistToUnderarm.getText().toString()))) ||
                     !project.setBodyLenWaistToUnderarmEase(roundToThou(Double.parseDouble(etLenWaistToUnderarmEase.getText().toString()))) ||
                     !project.setBodyLenShoulderToWaist(roundToThou(Double.parseDouble(etLenShoulderToWaist.getText().toString()))) ||
@@ -744,20 +744,20 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etArmholeDepth, etArmholeDepthEase, etRaglanDepth, etRaglanDepthEase, etWaist, etWaistEase, etHips, etHipsEase,
                 etNeckWidth, etNeckWidthEase, etNeckDepth, etNeckDepthEase, etLenAtBack, etLenAtBackEase, etLenAtFront,
                 etLenAtFrontEase, etLenArmholeToLowerFrontEdge, etLenArmholeToLowerFrontEdgeEase, etSleeveLength,
-                etSleeveLengthEase, etUpperArm, etUpperArmEase, etWristBottom, etWristBottomEase, etLenWaistToUnderarm,
+                etSleeveLengthEase, etUpperArm, etUpperArmEase, etLenWaistToUnderarm,
                 etLenWaistToUnderarmEase, etLenShoulderToWaist, etLenShoulderToWaistEase, etLenWaistToHip, etLenWaistToHipEase,
                 etLenWaistToBottomEdgeOfGarment, etLenWaistToBottomEdgeOfGarmentEase, etCircumferenceOfGarment,
                 etCircumferenceOfGarmentEase, etNeckToWrist));
 
         classicEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth, etRaglanDepth,
-                etNeckDepth, etUpperArm, etWristBottom));
+                etNeckDepth, etUpperArm));
         classicEtListEase = new ArrayList<>(Arrays.asList(etShoulderWidthEase, etChestBustEase, etArmholeDepthEase,
-                etRaglanDepthEase, etNeckDepthEase, etUpperArmEase, etWristBottomEase));
+                etRaglanDepthEase, etNeckDepthEase, etUpperArmEase));
 
         doubleTaperEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth, etRaglanDepth,
-                etNeckDepth, etUpperArm, etWristBottom, etWaist, etHips, etLenWaistToHip, etLenWaistToUnderarm));
+                etNeckDepth, etUpperArm, etWaist, etHips, etLenWaistToHip, etLenWaistToUnderarm));
         doubleTaperEtListEase = new ArrayList<>(Arrays.asList(etShoulderWidthEase, etChestBustEase, etArmholeDepthEase,
-                etRaglanDepthEase, etNeckDepthEase, etUpperArmEase, etWristBottomEase, etWaistEase, etHipsEase, etLenWaistToHipEase,
+                etRaglanDepthEase, etNeckDepthEase, etUpperArmEase, etWaistEase, etHipsEase, etLenWaistToHipEase,
                 etLenWaistToUnderarmEase));
 
         swatchEtList = new ArrayList<>(Arrays.asList(etSwStsPerInch, etSwRowsPerInch));
@@ -774,6 +774,23 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         for (EditText et : currentEtList) {
             // Show these
             ((View) et.getParent()).setVisibility(View.VISIBLE);
+        }
+    }
+
+    public void onEvenOddRadioButtonClicked(View view) {
+        // Is the button now checked?
+        boolean checked = ((RadioButton) view).isChecked();
+
+        // Check which radio button was clicked
+        switch(view.getId()) {
+            case R.id.rb_even:
+                if (checked)
+                    project.setBodyStsCountEven(1);
+                    break;
+            case R.id.rb_odd:
+                if (checked)
+                    project.setBodyStsCountEven(0);
+                    break;
         }
     }
 }

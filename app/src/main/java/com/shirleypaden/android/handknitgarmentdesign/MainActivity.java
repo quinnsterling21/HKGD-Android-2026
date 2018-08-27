@@ -96,7 +96,7 @@ public class MainActivity extends AppCompatActivity
         projectsDataSource = app.getProjectDataSource();
         if (testFlag) {
             //app.deleteDb();
-            app.setUpDbForTesting();
+            //app.setUpDbForTesting();
         }
 
         // Load shared prefs for metric option

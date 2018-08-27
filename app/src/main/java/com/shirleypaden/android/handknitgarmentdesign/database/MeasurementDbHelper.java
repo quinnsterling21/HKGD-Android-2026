@@ -20,9 +20,16 @@ public class MeasurementDbHelper extends SQLiteOpenHelper {
     }
 
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // TODO - need to complete this section to do what is needed when the database is upgraded
-
-        //onCreate(db);
+        switch(oldVersion) {
+            case 1:
+                db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V1_TO_V2_1_OF_4);
+                db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V1_TO_V2_2_OF_4);
+                db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V1_TO_V2_3_OF_4);
+                db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V1_TO_V2_4_OF_4);
+                // we want both updates, so no break statement here...
+            case 2:
+                // the next item we need to update
+        }
     }
 
     public void onDowngrade(SQLiteDatabase db, int oldVersion, int newVersion) {
