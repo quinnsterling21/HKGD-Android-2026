@@ -29,14 +29,14 @@ public class BackNeck extends SweaterOutline {
     private boolean[][] backNeckAndShouldersArray(Project project) {
         // Use one-half initial bind off method (pg 78 of Knitwear Design Workshop)
         // [#1 Shoulder Width] * [swatch stitches per inch]
-        int totalStsWide = (int) ((project.getBodyShoulderWidth() +
+        int totalStsWide = (int) Math.round((project.getBodyShoulderWidth() +
                 project.getBodyShoulderWidthEase()) * project.getSwStsPerInch());
 
         // Add the selvedge stitches in
         totalStsWide += project.getSwSelvedgeSts();
 
         // DMC pg 25 states "use half for neck opening", so half of what is left for each shoulder
-        int shoulderStsWide = totalStsWide / 4;
+        int shoulderStsWide = (int) Math.round((double) totalStsWide / 4.0);
 
         /* Since we use integer arithmetic above, we need to figure out the remaining stitches by
            subtracting what we used in both shoulders, thus [shoulderStsWide * 2].
@@ -80,55 +80,74 @@ public class BackNeck extends SweaterOutline {
     }
 
     private void backNeckArray(int neckStsWide, int neckDepthRows, int totalRows, int shoulderStsWide) {
-        int hiddenSquares = 0;
-        int leftRightQuarters = (int) Math.floor(neckStsWide / 4.0);
-        int middleHalf = neckStsWide - (2 * leftRightQuarters);
-
-        ArrayList<Integer> stitchDrops = figureOutLinearStitchDropOrder(leftRightQuarters, neckDepthRows);
-
-        // Left quarter of neck section
-        // Look at hidden squares in last left shoulder column, and make it one more
-        while (!backNeckAndShouldersGraphicArray[shoulderStsWide - 1][hiddenSquares]) {
-            // We use hiddenSquares count here as a proxy for a counter
-            // Find hidden squares in last column of left shoulder
+        if (neckDepthRows == 1) {
+            // left, right, and middle part of neck all at once
+            int hiddenSquares = 0;
+            int neckColCounter = 0;
+            // Look at hidden squares in last left shoulder column, and make it one more
+            while (!backNeckAndShouldersGraphicArray[shoulderStsWide - 1][hiddenSquares]) {
+                // We use hiddenSquares count here as a proxy for a counter
+                // Find hidden squares in last column of left shoulder
+                hiddenSquares++;
+            }
+            // Add one more hidden square, as we need to start the back neck drop one below the last left shoulder column
             hiddenSquares++;
-        }
-        // Add one more hidden square, as we need to start the back neck drop one below the last left shoulder column
-        hiddenSquares++;
-        // A catchall to prevent array out of range
-        if (hiddenSquares > backNeckAndShouldersGraphicArray[shoulderStsWide - 1].length) {
-            hiddenSquares = backNeckAndShouldersGraphicArray[shoulderStsWide - 1].length;
-        }
-
-        // we need a counter to count the neck section columns
-        int neckColCounter = 0;
-        for (int i = 0; i < stitchDrops.size(); i++) {
-            for (int j = 0; j < stitchDrops.get(i); j++) {
-                // Since this is the second section (after the left shoulder, we need to add shoulderStsWide to neckColCounter
+            // Add all of the neck squares at one level
+            for (int i = 0; i < neckStsWide; i++) {
                 graphicArrayColumn(backNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
                 neckColCounter++;
             }
-            hiddenSquares = hiddenSquares + 2;
-        }
+        } else {
+            int hiddenSquares = 0;
+            int leftRightQuarters = (int) Math.floor(neckStsWide / 4.0);
+            int middleHalf = neckStsWide - (2 * leftRightQuarters);
 
-        // middle half of neck
-        for (int k = 0; k < middleHalf; k++) {
-            graphicArrayColumn(backNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
-            neckColCounter++;
-        }
+            ArrayList<Integer> stitchDrops = figureOutLinearStitchDropOrder(leftRightQuarters, neckDepthRows);
 
-        // Subtract a hidden square for the first row addition (see graphic pg 21 of DMCH)
-        hiddenSquares--;
+            // Left quarter of neck section
+            // Look at hidden squares in last left shoulder column, and make it one more
+            while (!backNeckAndShouldersGraphicArray[shoulderStsWide - 1][hiddenSquares]) {
+                // We use hiddenSquares count here as a proxy for a counter
+                // Find hidden squares in last column of left shoulder
+                hiddenSquares++;
+            }
+            // Add one more hidden square, as we need to start the back neck drop one below the last left shoulder column
+            hiddenSquares++;
+            // A catchall to prevent array out of range
+            if (hiddenSquares > backNeckAndShouldersGraphicArray[shoulderStsWide - 1].length) {
+                hiddenSquares = backNeckAndShouldersGraphicArray[shoulderStsWide - 1].length;
+            }
 
-        // right quarter of neck
-        Collections.reverse(stitchDrops);
-        for (int l = 0; l < stitchDrops.size(); l++) {
-            int numStitches = stitchDrops.get(l);
-            for (int m = 0; m < numStitches; m++) {
+            // we need a counter to count the neck section columns
+            int neckColCounter = 0;
+            for (int i = 0; i < stitchDrops.size(); i++) {
+                for (int j = 0; j < stitchDrops.get(i); j++) {
+                    // Since this is the second section (after the left shoulder, we need to add shoulderStsWide to neckColCounter
+                    graphicArrayColumn(backNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+                    neckColCounter++;
+                }
+                hiddenSquares = hiddenSquares + 2;
+            }
+
+            // middle half of neck
+            for (int k = 0; k < middleHalf; k++) {
                 graphicArrayColumn(backNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
                 neckColCounter++;
             }
-            hiddenSquares = hiddenSquares - 2;
+
+            // Subtract a hidden square for the first row addition (see graphic pg 21 of DMCH)
+            hiddenSquares--;
+
+            // right quarter of neck
+            Collections.reverse(stitchDrops);
+            for (int l = 0; l < stitchDrops.size(); l++) {
+                int numStitches = stitchDrops.get(l);
+                for (int m = 0; m < numStitches; m++) {
+                    graphicArrayColumn(backNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+                    neckColCounter++;
+                }
+                hiddenSquares = hiddenSquares - 2;
+            }
         }
     }
 }
