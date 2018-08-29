@@ -340,17 +340,11 @@
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
 
-            <EditText
-                android:id="@+id/ShoulderWidthEase"
+            <Space
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
-                android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal|numberSigned"
-                android:maxLines="1"
-                android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
-
+                android:layout_weight="@integer/body_meas_col_weight_right" />
         </LinearLayout>
 
         <LinearLayout
@@ -627,17 +621,11 @@
                 android:textAlignment="center"
                 android:textSize="@dimen/body_meas_text_size" />
 
-            <EditText
-                android:id="@+id/NeckDepthEase"
+            <Space
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
-                android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal|numberSigned"
-                android:maxLines="1"
-                android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
-
+                android:layout_weight="@integer/body_meas_col_weight_right" />
         </LinearLayout>
 
         <LinearLayout
