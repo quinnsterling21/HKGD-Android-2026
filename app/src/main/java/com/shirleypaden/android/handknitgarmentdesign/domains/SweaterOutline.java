@@ -518,10 +518,9 @@ public class SweaterOutline extends AppCompatActivity {
 
         double bustMeasurement = project.getBodyChestBust() + project.getBodyChestBustEase();
         int initialBindOff;
-        // TODO - 8/27/18 - waiting for answer on if we should do the below or instead always use 1"
-        if (false && bustMeasurement < 30) {
+        if (bustMeasurement < 30) {
             initialBindOff = (int) Math.round(project.getSwStsPerInch() * 0.5);
-        } else if (false && bustMeasurement >= 30 && bustMeasurement <= 48) {
+        } else if (bustMeasurement >= 30 && bustMeasurement <= 48) {
             initialBindOff = (int) Math.round(project.getSwStsPerInch() * 0.75);
         } else {
             initialBindOff = (int) Math.round(project.getSwStsPerInch() * 1.0);
