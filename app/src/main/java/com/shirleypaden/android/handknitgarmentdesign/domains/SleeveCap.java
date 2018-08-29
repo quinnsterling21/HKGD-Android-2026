@@ -97,18 +97,14 @@ public class SleeveCap extends SweaterOutline {
         // Round to nearest even after multiplying totalCapLen and rows per inch together
         int totalRowsInCenterCap = (int) roundToNearestEven(totalCapLen * project.getSwRowsPerInch());
 
-        int stsInUpperArm = (int) Math.round(upperArmMeasurement * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
         // We need to make sure that the stsInUpperArm minus stsInFinalBindOff is an even number, so both need to be odd or both need to be even.
+        int stsInUpperArm;
         if (isStitchCountEven(project)) {
-            // Make sure stsInFinalBindOff is even, if not add one to make it so
-            if (stsInUpperArm % 2 != 0) {
-                stsInUpperArm++;
-            }
+            // Make sure stsInFinalBindOff is even
+            stsInUpperArm = (int) roundToNearestEven(upperArmMeasurement * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
         } else {
-            // Make sure stsInFinalBindOff is odd, if not add one to make it so
-            if (stsInUpperArm % 2 == 0) {
-                stsInUpperArm++;
-            }
+            // Make sure stsInFinalBindOff is odd
+            stsInUpperArm = (int) roundToNearestOdd(upperArmMeasurement * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
         }
 
         int totalStitchesToDropInCenterCap = stsInUpperArm - (2 * firstDrop) - stsToBeBoundOffInTopSlope - stsInFinalBindOff;
@@ -380,16 +376,5 @@ public class SleeveCap extends SweaterOutline {
         int upperArmStitchCount = (int) (Math.round((project.getBodyUpperArm()
                 + project.getBodyUpperArmEase()) * project.getSwStsPerInch()));
         return upperArmStitchCount % 2 == 0;
-    }
-
-    private boolean isStitchCountEven(Project project) {
-        boolean stsEven;
-        if (project.getBodyStsCountEven() == 1) {
-            stsEven = true;
-        } else {
-            stsEven = false;
-        }
-
-        return stsEven;
     }
 }

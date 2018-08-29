@@ -27,19 +27,15 @@ public class FrontNeck extends SweaterOutline {
 
     private boolean[][] frontNeckAndShouldersArray(Project project) {
         // [#1 Shoulder Width] * [swatch stitches per inch]
-        int totalStsWide = (int) Math.round((project.getBodyShoulderWidth() +
-                project.getBodyShoulderWidthEase()) * project.getSwStsPerInch());
-
-        // Add the selvedge stitches in
-        totalStsWide += project.getSwSelvedgeSts();
+        int totalStsWide = getTotalNeckAndShouldersStsWide(project);
 
         // DMC pg 25 states "use half for neck opening", so half of what is left for each shoulder
-        int shoulderStsWide = (int) Math.round((double) totalStsWide / 4.0);
+        int shoulderStsWide = getShoulderStsWide(totalStsWide);
 
         /* Since we use integer arithmetic above, we need to figure out the remaining stitches by
            subtracting what we used in both shoulders, thus [shoulderStsWide * 2].
           */
-        int neckStsWide = totalStsWide - (shoulderStsWide * 2);
+        int neckStsWide = getNeckStsWide(totalStsWide, shoulderStsWide);
 
         // ([#4 Raglan depth] - [#3 armhole depth]) * [swatch rows per inch]
         /*int shoulderRowsDropped = (int) (((project.getBodyRaglanDepth() +

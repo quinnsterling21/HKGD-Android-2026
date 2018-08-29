@@ -684,4 +684,35 @@ public class SweaterOutline extends AppCompatActivity {
     public long roundToNearestOdd(double startVal) {
         return (Math.round((startVal - 1) / 2) * 2) + 1;
     }
+
+    public boolean isStitchCountEven(Project project) {
+        boolean stsEven;
+        if (project.getBodyStsCountEven() == 1) {
+            stsEven = true;
+        } else {
+            stsEven = false;
+        }
+
+        return stsEven;
+    }
+
+    public int getTotalNeckAndShouldersStsWide(Project project) {
+        int totalStsWide;
+        if (isStitchCountEven(project)) {
+            // Make sure totalStsWide is even
+            totalStsWide = (int) roundToNearestEven((project.getBodyShoulderWidth() + project.getBodyShoulderWidthEase()) * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
+        } else {
+            // Make sure totalStsWide is odd
+            totalStsWide = (int) roundToNearestOdd((project.getBodyShoulderWidth() + project.getBodyShoulderWidthEase()) * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
+        }
+        return totalStsWide;
+    }
+
+    public int getShoulderStsWide(int totalStsWide) {
+        return ((int) Math.round((double) totalStsWide / 4.0));
+    }
+
+    public int getNeckStsWide(int totalStsWide, int shoulderStsWide) {
+        return (totalStsWide - (shoulderStsWide * 2));
+    }
 }

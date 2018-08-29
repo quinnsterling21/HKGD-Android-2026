@@ -67,10 +67,20 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         }
 
         // Calculate stitches across each major measurement
-        // Rounding up or down here is according to pg 108 of Knitwear Design Workshop
-        int stsBust = roundDownToNearestOdd(((measBustTotal / 2.0) * spi) + selvSts);
-        int stsWaist = roundUpToNearestOdd(((measWaistTotal / 2.0) * spi) + selvSts);
-        int stsHips = roundDownToNearestOdd(((measHipsTotal / 2.0) * spi) + selvSts);
+        int stsBust;
+        int stsWaist;
+        int stsHips;
+        if (isStitchCountEven(project)) {
+            // Make sure sts counts are even
+            stsBust = (int) roundToNearestEven(((measBustTotal / 2.0) * spi) + selvSts);
+            stsWaist = (int) roundToNearestEven(((measWaistTotal / 2.0) * spi) + selvSts);
+            stsHips = (int) roundToNearestEven(((measHipsTotal / 2.0) * spi) + selvSts);
+        } else {
+            // Make sure sts counts are odd
+            stsBust = (int) roundToNearestOdd(((measBustTotal / 2.0) * spi) + selvSts);
+            stsWaist = (int) roundToNearestOdd(((measWaistTotal / 2.0) * spi) + selvSts);
+            stsHips = (int) roundToNearestOdd(((measHipsTotal / 2.0) * spi) + selvSts);
+        }
 
         // Figure out widest stitch count
         int totalCols = stsHips;
