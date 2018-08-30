@@ -525,6 +525,9 @@ public class SweaterOutline extends AppCompatActivity {
         } else {
             initialBindOff = (int) Math.round(project.getSwStsPerInch() * 1.0);
         }
+        if (initialBindOff == 1) {
+            initialBindOff = (int) Math.round(project.getSwStsPerInch() * 1.0);
+        }
 
         int stsItem;
         while (stitchesLeft > 0) {
