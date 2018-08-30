@@ -600,20 +600,11 @@ public class SweaterOutline extends AppCompatActivity {
 
         double bust = project.getBodyChestBust() + project.getBodyChestBustEase();
         double garmentWidth = bust / 2;
-        double crossback = project.getBodyShoulderWidth() + project.getBodyShoulderWidthEase();
+        double crossback = project.getBodyShoulderWidth();
         // Figure out difference between garment width and crossback, and then divide by 2 to split that measurement between each armhole
         double halfOfDiff = (garmentWidth - crossback) / 2.0;
         int stsToDrop = (int) (halfOfDiff * project.getSwStsPerInch());
         return stsToDrop;
-
-        /* OLD WAY - replaced on 8/23/18 to make clearer, and do the int conversion at the end to eliminate rounding errors
-        int bustSts = (int) ((project.getBodyChestBust() +
-                project.getBodyChestBustEase()) * project.getSwStsPerInch() / 2);
-        int shoulderWidthSts = (int) ((project.getBodyShoulderWidth() +
-                project.getBodyShoulderWidthEase()) * project.getSwStsPerInch());
-        Log.d("Armhole", "armholeStsToDrop 2: " + ((bustSts - shoulderWidthSts) / 2));
-        return (bustSts - shoulderWidthSts) / 2;
-        */
     }
 
     public ArrayList<Integer> figureOutLinearStitchDropOrder(int stitchesToDrop, int rowsToDropOver) {
@@ -699,10 +690,10 @@ public class SweaterOutline extends AppCompatActivity {
         int totalStsWide;
         if (isStitchCountEven(project)) {
             // Make sure totalStsWide is even
-            totalStsWide = (int) roundToNearestEven((project.getBodyShoulderWidth() + project.getBodyShoulderWidthEase()) * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
+            totalStsWide = (int) roundToNearestEven(project.getBodyShoulderWidth() * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
         } else {
             // Make sure totalStsWide is odd
-            totalStsWide = (int) roundToNearestOdd((project.getBodyShoulderWidth() + project.getBodyShoulderWidthEase()) * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
+            totalStsWide = (int) roundToNearestOdd(project.getBodyShoulderWidth() * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
         }
         return totalStsWide;
     }

@@ -48,6 +48,7 @@
     <string-array name="design_types_array">
         <item>Classic</item>
         <item>Double Taper</item>
+        <item>Dropped Shoulder</item>
     </string-array>
     <string name="title_activity_result_images">Result Images</string>
     <string name="section_format">Hello World from section: %1$d</string>

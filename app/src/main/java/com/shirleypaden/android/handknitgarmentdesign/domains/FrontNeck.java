@@ -37,11 +37,6 @@ public class FrontNeck extends SweaterOutline {
           */
         int neckStsWide = getNeckStsWide(totalStsWide, shoulderStsWide);
 
-        // ([#4 Raglan depth] - [#3 armhole depth]) * [swatch rows per inch]
-        /*int shoulderRowsDropped = (int) (((project.getBodyRaglanDepth() +
-                project.getBodyRaglanDepthEase()) -
-                (project.getBodyArmholeDepth() + project.getBodyArmholeDepthEase())) *
-                project.getSwRowsPerInch());*/
         // Changed 7/25/18 to be based on KDW pg. 79 which says shaping happens over 1"
         int shoulderRowsDropped = (int) project.getSwRowsPerInch();
         if (shoulderRowsDropped < 0) {
@@ -49,8 +44,7 @@ public class FrontNeck extends SweaterOutline {
         }
 
         // [#8 Neck depth] * [swatch rows per inch]
-        int neckRowsDropped = (int) ((project.getBodyNeckDepth() +
-                project.getBodyNeckDepthEase()) * project.getSwRowsPerInch());
+        int neckRowsDropped = (int) (project.getBodyNeckDepth() * project.getSwRowsPerInch());
 
         // helper to make graphic
         int totalGraphicRows;

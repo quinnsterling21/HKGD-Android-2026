@@ -108,6 +108,12 @@ public class ImageSelectActivity extends AppCompatActivity {
             btnBackNeck.setVisibility(View.VISIBLE);
             btnFrontNeck.setVisibility(View.VISIBLE);
             btnDtLowerBody.setVisibility(View.VISIBLE);
+        } else if (project.getProjType().equals("Dropped Shoulder")) {
+            btnCap.setVisibility(View.GONE);
+            btnArmhole.setVisibility(View.GONE);
+            btnBackNeck.setVisibility(View.VISIBLE);
+            btnFrontNeck.setVisibility(View.VISIBLE);
+            btnDtLowerBody.setVisibility(View.GONE);
         }
     }
 

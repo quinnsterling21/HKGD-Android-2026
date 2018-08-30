@@ -305,7 +305,8 @@ public class Project implements Parcelable {
     }
 
     public double getBodyShoulderWidthEase() {
-        return bodyShoulderWidthEase;
+        // Shirley emailed on 8/29/18 to state that this is always 0.
+        return 0.0;
     }
 
     public boolean setBodyShoulderWidthEase(double bodyShoulderWidthEase) {
@@ -459,7 +460,8 @@ public class Project implements Parcelable {
     }
 
     public double getBodyNeckDepthEase() {
-        return bodyNeckDepthEase;
+        // Shirley emailed on 8/29/18 to state that this is always 0.
+        return 0.0;
     }
 
     public boolean setBodyNeckDepthEase(double bodyNeckDepthEase) {
