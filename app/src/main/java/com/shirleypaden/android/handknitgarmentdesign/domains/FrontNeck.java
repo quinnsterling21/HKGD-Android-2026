@@ -44,8 +44,7 @@ public class FrontNeck extends SweaterOutline {
         }
 
         // [#8 Neck depth] * [swatch rows per inch]
-        int neckRowsDropped = (int) ((project.getBodyNeckDepth() +
-                project.getBodyNeckDepthEase()) * project.getSwRowsPerInch());
+        int neckRowsDropped = (int) (project.getBodyNeckDepth() * project.getSwRowsPerInch());
 
         // helper to make graphic
         int totalGraphicRows;
