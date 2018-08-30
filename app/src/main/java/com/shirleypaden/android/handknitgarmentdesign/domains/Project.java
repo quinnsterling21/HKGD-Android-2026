@@ -287,6 +287,7 @@ public class Project implements Parcelable {
     }
 
     public int getBodyStsCountEven() {
+        // Two option are 0 (odd) and 1 (even)
         return bodyStsCountEven;
     }
 
