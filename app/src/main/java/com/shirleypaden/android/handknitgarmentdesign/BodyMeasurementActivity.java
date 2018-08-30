@@ -54,6 +54,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private List<EditText> classicEtListEase;
     private List<EditText> doubleTaperEtListMain;
     private List<EditText> doubleTaperEtListEase;
+    private List<EditText> droppedShoulderEtListMain;
+    private List<EditText> droppedShoulderEtListEase;
     private List<EditText> swatchEtList;
     private List<EditText> selvedgeEtList;
     private TextView tvStsPerInch;
@@ -402,6 +404,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         } else if (projType.equals("Double Taper")) {
             currentEtListMain = doubleTaperEtListMain;
             currentEtListEase = doubleTaperEtListEase;
+        } else if (projType.equals("Dropped Shoulder")) {
+            currentEtListMain = droppedShoulderEtListMain;
+            currentEtListEase = droppedShoulderEtListEase;
         }
         addValidationMain(currentEtListMain);
         addValidationEase(currentEtListEase, currentEtListMain);
@@ -751,6 +756,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         doubleTaperEtListEase = new ArrayList<>(Arrays.asList(etChestBustEase, etArmholeDepthEase,
                 etRaglanDepthEase, etUpperArmEase, etWaistEase, etHipsEase, etLenWaistToHipEase,
                 etLenWaistToUnderarmEase));
+
+        droppedShoulderEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etNeckDepth));
+        droppedShoulderEtListEase = new ArrayList<>();
 
         swatchEtList = new ArrayList<>(Arrays.asList(etSwStsPerInch, etSwRowsPerInch));
         selvedgeEtList = new ArrayList<>(Arrays.asList(etSWSelvedgeSts));
