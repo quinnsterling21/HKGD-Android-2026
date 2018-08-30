@@ -629,10 +629,15 @@ public class SweaterOutline extends AppCompatActivity {
         return stitchDrops;
     }
 
-    public void leftShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
+    public void leftShoulderArray(boolean shaped, int shoulderRowsDropped, int shoulderStsWide,
                                   int totalRows, boolean[][] array) {
-        // KDW pg 79 - work over 1".  Divide by 2 to figure out how many drops we have (2 rows per drop)
-        int hiddenSquares = 2 + Math.max(0, (shoulderRowsDropped - 2));
+        /* For shaped shoulder: KDW pg 79 - work over 1".  Divide by 2 to figure out how many drops
+           we have (there are 2 rows per drop) */
+
+        int hiddenSquares = 2;
+        if (shaped) {
+            hiddenSquares += Math.max(0, (shoulderRowsDropped - 2));
+        }
         int colCounter = 0;
         ArrayList<Integer> stitchDrops = figureOutLinearStitchDropOrder(shoulderStsWide, shoulderRowsDropped);
         for (int stitchDropItem: stitchDrops) {
@@ -640,11 +645,13 @@ public class SweaterOutline extends AppCompatActivity {
                 graphicArrayColumn(array, colCounter, hiddenSquares, totalRows);
                 colCounter++;
             }
-            hiddenSquares = Math.max(0, (hiddenSquares - 2));
+            if (shaped) {
+                hiddenSquares = Math.max(0, (hiddenSquares - 2));
+            }
         }
     }
 
-    public void rightShoulderArray(int shoulderRowsDropped, int shoulderStsWide,
+    public void rightShoulderArray(boolean shaped, int shoulderRowsDropped, int shoulderStsWide,
                                    int totalRows, int neckStsWide, boolean[][] array) {
         int hiddenSquares = 2;
         int colCounter = 0;
@@ -658,11 +665,13 @@ public class SweaterOutline extends AppCompatActivity {
                 graphicArrayColumn(array, shoulderStsWide + neckStsWide + colCounter, hiddenSquares, totalRows);
                 colCounter++;
             }
-            if (firstDropDone) {
-                hiddenSquares = hiddenSquares + 2;
-            } else {
-                hiddenSquares = hiddenSquares + 3;
-                firstDropDone = true;
+            if (shaped) {
+                if (firstDropDone) {
+                    hiddenSquares = hiddenSquares + 2;
+                } else {
+                    hiddenSquares = hiddenSquares + 3;
+                    firstDropDone = true;
+                }
             }
         }
     }
