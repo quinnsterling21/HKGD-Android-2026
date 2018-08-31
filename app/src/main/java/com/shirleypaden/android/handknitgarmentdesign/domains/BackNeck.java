@@ -17,13 +17,17 @@ public class BackNeck extends SweaterOutline {
     }
 
     @Override
-    public void setRowStartOffset(int arrayRowCount) {
-        // Initially set the start row offset to the bottomPadding
-        this.rowStartOffset = bottomPadding;
-        // If the row count is odd, offset this by one more so that the row numbers are placed next to the bind-offs
-        if (arrayRowCount % 2 == 1) {
-            this.rowStartOffset++;
+    public void setRowStartOffset(boolean[][] graphicArray) {
+        // Find the bottom of the neck
+        int maxDepth = 0;
+        for (int i = 0; i < graphicArray.length; i++) {
+            for (int j = 0; j < graphicArray[1].length; j++) {
+                if (!graphicArray[i][j] && j > maxDepth) {
+                    maxDepth = j;
+                }
+            }
         }
+        this.rowStartOffset = graphicArray[0].length - maxDepth;
     }
 
     private boolean[][] backNeckAndShouldersArray(Project project) {

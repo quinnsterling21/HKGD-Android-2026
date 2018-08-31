@@ -52,7 +52,7 @@ public class SweaterOutline extends AppCompatActivity {
     public int rowStartOffset; // This is the value that lets us start the first row number higher up on the graphic, perhaps in row 4
 
     public void createGraphic(boolean[][] graphicArray, int sqSizeInPixels, Context context, View rootView) {
-        setRowStartOffset(graphicArray[0].length);
+        setRowStartOffset(graphicArray);
 
         RelativeLayout relativeLayout = (RelativeLayout) rootView.findViewById(R.id.rl_image_display);
         ArrayList<ViewAndPosition> tvArray = new ArrayList<>();
@@ -67,7 +67,7 @@ public class SweaterOutline extends AppCompatActivity {
         addStitchColumnCountTextviews(graphicArray, context, sqSizeInPixels, relativeLayout);
     }
 
-    public void setRowStartOffset(int arrayRowCount) {
+    public void setRowStartOffset(boolean[][] graphicArray) {
         this.rowStartOffset = 2;
     }
 
