@@ -135,8 +135,9 @@ public class FrontNeck extends SweaterOutline {
         int stitchDropItem;
 
         // Standard (generic) way (should be the way used most)
-        // Subtract one row for the final bind off, one row for the center neck bind off, and 4 rows for the final single stitch drop
-        int actualRowsToDropOver = rowsToDropOver - 6;
+        // Subtract one row for the final bind off, one row for the center neck bind off, and 2 rows for padding above the final sts drop
+        // We are not subtracting 2 rows for the final single stitch drop here
+        int actualRowsToDropOver = rowsToDropOver - 4;
         int numberOfAdditionalStsDropItems = actualRowsToDropOver / 2;
 
         // Add the final single sts drop to the array
@@ -151,14 +152,14 @@ public class FrontNeck extends SweaterOutline {
 
         while (stitchesLeft > 0) {
             // We're using (numberOfAdditionalStsDropItems + 1) - the +1 is for the final single sts drop which is added below
-            if (((numberOfAdditionalStsDropItems + 1) - (stitchDrops.size() - 1)) == 1) {
+            if ((numberOfAdditionalStsDropItems - stitchDrops.size()) == 1) {
                 stitchDrops.add(stitchesLeft);
                 stitchesLeft -= stitchesLeft;
             } else {
                 stitchDropItem = 1;
                 while (stitchDropItem <= (currentHighestDrop + 1) &&
                         stitchesLeft > 0 &&
-                        ((numberOfAdditionalStsDropItems + 1) - (stitchDrops.size() - 1)) > 1) {
+                        (numberOfAdditionalStsDropItems - stitchDrops.size()) > 1) {
                     if (stitchesLeft >= stitchDropItem) {
                         stitchDrops.add(stitchDropItem);
                         stitchesLeft = stitchesLeft - stitchDropItem;
