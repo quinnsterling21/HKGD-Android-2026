@@ -114,7 +114,7 @@ public class FrontNeckVneck extends SweaterOutline {
         }
 
         // middle third of neck
-        for (int k = 0; k < middleThird; k++) {
+        for (int k = 0; k < middleBindOff; k++) {
             graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
             neckColCounter++;
         }
@@ -140,11 +140,27 @@ public class FrontNeckVneck extends SweaterOutline {
         int maxDropCount = neckDepthRows / 2;
         if (leftRightSides > maxDropCount) {
             // Slope is not steep
+            // First add all the 1's
             for (int i = 0; i < maxDropCount; i++) {
                 stitchDrops.add(1);
             }
+            // Now add the remaining
+            int remainingDrops = leftRightSides - maxDropCount;
+            while (remainingDrops > 0) {
+                int tempItem;
+                for (int i = 0; i < stitchDrops.size(); i++) {
+                    tempItem = stitchDrops.get(i);
+                    stitchDrops.add(i, tempItem + 1);
+                    remainingDrops--;
+                }
+            }
+            // Split larger drops to each end
+            // TODO
         } else {
+            // Slope is steeper
 
         }
+
+        return stitchDrops;
     }
 }
