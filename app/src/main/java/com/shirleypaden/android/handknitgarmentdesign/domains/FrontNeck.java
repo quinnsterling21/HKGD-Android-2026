@@ -42,20 +42,20 @@ public class FrontNeck extends SweaterOutline {
         int neckStsWide = getNeckStsWide(totalStsWide, shoulderStsWide);
 
         // Changed 7/25/18 to be based on KDW pg. 79 which says shaping happens over 1"
-        int shoulderRowsDropped = (int) project.getSwRowsPerInch();
+        int shoulderRowsDropped = (int) roundToNearestEven(project.getSwRowsPerInch());
         if (shoulderRowsDropped < 0) {
             shoulderRowsDropped = 0;
         }
 
         // [#8 Neck depth] * [swatch rows per inch]
-        int neckRowsDropped = (int) (project.getBodyNeckDepth() * project.getSwRowsPerInch());
+        int neckRowsDropped = (int) roundToNearestEven(project.getBodyNeckDepth() * project.getSwRowsPerInch());
 
         // helper to make graphic
         int totalGraphicRows;
         if (neckRowsDropped > shoulderRowsDropped) {
-            totalGraphicRows = Math.max(0, neckRowsDropped) + bottomPadding + 2 + 1;
+            totalGraphicRows = Math.max(0, neckRowsDropped) + bottomPadding + 1;
         } else {
-            totalGraphicRows = Math.max(0, shoulderRowsDropped) + bottomPadding + 2 + 1;
+            totalGraphicRows = Math.max(0, shoulderRowsDropped) + bottomPadding + 1;
         }
 
         // Create 2D array that contains the hidden and shown squares for the graphic
@@ -135,18 +135,41 @@ public class FrontNeck extends SweaterOutline {
         int stitchDropItem;
 
         // Standard (generic) way (should be the way used most)
+        // Subtract one row for the final bind off, one row for the center neck bind off, and 2 rows for padding above the final sts drop
+        // We are not subtracting 2 rows for the final single stitch drop here
+        int actualRowsToDropOver = rowsToDropOver - 4;
+        int numberOfAdditionalStsDropItems = actualRowsToDropOver / 2;
+
+        // Add the final single sts drop to the array
+        /*if (numberOfAdditionalStsDropItems > 0) {
+            stitchDrops.add(1);
+            stitchesLeft -= 1;
+        } else {
+            // Handle the potential case where we need to drop all sts at once
+            stitchDrops.add(stitchesToDrop);
+            stitchesLeft -= stitchesToDrop;
+        }*/
+
         while (stitchesLeft > 0) {
-            stitchDropItem = 1;
-            while (stitchDropItem <= (currentHighestDrop + 1) && stitchesLeft > 0) {
-                if (stitchesLeft >= stitchDropItem) {
-                    stitchDrops.add(stitchDropItem);
-                    stitchesLeft = stitchesLeft - stitchDropItem;
-                } else {
-                    stitchDropItem = 0;
+            // We're using (numberOfAdditionalStsDropItems + 1) - the +1 is for the final single sts drop which is added below
+            if ((numberOfAdditionalStsDropItems - stitchDrops.size()) == 1) {
+                stitchDrops.add(stitchesLeft);
+                stitchesLeft -= stitchesLeft;
+            } else {
+                stitchDropItem = 1;
+                while (stitchDropItem <= (currentHighestDrop + 1) &&
+                        stitchesLeft > 0 &&
+                        (numberOfAdditionalStsDropItems - stitchDrops.size()) > 1) {
+                    if (stitchesLeft >= stitchDropItem) {
+                        stitchDrops.add(stitchDropItem);
+                        stitchesLeft = stitchesLeft - stitchDropItem;
+                    } else {
+                        stitchDropItem = 0;
+                    }
+                    stitchDropItem++;
                 }
-                stitchDropItem++;
+                currentHighestDrop++;
             }
-            currentHighestDrop++;
         }
 
         double factorAvgStsToDropPerRow = avgStsToDropPerRowFrontNeck(stitchesToDrop, rowsToDropOver);
