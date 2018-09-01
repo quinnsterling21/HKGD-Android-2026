@@ -140,14 +140,14 @@ public class FrontNeck extends SweaterOutline {
         int numberOfAdditionalStsDropItems = actualRowsToDropOver / 2;
 
         // Add the final single sts drop to the array
-        if (numberOfAdditionalStsDropItems > 0) {
+        /*if (numberOfAdditionalStsDropItems > 0) {
             stitchDrops.add(1);
             stitchesLeft -= 1;
         } else {
             // Handle the potential case where we need to drop all sts at once
             stitchDrops.add(stitchesToDrop);
             stitchesLeft -= stitchesToDrop;
-        }
+        }*/
 
         while (stitchesLeft > 0) {
             if ((numberOfAdditionalStsDropItems - (stitchDrops.size() - 1)) == 1) {
