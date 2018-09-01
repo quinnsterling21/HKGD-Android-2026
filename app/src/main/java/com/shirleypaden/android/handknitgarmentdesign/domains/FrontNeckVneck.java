@@ -86,10 +86,17 @@ public class FrontNeckVneck extends SweaterOutline {
 
     private void frontVneckArray(int neckStsWide, int neckDepthRows, int totalRows, int shoulderStsWide) {
         int hiddenSquares;
-        int leftRightThirds = (int) Math.floor(neckStsWide / 3.0);
-        int middleThird = neckStsWide - (2 * leftRightThirds);
+        int middleBindOff = 1;
+        int leftRightSides;
 
-        ArrayList<Integer> stitchDrops = stitchDropOrderFrontNeck(leftRightThirds, neckDepthRows);
+        if (neckStsWide % 2 == 0) {
+            // Even count, so add one more to make sure everything stays even
+            middleBindOff++;
+        }
+
+        leftRightSides = neckStsWide - middleBindOff;
+
+        ArrayList<Integer> stitchDrops = stitchDropOrderFrontVneck(neckDepthRows, leftRightSides);
 
         // Left third of neck section
         // Set initial hidden squares to show. Subtract bottomPadding value to allow for <bottomPadding> squares at bottom.
@@ -127,43 +134,17 @@ public class FrontNeckVneck extends SweaterOutline {
         }
     }
 
-    private ArrayList<Integer> stitchDropOrderFrontNeck(int stitchesToDrop, int rowsToDropOver) {
-        // This figures out the order of stitch drops for the front neck round and armhole
-        int stitchesLeft = stitchesToDrop;
-        int currentHighestDrop = 0;
+    private ArrayList<Integer> stitchDropOrderFrontVneck(int neckDepthRows, int leftRightSides) {
         ArrayList<Integer> stitchDrops = new ArrayList<>();
-        int stitchDropItem;
 
-        // Standard (generic) way (should be the way used most)
-        // Subtract one row for the final bind off, one row for the center neck bind off, and 2 rows for padding above the final sts drop
-        // We are not subtracting 2 rows for the final single stitch drop here
-        int actualRowsToDropOver = rowsToDropOver - 4;
-        int numberOfAdditionalStsDropItems = actualRowsToDropOver / 2;
-
-        while (stitchesLeft > 0) {
-            // We're using (numberOfAdditionalStsDropItems + 1) - the +1 is for the final single sts drop which is added below
-            if ((numberOfAdditionalStsDropItems - stitchDrops.size()) == 1) {
-                stitchDrops.add(stitchesLeft);
-                stitchesLeft -= stitchesLeft;
-            } else {
-                stitchDropItem = 1;
-                while (stitchDropItem <= (currentHighestDrop + 1) &&
-                        stitchesLeft > 0 &&
-                        (numberOfAdditionalStsDropItems - stitchDrops.size()) > 1) {
-                    if (stitchesLeft >= stitchDropItem) {
-                        stitchDrops.add(stitchDropItem);
-                        stitchesLeft = stitchesLeft - stitchDropItem;
-                    } else {
-                        stitchDropItem = 0;
-                    }
-                    stitchDropItem++;
-                }
-                currentHighestDrop++;
+        int maxDropCount = neckDepthRows / 2;
+        if (leftRightSides > maxDropCount) {
+            // Slope is not steep
+            for (int i = 0; i < maxDropCount; i++) {
+                stitchDrops.add(1);
             }
+        } else {
+
         }
-        // factorRowsPerStitchDropItem is 1, which is the standard case above
-            // Sort first
-        Collections.sort(stitchDrops);
-        return stitchDrops;
     }
 }
