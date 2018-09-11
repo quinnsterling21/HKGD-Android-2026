@@ -17,6 +17,7 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.ScrollView;
 import android.widget.Spinner;
@@ -44,6 +45,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private Spinner spinner;
     private RadioButton radioEven;
     private RadioButton radioOdd;
+    private RadioButton radioStraight;
+    private RadioButton radioShaped;
     private String projName;
     private String projDesc;
     private String projType;
@@ -110,6 +113,13 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_body_measurement);
+
+        // ############################################################
+        // TODO - remove this when incorporating the straight shoulder
+        LinearLayout ll_straight_shoulder = (LinearLayout) findViewById(R.id.ll_shoulder_shaping_holder);
+        ll_straight_shoulder.setVisibility(View.GONE);
+        // ############################################################
+
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar_activity_body_measurement);
         setSupportActionBar(toolbar);
         getSupportActionBar().setTitle("Measurements");
@@ -384,12 +394,21 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private void grabAndSetRadioButtons(Project project) {
         radioEven = (RadioButton) findViewById(R.id.rb_even);
         radioOdd = (RadioButton) findViewById(R.id.rb_odd);
+        radioStraight = (RadioButton) findViewById(R.id.rb_straight);
+        radioShaped = (RadioButton) findViewById(R.id.rb_shaped);
         if (project.getBodyStsCountEven() == 1) {
             radioEven.setChecked(true);
             radioOdd.setChecked(false);
         } else {
             radioEven.setChecked(false);
             radioOdd.setChecked(true);
+        }
+        if (project.getBodyShoulderType().equals("Straight")) {
+            radioStraight.setChecked(true);
+            radioShaped.setChecked(false);
+        } else {
+            radioStraight.setChecked(false);
+            radioShaped.setChecked(true);
         }
     }
 
@@ -791,6 +810,23 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 if (checked)
                     project.setBodyStsCountEven(0);
                     break;
+        }
+    }
+
+    public void onShoulderShapingRadioButtonClicked(View view) {
+        // Is the button now checked?
+        boolean checked = ((RadioButton) view).isChecked();
+
+        // Check which radio button was clicked
+        switch(view.getId()) {
+            case R.id.rb_straight:
+                if (checked)
+                    project.setBodyShoulderType("Straight");
+                break;
+            case R.id.rb_shaped:
+                if (checked)
+                    project.setBodyShoulderType("Shaped");
+                break;
         }
     }
 }

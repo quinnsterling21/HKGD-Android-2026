@@ -40,6 +40,9 @@
     <string name="bm_odd_even_sts_count_label">Stitch Count</string>
     <string name="bm_even_sts_count">Even</string>
     <string name="bm_odd_sts_count">Odd</string>
+    <string name="bm_shoulder_shaping_label">Shoulder</string>
+    <string name="bm_shoulder_straight">Straight</string>
+    <string name="bm_shoulder_shaped">Shaped</string>
     <string name="bm_sw_sts_per_inch">Stitches Per Inch</string>
     <string name="bm_sw_sts_per_cm">Stitches Per CM</string>
     <string name="bm_sw_rows_per_inch">Rows Per Inch</string>
