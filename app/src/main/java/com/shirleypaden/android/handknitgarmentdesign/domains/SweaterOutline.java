@@ -689,7 +689,7 @@ public class SweaterOutline extends AppCompatActivity {
 
     public boolean isStitchCountEven(Project project) {
         boolean stsEven;
-        if (project.getBodyStsCountEven() == 1) {
+        if (project.getStsCountEvenBody() == 0) {
             stsEven = true;
         } else {
             stsEven = false;
