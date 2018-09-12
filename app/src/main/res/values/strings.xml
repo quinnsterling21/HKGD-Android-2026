@@ -37,9 +37,16 @@
     <string name="bm_title_hint">Enter a title for your project</string>
     <string name="bm_desc">Notes</string>
     <string name="bm_desc_hint">Enter a description</string>
-    <string name="bm_odd_even_sts_count_label">Stitch Count</string>
+    <string name="bm_auto_manual_label">Stitch Count</string>
+    <string name="bm_auto">Automatic</string>
+    <string name="bm_manual">Manual</string>
+    <string name="bm_odd_even_sts_count_label_body">Body</string>
+    <string name="bm_odd_even_sts_count_label_sleeve">Sleeve</string>
     <string name="bm_even_sts_count">Even</string>
     <string name="bm_odd_sts_count">Odd</string>
+    <string name="bm_neck_shaping_label">Neck</string>
+    <string name="bm_neck_round">Round</string>
+    <string name="bm_neck_v">V-neck</string>
     <string name="bm_shoulder_shaping_label">Shoulder</string>
     <string name="bm_shoulder_straight">Straight</string>
     <string name="bm_shoulder_shaped">Shaped</string>

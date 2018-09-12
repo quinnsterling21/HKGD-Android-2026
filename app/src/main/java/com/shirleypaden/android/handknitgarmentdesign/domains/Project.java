@@ -296,12 +296,12 @@ public class Project implements Parcelable {
     }
 
     public int getStsCountAutoManual() {
-        // Two option are 0 (even) and 1 (odd)
+        // Two option are 0 (auto) and 1 (manual)
         return stsCountAutoManual;
     }
 
     public void setStsCountAutoManual(int stsCountAutoManual) {
-        // Two option are 0 (even) and 1 (odd)
+        // Two option are 0 (auto) and 1 (manual)
         this.stsCountAutoManual = stsCountAutoManual;
     }
 

@@ -100,7 +100,7 @@
             android:orientation="horizontal">
 
             <TextView
-                android:id="@+id/tv_sts_count_even_odd"
+                android:id="@+id/tv_sts_count_auto_manual"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="@integer/body_meas_col_weight_radio_left"
@@ -108,13 +108,13 @@
                 android:layout_marginLeft="@dimen/body_meas_text_margin"
                 android:layout_marginRight="@dimen/body_meas_text_margin"
                 android:layout_gravity="center_vertical|end"
-                android:labelFor="@id/rb_even_odd"
+                android:labelFor="@id/rb_auto_manual"
                 android:textAlignment="textEnd"
-                android:text="@string/bm_odd_even_sts_count_label"
+                android:text="@string/bm_auto_manual_label"
                 android:textSize="@dimen/body_meas_text_size" />
 
             <RadioGroup xmlns:android="http://schemas.android.com/apk/res/android"
-                android:id="@+id/rb_even_odd"
+                android:id="@+id/rb_auto_manual"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="@integer/body_meas_col_weight_radio_mid"
@@ -123,20 +123,190 @@
                 android:layout_marginRight="@dimen/body_meas_text_margin"
                 android:orientation="vertical"
                 android:layout_gravity="center_vertical">
-                <RadioButton android:id="@+id/rb_even"
+                <RadioButton android:id="@+id/rb_auto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/bm_auto"
+                    android:textSize="@dimen/body_meas_text_size"
+                    android:textColor="@color/sp_font"
+                    android:onClick="onAutoManualRadioButtonClicked" />
+                <RadioButton android:id="@+id/rb_manual"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/bm_manual"
+                    android:textSize="@dimen/body_meas_text_size"
+                    android:textColor="@color/sp_font"
+                    android:onClick="onAutoManualRadioButtonClicked" />
+            </RadioGroup>
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:layout_weight="@integer/body_meas_col_weight_radio_right" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_odd_even_body_holder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="5dp"
+            android:layout_marginRight="5dp"
+            android:background="@color/sp_background"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_sts_count_even_odd_body"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="@integer/body_meas_col_weight_radio_left"
+                android:layout_marginTop="@dimen/body_meas_text_margin"
+                android:layout_marginLeft="@dimen/body_meas_text_margin"
+                android:layout_marginRight="@dimen/body_meas_text_margin"
+                android:layout_gravity="center_vertical|end"
+                android:labelFor="@id/rb_even_odd_body"
+                android:textAlignment="textEnd"
+                android:text="@string/bm_odd_even_sts_count_label_body"
+                android:textSize="@dimen/body_meas_text_size" />
+
+            <RadioGroup xmlns:android="http://schemas.android.com/apk/res/android"
+                android:id="@+id/rb_even_odd_body"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="@integer/body_meas_col_weight_radio_mid"
+                android:layout_marginTop="@dimen/body_meas_text_margin"
+                android:layout_marginLeft="@dimen/body_meas_text_margin"
+                android:layout_marginRight="@dimen/body_meas_text_margin"
+                android:orientation="vertical"
+                android:layout_gravity="center_vertical">
+                <RadioButton android:id="@+id/rb_even_body"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/bm_even_sts_count"
                     android:textSize="@dimen/body_meas_text_size"
                     android:textColor="@color/sp_font"
-                    android:onClick="onEvenOddRadioButtonClicked" />
-                <RadioButton android:id="@+id/rb_odd"
+                    android:onClick="onEvenOddBodyRadioButtonClicked" />
+                <RadioButton android:id="@+id/rb_odd_body"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/bm_odd_sts_count"
                     android:textSize="@dimen/body_meas_text_size"
                     android:textColor="@color/sp_font"
-                    android:onClick="onEvenOddRadioButtonClicked" />
+                    android:onClick="onEvenOddBodyRadioButtonClicked" />
+            </RadioGroup>
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:layout_weight="@integer/body_meas_col_weight_radio_right" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_odd_even_sleeve_holder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="5dp"
+            android:layout_marginRight="5dp"
+            android:background="@color/sp_background"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_sts_count_even_odd_sleeve"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="@integer/body_meas_col_weight_radio_left"
+                android:layout_marginTop="@dimen/body_meas_text_margin"
+                android:layout_marginLeft="@dimen/body_meas_text_margin"
+                android:layout_marginRight="@dimen/body_meas_text_margin"
+                android:layout_gravity="center_vertical|end"
+                android:labelFor="@id/rb_even_odd_sleeve"
+                android:textAlignment="textEnd"
+                android:text="@string/bm_odd_even_sts_count_label_sleeve"
+                android:textSize="@dimen/body_meas_text_size" />
+
+            <RadioGroup xmlns:android="http://schemas.android.com/apk/res/android"
+                android:id="@+id/rb_even_odd_sleeve"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="@integer/body_meas_col_weight_radio_mid"
+                android:layout_marginTop="@dimen/body_meas_text_margin"
+                android:layout_marginLeft="@dimen/body_meas_text_margin"
+                android:layout_marginRight="@dimen/body_meas_text_margin"
+                android:orientation="vertical"
+                android:layout_gravity="center_vertical">
+                <RadioButton android:id="@+id/rb_even_sleeve"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/bm_even_sts_count"
+                    android:textSize="@dimen/body_meas_text_size"
+                    android:textColor="@color/sp_font"
+                    android:onClick="onEvenOddSleeveRadioButtonClicked" />
+                <RadioButton android:id="@+id/rb_odd_sleeve"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/bm_odd_sts_count"
+                    android:textSize="@dimen/body_meas_text_size"
+                    android:textColor="@color/sp_font"
+                    android:onClick="onEvenOddSleeveRadioButtonClicked" />
+            </RadioGroup>
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:layout_weight="@integer/body_meas_col_weight_radio_right" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll_vneck_holder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="5dp"
+            android:layout_marginRight="5dp"
+            android:background="@color/sp_background"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_neck_shaping"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="@integer/body_meas_col_weight_radio_left"
+                android:layout_marginTop="@dimen/body_meas_text_margin"
+                android:layout_marginLeft="@dimen/body_meas_text_margin"
+                android:layout_marginRight="@dimen/body_meas_text_margin"
+                android:layout_gravity="center_vertical|end"
+                android:labelFor="@id/rb_shoulder_shaping"
+                android:textAlignment="textEnd"
+                android:text="@string/bm_neck_shaping_label"
+                android:textSize="@dimen/body_meas_text_size" />
+
+            <RadioGroup
+                android:id="@+id/rb_neck_shaping"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="@integer/body_meas_col_weight_radio_mid"
+                android:layout_marginTop="@dimen/body_meas_text_margin"
+                android:layout_marginLeft="@dimen/body_meas_text_margin"
+                android:layout_marginRight="@dimen/body_meas_text_margin"
+                android:orientation="vertical"
+                android:layout_gravity="center_vertical">
+                <RadioButton android:id="@+id/rb_round"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/bm_neck_round"
+                    android:textSize="@dimen/body_meas_text_size"
+                    android:textColor="@color/sp_font"
+                    android:maxLines="1"
+                    android:onClick="onNeckShapingRadioButtonClicked" />
+                <RadioButton android:id="@+id/rb_vneck"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/bm_neck_v"
+                    android:textSize="@dimen/body_meas_text_size"
+                    android:textColor="@color/sp_font"
+                    android:maxLines="1"
+                    android:onClick="onNeckShapingRadioButtonClicked" />
             </RadioGroup>
 
             <Space
