@@ -28,6 +28,12 @@ public class MeasurementDbHelper extends SQLiteOpenHelper {
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V1_TO_V2_4_OF_4);
                 // we want both updates, so no break statement here...
             case 2:
+                db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V2_TO_V3_1_OF_4);
+                db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V2_TO_V3_2_OF_4);
+                db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V2_TO_V3_3_OF_4);
+                db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V2_TO_V3_4_OF_4);
+                // we want both updates, so no break statement here...
+            case 3:
                 // the next item we need to update
         }
     }

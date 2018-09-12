@@ -64,11 +64,15 @@ public class BackNeck extends SweaterOutline {
         // Create 2D array that contains the hidden and shown squares for the graphic
         backNeckAndShouldersGraphicArray = new boolean[(shoulderStsWide * 2) + neckStsWide][totalGraphicRows];
 
+        // Determine if we have a shaped shoulder
+        String shoulderShaping = project.getBodyShoulderType();
+        boolean shaped = shoulderShaping.equals("Shaped");
+
         // Create the combined array of the 3 parts
-        leftShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows,
+        leftShoulderArray(shaped, shoulderRowsDropped, shoulderStsWide, totalGraphicRows,
                 backNeckAndShouldersGraphicArray);
         backNeckArray(neckStsWide, neckRowsDropped, totalGraphicRows, shoulderStsWide);
-        rightShoulderArray(shoulderRowsDropped, shoulderStsWide, totalGraphicRows, neckStsWide,
+        rightShoulderArray(shaped, shoulderRowsDropped, shoulderStsWide, totalGraphicRows, neckStsWide,
                 backNeckAndShouldersGraphicArray);
 
         return backNeckAndShouldersGraphicArray;
