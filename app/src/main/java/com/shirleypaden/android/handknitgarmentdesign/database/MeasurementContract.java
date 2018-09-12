@@ -34,7 +34,7 @@ public final class MeasurementContract {
         public static final String COLUMN_SWROWS       = "swRowsPerInch";
         public static final String COLUMN_SWSELV       = "swSelvedgeSts";
         public static final String COLUMN_STSAUTOMANUAL = "stsAutoManual";
-        public static final String COLUMN_STSODDEVENOLD = "stsOddEven";
+        private static final String COLUMN_STSODDEVENOLD = "stsOddEven";
         public static final String COLUMN_STSODDEVENBODY = "stsOddEvenBody";
         public static final String COLUMN_STSODDEVENSLEEVE = "stsOddEvenSleeve";
         public static final String COLUMN_NECKTYPE     = "neckType";
@@ -80,6 +80,165 @@ public final class MeasurementContract {
         public static final String COLUMN_BODYNECKTOWRIST = "bodyNeckToWrist";
 
         public static final String SQL_CREATE_PROJECTS = "CREATE TABLE " +
+                TABLE_NAME + " (" +
+                _ID                                         + " INTEGER PRIMARY KEY"    + COMMA_SEP +
+                COLUMN_PROJNAME                             + TEXT_TYPE                 + COMMA_SEP +
+                COLUMN_PROJDETAIL                           + TEXT_TYPE                 + COMMA_SEP +
+                COLUMN_PROJTYPE                             + TEXT_TYPE                 + COMMA_SEP +
+                COLUMN_PROJCREATED                          + BIGINT_TYPE               + COMMA_SEP +
+                COLUMN_PROJMODIFIED                         + BIGINT_TYPE               + COMMA_SEP +
+                COLUMN_SWSTS                                + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_SWROWS                               + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_SWSELV                               + INT_TYPE                  + COMMA_SEP +
+                COLUMN_BODYSHOULDERWIDTH                    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYSHOULDERWIDTHEASE                + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYCHESTBUST                        + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYCHESTBUSTEASE                    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYARMHOLEDEPTH                     + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYARMHOLEDEPTHEASE                 + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYRAGLANDEPTH                      + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYRAGLANDEPTHEASE                  + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYWAIST                            + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYWAISTEASE                        + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYHIPS                             + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYHIPSEASE                         + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYNECKWIDTH                        + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYNECKWIDTHEASE                    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYNECKDEPTH                        + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYNECKDEPTHEASE                    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENATBACK                        + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENATBACKEASE                    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENATFRONT                       + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENATFRONTEASE                   + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENARMHOLETOLOWERFRONTEDGE       + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENARMHOLETOLOWERFRONTEDGEEASE   + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYSLEEVELENGTH                     + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYSLEEVELENGTHEASE                 + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYUPPERARM                         + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYUPPERARMEASE                     + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYWRISTBOTTOM                      + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYWRISTBOTTOMEASE                  + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENWAISTTOUNDERARM               + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENWAISTTOUNDERARMEASE           + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENSHOULDERTOWAIST               + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENSHOULDERTOWAISTEASE           + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENWAISTTOHIP                    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENWAISTTOHIPEASE                + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENWAISTTOBOTTOMEDGEOFGARMENT    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENWAISTTOBOTTOMEDGEOFGARMENTEASE+ DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYCIRCUMFERENCEOFGARMENT           + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYCIRCUMFERENCEOFGARMENTEASE       + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYNECKTOWRIST                      + DOUBLE_TYPE +
+                " );";
+
+        public static final String SQL_CREATE_PROJECTS_V2 = "CREATE TABLE " +
+                TABLE_NAME + " (" +
+                _ID                                         + " INTEGER PRIMARY KEY"    + COMMA_SEP +
+                COLUMN_PROJNAME                             + TEXT_TYPE                 + COMMA_SEP +
+                COLUMN_PROJDETAIL                           + TEXT_TYPE                 + COMMA_SEP +
+                COLUMN_PROJTYPE                             + TEXT_TYPE                 + COMMA_SEP +
+                COLUMN_PROJCREATED                          + BIGINT_TYPE               + COMMA_SEP +
+                COLUMN_PROJMODIFIED                         + BIGINT_TYPE               + COMMA_SEP +
+                COLUMN_SWSTS                                + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_SWROWS                               + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_SWSELV                               + INT_TYPE                  + COMMA_SEP +
+                COLUMN_STSODDEVENOLD                        + INT_TYPE                  + COMMA_SEP +
+                COLUMN_BODYSHOULDERWIDTH                    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYSHOULDERWIDTHEASE                + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYCHESTBUST                        + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYCHESTBUSTEASE                    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYARMHOLEDEPTH                     + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYARMHOLEDEPTHEASE                 + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYRAGLANDEPTH                      + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYRAGLANDEPTHEASE                  + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYWAIST                            + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYWAISTEASE                        + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYHIPS                             + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYHIPSEASE                         + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYNECKWIDTH                        + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYNECKWIDTHEASE                    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYNECKDEPTH                        + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYNECKDEPTHEASE                    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENATBACK                        + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENATBACKEASE                    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENATFRONT                       + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENATFRONTEASE                   + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENARMHOLETOLOWERFRONTEDGE       + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENARMHOLETOLOWERFRONTEDGEEASE   + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYSLEEVELENGTH                     + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYSLEEVELENGTHEASE                 + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYUPPERARM                         + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYUPPERARMEASE                     + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYWRISTBOTTOM                      + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYWRISTBOTTOMEASE                  + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENWAISTTOUNDERARM               + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENWAISTTOUNDERARMEASE           + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENSHOULDERTOWAIST               + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENSHOULDERTOWAISTEASE           + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENWAISTTOHIP                    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENWAISTTOHIPEASE                + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENWAISTTOBOTTOMEDGEOFGARMENT    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENWAISTTOBOTTOMEDGEOFGARMENTEASE+ DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYCIRCUMFERENCEOFGARMENT           + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYCIRCUMFERENCEOFGARMENTEASE       + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYNECKTOWRIST                      + DOUBLE_TYPE +
+                " );";
+
+        public static final String SQL_CREATE_PROJECTS_V3 = "CREATE TABLE " +
+                TABLE_NAME + " (" +
+                _ID                                         + " INTEGER PRIMARY KEY"    + COMMA_SEP +
+                COLUMN_PROJNAME                             + TEXT_TYPE                 + COMMA_SEP +
+                COLUMN_PROJDETAIL                           + TEXT_TYPE                 + COMMA_SEP +
+                COLUMN_PROJTYPE                             + TEXT_TYPE                 + COMMA_SEP +
+                COLUMN_PROJCREATED                          + BIGINT_TYPE               + COMMA_SEP +
+                COLUMN_PROJMODIFIED                         + BIGINT_TYPE               + COMMA_SEP +
+                COLUMN_SWSTS                                + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_SWROWS                               + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_SWSELV                               + INT_TYPE                  + COMMA_SEP +
+                COLUMN_STSODDEVENOLD                        + INT_TYPE                  + COMMA_SEP +
+                COLUMN_SHOULDERTYPE                         + TEXT_TYPE                 + COMMA_SEP +
+                COLUMN_BODYSHOULDERWIDTH                    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYSHOULDERWIDTHEASE                + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYCHESTBUST                        + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYCHESTBUSTEASE                    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYARMHOLEDEPTH                     + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYARMHOLEDEPTHEASE                 + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYRAGLANDEPTH                      + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYRAGLANDEPTHEASE                  + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYWAIST                            + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYWAISTEASE                        + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYHIPS                             + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYHIPSEASE                         + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYNECKWIDTH                        + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYNECKWIDTHEASE                    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYNECKDEPTH                        + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYNECKDEPTHEASE                    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENATBACK                        + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENATBACKEASE                    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENATFRONT                       + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENATFRONTEASE                   + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENARMHOLETOLOWERFRONTEDGE       + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENARMHOLETOLOWERFRONTEDGEEASE   + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYSLEEVELENGTH                     + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYSLEEVELENGTHEASE                 + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYUPPERARM                         + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYUPPERARMEASE                     + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYWRISTBOTTOM                      + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYWRISTBOTTOMEASE                  + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENWAISTTOUNDERARM               + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENWAISTTOUNDERARMEASE           + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENSHOULDERTOWAIST               + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENSHOULDERTOWAISTEASE           + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENWAISTTOHIP                    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENWAISTTOHIPEASE                + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENWAISTTOBOTTOMEDGEOFGARMENT    + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYLENWAISTTOBOTTOMEDGEOFGARMENTEASE+ DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYCIRCUMFERENCEOFGARMENT           + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYCIRCUMFERENCEOFGARMENTEASE       + DOUBLE_TYPE               + COMMA_SEP +
+                COLUMN_BODYNECKTOWRIST                      + DOUBLE_TYPE +
+                " );";
+
+        public static final String SQL_CREATE_PROJECTS_V4 = "CREATE TABLE " +
                 TABLE_NAME + " (" +
                 _ID                                         + " INTEGER PRIMARY KEY"    + COMMA_SEP +
                 COLUMN_PROJNAME                             + TEXT_TYPE                 + COMMA_SEP +
@@ -143,7 +302,7 @@ public final class MeasurementContract {
         // First, rename the table
         public static final String SQL_UPGRADE_V1_TO_V2_1_OF_4 = "ALTER TABLE " + TABLE_NAME + " RENAME TO tempOldProjectsTable;";
         // Then create the new table with the missing column.
-        public static final String SQL_UPGRADE_V1_TO_V2_2_OF_4 = SQL_CREATE_PROJECTS;
+        public static final String SQL_UPGRADE_V1_TO_V2_2_OF_4 = SQL_CREATE_PROJECTS_V2;
         // Now populate the new table with the old data.
         public static final String SQL_UPGRADE_V1_TO_V2_3_OF_4 = "INSERT INTO " + TABLE_NAME + " (" +
                 COLUMN_PROJNAME                             + COMMA_SEP +
@@ -253,7 +412,7 @@ public final class MeasurementContract {
         // First, rename the table
         public static final String SQL_UPGRADE_V2_TO_V3_1_OF_4 = "ALTER TABLE " + TABLE_NAME + " RENAME TO tempOldProjectsTable;";
         // Then create the new table with the missing column.
-        public static final String SQL_UPGRADE_V2_TO_V3_2_OF_4 = SQL_CREATE_PROJECTS;
+        public static final String SQL_UPGRADE_V2_TO_V3_2_OF_4 = SQL_CREATE_PROJECTS_V3;
         // Now populate the new table with the old data.
         public static final String SQL_UPGRADE_V2_TO_V3_3_OF_4 = "INSERT INTO " + TABLE_NAME + " (" +
                 COLUMN_PROJNAME                             + COMMA_SEP +
@@ -366,7 +525,7 @@ public final class MeasurementContract {
         // First, rename the table
         public static final String SQL_UPGRADE_V3_TO_V4_1_OF_4 = "ALTER TABLE " + TABLE_NAME + " RENAME TO tempOldProjectsTable;";
         // Then create the new table with the missing column.
-        public static final String SQL_UPGRADE_V3_TO_V4_2_OF_4 = SQL_CREATE_PROJECTS;
+        public static final String SQL_UPGRADE_V3_TO_V4_2_OF_4 = SQL_CREATE_PROJECTS_V4;
         // Now populate the new table with the old data.
         public static final String SQL_UPGRADE_V3_TO_V4_3_OF_4 = "INSERT INTO " + TABLE_NAME + " (" +
                 COLUMN_PROJNAME                             + COMMA_SEP +
