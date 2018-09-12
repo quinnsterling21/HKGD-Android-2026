@@ -396,7 +396,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         radioOdd = (RadioButton) findViewById(R.id.rb_odd);
         radioStraight = (RadioButton) findViewById(R.id.rb_straight);
         radioShaped = (RadioButton) findViewById(R.id.rb_shaped);
-        if (project.getBodyStsCountEven() == 1) {
+        if (project.getStsCountEvenBody() == 0) {
             radioEven.setChecked(true);
             radioOdd.setChecked(false);
         } else {
@@ -804,11 +804,11 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         switch(view.getId()) {
             case R.id.rb_even:
                 if (checked)
-                    project.setBodyStsCountEven(1);
+                    project.setStsCountEvenBody(0);
                     break;
             case R.id.rb_odd:
                 if (checked)
-                    project.setBodyStsCountEven(0);
+                    project.setStsCountEvenBody(1);
                     break;
         }
     }
