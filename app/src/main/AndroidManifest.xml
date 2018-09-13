@@ -22,6 +22,7 @@
             android:name=".BodyMeasurementActivity"
             android:label="@string/title_activity_body_measurement"
             android:theme="@style/AppTheme.NoActionBar"
+            android:windowSoftInputMode="stateHidden|adjustPan"
             android:parentActivityName="com.shirleypaden.android.handknitgarmentdesign.MainActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
