@@ -29,5 +29,5 @@
     <color name="sp_background">#efe9d1</color>
     <color name="sp_toolbar">#ddd4c4</color>
     <color name="sp_font">#912d00</color>
-
+    <color name="sp_divider">#1f000000</color>
 </resources>

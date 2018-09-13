@@ -43,8 +43,14 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private Project project;
     private ArrayAdapter<CharSequence> adapter;
     private Spinner spinner;
-    private RadioButton radioEven;
-    private RadioButton radioOdd;
+    private RadioButton radioAuto;
+    private RadioButton radioManual;
+    private RadioButton radioEvenBody;
+    private RadioButton radioOddBody;
+    private RadioButton radioEvenSleeve;
+    private RadioButton radioOddSleeve;
+    private RadioButton radioRound;
+    private RadioButton radioVneck;
     private RadioButton radioStraight;
     private RadioButton radioShaped;
     private String projName;
@@ -107,6 +113,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private ScrollView measTab;
     private ScrollView descTab;
     private ScrollView imageTab;
+    private LinearLayout oddEvenBodyHolder;
+    private LinearLayout oddEvenSleeveHolder;
+    private View oddEvenDivider;
     private boolean show_metric;
 
     @Override
@@ -132,6 +141,11 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         SharedPreferences metricPref = context.getSharedPreferences(
                 getString(R.string.metric_preference_file_key), Context.MODE_PRIVATE);
         show_metric = metricPref.getBoolean(getString(R.string.saved_metric_pref_key), false);
+
+        // Grab odd/even selector holders
+        oddEvenBodyHolder = (LinearLayout) findViewById(R.id.ll_odd_even_body_holder);
+        oddEvenSleeveHolder = (LinearLayout) findViewById(R.id.ll_odd_even_sleeve_holder);
+        oddEvenDivider = (View) findViewById(R.id.odd_even_divider);
 
         // Grab all of the bottom nav pieces
         BottomNavigationView bottomNav = (BottomNavigationView) findViewById(R.id.bottom_nav);
@@ -392,16 +406,47 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     }
 
     private void grabAndSetRadioButtons(Project project) {
-        radioEven = (RadioButton) findViewById(R.id.rb_even);
-        radioOdd = (RadioButton) findViewById(R.id.rb_odd);
+        radioAuto = (RadioButton) findViewById(R.id.rb_auto);
+        radioManual = (RadioButton) findViewById(R.id.rb_manual);
+        radioEvenBody = (RadioButton) findViewById(R.id.rb_even_body);
+        radioOddBody = (RadioButton) findViewById(R.id.rb_odd_body);
+        radioEvenSleeve = (RadioButton) findViewById(R.id.rb_even_sleeve);
+        radioOddSleeve = (RadioButton) findViewById(R.id.rb_odd_sleeve);
+        radioRound = (RadioButton) findViewById(R.id.rb_round);
+        radioVneck = (RadioButton) findViewById(R.id.rb_vneck);
         radioStraight = (RadioButton) findViewById(R.id.rb_straight);
         radioShaped = (RadioButton) findViewById(R.id.rb_shaped);
-        if (project.getBodyStsCountEven() == 1) {
-            radioEven.setChecked(true);
-            radioOdd.setChecked(false);
+
+        if (project.getStsCountAutoManual() == 0) {
+            radioAuto.setChecked(true);
+            radioManual.setChecked(false);
+            hideOddEvenSelectors();
         } else {
-            radioEven.setChecked(false);
-            radioOdd.setChecked(true);
+            radioAuto.setChecked(false);
+            radioManual.setChecked(true);
+            showOddEvenSelectors();
+        }
+
+        if (project.getStsCountEvenBody() == 0) {
+            radioEvenBody.setChecked(true);
+            radioOddBody.setChecked(false);
+        } else {
+            radioEvenBody.setChecked(false);
+            radioOddBody.setChecked(true);
+        }
+        if (project.getStsCountEvenSleeve() == 0) {
+            radioEvenSleeve.setChecked(true);
+            radioOddSleeve.setChecked(false);
+        } else {
+            radioEvenSleeve.setChecked(false);
+            radioOddSleeve.setChecked(true);
+        }
+        if (project.getNeckType().equals("Round")) {
+            radioRound.setChecked(true);
+            radioVneck.setChecked(false);
+        } else {
+            radioRound.setChecked(false);
+            radioVneck.setChecked(true);
         }
         if (project.getBodyShoulderType().equals("Straight")) {
             radioStraight.setChecked(true);
@@ -776,6 +821,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etRaglanDepthEase, etUpperArmEase, etWaistEase, etHipsEase, etLenWaistToHipEase,
                 etLenWaistToUnderarmEase));
 
+        // TODO - need to fix how dropped shoulder is done
         droppedShoulderEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etNeckDepth));
         droppedShoulderEtListEase = new ArrayList<>();
 
@@ -796,20 +842,75 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         }
     }
 
-    public void onEvenOddRadioButtonClicked(View view) {
+    public void onAutoManualRadioButtonClicked(View view) {
         // Is the button now checked?
         boolean checked = ((RadioButton) view).isChecked();
 
         // Check which radio button was clicked
         switch(view.getId()) {
-            case R.id.rb_even:
+            case R.id.rb_auto:
+                if (checked) {
+                    project.setStsCountAutoManual(0);
+                    hideOddEvenSelectors();
+                }
+                break;
+            case R.id.rb_manual:
+                if (checked) {
+                    project.setStsCountAutoManual(1);
+                    showOddEvenSelectors();
+                }
+                break;
+        }
+    }
+
+    public void onEvenOddBodyRadioButtonClicked(View view) {
+        // Is the button now checked?
+        boolean checked = ((RadioButton) view).isChecked();
+
+        // Check which radio button was clicked
+        switch(view.getId()) {
+            case R.id.rb_even_body:
                 if (checked)
-                    project.setBodyStsCountEven(1);
+                    project.setStsCountEvenBody(0);
                     break;
-            case R.id.rb_odd:
+            case R.id.rb_odd_body:
                 if (checked)
-                    project.setBodyStsCountEven(0);
+                    project.setStsCountEvenBody(1);
                     break;
+        }
+    }
+
+    public void onEvenOddSleeveRadioButtonClicked(View view) {
+        // Is the button now checked?
+        boolean checked = ((RadioButton) view).isChecked();
+
+        // Check which radio button was clicked
+        switch(view.getId()) {
+            case R.id.rb_even_sleeve:
+                if (checked)
+                    project.setStsCountEvenSleeve(0);
+                break;
+            case R.id.rb_odd_sleeve:
+                if (checked)
+                    project.setStsCountEvenSleeve(1);
+                break;
+        }
+    }
+
+    public void onNeckShapingRadioButtonClicked(View view) {
+        // Is the button now checked?
+        boolean checked = ((RadioButton) view).isChecked();
+
+        // Check which radio button was clicked
+        switch(view.getId()) {
+            case R.id.rb_round:
+                if (checked)
+                    project.setNeckType("Round");
+                break;
+            case R.id.rb_vneck:
+                if (checked)
+                    project.setNeckType("Vneck");
+                break;
         }
     }
 
@@ -828,5 +929,17 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                     project.setBodyShoulderType("Shaped");
                 break;
         }
+    }
+
+    private void hideOddEvenSelectors() {
+        oddEvenBodyHolder.setVisibility(View.GONE);
+        oddEvenSleeveHolder.setVisibility(View.GONE);
+        oddEvenDivider.setVisibility(View.GONE);
+    }
+
+    private void showOddEvenSelectors() {
+        oddEvenBodyHolder.setVisibility(View.VISIBLE);
+        oddEvenSleeveHolder.setVisibility(View.VISIBLE);
+        oddEvenDivider.setVisibility(View.VISIBLE);
     }
 }

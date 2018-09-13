@@ -687,9 +687,24 @@ public class SweaterOutline extends AppCompatActivity {
         return (Math.round((startVal - 1) / 2) * 2) + 1;
     }
 
-    public boolean isStitchCountEven(Project project) {
+    public long roundRegular(double startVal) {
+        return Math.round(startVal);
+    }
+
+    public boolean isStitchCountEvenBody(Project project) {
         boolean stsEven;
-        if (project.getBodyStsCountEven() == 1) {
+        if (project.getStsCountEvenBody() == 0) {
+            stsEven = true;
+        } else {
+            stsEven = false;
+        }
+
+        return stsEven;
+    }
+
+    public boolean isStitchCountEvenSleeve(Project project) {
+        boolean stsEven;
+        if (project.getStsCountEvenSleeve() == 0) {
             stsEven = true;
         } else {
             stsEven = false;
@@ -700,12 +715,18 @@ public class SweaterOutline extends AppCompatActivity {
 
     public int getTotalNeckAndShouldersStsWide(Project project) {
         int totalStsWide;
-        if (isStitchCountEven(project)) {
-            // Make sure totalStsWide is even
-            totalStsWide = (int) roundToNearestEven(project.getBodyShoulderWidth() * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
+        if (project.getStsCountAutoManual() == 0) {
+            // Auto - Here we just do regular rounding
+            totalStsWide = (int) roundRegular(project.getBodyShoulderWidth() * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
         } else {
-            // Make sure totalStsWide is odd
-            totalStsWide = (int) roundToNearestOdd(project.getBodyShoulderWidth() * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
+            // Manual
+            if (isStitchCountEvenBody(project)) {
+                // Make sure totalStsWide is even
+                totalStsWide = (int) roundToNearestEven(project.getBodyShoulderWidth() * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
+            } else {
+                // Make sure totalStsWide is odd
+                totalStsWide = (int) roundToNearestOdd(project.getBodyShoulderWidth() * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
+            }
         }
         return totalStsWide;
     }
