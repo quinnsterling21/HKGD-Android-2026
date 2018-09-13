@@ -715,24 +715,46 @@ public class SweaterOutline extends AppCompatActivity {
 
     public int getTotalNeckAndShouldersStsWide(Project project) {
         int totalStsWide;
+        double unroundedSts;
+        // First we need to determine if we are doing a classic body style or dropped shoulder style
+        if (project.getProjType().equals("Dropped Shoulder")) {
+            // We have a dropped shoulder, so use the bust + east measurement instead of the shoulder width
+            unroundedSts = (project.getBodyChestBust() + project.getBodyChestBustEase()) * project.getSwStsPerInch();
+        } else {
+            // We have a classic body, so use shoulder width
+            unroundedSts = project.getBodyShoulderWidth() * project.getSwStsPerInch();
+        }
+
         if (project.getStsCountAutoManual() == 0) {
             // Auto - Here we just do regular rounding
-            totalStsWide = (int) roundRegular(project.getBodyShoulderWidth() * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
+            totalStsWide = (int) roundRegular(unroundedSts);
         } else {
             // Manual
             if (isStitchCountEvenBody(project)) {
                 // Make sure totalStsWide is even
-                totalStsWide = (int) roundToNearestEven(project.getBodyShoulderWidth() * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
+                totalStsWide = (int) roundToNearestEven(unroundedSts);
             } else {
                 // Make sure totalStsWide is odd
-                totalStsWide = (int) roundToNearestOdd(project.getBodyShoulderWidth() * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
+                totalStsWide = (int) roundToNearestOdd(unroundedSts);
             }
         }
+        // Add the selvedge sts
+        totalStsWide += project.getSwSelvedgeSts();
+
         return totalStsWide;
     }
 
-    public int getShoulderStsWide(int totalStsWide) {
-        return ((int) Math.round((double) totalStsWide / 4.0));
+    public int getShoulderStsWide(Project project, int totalStsWide) {
+        if (project.getProjType().equals("Dropped Shoulder")) {
+            // The dropped shoulder shoulder width averages 30%, which is derived from KDW pg 94 -
+            // "Because the bust width is wider than the cross-back width, a neck width based on the
+            // bust width will range between 35% and 45% of the bust measurement, with an average of 40%"
+            // Thus, the shoulders make up 60%, or 30% each.
+            return ((int) Math.round((double) totalStsWide * 0.30));
+        } else {
+            // We have a classic body where the neck makes up 50% and the shoulders make up 25% each
+            return ((int) Math.round((double) totalStsWide / 4.0));
+        }
     }
 
     public int getNeckStsWide(int totalStsWide, int shoulderStsWide) {
