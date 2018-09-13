@@ -70,16 +70,31 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         int stsBust;
         int stsWaist;
         int stsHips;
-        if (isStitchCountEven(project)) {
-            // Make sure sts counts are even
-            stsBust = (int) roundToNearestEven(((measBustTotal / 2.0) * spi) + selvSts);
-            stsWaist = (int) roundToNearestEven(((measWaistTotal / 2.0) * spi) + selvSts);
-            stsHips = (int) roundToNearestEven(((measHipsTotal / 2.0) * spi) + selvSts);
+        if (project.getStsCountAutoManual() == 0) {
+            // Auto, so round regular
+            stsBust = (int) roundRegular(((measBustTotal / 2.0) * spi) + selvSts);
+            if (stsBust % 2 == 0) {
+                // We are even, so make the rest even
+                stsWaist = (int) roundToNearestEven(((measWaistTotal / 2.0) * spi) + selvSts);
+                stsHips = (int) roundToNearestEven(((measHipsTotal / 2.0) * spi) + selvSts);
+            } else {
+                // We are odd, so make the rest odd
+                stsWaist = (int) roundToNearestOdd(((measWaistTotal / 2.0) * spi) + selvSts);
+                stsHips = (int) roundToNearestOdd(((measHipsTotal / 2.0) * spi) + selvSts);
+            }
         } else {
-            // Make sure sts counts are odd
-            stsBust = (int) roundToNearestOdd(((measBustTotal / 2.0) * spi) + selvSts);
-            stsWaist = (int) roundToNearestOdd(((measWaistTotal / 2.0) * spi) + selvSts);
-            stsHips = (int) roundToNearestOdd(((measHipsTotal / 2.0) * spi) + selvSts);
+            // Manual
+            if (isStitchCountEvenBody(project)) {
+                // Make sure sts counts are even
+                stsBust = (int) roundToNearestEven(((measBustTotal / 2.0) * spi) + selvSts);
+                stsWaist = (int) roundToNearestEven(((measWaistTotal / 2.0) * spi) + selvSts);
+                stsHips = (int) roundToNearestEven(((measHipsTotal / 2.0) * spi) + selvSts);
+            } else {
+                // Make sure sts counts are odd
+                stsBust = (int) roundToNearestOdd(((measBustTotal / 2.0) * spi) + selvSts);
+                stsWaist = (int) roundToNearestOdd(((measWaistTotal / 2.0) * spi) + selvSts);
+                stsHips = (int) roundToNearestOdd(((measHipsTotal / 2.0) * spi) + selvSts);
+            }
         }
 
         // Figure out widest stitch count
