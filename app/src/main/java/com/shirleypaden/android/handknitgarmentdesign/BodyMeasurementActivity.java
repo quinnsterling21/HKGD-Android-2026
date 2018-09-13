@@ -819,6 +819,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etRaglanDepthEase, etUpperArmEase, etWaistEase, etHipsEase, etLenWaistToHipEase,
                 etLenWaistToUnderarmEase));
 
+        // TODO - need to fix how dropped shoulder is done
         droppedShoulderEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etNeckDepth));
         droppedShoulderEtListEase = new ArrayList<>();
 
