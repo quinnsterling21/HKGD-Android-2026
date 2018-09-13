@@ -34,7 +34,7 @@ public class FrontNeck extends SweaterOutline {
         int totalStsWide = getTotalNeckAndShouldersStsWide(project);
 
         // DMC pg 25 states "use half for neck opening", so half of what is left for each shoulder
-        int shoulderStsWide = getShoulderStsWide(totalStsWide);
+        int shoulderStsWide = getShoulderStsWide(project, totalStsWide);
 
         /* Since we use integer arithmetic above, we need to figure out the remaining stitches by
            subtracting what we used in both shoulders, thus [shoulderStsWide * 2].
