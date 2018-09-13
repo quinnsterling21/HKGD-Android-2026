@@ -38,7 +38,7 @@
     <string name="bm_desc">Notes</string>
     <string name="bm_desc_hint">Enter a description</string>
     <string name="bm_auto_manual_label">Stitch Count</string>
-    <string name="bm_auto">Automatic</string>
+    <string name="bm_auto">Auto</string>
     <string name="bm_manual">Manual</string>
     <string name="bm_odd_even_sts_count_label_body">Body</string>
     <string name="bm_odd_even_sts_count_label_sleeve">Sleeve</string>
