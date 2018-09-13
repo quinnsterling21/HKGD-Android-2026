@@ -34,12 +34,18 @@ public class SleeveCap extends SweaterOutline {
         // OLD - We round up to the nearest even/odd (based on if the upper arm stitch count is even or odd (per email to Shirley on 4/11/17)
         // NEW - Round to the nearest even or odd depending on what the user selected for even/odd sts count
         int stsInFinalBindOff; // = (int) Math.ceil(finalBindOffWidth * project.getSwStsPerInch());
-        if (isStitchCountEven(project)) {
-            // Make sure stsInFinalBindOff is even
-            stsInFinalBindOff = (int) roundToNearestEven(finalBindOffWidth * project.getSwStsPerInch());
+        if (project.getStsCountAutoManual() == 0) {
+            // Auto, so round regular
+            stsInFinalBindOff = (int) roundRegular(finalBindOffWidth * project.getSwStsPerInch());
         } else {
-            // Make sure stsInFinalBindOff is odd
-            stsInFinalBindOff = (int) roundToNearestOdd(finalBindOffWidth * project.getSwStsPerInch());
+            // Manual
+            if (isStitchCountEvenSleeve(project)) {
+                // Make sure stsInFinalBindOff is even
+                stsInFinalBindOff = (int) roundToNearestEven(finalBindOffWidth * project.getSwStsPerInch());
+            } else {
+                // Make sure stsInFinalBindOff is odd
+                stsInFinalBindOff = (int) roundToNearestOdd(finalBindOffWidth * project.getSwStsPerInch());
+            }
         }
 
         // Section 3: Top Slope
@@ -99,11 +105,12 @@ public class SleeveCap extends SweaterOutline {
 
         // We need to make sure that the stsInUpperArm minus stsInFinalBindOff is an even number, so both need to be odd or both need to be even.
         int stsInUpperArm;
-        if (isStitchCountEven(project)) {
-            // Make sure stsInFinalBindOff is even
+        if (stsInFinalBindOff % 2 == 0) {
+            // We are using stsInFinalBindOff here because we figured out above whether or not this was even or odd already
+            // Make sure stsInUpperArm is even
             stsInUpperArm = (int) roundToNearestEven(upperArmMeasurement * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
         } else {
-            // Make sure stsInFinalBindOff is odd
+            // Make sure stsInUpperArm is odd
             stsInUpperArm = (int) roundToNearestOdd(upperArmMeasurement * project.getSwStsPerInch()) + project.getSwSelvedgeSts();
         }
 
