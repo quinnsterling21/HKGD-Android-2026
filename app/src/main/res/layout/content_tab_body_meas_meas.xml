@@ -264,6 +264,15 @@
                 android:layout_weight="@integer/body_meas_col_weight_radio_right" />
         </LinearLayout>
 
+        <View
+            android:id="@+id/odd_even_divider"
+            android:layout_width="fill_parent"
+            android:layout_height="2dip"
+            android:layout_marginTop="10dp"
+            android:layout_marginRight="10dp"
+            android:layout_marginLeft="10dp"
+            android:background="@color/sp_divider" />
+
         <LinearLayout
             android:id="@+id/ll_vneck_holder"
             android:layout_width="match_parent"
