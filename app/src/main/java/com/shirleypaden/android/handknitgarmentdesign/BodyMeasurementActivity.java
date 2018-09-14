@@ -36,7 +36,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class BodyMeasurementActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
-    private static ApplicationSingleton app;
     private ProjectsDataSource projectsDataSource;
     boolean newProject;
     Long projId;
@@ -165,8 +164,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         projId = intent.getLongExtra("projId", -1);
 
         // Get database
-        app = ApplicationSingleton.getInstance();
-        projectsDataSource = app.getProjectDataSource();
+        projectsDataSource = new ProjectsDataSource(this);
+        projectsDataSource.openWriteableDb();
 
         grabEditTexts();
         setUpProjTypeEditTextLists();
