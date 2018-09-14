@@ -77,7 +77,7 @@ public class ProjectsDataSource {
     };
 
     public ProjectsDataSource(Context context) {
-        dbHelper = new MeasurementDbHelper(context);
+        dbHelper = MeasurementDbHelper.getInstance(context);
     }
 
     public void openReadableDb() throws SQLException {
@@ -88,9 +88,9 @@ public class ProjectsDataSource {
 
     public void openWriteableDb() throws SQLException {
         // Use Async here (except when setting up for testing)
-        AsyncWritableDB task = new AsyncWritableDB();
-        task.execute(dbHelper);
-        //database = dbHelper.getWritableDatabase();
+        //AsyncWritableDB task = new AsyncWritableDB();
+        //task.execute(dbHelper);
+        database = dbHelper.getWritableDatabase();
     }
 
     public void close() {

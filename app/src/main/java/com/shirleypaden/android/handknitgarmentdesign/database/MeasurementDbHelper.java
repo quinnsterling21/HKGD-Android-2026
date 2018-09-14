@@ -9,9 +9,24 @@ import android.database.sqlite.SQLiteOpenHelper;
  */
 
 public class MeasurementDbHelper extends SQLiteOpenHelper {
+    private static MeasurementDbHelper myDbInstance;
 
+    public static synchronized MeasurementDbHelper getInstance(Context context) {
 
-    public MeasurementDbHelper(Context context) {
+        // Use the application context, which will ensure that you
+        // don't accidentally leak an Activity's context.
+        // See this article for more information: http://bit.ly/6LRzfx
+        if (myDbInstance == null) {
+            myDbInstance = new MeasurementDbHelper(context.getApplicationContext());
+        }
+        return myDbInstance;
+    }
+
+    private MeasurementDbHelper(Context context) {
+        /**
+         * Constructor should be private to prevent direct instantiation.
+         * make call to static method "getInstance()" instead.
+         */
         super(context, MeasurementContract.DATABASE_NAME, null, MeasurementContract.DATABASE_VERSION);
     }
 
