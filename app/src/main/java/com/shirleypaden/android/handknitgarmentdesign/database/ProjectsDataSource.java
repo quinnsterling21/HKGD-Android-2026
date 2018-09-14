@@ -5,7 +5,6 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
-import android.os.AsyncTask;
 
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 
@@ -100,12 +99,10 @@ public class ProjectsDataSource {
     public Project updateOrInsertProject(Project project) {
         if (project.getProjId() > 0L) {
             // Update the project
-            Project updatedProject = updateProject(project);
-            return updatedProject;
+            return updateProject(project);
         } else {
             // Create a new project
-            Project newProject = createProject(project);
-            return newProject;
+            return createProject(project);
         }
     }
 
@@ -192,7 +189,7 @@ public class ProjectsDataSource {
         return newProject;
     }
 
-    public Project createProject(Project project) {
+    private Project createProject(Project project) {
         ContentValues values = new ContentValues();
         values.put(MeasurementContract.Projects.COLUMN_PROJNAME, project.getProjName());
         values.put(MeasurementContract.Projects.COLUMN_PROJDETAIL, project.getProjDetail());
@@ -349,7 +346,7 @@ public class ProjectsDataSource {
         return project;
     }
 
-    public Project updateProject(Project project) {
+    private Project updateProject(Project project) {
         ContentValues values = new ContentValues();
         values.put(MeasurementContract.Projects.COLUMN_PROJNAME, project.getProjName());
         values.put(MeasurementContract.Projects.COLUMN_PROJDETAIL, project.getProjDetail());
@@ -508,33 +505,9 @@ public class ProjectsDataSource {
         return project;
     }
 
-    public Long getUnixTime() {
+    private Long getUnixTime() {
         Date dateTime = new Date();
         Long unixTime = dateTime.getTime() / 1000;
         return  unixTime;
-    }
-
-    private class AsyncWritableDB extends AsyncTask<MeasurementDbHelper, Void, SQLiteDatabase> {
-        protected SQLiteDatabase doInBackground(MeasurementDbHelper... params) {
-            MeasurementDbHelper dbHelper = params[0];
-            SQLiteDatabase mDatabase = dbHelper.getWritableDatabase();
-            return mDatabase;
-        }
-
-        protected void onPostExecute(SQLiteDatabase mDatabase) {
-            database = mDatabase;
-        }
-    }
-
-    private class AsyncReadableDB extends AsyncTask<MeasurementDbHelper, Void, SQLiteDatabase> {
-        protected SQLiteDatabase doInBackground(MeasurementDbHelper... params) {
-            MeasurementDbHelper dbHelper = params[0];
-            SQLiteDatabase mDatabase = dbHelper.getReadableDatabase();
-            return mDatabase;
-        }
-
-        protected void onPostExecute(SQLiteDatabase mDatabase) {
-            database = mDatabase;
-        }
     }
 }
