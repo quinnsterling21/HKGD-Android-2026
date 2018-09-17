@@ -719,7 +719,7 @@ public class SweaterOutline extends AppCompatActivity {
         // First we need to determine if we are doing a classic body style or dropped shoulder style
         if (project.getProjType().equals("Dropped Shoulder")) {
             // We have a dropped shoulder, so use the bust + east measurement instead of the shoulder width
-            unroundedSts = (project.getBodyChestBust() + project.getBodyChestBustEase()) * project.getSwStsPerInch();
+            unroundedSts = ((project.getBodyChestBust() + project.getBodyChestBustEase()) / 2.0) * project.getSwStsPerInch();
         } else {
             // We have a classic body, so use shoulder width
             unroundedSts = project.getBodyShoulderWidth() * project.getSwStsPerInch();
