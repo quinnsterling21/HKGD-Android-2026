@@ -527,6 +527,12 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
 
         // We only have to do this with the main array list since we are actually hiding the parent, so the ease array list will be handled as well
         showHideReqdFields(currentEtListMain);
+
+        // If the spinner is changed we need to check if we should be showing all of the odd/even radio buttons
+        RadioButton radioButton = (RadioButton) findViewById(R.id.rb_manual);
+        if (radioButton.isChecked()) {
+            showOddEvenSelectors();
+        }
     }
 
     public void onNothingSelected(AdapterView<?> parent) {
@@ -985,8 +991,15 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     }
 
     private void showOddEvenSelectors() {
-        oddEvenBodyHolder.setVisibility(View.VISIBLE);
-        oddEvenSleeveHolder.setVisibility(View.VISIBLE);
-        oddEvenDivider.setVisibility(View.VISIBLE);
+        String spinnerText = spinner.getSelectedItem().toString();
+        if (spinnerText.equals("Dropped Shoulder")) {
+            oddEvenBodyHolder.setVisibility(View.VISIBLE);
+            oddEvenSleeveHolder.setVisibility(View.GONE);
+            oddEvenDivider.setVisibility(View.VISIBLE);
+        } else {
+            oddEvenBodyHolder.setVisibility(View.VISIBLE);
+            oddEvenSleeveHolder.setVisibility(View.VISIBLE);
+            oddEvenDivider.setVisibility(View.VISIBLE);
+        }
     }
 }
