@@ -582,7 +582,8 @@
                 android:inputType="number|numberDecimal"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/ChestBust" />
 
             <Space
                 android:layout_width="0dp"
@@ -617,7 +618,8 @@
                 android:inputType="number|numberDecimal"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/ChestBustEase" />
 
             <EditText
                 android:id="@+id/ChestBustEase"
@@ -628,7 +630,8 @@
                 android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/ArmholeDepth" />
 
         </LinearLayout>
 
@@ -658,7 +661,8 @@
                 android:inputType="number|numberDecimal"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/ArmholeDepthEase" />
 
             <EditText
                 android:id="@+id/ArmholeDepthEase"
@@ -669,7 +673,8 @@
                 android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/RaglanDepth" />
 
         </LinearLayout>
 
@@ -699,7 +704,8 @@
                 android:inputType="number|numberDecimal"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/RaglanDepthEase" />
 
             <EditText
                 android:id="@+id/RaglanDepthEase"
@@ -710,7 +716,8 @@
                 android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/Waist" />
 
         </LinearLayout>
 
@@ -740,7 +747,8 @@
                 android:inputType="number|numberDecimal"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/WaistEase" />
 
             <EditText
                 android:id="@+id/WaistEase"
@@ -751,7 +759,8 @@
                 android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/Hips" />
 
         </LinearLayout>
 
@@ -781,7 +790,8 @@
                 android:inputType="number|numberDecimal"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/HipsEase" />
 
             <EditText
                 android:id="@+id/HipsEase"
@@ -792,7 +802,8 @@
                 android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/NeckWidth" />
 
         </LinearLayout>
 
@@ -822,7 +833,8 @@
                 android:inputType="number|numberDecimal"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/NeckWidthEase" />
 
             <EditText
                 android:id="@+id/NeckWidthEase"
@@ -833,7 +845,8 @@
                 android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/NeckDepth" />
 
         </LinearLayout>
 
@@ -863,7 +876,8 @@
                 android:inputType="number|numberDecimal"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/LenAtBack" />
 
             <Space
                 android:layout_width="0dp"
@@ -898,7 +912,8 @@
                 android:inputType="number|numberDecimal"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/LenAtBackEase" />
 
             <EditText
                 android:id="@+id/LenAtBackEase"
@@ -909,7 +924,8 @@
                 android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/LenAtFront" />
 
         </LinearLayout>
 
@@ -939,7 +955,8 @@
                 android:inputType="number|numberDecimal"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/LenAtFrontEase" />
 
             <EditText
                 android:id="@+id/LenAtFrontEase"
@@ -950,7 +967,8 @@
                 android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/LenArmholeToLowerFrontEdge" />
 
         </LinearLayout>
 
@@ -980,7 +998,8 @@
                 android:inputType="number|numberDecimal"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/LenArmholeToLowerFrontEdgeEase" />
 
             <EditText
                 android:id="@+id/LenArmholeToLowerFrontEdgeEase"
@@ -991,7 +1010,8 @@
                 android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/SleeveLength" />
 
         </LinearLayout>
 
@@ -1021,7 +1041,8 @@
                 android:inputType="number|numberDecimal"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/SleeveLengthEase" />
 
             <EditText
                 android:id="@+id/SleeveLengthEase"
@@ -1032,7 +1053,8 @@
                 android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/UpperArm" />
 
         </LinearLayout>
 
@@ -1062,7 +1084,8 @@
                 android:inputType="number|numberDecimal"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/UpperArmEase" />
 
             <EditText
                 android:id="@+id/UpperArmEase"
@@ -1073,7 +1096,8 @@
                 android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/LenWaistToUnderarm" />
 
         </LinearLayout>
 
@@ -1103,7 +1127,8 @@
                 android:inputType="number|numberDecimal"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/LenWaistToUnderarmEase" />
 
             <EditText
                 android:id="@+id/LenWaistToUnderarmEase"
@@ -1114,7 +1139,8 @@
                 android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/LenShoulderToWaist" />
 
         </LinearLayout>
 
@@ -1144,7 +1170,8 @@
                 android:inputType="number|numberDecimal"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/LenShoulderToWaistEase" />
 
             <EditText
                 android:id="@+id/LenShoulderToWaistEase"
@@ -1155,7 +1182,8 @@
                 android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/LenWaistToHip" />
 
         </LinearLayout>
 
@@ -1185,7 +1213,8 @@
                 android:inputType="number|numberDecimal"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/LenWaistToHipEase" />
 
             <EditText
                 android:id="@+id/LenWaistToHipEase"
@@ -1196,7 +1225,8 @@
                 android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/LenWaistToBottomEdgeOfGarment" />
 
         </LinearLayout>
 
@@ -1226,7 +1256,8 @@
                 android:inputType="number|numberDecimal"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/LenWaistToBottomEdgeOfGarmentEase" />
 
             <EditText
                 android:id="@+id/LenWaistToBottomEdgeOfGarmentEase"
@@ -1237,7 +1268,8 @@
                 android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/CircumferenceOfGarment" />
 
         </LinearLayout>
 
@@ -1267,7 +1299,8 @@
                 android:inputType="number|numberDecimal"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/CircumferenceOfGarmentEase" />
 
             <EditText
                 android:id="@+id/CircumferenceOfGarmentEase"
@@ -1278,7 +1311,8 @@
                 android:inputType="number|numberDecimal|numberSigned"
                 android:maxLines="1"
                 android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
+                android:textSize="@dimen/body_meas_text_size"
+                android:nextFocusDown="@id/NeckToWrist" />
 
         </LinearLayout>
 

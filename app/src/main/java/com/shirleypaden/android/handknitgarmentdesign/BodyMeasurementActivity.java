@@ -212,6 +212,48 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         addTextviewTooltips();
     }
 
+    private void setNextFocusItems(String projType) {
+        switch (projType) {
+            case "Classic":
+                etShoulderWidth.setNextFocusDownId(R.id.ChestBust);
+                etChestBust.setNextFocusDownId(R.id.ChestBustEase);
+                etChestBustEase.setNextFocusDownId(R.id.ArmholeDepth);
+                etArmholeDepth.setNextFocusDownId(R.id.ArmholeDepthEase);
+                etArmholeDepthEase.setNextFocusDownId(R.id.RaglanDepth);
+                etRaglanDepth.setNextFocusDownId(R.id.RaglanDepthEase);
+                etRaglanDepthEase.setNextFocusDownId(R.id.NeckDepth);
+                etNeckDepth.setNextFocusDownId(R.id.UpperArm);
+                etUpperArm.setNextFocusDownId(R.id.UpperArmEase);
+                //etUpperArmEase.setNextFocusDownId(R.id.);
+                break;
+            case "Double Taper":
+                etShoulderWidth.setNextFocusDownId(R.id.ChestBust);
+                etChestBust.setNextFocusDownId(R.id.ChestBustEase);
+                etChestBustEase.setNextFocusDownId(R.id.ArmholeDepth);
+                etArmholeDepth.setNextFocusDownId(R.id.ArmholeDepthEase);
+                etArmholeDepthEase.setNextFocusDownId(R.id.RaglanDepth);
+                etRaglanDepth.setNextFocusDownId(R.id.RaglanDepthEase);
+                etRaglanDepthEase.setNextFocusDownId(R.id.Waist);
+                etWaist.setNextFocusDownId(R.id.WaistEase);
+                etWaistEase.setNextFocusDownId(R.id.Hips);
+                etHips.setNextFocusDownId(R.id.HipsEase);
+                etHipsEase.setNextFocusDownId(R.id.NeckDepth);
+                etNeckDepth.setNextFocusDownId(R.id.UpperArm);
+                etUpperArm.setNextFocusDownId(R.id.UpperArmEase);
+                etUpperArmEase.setNextFocusDownId(R.id.LenWaistToUnderarm);
+                etLenWaistToUnderarm.setNextFocusDownId(R.id.LenWaistToUnderarmEase);
+                etLenWaistToUnderarmEase.setNextFocusDownId(R.id.LenWaistToHip);
+                etLenWaistToHip.setNextFocusDownId(R.id.LenWaistToHipEase);
+                //etLenWaistToHipEase.setNextFocusDownId(R.id.LenWaistToUnderarm);
+                break;
+            case "Dropped Shoulder":
+                etChestBust.setNextFocusDownId(R.id.ChestBustEase);
+                etChestBustEase.setNextFocusDownId(R.id.NeckDepth);
+                //etNeckDepth.setNextFocusDownId(R.id.);
+                break;
+        }
+    }
+
     private void addTextviewTooltips() {
         TextView shoulderWidth = (TextView) findViewById(R.id.ShoulderWidthLabel);
         TextView chestBust = (TextView) findViewById(R.id.ChestBustLabel);
@@ -468,12 +510,15 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             //currentEtList = new ArrayList<>(classicEtList);
             currentEtListMain = classicEtListMain;
             currentEtListEase = classicEtListEase;
+            setNextFocusItems("Classic");
         } else if (projType.equals("Double Taper")) {
             currentEtListMain = doubleTaperEtListMain;
             currentEtListEase = doubleTaperEtListEase;
+            setNextFocusItems("Double Taper");
         } else if (projType.equals("Dropped Shoulder")) {
             currentEtListMain = droppedShoulderEtListMain;
             currentEtListEase = droppedShoulderEtListEase;
+            setNextFocusItems("Dropped Shoulder");
         }
         addValidationMain(currentEtListMain);
         addValidationEase(currentEtListEase, currentEtListMain);
@@ -824,7 +869,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etRaglanDepthEase, etUpperArmEase, etWaistEase, etHipsEase, etLenWaistToHipEase,
                 etLenWaistToUnderarmEase));
 
-        // TODO - need to fix how dropped shoulder is done
         droppedShoulderEtListMain = new ArrayList<>(Arrays.asList(etChestBust, etNeckDepth));
         droppedShoulderEtListEase = new ArrayList<>(Arrays.asList(etChestBustEase));
 
