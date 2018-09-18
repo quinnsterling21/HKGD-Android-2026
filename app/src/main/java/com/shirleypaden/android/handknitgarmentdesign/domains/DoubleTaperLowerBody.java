@@ -10,10 +10,12 @@ import java.util.Collections;
 public class DoubleTaperLowerBody extends SweaterOutline {
     private boolean[][] dtLowerBodyGraphicArray;
     private int dt_top_cols;
+    private boolean stsEven;
 
     public DoubleTaperLowerBody(Project project, int sqSizeInPixels, Context context, View rootView) {
         dtLowerBodyGraphicArray = dtLowerBodyArray(project);
         createGraphic(dtLowerBodyGraphicArray, sqSizeInPixels, context, rootView);
+        stsEven = getTotalNeckAndShouldersStsWide(project) % 2 == 0;
     }
 
     private boolean[][] dtLowerBodyArray(Project project) {
@@ -71,14 +73,15 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         int stsWaist;
         int stsHips;
         if (project.getStsCountAutoManual() == 0) {
-            // Auto, so round regular
-            stsBust = (int) roundRegular(((measBustTotal / 2.0) * spi) + selvSts);
-            if (stsBust % 2 == 0) {
+            // Auto, so round to even or odd based on what the front and back neck are doing
+            if (stsEven) {
                 // We are even, so make the rest even
+                stsBust = (int) roundToNearestEven(((measBustTotal / 2.0) * spi) + selvSts);
                 stsWaist = (int) roundToNearestEven(((measWaistTotal / 2.0) * spi) + selvSts);
                 stsHips = (int) roundToNearestEven(((measHipsTotal / 2.0) * spi) + selvSts);
             } else {
                 // We are odd, so make the rest odd
+                stsBust = (int) roundToNearestOdd(((measBustTotal / 2.0) * spi) + selvSts);
                 stsWaist = (int) roundToNearestOdd(((measWaistTotal / 2.0) * spi) + selvSts);
                 stsHips = (int) roundToNearestOdd(((measHipsTotal / 2.0) * spi) + selvSts);
             }
