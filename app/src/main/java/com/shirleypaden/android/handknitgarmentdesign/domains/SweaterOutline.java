@@ -50,6 +50,7 @@ public class SweaterOutline extends AppCompatActivity {
     public static int square_r0b = R.drawable.square_r0b; // Added 7/24/18
     public static int square_r0b_tr = R.drawable.square_r0b_thick_right; // Added 7/24/18
     public static int square_0brr = R.drawable.square_0brr; // Added 9/18/18
+    public static int square_0brr_tt = R.drawable.square_0brr_tt; // Added 9/18/18
     public static int square_rbbr = R.drawable.square_rbbr; // Added 9/18/18
     public static int square_rbbr_tb = R.drawable.square_rbbr_tb; // Added 9/18/18
     public static int square_rbbr_tr = R.drawable.square_rbbr_tr; // Added 9/18/18

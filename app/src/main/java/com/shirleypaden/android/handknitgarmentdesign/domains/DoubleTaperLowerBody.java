@@ -132,11 +132,12 @@ public class DoubleTaperLowerBody extends SweaterOutline {
 
         // Calculate rows between the major measurements
         // Rounding up or down here is according to pg 108 of Knitwear Design Workshop
-        int rowsUpperWorkEven = roundUpToNearestEven(rpi * measUpperWorkEven);
-        int rowsUpperShapingArea = roundDownToNearestEven(rpi * measUpperShapingArea);
-        int rowsWaist = roundDownToNearestEven(rpi * measWaistHeight);
-        int rowsLowerWorkEven = roundDownToNearestEven(rpi * measLowerWorkEven);
-        int rowsLowerShapingArea = roundUpToNearestEven(rpi * measLowerShapingArea);
+        // 9/18/18 - Changed this to be just round to the nearest even instead of the round up/down to the nearest even as per pg 108
+        int rowsUpperWorkEven = (int) roundToNearestEven(rpi * measUpperWorkEven);
+        int rowsUpperShapingArea = (int) roundToNearestEven(rpi * measUpperShapingArea);
+        int rowsWaist = (int) roundToNearestEven(rpi * measWaistHeight);
+        int rowsLowerWorkEven = (int) roundToNearestEven(rpi * measLowerWorkEven);
+        int rowsLowerShapingArea = (int) roundToNearestEven(rpi * measLowerShapingArea);
 
         // Figure out stitch drop input values for lower shaping area
         // Per class and book, remove one stitch and one row since we do the first stitch decrease immediately.
@@ -144,7 +145,7 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         if (stitchesToDropLowerShaping < 0) {
             stitchesToDropLowerShaping = 0;
         }
-        int rowsToDropOverLowerShaping = rowsLowerShapingArea - 1;
+        int rowsToDropOverLowerShaping = rowsLowerShapingArea - 0;
 
         // Figure out stitch drop input values for upper shaping area
         // Per class and book, remove one stitch and one row since we do the first stitch decrease immediately.
@@ -780,6 +781,12 @@ public class DoubleTaperLowerBody extends SweaterOutline {
                 case "0br":
                     tv = addSquare(context, square_0br, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
+                case "0brr":
+                    tv = addSquare(context, square_0brr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
+                case "0brr_tt":
+                    tv = addSquare(context, square_0brr_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    break;
                 case "0rb":
                     tv = addSquare(context, square_0rb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
@@ -806,9 +813,6 @@ public class DoubleTaperLowerBody extends SweaterOutline {
                     break;
                 case "00r":
                     tv = addSquare(context, square_00r, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
-                    break;
-                case "0brr":
-                    tv = addSquare(context, square_0brr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
                     break;
                 case "r0b":
                     tv = addSquare(context, square_r0b, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
