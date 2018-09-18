@@ -686,6 +686,10 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         return Math.round(num * 1000.0) / 1000.0;
     }
 
+    private Double roundToHun(Double num) {
+        return Math.round(num * 100.0) / 100.0;
+    }
+
     private Double roundToTenth(Double num) {
         return Math.round(num * 10.0) / 10.0;
     }
@@ -693,8 +697,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private void setEditTexts(Project project) {
         etProjTitle.setText(project.getProjName());
         etProjDesc.setText(project.getProjDetail());
-        etSwStsPerInch.setText(Double.toString(roundToTenth(project.getSwStsPerInch())));
-        etSwRowsPerInch.setText(Double.toString(roundToTenth(project.getSwRowsPerInch())));
+        etSwStsPerInch.setText(Double.toString(roundToHun(project.getSwStsPerInch())));
+        etSwRowsPerInch.setText(Double.toString(roundToHun(project.getSwRowsPerInch())));
         etSWSelvedgeSts.setText(Integer.toString(project.getSwSelvedgeSts()));
         etShoulderWidth.setText(Double.toString(roundToThou(project.getBodyShoulderWidth())));
         etChestBust.setText(Double.toString(roundToThou(project.getBodyChestBust())));
@@ -755,8 +759,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
 
         // Check that swatch values are correct
         try {
-            if (!project.setSwStsPerInch(roundToTenth(Double.parseDouble(etSwStsPerInch.getText().toString()))) ||
-                    !project.setSwRowsPerInch(roundToTenth(Double.parseDouble(etSwRowsPerInch.getText().toString()))) ||
+            if (!project.setSwStsPerInch(roundToHun(Double.parseDouble(etSwStsPerInch.getText().toString()))) ||
+                    !project.setSwRowsPerInch(roundToHun(Double.parseDouble(etSwRowsPerInch.getText().toString()))) ||
                     !project.setSwSelvedgeSts(Integer.parseInt(etSWSelvedgeSts.getText().toString()))) {
                 Toast.makeText(this, "Please enter valid values for your swatch.",
                         Toast.LENGTH_LONG).show();
