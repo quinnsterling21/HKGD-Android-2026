@@ -219,9 +219,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etChestBust.setNextFocusDownId(R.id.ChestBustEase);
                 etChestBustEase.setNextFocusDownId(R.id.ArmholeDepth);
                 etArmholeDepth.setNextFocusDownId(R.id.ArmholeDepthEase);
-                etArmholeDepthEase.setNextFocusDownId(R.id.RaglanDepth);
-                etRaglanDepth.setNextFocusDownId(R.id.RaglanDepthEase);
-                etRaglanDepthEase.setNextFocusDownId(R.id.NeckDepth);
+                etArmholeDepthEase.setNextFocusDownId(R.id.NeckDepth);
+                //etRaglanDepth.setNextFocusDownId(R.id.RaglanDepthEase);
+                //etRaglanDepthEase.setNextFocusDownId(R.id.NeckDepth);
                 etNeckDepth.setNextFocusDownId(R.id.UpperArm);
                 etUpperArm.setNextFocusDownId(R.id.UpperArmEase);
                 //etUpperArmEase.setNextFocusDownId(R.id.);
@@ -231,9 +231,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etChestBust.setNextFocusDownId(R.id.ChestBustEase);
                 etChestBustEase.setNextFocusDownId(R.id.ArmholeDepth);
                 etArmholeDepth.setNextFocusDownId(R.id.ArmholeDepthEase);
-                etArmholeDepthEase.setNextFocusDownId(R.id.RaglanDepth);
-                etRaglanDepth.setNextFocusDownId(R.id.RaglanDepthEase);
-                etRaglanDepthEase.setNextFocusDownId(R.id.Waist);
+                etArmholeDepthEase.setNextFocusDownId(R.id.Waist);
+                //etRaglanDepth.setNextFocusDownId(R.id.RaglanDepthEase);
+                //etRaglanDepthEase.setNextFocusDownId(R.id.Waist);
                 etWaist.setNextFocusDownId(R.id.WaistEase);
                 etWaistEase.setNextFocusDownId(R.id.Hips);
                 etHips.setNextFocusDownId(R.id.HipsEase);
@@ -258,7 +258,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         TextView shoulderWidth = (TextView) findViewById(R.id.ShoulderWidthLabel);
         TextView chestBust = (TextView) findViewById(R.id.ChestBustLabel);
         TextView armholeDepth = (TextView) findViewById(R.id.ArmholeDepthLabel);
-        TextView raglanDepth = (TextView) findViewById(R.id.RaglanDepthLabel);
+        //TextView raglanDepth = (TextView) findViewById(R.id.RaglanDepthLabel);
         TextView waist = (TextView) findViewById(R.id.WaistLabel);
         TextView hips = (TextView) findViewById(R.id.HipsLabel);
         TextView neckWidth = (TextView) findViewById(R.id.NeckWidthLabel);
@@ -299,14 +299,14 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 return true;
             }
         });
-        raglanDepth.setOnLongClickListener(new View.OnLongClickListener() {
+        /*raglanDepth.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View v) {
                 Toast.makeText(getApplicationContext(), R.string.body_meas_desc_4,
                         Toast.LENGTH_LONG).show();
                 return true;
             }
-        });
+        });*/
         waist.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View v) {
@@ -868,16 +868,15 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etLenWaistToBottomEdgeOfGarment, etLenWaistToBottomEdgeOfGarmentEase, etCircumferenceOfGarment,
                 etCircumferenceOfGarmentEase, etNeckToWrist));
 
-        classicEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth, etRaglanDepth,
+        classicEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth,
                 etNeckDepth, etUpperArm));
         classicEtListEase = new ArrayList<>(Arrays.asList(etChestBustEase, etArmholeDepthEase,
-                etRaglanDepthEase, etUpperArmEase));
+                etUpperArmEase));
 
-        doubleTaperEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth, etRaglanDepth,
+        doubleTaperEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth,
                 etNeckDepth, etUpperArm, etWaist, etHips, etLenWaistToHip, etLenWaistToUnderarm));
         doubleTaperEtListEase = new ArrayList<>(Arrays.asList(etChestBustEase, etArmholeDepthEase,
-                etRaglanDepthEase, etUpperArmEase, etWaistEase, etHipsEase, etLenWaistToHipEase,
-                etLenWaistToUnderarmEase));
+                etUpperArmEase, etWaistEase, etHipsEase, etLenWaistToHipEase, etLenWaistToUnderarmEase));
 
         droppedShoulderEtListMain = new ArrayList<>(Arrays.asList(etChestBust, etNeckDepth));
         droppedShoulderEtListEase = new ArrayList<>(Arrays.asList(etChestBustEase));
