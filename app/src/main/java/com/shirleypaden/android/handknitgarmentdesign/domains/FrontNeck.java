@@ -7,8 +7,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 public class FrontNeck extends SweaterOutline {
-    private boolean[][] frontNeckAndShouldersGraphicArray;
-    int bottomPadding = 4;
+    public boolean[][] frontNeckAndShouldersGraphicArray;
+    public static int bottomPadding = 4;
 
     public FrontNeck() {
 

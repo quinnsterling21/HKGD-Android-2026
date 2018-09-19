@@ -124,11 +124,11 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
 
         // ############################################################
         // TODO - remove this when incorporating the straight shoulder
-        LinearLayout ll_straight_shoulder = (LinearLayout) findViewById(R.id.ll_shoulder_shaping_holder);
-        ll_straight_shoulder.setVisibility(View.GONE);
+        //LinearLayout ll_straight_shoulder = (LinearLayout) findViewById(R.id.ll_shoulder_shaping_holder);
+        //ll_straight_shoulder.setVisibility(View.GONE);
         // ############################################################
         // TODO - remove this when incorporating the Vneck
-        LinearLayout ll_vneck = (LinearLayout) findViewById(R.id.ll_vneck_holder);
+        //LinearLayout ll_vneck = (LinearLayout) findViewById(R.id.ll_vneck_holder);
         //ll_vneck.setVisibility(View.GONE);
         // ############################################################
 

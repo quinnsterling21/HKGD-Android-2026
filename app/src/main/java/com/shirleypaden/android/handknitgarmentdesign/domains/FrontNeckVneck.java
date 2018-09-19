@@ -7,8 +7,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 public class FrontNeckVneck extends FrontNeck {
-    private boolean[][] frontNeckAndShouldersGraphicArray;
-    int bottomPadding = 4;
 
     public FrontNeckVneck(Project project, int sqSizeInPixels, Context context, View rootView) {
         frontNeckAndShouldersGraphicArray = frontNeckAndShouldersArray(project);
@@ -37,19 +35,20 @@ public class FrontNeckVneck extends FrontNeck {
         // Left slope
         // Set initial hidden squares to show. Subtract bottomPadding value to allow for <bottomPadding> squares at bottom.
         hiddenSquares = rowsToLeaveAtTop;
-
-        // we need a counter to count the neck section columns
+        // We need a counter to count the neck section columns
         int neckColCounter = 0;
         for (int i = 0; i < stitchDrops.size(); i++) {
-            for (int j = 0; j < stitchDrops.get(i); j++) {
-                // Since this is the second section (after the left shoulder, we need to add shoulderStsWide to neckColCounter
-                graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
-                neckColCounter++;
+            if (stitchDrops.get(i) > 0) {
+                for (int j = 0; j < stitchDrops.get(i); j++) {
+                    // Since this is the second section (after the left shoulder, we need to add shoulderStsWide to neckColCounter
+                    graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+                    neckColCounter++;
+                }
             }
             hiddenSquares = hiddenSquares + 2;
         }
 
-        // middle third of neck
+        // Middle part of neck
         for (int k = 0; k < middleBindOff; k++) {
             graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
             neckColCounter++;
@@ -61,10 +60,11 @@ public class FrontNeckVneck extends FrontNeck {
         // right third of neck
         Collections.reverse(stitchDrops);
         for (int l = 0; l < stitchDrops.size(); l++) {
-            int numStitches = stitchDrops.get(l);
-            for (int m = 0; m < numStitches; m++) {
-                graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
-                neckColCounter++;
+            if (stitchDrops.get(l) > 0) {
+                for (int m = 0; m < stitchDrops.get(l); m++) {
+                    graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+                    neckColCounter++;
+                }
             }
             hiddenSquares = hiddenSquares - 2;
         }
