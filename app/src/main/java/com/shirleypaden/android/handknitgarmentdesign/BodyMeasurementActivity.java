@@ -129,7 +129,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         // ############################################################
         // TODO - remove this when incorporating the Vneck
         LinearLayout ll_vneck = (LinearLayout) findViewById(R.id.ll_vneck_holder);
-        ll_vneck.setVisibility(View.GONE);
+        //ll_vneck.setVisibility(View.GONE);
         // ############################################################
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar_activity_body_measurement);

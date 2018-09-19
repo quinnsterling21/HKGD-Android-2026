@@ -76,10 +76,10 @@ public class ImageSelectActivity extends AppCompatActivity {
                 bundle.putParcelable("PROJECT", project);
                 Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
                 intent.putExtras(bundle);
-                if (project.isVneck() == 0) {
-                    intent.putExtra(IMAGE_TYPE, "NECK_FRONT");
-                } else {
+                if (project.getNeckType().equals("Vneck")) {
                     intent.putExtra(IMAGE_TYPE, "V_NECK_FRONT");
+                } else {
+                    intent.putExtra(IMAGE_TYPE, "NECK_FRONT");
                 }
                 startActivity(intent);
             }

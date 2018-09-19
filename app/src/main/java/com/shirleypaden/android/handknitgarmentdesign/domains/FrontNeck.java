@@ -10,6 +10,10 @@ public class FrontNeck extends SweaterOutline {
     private boolean[][] frontNeckAndShouldersGraphicArray;
     int bottomPadding = 4;
 
+    public FrontNeck() {
+
+    }
+
     public FrontNeck(Project project, int sqSizeInPixels, Context context, View rootView) {
         frontNeckAndShouldersGraphicArray = frontNeckAndShouldersArray(project);
         createGraphic(frontNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView);
@@ -29,7 +33,7 @@ public class FrontNeck extends SweaterOutline {
         this.rowStartOffset = graphicArray[0].length - maxDepth;
     }
 
-    private boolean[][] frontNeckAndShouldersArray(Project project) {
+    public boolean[][] frontNeckAndShouldersArray(Project project) {
         // [#1 Shoulder Width] * [swatch stitches per inch]
         int totalStsWide = getTotalNeckAndShouldersStsWide(project);
 
@@ -90,7 +94,7 @@ public class FrontNeck extends SweaterOutline {
         return frontNeckAndShouldersGraphicArray;
     }
 
-    private void frontNeckArray(int neckStsWide, int neckDepthRows, int totalRows, int shoulderStsWide) {
+    public void frontNeckArray(int neckStsWide, int neckDepthRows, int totalRows, int shoulderStsWide) {
         int hiddenSquares;
         int leftRightThirds = (int) Math.floor(neckStsWide / 3.0);
         int middleThird = neckStsWide - (2 * leftRightThirds);
@@ -133,7 +137,7 @@ public class FrontNeck extends SweaterOutline {
         }
     }
 
-    private ArrayList<Integer> stitchDropOrderFrontNeck(int stitchesToDrop, int rowsToDropOver) {
+    public ArrayList<Integer> stitchDropOrderFrontNeck(int stitchesToDrop, int rowsToDropOver) {
         // This figures out the order of stitch drops for the front neck round and armhole
         int stitchesLeft = stitchesToDrop;
         int currentHighestDrop = 0;
