@@ -25,6 +25,9 @@ public class BodyMeasurementValidatorSelvedge extends TextValidator implements V
             } else if ((int) (Double.parseDouble(textView.getText().toString())) > 4) {
                 textView.setError("Value must be smaller.");
                 return false;
+            } else if (((int) (Double.parseDouble(textView.getText().toString())) % 2) != 0) {
+                textView.setError("Value must be an even number.");
+                return false;
             } else {
                 textView.setError(null);
                 return true;

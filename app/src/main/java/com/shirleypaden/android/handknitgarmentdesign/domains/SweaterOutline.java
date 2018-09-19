@@ -49,6 +49,15 @@ public class SweaterOutline extends AppCompatActivity {
     public static int square_0b0_tt = R.drawable.square_0b0_thick_top; // Added 7/24/18
     public static int square_r0b = R.drawable.square_r0b; // Added 7/24/18
     public static int square_r0b_tr = R.drawable.square_r0b_thick_right; // Added 7/24/18
+    public static int square_0brr = R.drawable.square_0brr; // Added 9/18/18
+    public static int square_0brr_tt = R.drawable.square_0brr_tt; // Added 9/18/18
+    public static int square_rbbr = R.drawable.square_rbbr; // Added 9/18/18
+    public static int square_rbbr_tb = R.drawable.square_rbbr_tb; // Added 9/18/18
+    public static int square_rbbr_tr = R.drawable.square_rbbr_tr; // Added 9/18/18
+    public static int square_rbbr_tt = R.drawable.square_rbbr_tt; // Added 9/18/18
+    public static int square_0b0r = R.drawable.square_0b0r; // Added 9/18/18
+    public static int square_0bbr = R.drawable.square_0bbr; // Added 9/18/18
+    public static int square_0bbr_tr = R.drawable.square_0bbr_tr; // Added 9/18/18
     public int rowStartOffset; // This is the value that lets us start the first row number higher up on the graphic, perhaps in row 4
 
     public void createGraphic(boolean[][] graphicArray, int sqSizeInPixels, Context context, View rootView) {
@@ -584,6 +593,21 @@ public class SweaterOutline extends AppCompatActivity {
                     }
                 }
             }
+        } else if (armholeHeight <= 1.0) {
+            // We need to split the drops into more drops
+            int safetyCounter = 0;
+            int tempHolder;
+            while ((armholeHeight <= 1.0) && (safetyCounter < 10)) {
+                tempHolder = stitchDrops.get(safetyCounter);
+                if (tempHolder > 1) {
+                    // Strip a stitch off here, and add it to the end of the arraylist
+                    stitchDrops.remove(safetyCounter);
+                    stitchDrops.add(safetyCounter,tempHolder - 1);
+                    stitchDrops.add(1);
+                }
+                armholeHeight = stitchDrops.size() * 2 / project.getSwRowsPerInch();
+                safetyCounter++;
+            }
         }
 
         // Sort again
@@ -719,7 +743,7 @@ public class SweaterOutline extends AppCompatActivity {
         // First we need to determine if we are doing a classic body style or dropped shoulder style
         if (project.getProjType().equals("Dropped Shoulder")) {
             // We have a dropped shoulder, so use the bust + east measurement instead of the shoulder width
-            unroundedSts = (project.getBodyChestBust() + project.getBodyChestBustEase()) * project.getSwStsPerInch();
+            unroundedSts = ((project.getBodyChestBust() + project.getBodyChestBustEase()) / 2.0) * project.getSwStsPerInch();
         } else {
             // We have a classic body, so use shoulder width
             unroundedSts = project.getBodyShoulderWidth() * project.getSwStsPerInch();

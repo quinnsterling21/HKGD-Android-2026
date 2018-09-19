@@ -36,7 +36,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class BodyMeasurementActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
-    private static ApplicationSingleton app;
     private ProjectsDataSource projectsDataSource;
     boolean newProject;
     Long projId;
@@ -128,6 +127,10 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         LinearLayout ll_straight_shoulder = (LinearLayout) findViewById(R.id.ll_shoulder_shaping_holder);
         ll_straight_shoulder.setVisibility(View.GONE);
         // ############################################################
+        // TODO - remove this when incorporating the Vneck
+        LinearLayout ll_vneck = (LinearLayout) findViewById(R.id.ll_vneck_holder);
+        ll_vneck.setVisibility(View.GONE);
+        // ############################################################
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar_activity_body_measurement);
         setSupportActionBar(toolbar);
@@ -161,8 +164,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         projId = intent.getLongExtra("projId", -1);
 
         // Get database
-        app = ApplicationSingleton.getInstance();
-        projectsDataSource = app.getProjectDataSource();
+        projectsDataSource = new ProjectsDataSource(this);
+        projectsDataSource.openWriteableDb();
 
         grabEditTexts();
         setUpProjTypeEditTextLists();
@@ -209,11 +212,53 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         addTextviewTooltips();
     }
 
+    private void setNextFocusItems(String projType) {
+        switch (projType) {
+            case "Classic":
+                etShoulderWidth.setNextFocusDownId(R.id.ChestBust);
+                etChestBust.setNextFocusDownId(R.id.ChestBustEase);
+                etChestBustEase.setNextFocusDownId(R.id.ArmholeDepth);
+                etArmholeDepth.setNextFocusDownId(R.id.ArmholeDepthEase);
+                etArmholeDepthEase.setNextFocusDownId(R.id.NeckDepth);
+                //etRaglanDepth.setNextFocusDownId(R.id.RaglanDepthEase);
+                //etRaglanDepthEase.setNextFocusDownId(R.id.NeckDepth);
+                etNeckDepth.setNextFocusDownId(R.id.UpperArm);
+                etUpperArm.setNextFocusDownId(R.id.UpperArmEase);
+                //etUpperArmEase.setNextFocusDownId(R.id.);
+                break;
+            case "Double Taper":
+                etShoulderWidth.setNextFocusDownId(R.id.ChestBust);
+                etChestBust.setNextFocusDownId(R.id.ChestBustEase);
+                etChestBustEase.setNextFocusDownId(R.id.ArmholeDepth);
+                etArmholeDepth.setNextFocusDownId(R.id.ArmholeDepthEase);
+                etArmholeDepthEase.setNextFocusDownId(R.id.Waist);
+                //etRaglanDepth.setNextFocusDownId(R.id.RaglanDepthEase);
+                //etRaglanDepthEase.setNextFocusDownId(R.id.Waist);
+                etWaist.setNextFocusDownId(R.id.WaistEase);
+                etWaistEase.setNextFocusDownId(R.id.Hips);
+                etHips.setNextFocusDownId(R.id.HipsEase);
+                etHipsEase.setNextFocusDownId(R.id.NeckDepth);
+                etNeckDepth.setNextFocusDownId(R.id.UpperArm);
+                etUpperArm.setNextFocusDownId(R.id.UpperArmEase);
+                etUpperArmEase.setNextFocusDownId(R.id.LenWaistToUnderarm);
+                etLenWaistToUnderarm.setNextFocusDownId(R.id.LenWaistToUnderarmEase);
+                etLenWaistToUnderarmEase.setNextFocusDownId(R.id.LenWaistToHip);
+                etLenWaistToHip.setNextFocusDownId(R.id.LenWaistToHipEase);
+                //etLenWaistToHipEase.setNextFocusDownId(R.id.LenWaistToUnderarm);
+                break;
+            case "Dropped Shoulder":
+                etChestBust.setNextFocusDownId(R.id.ChestBustEase);
+                etChestBustEase.setNextFocusDownId(R.id.NeckDepth);
+                //etNeckDepth.setNextFocusDownId(R.id.);
+                break;
+        }
+    }
+
     private void addTextviewTooltips() {
         TextView shoulderWidth = (TextView) findViewById(R.id.ShoulderWidthLabel);
         TextView chestBust = (TextView) findViewById(R.id.ChestBustLabel);
         TextView armholeDepth = (TextView) findViewById(R.id.ArmholeDepthLabel);
-        TextView raglanDepth = (TextView) findViewById(R.id.RaglanDepthLabel);
+        //TextView raglanDepth = (TextView) findViewById(R.id.RaglanDepthLabel);
         TextView waist = (TextView) findViewById(R.id.WaistLabel);
         TextView hips = (TextView) findViewById(R.id.HipsLabel);
         TextView neckWidth = (TextView) findViewById(R.id.NeckWidthLabel);
@@ -254,14 +299,14 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 return true;
             }
         });
-        raglanDepth.setOnLongClickListener(new View.OnLongClickListener() {
+        /*raglanDepth.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View v) {
                 Toast.makeText(getApplicationContext(), R.string.body_meas_desc_4,
                         Toast.LENGTH_LONG).show();
                 return true;
             }
-        });
+        });*/
         waist.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View v) {
@@ -465,12 +510,15 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             //currentEtList = new ArrayList<>(classicEtList);
             currentEtListMain = classicEtListMain;
             currentEtListEase = classicEtListEase;
+            setNextFocusItems("Classic");
         } else if (projType.equals("Double Taper")) {
             currentEtListMain = doubleTaperEtListMain;
             currentEtListEase = doubleTaperEtListEase;
+            setNextFocusItems("Double Taper");
         } else if (projType.equals("Dropped Shoulder")) {
             currentEtListMain = droppedShoulderEtListMain;
             currentEtListEase = droppedShoulderEtListEase;
+            setNextFocusItems("Dropped Shoulder");
         }
         addValidationMain(currentEtListMain);
         addValidationEase(currentEtListEase, currentEtListMain);
@@ -479,6 +527,12 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
 
         // We only have to do this with the main array list since we are actually hiding the parent, so the ease array list will be handled as well
         showHideReqdFields(currentEtListMain);
+
+        // If the spinner is changed we need to check if we should be showing all of the odd/even radio buttons
+        RadioButton radioButton = (RadioButton) findViewById(R.id.rb_manual);
+        if (radioButton.isChecked()) {
+            showOddEvenSelectors();
+        }
     }
 
     public void onNothingSelected(AdapterView<?> parent) {
@@ -632,6 +686,10 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         return Math.round(num * 1000.0) / 1000.0;
     }
 
+    private Double roundToHun(Double num) {
+        return Math.round(num * 100.0) / 100.0;
+    }
+
     private Double roundToTenth(Double num) {
         return Math.round(num * 10.0) / 10.0;
     }
@@ -639,8 +697,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private void setEditTexts(Project project) {
         etProjTitle.setText(project.getProjName());
         etProjDesc.setText(project.getProjDetail());
-        etSwStsPerInch.setText(Double.toString(roundToTenth(project.getSwStsPerInch())));
-        etSwRowsPerInch.setText(Double.toString(roundToTenth(project.getSwRowsPerInch())));
+        etSwStsPerInch.setText(Double.toString(roundToHun(project.getSwStsPerInch())));
+        etSwRowsPerInch.setText(Double.toString(roundToHun(project.getSwRowsPerInch())));
         etSWSelvedgeSts.setText(Integer.toString(project.getSwSelvedgeSts()));
         etShoulderWidth.setText(Double.toString(roundToThou(project.getBodyShoulderWidth())));
         etChestBust.setText(Double.toString(roundToThou(project.getBodyChestBust())));
@@ -701,8 +759,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
 
         // Check that swatch values are correct
         try {
-            if (!project.setSwStsPerInch(roundToTenth(Double.parseDouble(etSwStsPerInch.getText().toString()))) ||
-                    !project.setSwRowsPerInch(roundToTenth(Double.parseDouble(etSwRowsPerInch.getText().toString()))) ||
+            if (!project.setSwStsPerInch(roundToHun(Double.parseDouble(etSwStsPerInch.getText().toString()))) ||
+                    !project.setSwRowsPerInch(roundToHun(Double.parseDouble(etSwRowsPerInch.getText().toString()))) ||
                     !project.setSwSelvedgeSts(Integer.parseInt(etSWSelvedgeSts.getText().toString()))) {
                 Toast.makeText(this, "Please enter valid values for your swatch.",
                         Toast.LENGTH_LONG).show();
@@ -810,18 +868,16 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etLenWaistToBottomEdgeOfGarment, etLenWaistToBottomEdgeOfGarmentEase, etCircumferenceOfGarment,
                 etCircumferenceOfGarmentEase, etNeckToWrist));
 
-        classicEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth, etRaglanDepth,
+        classicEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth,
                 etNeckDepth, etUpperArm));
         classicEtListEase = new ArrayList<>(Arrays.asList(etChestBustEase, etArmholeDepthEase,
-                etRaglanDepthEase, etUpperArmEase));
+                etUpperArmEase));
 
-        doubleTaperEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth, etRaglanDepth,
+        doubleTaperEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth,
                 etNeckDepth, etUpperArm, etWaist, etHips, etLenWaistToHip, etLenWaistToUnderarm));
         doubleTaperEtListEase = new ArrayList<>(Arrays.asList(etChestBustEase, etArmholeDepthEase,
-                etRaglanDepthEase, etUpperArmEase, etWaistEase, etHipsEase, etLenWaistToHipEase,
-                etLenWaistToUnderarmEase));
+                etUpperArmEase, etWaistEase, etHipsEase, etLenWaistToHipEase, etLenWaistToUnderarmEase));
 
-        // TODO - need to fix how dropped shoulder is done
         droppedShoulderEtListMain = new ArrayList<>(Arrays.asList(etChestBust, etNeckDepth));
         droppedShoulderEtListEase = new ArrayList<>(Arrays.asList(etChestBustEase));
 
@@ -938,8 +994,15 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     }
 
     private void showOddEvenSelectors() {
-        oddEvenBodyHolder.setVisibility(View.VISIBLE);
-        oddEvenSleeveHolder.setVisibility(View.VISIBLE);
-        oddEvenDivider.setVisibility(View.VISIBLE);
+        String spinnerText = spinner.getSelectedItem().toString();
+        if (spinnerText.equals("Dropped Shoulder")) {
+            oddEvenBodyHolder.setVisibility(View.VISIBLE);
+            oddEvenSleeveHolder.setVisibility(View.GONE);
+            oddEvenDivider.setVisibility(View.VISIBLE);
+        } else {
+            oddEvenBodyHolder.setVisibility(View.VISIBLE);
+            oddEvenSleeveHolder.setVisibility(View.VISIBLE);
+            oddEvenDivider.setVisibility(View.VISIBLE);
+        }
     }
 }

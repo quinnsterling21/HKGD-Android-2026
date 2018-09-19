@@ -44,7 +44,7 @@ public class BackNeck extends SweaterOutline {
         int neckStsWide = getNeckStsWide(totalStsWide, shoulderStsWide);
 
         // Changed 7/25/18 to be based on KDW pg. 79 which says shaping happens over 1"
-        int shoulderRowsDropped = (int) project.getSwRowsPerInch();
+        int shoulderRowsDropped = (int) roundToNearestEven(project.getSwRowsPerInch());
         if (shoulderRowsDropped < 0) {
             shoulderRowsDropped = 0;
         }

@@ -11,7 +11,6 @@ import android.support.v4.view.GravityCompat;
 import android.support.v4.widget.DrawerLayout;
 import android.support.v7.app.ActionBarDrawerToggle;
 import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.RecyclerView;
 import android.support.v7.widget.Toolbar;
 import android.text.Html;
 import android.view.Menu;
@@ -23,20 +22,11 @@ import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
-import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
-
-import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity
         implements NavigationView.OnNavigationItemSelectedListener {
 
-    private ArrayList<Project> allProjects;
-    private static ApplicationSingleton app;
     private ProjectsDataSource projectsDataSource;
-    private RecyclerView mRecyclerView;
-    private RecyclerView.Adapter mAdapter;
-    private RecyclerView.LayoutManager mLayoutManager;
-    private boolean testFlag = false;
     private CheckBox checkBox;
 
     @Override
@@ -80,6 +70,9 @@ public class MainActivity extends AppCompatActivity
             }
         });
 
+        projectsDataSource = new ProjectsDataSource(this);
+        projectsDataSource.openWriteableDb();
+
         DrawerLayout drawer = (DrawerLayout) findViewById(R.id.drawer_layout);
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
                 this, drawer, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close);
@@ -88,16 +81,6 @@ public class MainActivity extends AppCompatActivity
 
         NavigationView navigationView = (NavigationView) findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
-
-        // Get database
-        //projectsDataSource = new ProjectsDataSource(this);
-        //projectsDataSource.openWriteableDb();
-        app = ApplicationSingleton.getInstance();
-        projectsDataSource = app.getProjectDataSource();
-        if (testFlag) {
-            //app.deleteDb();
-            //app.setUpDbForTesting();
-        }
 
         // Load shared prefs for metric option
         final Context context = this;
@@ -139,17 +122,8 @@ public class MainActivity extends AppCompatActivity
 
     @Override
     protected void onDestroy() {
-        //projectsDataSource.close();
         super.onDestroy();
     }
-
-    /*public void goToMeasurementActivity(boolean newProject, Long projId) {
-        // TODO - need to handle what happens if we are going to a new project, i.e. create an empty project for user to modify
-        Intent intent = new Intent(this, BodyMeasurementActivity.class);
-        intent.putExtra("newProject", newProject);
-        intent.putExtra("projId", projId);
-        startActivity(intent);
-    }*/
 
     private void goToPrevDesActivity() {
         // TODO - need to handle what happens if we are going to a new project, i.e. create an empty project for user to modify
