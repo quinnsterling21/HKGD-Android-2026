@@ -12,6 +12,7 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.Armhole;
 import com.shirleypaden.android.handknitgarmentdesign.domains.BackNeck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.DoubleTaperLowerBody;
 import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeck;
+import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeckVneck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.SleeveCap;
 
@@ -95,6 +96,10 @@ public class ImageFragment extends Fragment {
                 case "NECK_FRONT":
                     // Front neck and shoulders
                     new FrontNeck(project, sqSizeInPixels, getActivity(), rootView);
+                    break;
+                case "V_NECK_FRONT":
+                    // Front V-neck and shoulders
+                    new FrontNeckVneck(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 case "DTLOWERBODY":
                     // Double taper lower body
