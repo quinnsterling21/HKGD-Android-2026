@@ -449,12 +449,14 @@ public class SweaterOutline extends AppCompatActivity {
         relativeLayout.addView(textView);
     }
 
-    public void outputGraphicToLogcat(int centerCapArrayRows, int centerCapArrayCols,
-                                       boolean[][] centerCapGraphicArray) {
+    public void outputGraphicToLogcat(boolean[][] graphicArray) {
+        int arrayRows = graphicArray[0].length;
+        int arrayCols = graphicArray.length;
+
         StringBuilder testOutput = new StringBuilder();
-        for (int i = 0; i < centerCapArrayRows; i++) {
-            for (int j = 0; j < centerCapArrayCols; j++) {
-                if (centerCapGraphicArray[j][i]) {
+        for (int i = 0; i < arrayRows; i++) {
+            for (int j = 0; j < arrayCols; j++) {
+                if (graphicArray[j][i]) {
                     testOutput.append("1 ");
                 } else {
                     testOutput.append("0 ");
@@ -463,7 +465,7 @@ public class SweaterOutline extends AppCompatActivity {
             testOutput.append("\n");
         }
 
-        largeLog("CenterCapGraphicArray", testOutput.toString());
+        largeLog("GraphicArray", testOutput.toString());
     }
 
     public void largeLog(String msgTag, String content) {
