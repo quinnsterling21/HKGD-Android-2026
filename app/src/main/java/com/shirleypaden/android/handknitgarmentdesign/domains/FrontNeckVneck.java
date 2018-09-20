@@ -16,6 +16,7 @@ public class FrontNeckVneck extends FrontNeck {
     @Override
     public void frontNeckArray(int neckStsWide, int neckDepthRows, int totalRows, int shoulderStsWide) {
         int hiddenSquares;
+        // Set an initial middle bind-off
         int middleBindOff = 1;
         int leftRightSides;
 
@@ -26,11 +27,18 @@ public class FrontNeckVneck extends FrontNeck {
 
         leftRightSides = neckStsWide - middleBindOff;
 
-        // Leave 4 rows at the top before we start our slope
-        int rowsToLeaveAtTop = 4;
+        // Leave 5 rows at the top before we start our slope (plus 2 that are hidden already)
+        int rowsToLeaveAtTop = 5 + 2;
         int usableNeckDepthRows = neckDepthRows - rowsToLeaveAtTop;
 
         ArrayList<Integer> stitchDrops = stitchDropOrderFrontNeck(usableNeckDepthRows, leftRightSides);
+
+        // The middle bind off is whatever is left after dropping all of the stitchDrops stitches twice
+        int sumOfStitchDrops = 0;
+        for (int sts : stitchDrops) {
+            sumOfStitchDrops += sts;
+        }
+        middleBindOff = neckStsWide - (2 * sumOfStitchDrops);
 
         // Left slope
         // Set initial hidden squares to show. Subtract bottomPadding value to allow for <bottomPadding> squares at bottom.
@@ -54,8 +62,8 @@ public class FrontNeckVneck extends FrontNeck {
             neckColCounter++;
         }
 
-        // Subtract a hidden square for the first row addition (see graphic pg 21 of DMCH)
-        hiddenSquares--;
+        // Subtract 3 hidden squares for the first row addition (see graphic pg 21 of DMCH)
+        hiddenSquares = hiddenSquares - 3;
 
         // right third of neck
         Collections.reverse(stitchDrops);
