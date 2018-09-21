@@ -26,7 +26,6 @@ public class SleeveCap extends SweaterOutline {
         // Section 4: Final Bind-Off
         // From pg 85 of KDW:
         // First divide the upper arm width by 4, then subtract 1/4" (6 mm) from this number.
-        // Final bind off is even or odd based on whether or not the wrist stitch count is even or odd
         double upperArmMeasurement = project.getBodyUpperArm() + project.getBodyUpperArmEase();
         double finalBindOffWidth = (upperArmMeasurement / 4.0) - 0.25;
 
