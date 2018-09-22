@@ -869,4 +869,9 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         }
         return tv;
     }
+
+    @Override
+    public void setRowStartOffset(boolean[][] graphicArray) {
+        this.rowStartOffset = 1;
+    }
 }
