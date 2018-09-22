@@ -38,4 +38,10 @@ public class ViewAndPosition {
     public void setVisible(boolean visible) {
         this.visible = visible;
     }
+
+    @Override
+    public String toString() {
+        String viewAndPositionString = "Row: " + this.row + " | Col: " + this.column + " | Visible: " + this.visible;
+        return viewAndPositionString;
+    }
 }
