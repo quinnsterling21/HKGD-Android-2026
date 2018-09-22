@@ -43,14 +43,18 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         double measHipsTotal = project.getBodyHips() + project.getBodyWaistEase();
 
         // Vertical measurements
-        double measWaistToHip = project.getBodyLenWaistToHip() + project.getBodyLenWaistToHipEase();
-        // Per Shirley's email on 2/12/18, this is waist to bust measurement
-        double measWaistToBust = project.getBodyLenWaistToUnderarm();
+        // Per Shirley's email on 2/12/18, use 2.5 inches for this measurement
+        double measUpperWorkEven = 2.5;
         // Per Shirley's email on 2/12/18, use 1.5 inches for this measurement
         double measWaistHeight = 1.5;
         // Per Craftsy class, work even for 3 inches from the bottom, then start decreasing
         double measLowerWorkEven = 3.0;
-        double measLowerShapingArea = measWaistToHip - measLowerWorkEven - measWaistHeight;
+        // Per Shirley's email on 2/12/18, this is waist to bust measurement
+        double measWaistToBust = project.getBodyLenWaistToUnderarm() + project.getBodyLenWaistToUnderarmEase();
+        double measWaistToHip = project.getBodyLenWaistToHip() + project.getBodyLenWaistToHipEase();
+        double measLowerShapingArea = measWaistToHip - measLowerWorkEven - (0.5 * measWaistHeight);
+        double measUpperShapingArea = measWaistToBust - measUpperWorkEven - (0.5 * measWaistHeight);
+
         // Handle cases where the user inputs bad measurements
         while ((measLowerShapingArea < 0.0) && (measLowerWorkEven > 0.0)) {
             measLowerWorkEven = measLowerWorkEven - 1.0;
@@ -62,9 +66,6 @@ public class DoubleTaperLowerBody extends SweaterOutline {
             measLowerShapingArea = 1.0;
         }
 
-        // Per Shirley's email on 2/12/18, use 2.5 inches for this measurement
-        double measUpperWorkEven = 2.5;
-        double measUpperShapingArea = measWaistToBust - measUpperWorkEven;
         // Handle cases where user puts in impossible measurements
         if (measUpperShapingArea < 0) {
             measUpperWorkEven = 1.0;
@@ -260,7 +261,7 @@ public class DoubleTaperLowerBody extends SweaterOutline {
 
         // Reverse stsDrops since we are going to invert the image
         Collections.reverse(stsDrops);
-        int lastIndex = stsDrops.size() - 1;
+        int lastIndex = stsDrops.size();
 
         // Left side
         // Lower shaping area increases
