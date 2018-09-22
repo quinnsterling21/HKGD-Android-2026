@@ -17,7 +17,7 @@ public class DoubleTaperLowerBody extends SweaterOutline {
     private int leftSideFinalColumn; // This is the left inside edge of middle of the double taper graphic
 
     public DoubleTaperLowerBody(Project project, int sqSizeInPixels, Context context, View rootView) {
-        stsEven = getTotalNeckAndShouldersStsWide(project) % 2 == 0;
+        stsEven = isStitchCountEvenBody(project);
         dtLowerBodyGraphicArray = dtLowerBodyArray(project);
 
         if (dtLowerBodyGraphicArray.length % 2 == 0) {
@@ -40,7 +40,7 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         // Horizontal measurements
         double measBustTotal = project.getBodyChestBust() + project.getBodyChestBustEase();
         double measWaistTotal = project.getBodyWaist() + project.getBodyWaistEase();
-        double measHipsTotal = project.getBodyHips() + project.getBodyWaistEase();
+        double measHipsTotal = project.getBodyHips() + project.getBodyHipsEase();
 
         // Vertical measurements
         // Per Shirley's email on 2/12/18, use 2.5 inches for this measurement
