@@ -725,10 +725,33 @@ public class SweaterOutline extends AppCompatActivity {
 
     public boolean isStitchCountEvenBody(Project project) {
         boolean stsEven;
-        if (project.getStsCountEvenBody() == 0) {
-            stsEven = true;
+        double hipsMeas = project.getBodyHips() + project.getBodyHipsEase();
+        double bustMeas = project.getBodyChestBust() + project.getBodyChestBustEase();
+        double spi = project.getSwStsPerInch();
+        int sts;
+
+        // Use the hips measurement if we have it, and if not use the bust.
+        if (hipsMeas > 0.0) {
+            sts = (int) Math.round(hipsMeas * spi);
         } else {
-            stsEven = false;
+            sts = (int) Math.round(bustMeas * spi);
+        }
+
+        if (project.getStsCountAutoManual() == 0) {
+            // The project is in AUTO, so we need to determine if the body is odd or even based on
+            // the hips if we have it, and if not we use the bust
+            if (sts % 2 == 0) {
+                stsEven = true;
+            } else {
+                stsEven = false;
+            }
+        } else {
+            // The project is in MANUAL, so use the project setting
+            if (project.getStsCountEvenBody() == 0) {
+                stsEven = true;
+            } else {
+                stsEven = false;
+            }
         }
 
         return stsEven;
