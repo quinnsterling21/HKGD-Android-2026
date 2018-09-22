@@ -262,7 +262,11 @@ public class SweaterOutline extends AppCompatActivity {
                 imgResource == square_rbb_tr ||
                 imgResource == square_rbb_tb ||
                 imgResource == square_rrb ||
-                imgResource == square_rrb_tr) &&
+                imgResource == square_rrb_tr ||
+                imgResource == square_rbbr ||
+                imgResource == square_rbbr_tt ||
+                imgResource == square_rbbr_tr ||
+                imgResource == square_rbbr_tb) &&
                 leftSide &&
                 actualRowNum % 2 == 0 &&
                 actualRowNum > 0) {
@@ -288,7 +292,9 @@ public class SweaterOutline extends AppCompatActivity {
         } else if ((imgResource == square_0br ||
                 imgResource == square_0br_tt ||
                 imgResource == square_00r ||
-                imgResource == square_0rr) &&
+                imgResource == square_0rr ||
+                imgResource == square_0brr ||
+                imgResource == square_0brr_tt) &&
                 !leftSide &&
                 actualRowNum % 2 == 1 &&
                 actualRowNum > 0) {
