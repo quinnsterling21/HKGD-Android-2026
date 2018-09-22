@@ -773,26 +773,21 @@ public class SweaterOutline extends AppCompatActivity {
         double unroundedSts;
         // First we need to determine if we are doing a classic body style or dropped shoulder style
         if (project.getProjType().equals("Dropped Shoulder")) {
-            // We have a dropped shoulder, so use the bust + east measurement instead of the shoulder width
+            // We have a dropped shoulder, so use the bust + ease measurement instead of the shoulder width
             unroundedSts = ((project.getBodyChestBust() + project.getBodyChestBustEase()) / 2.0) * project.getSwStsPerInch();
         } else {
             // We have a classic body, so use shoulder width
             unroundedSts = project.getBodyShoulderWidth() * project.getSwStsPerInch();
         }
 
-        if (project.getStsCountAutoManual() == 0) {
-            // Auto - Here we just do regular rounding
-            totalStsWide = (int) roundRegular(unroundedSts);
+        if (isStitchCountEvenBody(project)) {
+            // Make sure totalStsWide is even
+            totalStsWide = (int) roundToNearestEven(unroundedSts);
         } else {
-            // Manual
-            if (isStitchCountEvenBody(project)) {
-                // Make sure totalStsWide is even
-                totalStsWide = (int) roundToNearestEven(unroundedSts);
-            } else {
-                // Make sure totalStsWide is odd
-                totalStsWide = (int) roundToNearestOdd(unroundedSts);
-            }
+            // Make sure totalStsWide is odd
+            totalStsWide = (int) roundToNearestOdd(unroundedSts);
         }
+
         // Add the selvedge sts
         totalStsWide += project.getSwSelvedgeSts();
 
