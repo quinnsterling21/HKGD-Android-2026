@@ -34,8 +34,15 @@ public class SleeveCap extends SweaterOutline {
         // NEW - Round to the nearest even or odd depending on what the user selected for even/odd sts count
         int stsInFinalBindOff; // = (int) Math.ceil(finalBindOffWidth * project.getSwStsPerInch());
         if (project.getStsCountAutoManual() == 0) {
-            // Auto, so round regular
-            stsInFinalBindOff = (int) roundRegular(finalBindOffWidth * project.getSwStsPerInch());
+            // Auto, so do rounding based on what the upper arm regularly rounded tells us
+            double upperArmSts = (project.getBodyUpperArm() + project.getBodyUpperArmEase()) * project.getSwStsPerInch();
+            if (roundRegular(upperArmSts) % 2 == 0) {
+                // Round to nearest even
+                stsInFinalBindOff = (int) roundToNearestEven(finalBindOffWidth * project.getSwStsPerInch());
+            } else {
+                // Round to the nearest odd
+                stsInFinalBindOff = (int) roundToNearestOdd(finalBindOffWidth * project.getSwStsPerInch());
+            }
         } else {
             // Manual
             if (isStitchCountEvenSleeve(project)) {
