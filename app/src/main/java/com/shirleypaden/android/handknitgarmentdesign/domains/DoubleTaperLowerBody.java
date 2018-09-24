@@ -278,7 +278,7 @@ public class DoubleTaperLowerBody extends SweaterOutline {
                 }
             }
             if (i < lastIndex) {
-                shownSquares++;
+                shownSquares = shownSquares + 2;
             }
         }
 
@@ -289,6 +289,10 @@ public class DoubleTaperLowerBody extends SweaterOutline {
                 // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
                 colNum++;
             }
+        }
+        // Subtract 3 rows so that we offset the right side upper shaping
+        if (rowsWorkEven % 2 == 0) {
+            shownSquares = shownSquares - 3;
         }
 
         // Right section
@@ -304,7 +308,7 @@ public class DoubleTaperLowerBody extends SweaterOutline {
                 }
             }
             if (j < lastIndex) {
-                shownSquares--;
+                shownSquares = shownSquares - 2;
             }
         }
 
