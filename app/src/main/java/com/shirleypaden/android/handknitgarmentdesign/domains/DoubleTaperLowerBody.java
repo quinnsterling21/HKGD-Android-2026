@@ -1,8 +1,12 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
 import android.content.Context;
+import android.graphics.Color;
+import android.graphics.Typeface;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -154,8 +158,8 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         int rowsToDropOverUpperShaping = rowsUpperShapingArea;
 
         // Figure out the stitch drop order
-        ArrayList<Integer> dtLowerShapingStsDrops = shapingFormulaDoubleTaper(stitchesToDropLowerShaping, rowsToDropOverLowerShaping);
-        ArrayList<Integer> dtUpperShapingStsDrops = shapingFormulaDoubleTaper(stitchesToDropUpperShaping, rowsToDropOverUpperShaping);
+        ArrayList<Integer> dtLowerShapingStsDrops = shapingFormulaDoubleTaper(stitchesToDropLowerShaping, rowsToDropOverLowerShaping / 2);
+        ArrayList<Integer> dtUpperShapingStsDrops = shapingFormulaDoubleTaper(stitchesToDropUpperShaping, rowsToDropOverUpperShaping / 2);
 
         // Add back the initially dropped stitch and row from above, if needed
         if (stitchesToDropLowerShaping != 0) {
@@ -383,6 +387,11 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         int colNum = 0;
         int lastIndex = stsDrops.size() - 1;
 
+        // Make sure we are doing the left side drops on the even rows
+        if (rowsWorkEven % 2 == 0) {
+            shownSquares--;
+        }
+
         // Left side
         // Lower shaping area increases
         for (int i = 0; i < stsDrops.size(); i++) {
@@ -394,11 +403,16 @@ public class DoubleTaperLowerBody extends SweaterOutline {
                 }
             }
             if (i < lastIndex) {
-                shownSquares++;
+                // Each drop happens over 2 rows
+                shownSquares = shownSquares + 2;
             }
         }
 
         // Middle section
+        // Add back the row that we removed before the left side lower shaping
+        if (rowsWorkEven % 2 == 0) {
+            shownSquares++;
+        }
         // Since we are including the waist rows add them here
         shownSquares = shownSquares + rowsWaist;
 
@@ -427,7 +441,7 @@ public class DoubleTaperLowerBody extends SweaterOutline {
                 }
             }
             if (j < lastIndex) {
-                shownSquares--;
+                shownSquares = shownSquares - 2;
             }
         }
     }
@@ -636,14 +650,43 @@ public class DoubleTaperLowerBody extends SweaterOutline {
 
         // Add shelf textviews with the width of the missing rows
         // At the top
-        addShelfTextView(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
-                5, graphicArray[0].length, dt_top_cols);
+        addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
+                5, graphicArray[0].length, "- -" + dt_top_cols + "- -");
         // In the middle
-        addShelfTextView(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
-                graphicArray[0].length / 2, graphicArray[0].length, dt_top_cols);
+        //addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
+        //        graphicArray[0].length / 2 - 1, graphicArray[0].length, "- - -");
+        addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
+                graphicArray[0].length / 2, graphicArray[0].length, "- -" + dt_top_cols + "- -");
         // At the bottom
-        addShelfTextView(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
-                graphicArray[0].length - 5, graphicArray[0].length, dt_top_cols);
+        addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
+                graphicArray[0].length - 5, graphicArray[0].length, "- -" + dt_top_cols + "- -");
+    }
+
+    private ArrayList<Integer> shapingFormulaDoubleTaperBroken(int stsToDrop, int rowsToDropOver) {
+        ArrayList<Integer> stitchDrops = new ArrayList<>();
+
+        // We can only drop sts every two rows
+        int totalDropsPerSide = rowsToDropOver / 2;
+
+        // Split the sts between both sides
+        int stsToDropPerSide = stsToDrop / 2;
+
+        // This is the linear sts per drop
+        double slope = (double) stsToDropPerSide / (double) totalDropsPerSide;
+
+        double stsHolder = 0;
+        for (int i = 0; i < totalDropsPerSide; i++) {
+            stsHolder += slope;
+            if (stsHolder >= 1.0) {
+                stitchDrops.add((int) stsHolder);
+                stsHolder -= (int) stsHolder;
+            } else {
+                stitchDrops.add(0);
+            }
+        }
+
+        return stitchDrops;
+
     }
 
     private ArrayList<Integer> shapingFormulaDoubleTaper(int divisor, int dividend) {
@@ -873,5 +916,36 @@ public class DoubleTaperLowerBody extends SweaterOutline {
     @Override
     public void setRowStartOffset(boolean[][] graphicArray) {
         this.rowStartOffset = 1;
+    }
+
+    public void addShelfTextViewMiddleCols(Context context, RelativeLayout relativeLayout, int sqSizeInPixels, int leftSquareCount,
+                                 int squaresWide, int rowOfShelf, int totalRows, String tvText) {
+        int leftMargin = leftSquareCount * sqSizeInPixels;
+        int topMargin;
+        if (rowOfShelf > 1) {
+            topMargin = (rowOfShelf - 2) * sqSizeInPixels;
+        } else if (rowOfShelf > 0) {
+            topMargin = (rowOfShelf - 1) * sqSizeInPixels;
+        } else {
+            topMargin = rowOfShelf * sqSizeInPixels;
+        }
+        int bottomMargin = (totalRows - rowOfShelf) * sqSizeInPixels;
+        TextView textView = new TextView(context);
+        RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        );
+        tvparams.setMargins(leftMargin, topMargin, 0, bottomMargin);
+        tvparams.width = squaresWide * sqSizeInPixels;
+        textView.setLayoutParams(tvparams);
+        textView.setTextSize(18);
+        textView.setTextColor(Color.parseColor("#000000"));
+        textView.setGravity(Gravity.CENTER);
+        textView.setPadding(5, 0, 5, 0);
+        textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
+        textView.setLines(1);
+        textView.setText(tvText);
+
+        relativeLayout.addView(textView);
     }
 }
