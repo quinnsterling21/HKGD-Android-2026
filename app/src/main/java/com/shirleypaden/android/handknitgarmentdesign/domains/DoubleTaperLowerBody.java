@@ -671,33 +671,6 @@ public class DoubleTaperLowerBody extends SweaterOutline {
                 graphicArray[0].length - 5, graphicArray[0].length, "- -" + dt_top_cols + "- -");
     }
 
-    private ArrayList<Integer> shapingFormulaDoubleTaperBroken(int stsToDrop, int rowsToDropOver) {
-        ArrayList<Integer> stitchDrops = new ArrayList<>();
-
-        // We can only drop sts every two rows
-        int totalDropsPerSide = rowsToDropOver / 2;
-
-        // Split the sts between both sides
-        int stsToDropPerSide = stsToDrop / 2;
-
-        // This is the linear sts per drop
-        double slope = (double) stsToDropPerSide / (double) totalDropsPerSide;
-
-        double stsHolder = 0;
-        for (int i = 0; i < totalDropsPerSide; i++) {
-            stsHolder += slope;
-            if (stsHolder >= 1.0) {
-                stitchDrops.add((int) stsHolder);
-                stsHolder -= (int) stsHolder;
-            } else {
-                stitchDrops.add(0);
-            }
-        }
-
-        return stitchDrops;
-
-    }
-
     private ArrayList<Integer> shapingFormulaDoubleTaper(int divisor, int dividend) {
         /*
          * @param   divisor     The divisor represents the stitches to drop/add
