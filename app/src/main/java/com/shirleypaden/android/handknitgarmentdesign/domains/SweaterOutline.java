@@ -733,7 +733,6 @@ public class SweaterOutline extends AppCompatActivity {
         // Use the hips measurement if we have it, and if not use the bust.
         if (hipsMeas > 0.0) {
             sts = (int) Math.round(hipsMeas / 2 * spi);
-            Log.d("Hips", "Hip sts: " + sts);
         } else {
             sts = (int) Math.round(bustMeas / 2 * spi);
         }
