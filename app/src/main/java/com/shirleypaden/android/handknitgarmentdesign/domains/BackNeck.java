@@ -51,7 +51,7 @@ public class BackNeck extends SweaterOutline {
 
         // [3/4 inch] * [swatch rows per inch]
         // From pg 80 of KDW, "shape the back neck over 3/4", using the one-half initial bind-off method"
-        int neckRowsDropped = (int) (0.75 * project.getSwRowsPerInch());
+        int neckRowsDropped = ((int) Math.round(0.75 * project.getSwRowsPerInch())) - 1;
 
         // helper to make graphic
         int totalGraphicRows;
