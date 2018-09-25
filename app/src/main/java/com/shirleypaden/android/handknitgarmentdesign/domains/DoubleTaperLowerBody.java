@@ -140,28 +140,36 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         // 9/18/18 - Changed this to be just round to the nearest even instead of the round up/down to the nearest even as per pg 108
         int rowsUpperWorkEven = (int) roundToNearestEven(rpi * measUpperWorkEven);
         int rowsUpperShapingArea = (int) roundToNearestEven(rpi * measUpperShapingArea);
-        int rowsWaist = (int) roundToNearestEven(rpi * measWaistHeight);
         int rowsLowerWorkEven = (int) roundToNearestEven(rpi * measLowerWorkEven);
         int rowsLowerShapingArea = (int) roundToNearestEven(rpi * measLowerShapingArea);
+        // Figure out the total rows, and determine the waist rows as the left overs
+        double hipToUnderarm = measWaistToHip + measWaistToBust;
+        int totalRows = (int) roundToNearestEven(rpi * hipToUnderarm);
+        //int rowsWaist = (int) roundToNearestEven(rpi * measWaistHeight);
+        int rowsWaist = totalRows - rowsUpperWorkEven - rowsUpperShapingArea - rowsLowerShapingArea - rowsLowerWorkEven;
 
         // Figure out stitch drop input values for lower shaping area
         // Per class and book, remove one stitch and one row since we do the first stitch decrease immediately.
         int stitchesToDropLowerShaping = (Math.abs(stsHips - stsWaist) / 2) - 1;
+        // Remove an extra stitch so that we can add it right at the end before we do the waist
+        stitchesToDropLowerShaping--;
         if (stitchesToDropLowerShaping < 0) {
             stitchesToDropLowerShaping = 0;
         }
-        int rowsToDropOverLowerShaping = rowsLowerShapingArea - 0;
+        int rowsToDropOverLowerShaping = rowsLowerShapingArea - 2;
 
         // Figure out stitch drop input values for upper shaping area
         // Per class and book, remove one stitch and one row since we do the first stitch decrease immediately.
         int stitchesToDropUpperShaping = (Math.abs(stsBust - stsWaist) / 2);
-        int rowsToDropOverUpperShaping = rowsUpperShapingArea;
+        int rowsToDropOverUpperShaping = rowsUpperShapingArea - 2;
+        // Remove an extra stitch so that we can add it right at the end before we do the waist
+        stitchesToDropUpperShaping--;
 
         // Figure out the stitch drop order
         ArrayList<Integer> dtLowerShapingStsDrops = shapingFormulaDoubleTaper(stitchesToDropLowerShaping, rowsToDropOverLowerShaping / 2);
         ArrayList<Integer> dtUpperShapingStsDrops = shapingFormulaDoubleTaper(stitchesToDropUpperShaping, rowsToDropOverUpperShaping / 2);
 
-        // Add back the initially dropped stitch and row from above, if needed
+        // Add back the initially dropped stitch and 2 rows from above, if needed
         if (stitchesToDropLowerShaping != 0) {
             // We want the initial drop at the beginning
             dtLowerShapingStsDrops.add(0, 1);
@@ -262,6 +270,10 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         // Since we will invert this one, we start off showing the upperWorkEven squares
         int shownSquares = rowsWorkEven;
         int colNum = 0;
+        // Remove one shown square so that we shift this up
+        shownSquares = shownSquares + 1;
+        // Remove two for the first drop
+        shownSquares = shownSquares - 2;
 
         // Reverse stsDrops since we are going to invert the image
         Collections.reverse(stsDrops);
@@ -269,6 +281,8 @@ public class DoubleTaperLowerBody extends SweaterOutline {
 
         // Left side
         // Lower shaping area increases
+        boolean addBack = true;
+        int posOfAddBack = 0;
         for (int i = 0; i < stsDrops.size(); i++) {
             if (stsDrops.get(i) != 0) {
                 graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
@@ -277,10 +291,22 @@ public class DoubleTaperLowerBody extends SweaterOutline {
                     colNum++;
                 }
             }
-            if (i < lastIndex) {
+            if (addBack) {
+                // And add back the other two that we removed early on
+                shownSquares = shownSquares + 2;
+                addBack = false;
+                posOfAddBack = i;
+            }
+            if (i <= lastIndex) {
                 shownSquares = shownSquares + 2;
             }
         }
+        // Drop the final stitch we took away
+        graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+        colNum++;
+
+        // Add back one shown square that we removed
+        shownSquares = shownSquares + 1;
 
         // Middle section
         for (int i = 0; i < stsMiddleCols; i++) {
@@ -290,10 +316,11 @@ public class DoubleTaperLowerBody extends SweaterOutline {
                 colNum++;
             }
         }
-        // Subtract 3 rows so that we offset the right side upper shaping
-        if (rowsWorkEven % 2 == 0) {
-            shownSquares = shownSquares - 3;
-        }
+
+        // Pop the first stitch
+        graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+        shownSquares = shownSquares - 2;
+        colNum++;
 
         // Right section
         // First reverse the stitch drops
@@ -307,7 +334,12 @@ public class DoubleTaperLowerBody extends SweaterOutline {
                     colNum++;
                 }
             }
-            if (j < lastIndex) {
+            if (!addBack && j == (stsDrops.size() - posOfAddBack - 2)) {
+                // And add back the other two that we removed early on
+                shownSquares = shownSquares - 2;
+                addBack = true;
+            }
+            if (j <= lastIndex) {
                 shownSquares = shownSquares - 2;
             }
         }
@@ -395,7 +427,7 @@ public class DoubleTaperLowerBody extends SweaterOutline {
 
         // Make sure we are doing the left side drops on the even rows
         if (rowsWorkEven % 2 == 0) {
-            shownSquares--;
+            shownSquares++;
         }
 
         // Left side
@@ -408,16 +440,19 @@ public class DoubleTaperLowerBody extends SweaterOutline {
                     colNum++;
                 }
             }
-            if (i < lastIndex) {
+            if (i <= lastIndex) {
                 // Each drop happens over 2 rows
                 shownSquares = shownSquares + 2;
             }
         }
+        // Drop the final stitch we took away
+        graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+        colNum++;
 
         // Middle section
-        // Add back the row that we removed before the left side lower shaping
+        // Remove the row that we added before the left side lower shaping
         if (rowsWorkEven % 2 == 0) {
-            shownSquares++;
+            shownSquares--;
         }
         // Since we are including the waist rows add them here
         shownSquares = shownSquares + rowsWaist;
@@ -433,21 +468,24 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         // Since we are including the waist, we need to drop the waist rows so we can start the lower shaping area increases
         shownSquares = shownSquares - rowsWaist;
 
+        // Pop the first stitch
+        graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+        colNum++;
 
         // Right section
         // First reverse the stitch drops
         Collections.reverse(stsDrops);
         // Lower shaping area increases
         for (int j = 0; j < stsDrops.size(); j++) {
+            if (j <= lastIndex) {
+                shownSquares = shownSquares - 2;
+            }
             if (stsDrops.get(j) != 0) {
                 graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
                 if (colNum < (graphicArray.length - 1)) {
                     // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
                     colNum++;
                 }
-            }
-            if (j < lastIndex) {
-                shownSquares = shownSquares - 2;
             }
         }
     }
