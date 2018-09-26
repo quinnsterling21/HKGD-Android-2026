@@ -12,6 +12,8 @@ import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
 
 public class DoubleTaperLowerBody extends SweaterOutline {
     private boolean[][] dtLowerBodyGraphicArray;
@@ -166,8 +168,12 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         stitchesToDropUpperShaping--;
 
         // Figure out the stitch drop order
-        ArrayList<Integer> dtLowerShapingStsDrops = shapingFormulaDoubleTaper(stitchesToDropLowerShaping, rowsToDropOverLowerShaping / 2);
-        ArrayList<Integer> dtUpperShapingStsDrops = shapingFormulaDoubleTaper(stitchesToDropUpperShaping, rowsToDropOverUpperShaping / 2);
+        ArrayList<Integer> dtLowerShapingStsDrops = shapingFormulaDoubleTaper(stitchesToDropLowerShaping,
+                rowsToDropOverLowerShaping / 2,
+                true);
+        ArrayList<Integer> dtUpperShapingStsDrops = shapingFormulaDoubleTaper(stitchesToDropUpperShaping,
+                rowsToDropOverUpperShaping / 2,
+                false);
 
         // Add back the initially dropped stitch and 2 rows from above, if needed
         if (stitchesToDropLowerShaping != 0) {
@@ -709,7 +715,7 @@ public class DoubleTaperLowerBody extends SweaterOutline {
                 graphicArray[0].length - 5, graphicArray[0].length, "- -" + dt_top_cols + "- -");
     }
 
-    private ArrayList<Integer> shapingFormulaDoubleTaper(int divisor, int dividend) {
+    private ArrayList<Integer> shapingFormulaDoubleTaper(int divisor, int dividend, boolean spread) {
         /*
          * @param   divisor     The divisor represents the stitches to drop/add
          * @param   dividend    The dividend represents the number of rows to drop/add over
@@ -748,17 +754,112 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         }
 
         // Evenly spread list
-        spreadSts(stsList);
+        if (spread) {
+            spreadSts(stsList);
+        }
 
         return stsList;
     }
 
     private void spreadSts(ArrayList<Integer> stsList) {
-        // TODO - add better sorting for this method to evenly space out arraylist items.
+        Set<Integer> uniqueStsSet = new HashSet<Integer>(stsList);
+        ArrayList<Integer> uniqueStsList = new ArrayList<Integer>(uniqueStsSet);
+        Collections.sort(uniqueStsList);
+        if (uniqueStsList.get(0) == 0 && uniqueStsList.get(1) == 1 && uniqueStsList.size() == 2) {
+            int numZero = Collections.frequency(stsList, 0);
+            int numOne = Collections.frequency(stsList, 1);
+            int halfNumZero = numZero / 2;
+            int halfNumOne = numOne / 2;
+            int middleItem = -1;
+            boolean oddSize = stsList.size() % 2 == 1;
+            if (oddSize && numZero % 2 == 1) {
+                middleItem = 0;
+            } else if (oddSize && numOne % 2 == 1) {
+                middleItem = 1;
+            }
+
+            // Figure out the left half
+            ArrayList<Integer> orderedStsList = new ArrayList<Integer>();
+            int midpointOfHalf = ((halfNumZero + halfNumOne) / 2);
+            int itemsInLeftHalf = halfNumZero + halfNumOne;
+            if (halfNumZero == 1) {
+                // Put a zero right in the middle of the left half
+                for (int i = 0; i < (itemsInLeftHalf); i++) {
+                    if (i == midpointOfHalf) {
+                        orderedStsList.add(0);
+                        halfNumZero--;
+                    } else {
+                        orderedStsList.add(1);
+                        halfNumOne--;
+                    }
+                }
+            } else if (halfNumOne == 1) {
+                // Put a one right in the middle of the left half
+                for (int i = 0; i < (itemsInLeftHalf); i++) {
+                    if (i == midpointOfHalf) {
+                        orderedStsList.add(1);
+                        halfNumOne--;
+                    } else {
+                        orderedStsList.add(0);
+                        halfNumZero--;
+                    }
+                }
+            } else {
+                int ratio;
+                int leftSize = stsList.size() / 2;
+                if (halfNumZero >= halfNumOne) {
+                    orderedStsList.add(0);
+                    halfNumZero--;
+                    ratio = halfNumZero / halfNumOne;
+                    while (orderedStsList.size() < leftSize) {
+                        if (halfNumOne > 0) {
+                            orderedStsList.add(1);
+                            halfNumOne--;
+                        }
+                        for (int j = 0; j < ratio; j++) {
+                            if (halfNumZero > 0) {
+                                orderedStsList.add(0);
+                                halfNumZero--;
+                            }
+                        }
+                    }
+                } else {
+                    orderedStsList.add(1);
+                    halfNumOne--;
+                    ratio = halfNumOne / halfNumZero;
+                    while (orderedStsList.size() < leftSize) {
+                        if (halfNumZero > 0) {
+                            orderedStsList.add(0);
+                            halfNumZero--;
+                        }
+                        for (int j = 0; j < ratio; j++) {
+                            if (halfNumOne > 0) {
+                                orderedStsList.add(1);
+                                halfNumOne--;
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Now create updated list
+            stsList.clear();
+            // Left
+            stsList.addAll(orderedStsList);
+            // Middle, if any
+            if (oddSize && middleItem != -1) {
+                orderedStsList.add(middleItem);
+            }
+            // Right
+            Collections.reverse(orderedStsList);
+            stsList.addAll(orderedStsList);
+        }
+
+        /* Manual method for fixing
         if (stsList.size() == 6 && stsList.get(2) == 0) {
             stsList.remove(2);
             stsList.add(1, 0);
-        }
+        } */
     }
 
     @Override
