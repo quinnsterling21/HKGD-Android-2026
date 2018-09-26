@@ -746,7 +746,19 @@ public class DoubleTaperLowerBody extends SweaterOutline {
                 stsList.add(1);
             }
         }
+
+        // Evenly spread list
+        spreadSts(stsList);
+
         return stsList;
+    }
+
+    private void spreadSts(ArrayList<Integer> stsList) {
+        // TODO - add better sorting for this method to evenly space out arraylist items.
+        if (stsList.size() == 6 && stsList.get(2) == 0) {
+            stsList.remove(2);
+            stsList.add(1, 0);
+        }
     }
 
     @Override
