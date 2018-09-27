@@ -276,10 +276,8 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         // Since we will invert this one, we start off showing the upperWorkEven squares
         int shownSquares = rowsWorkEven;
         int colNum = 0;
-        // Remove one shown square so that we shift this up
-        shownSquares = shownSquares + 1;
-        // Remove two for the first drop
-        shownSquares = shownSquares - 2;
+        // Remove one shown square so that we shift this up and have all drops happen on an odd numbered row
+        shownSquares = shownSquares - 1;
 
         // Reverse stsDrops since we are going to invert the image
         Collections.reverse(stsDrops);
@@ -311,10 +309,9 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
         colNum++;
 
-        // Add back one shown square that we removed
-        shownSquares = shownSquares + 1;
-
         // Middle section
+        // Add back the row we removed above (which offsets the drops to be on the odd rows)
+        shownSquares++;
         for (int i = 0; i < stsMiddleCols; i++) {
             graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
             if (colNum < (graphicArray.length - 1)) {
@@ -322,6 +319,8 @@ public class DoubleTaperLowerBody extends SweaterOutline {
                 colNum++;
             }
         }
+        // Remove the row we added immediately above (so we can again offset the drops to be on the odd rows)
+        shownSquares--;
 
         // Pop the first stitch
         graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
