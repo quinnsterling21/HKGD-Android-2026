@@ -431,11 +431,6 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         int colNum = 0;
         int lastIndex = stsDrops.size() - 1;
 
-        // Make sure we are doing the left side drops on the even rows
-        if (rowsWorkEven % 2 == 0) {
-            shownSquares++;
-        }
-
         // Left side
         // Lower shaping area increases
         for (int i = 0; i < stsDrops.size(); i++) {
@@ -456,10 +451,6 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         colNum++;
 
         // Middle section
-        // Remove the row that we added before the left side lower shaping
-        if (rowsWorkEven % 2 == 0) {
-            shownSquares--;
-        }
         // Since we are including the waist rows add them here
         shownSquares = shownSquares + rowsWaist;
 
