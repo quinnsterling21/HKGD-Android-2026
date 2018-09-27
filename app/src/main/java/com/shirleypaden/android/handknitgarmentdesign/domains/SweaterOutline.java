@@ -795,16 +795,28 @@ public class SweaterOutline extends AppCompatActivity {
     }
 
     public int getShoulderStsWide(Project project, int totalStsWide) {
+        // Remove the selvedge sts from the totalStsWide since the calculations are made on the
+        // measurement, not including the selvedge sts
+        int selvSts = project.getSwSelvedgeSts();
+        int totalStsNoSelv = totalStsWide - selvSts;
+        int shoulderStsWide;
+
         if (project.getProjType().equals("Dropped Shoulder")) {
             // The dropped shoulder shoulder width averages 30%, which is derived from KDW pg 94 -
             // "Because the bust width is wider than the cross-back width, a neck width based on the
             // bust width will range between 35% and 45% of the bust measurement, with an average of 40%"
             // Thus, the shoulders make up 60%, or 30% each.
-            return ((int) Math.round((double) totalStsWide * 0.30));
+            shoulderStsWide = ((int) Math.round((double) totalStsNoSelv * 0.30));
         } else {
             // We have a classic body where the neck makes up 50% and the shoulders make up 25% each
-            return ((int) Math.round((double) totalStsWide / 4.0));
+            shoulderStsWide = ((int) Math.round((double) totalStsNoSelv / 4.0));
         }
+
+        // Calculate the shoulder sts wide based on the total width without the selvedge sts.
+        // Since the selvedge sts are on the shoulders, we need to add half of them back here (half for each shoulder)
+        shoulderStsWide += (selvSts / 2);
+
+        return shoulderStsWide;
     }
 
     public int getNeckStsWide(int totalStsWide, int shoulderStsWide) {
