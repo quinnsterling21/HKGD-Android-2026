@@ -93,16 +93,25 @@ public class FrontNeckVneck extends FrontNeck {
 
         double stsHolder = 0;
         for (int i = 0; i < totalDropsPerSide; i++) {
-            stsHolder += slope;
-            if (stsHolder >= 1.0) {
-                stitchDrops.add((int) stsHolder);
-                stsHolder -= (int) stsHolder;
+            if (i == (totalDropsPerSide - 1)) {
+                // Figure out how many stitches are in the drops array so far
+                int sumOfStitchDrops = 0;
+                for (int sts : stitchDrops) {
+                    sumOfStitchDrops += sts;
+                }
+                // Add the remaining sts in the last drop
+                int finalSts = Math.max(0, totalStsDroppedPerSide - sumOfStitchDrops);
+                stitchDrops.add(finalSts);
             } else {
-                stitchDrops.add(0);
+                stsHolder += slope;
+                if (stsHolder >= 1.0) {
+                    stitchDrops.add((int) stsHolder);
+                    stsHolder -= (int) stsHolder;
+                } else {
+                    stitchDrops.add(0);
+                }
             }
         }
-
-        // TODO - do we need to reorder these to put the non-1 values to the ends?
 
         return stitchDrops;
     }
