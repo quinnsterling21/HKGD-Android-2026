@@ -752,23 +752,33 @@ public class DoubleTaperLowerBody extends SweaterOutline {
     }
 
     private void spreadSts(ArrayList<Integer> stsList) {
+        // Get the distinct values in the stsList
         Set<Integer> uniqueStsSet = new HashSet<Integer>(stsList);
         ArrayList<Integer> uniqueStsList = new ArrayList<Integer>(uniqueStsSet);
         Collections.sort(uniqueStsList);
         if (uniqueStsList.get(0) == 0 && uniqueStsList.get(1) == 1 && uniqueStsList.size() == 2) {
+            // We only apply this method if we only have 0's and 1's (it is a use case that will cover
+            // most scenarios, and all of the other scenarios are not worth the complexity
+            // First, figure out the count of 0's and 1's
             int numZero = Collections.frequency(stsList, 0);
             int numOne = Collections.frequency(stsList, 1);
+            // Then get the integer half (so rounded down)
             int halfNumZero = numZero / 2;
             int halfNumOne = numOne / 2;
+            // middleItem is the middle object if we need it.  For now we set it to -1 to make sure
+            // it is no used if the conditions are not met
             int middleItem = -1;
             boolean oddSize = stsList.size() % 2 == 1;
             if (oddSize && numZero % 2 == 1) {
+                // If stsList size is odd, and the number of 0's is odd, then the middle item is zero
                 middleItem = 0;
             } else if (oddSize && numOne % 2 == 1) {
+                // If stsList size is odd, and the number of 1's is odd, then the middle item is one
                 middleItem = 1;
             }
 
             // Figure out the left half
+            boolean abortReorder = false;
             ArrayList<Integer> orderedStsList = new ArrayList<Integer>();
             int midpointOfHalf = ((halfNumZero + halfNumOne) / 2);
             int itemsInLeftHalf = halfNumZero + halfNumOne;
@@ -795,13 +805,15 @@ public class DoubleTaperLowerBody extends SweaterOutline {
                     }
                 }
             } else {
+                // Safety markers
+                int safetyCounter = 25;
                 int ratio;
                 int leftSize = stsList.size() / 2;
                 if (halfNumZero >= halfNumOne) {
                     orderedStsList.add(0);
                     halfNumZero--;
                     ratio = halfNumZero / halfNumOne;
-                    while (orderedStsList.size() < leftSize) {
+                    while (orderedStsList.size() < leftSize && safetyCounter > 0) {
                         if (halfNumOne > 0) {
                             orderedStsList.add(1);
                             halfNumOne--;
@@ -812,12 +824,16 @@ public class DoubleTaperLowerBody extends SweaterOutline {
                                 halfNumZero--;
                             }
                         }
+                        safetyCounter--;
+                        if (safetyCounter == 1) {
+                            abortReorder = true;
+                        }
                     }
                 } else {
                     orderedStsList.add(1);
                     halfNumOne--;
                     ratio = halfNumOne / halfNumZero;
-                    while (orderedStsList.size() < leftSize) {
+                    while (orderedStsList.size() < leftSize && safetyCounter > 0) {
                         if (halfNumZero > 0) {
                             orderedStsList.add(0);
                             halfNumZero--;
@@ -828,21 +844,27 @@ public class DoubleTaperLowerBody extends SweaterOutline {
                                 halfNumOne--;
                             }
                         }
+                        safetyCounter--;
+                        if (safetyCounter == 1) {
+                            abortReorder = true;
+                        }
                     }
                 }
             }
 
-            // Now create updated list
-            stsList.clear();
-            // Left
-            stsList.addAll(orderedStsList);
-            // Middle, if any
-            if (oddSize && middleItem != -1) {
-                orderedStsList.add(middleItem);
+            if (!abortReorder) {
+                // Now create updated list
+                stsList.clear();
+                // Left
+                stsList.addAll(orderedStsList);
+                // Middle, if any
+                if (oddSize && middleItem != -1) {
+                    orderedStsList.add(middleItem);
+                }
+                // Right
+                Collections.reverse(orderedStsList);
+                stsList.addAll(orderedStsList);
             }
-            // Right
-            Collections.reverse(orderedStsList);
-            stsList.addAll(orderedStsList);
         }
 
         /* Manual method for fixing
