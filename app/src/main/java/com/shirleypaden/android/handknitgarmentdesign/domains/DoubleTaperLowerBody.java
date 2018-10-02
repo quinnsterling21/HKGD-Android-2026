@@ -753,6 +753,7 @@ public class DoubleTaperLowerBody extends SweaterOutline {
 
     private void spreadSts(ArrayList<Integer> stsList) {
         // Get the distinct values in the stsList
+        boolean abortReorder = false;
         Set<Integer> uniqueStsSet = new HashSet<Integer>(stsList);
         ArrayList<Integer> uniqueStsList = new ArrayList<Integer>(uniqueStsSet);
         Collections.sort(uniqueStsList);
@@ -765,6 +766,12 @@ public class DoubleTaperLowerBody extends SweaterOutline {
             // Then get the integer half (so rounded down)
             int halfNumZero = numZero / 2;
             int halfNumOne = numOne / 2;
+            // Make sure we don't ever divide by 0
+            if (halfNumZero == 0 || halfNumOne == 0) {
+                halfNumZero = Math.max(halfNumZero, 1);
+                halfNumOne = Math.max(halfNumOne, 1);
+                abortReorder = true;
+            }
             // middleItem is the middle object if we need it.  For now we set it to -1 to make sure
             // it is no used if the conditions are not met
             int middleItem = -1;
@@ -778,7 +785,6 @@ public class DoubleTaperLowerBody extends SweaterOutline {
             }
 
             // Figure out the left half
-            boolean abortReorder = false;
             ArrayList<Integer> orderedStsList = new ArrayList<Integer>();
             int midpointOfHalf = ((halfNumZero + halfNumOne) / 2);
             int itemsInLeftHalf = halfNumZero + halfNumOne;
