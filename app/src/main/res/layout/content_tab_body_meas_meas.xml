@@ -3,6 +3,7 @@
     android:id="@+id/body_meas_meas_tab"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:layout_above="@id/bottom_nav"
     android:visibility="visible">
 
     <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
