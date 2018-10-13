@@ -98,8 +98,18 @@ public class BackNeck extends SweaterOutline {
             }
         } else {
             int hiddenSquares = 0;
-            int leftRightQuarters = (int) Math.floor(neckStsWide / 4.0);
-            int middleHalf = neckStsWide - (2 * leftRightQuarters);
+            // int leftRightQuarters = (int) Math.floor(neckStsWide / 4.0);
+            // int middleHalf = neckStsWide - (2 * leftRightQuarters);
+
+            int middleHalf;
+            if (neckStsWide % 2 == 0) {
+                // neckStsWide is even, so middleHalf must also be even
+                middleHalf = (int) roundToNearestEven(((double) neckStsWide / 2.0));
+            } else {
+                // neckStsWide is odd, so middleHalf must also be odd
+                middleHalf = (int) roundToNearestOdd(((double) neckStsWide / 2.0));
+            }
+            int leftRightQuarters = (neckStsWide - middleHalf) / 2;
 
             ArrayList<Integer> stitchDrops = figureOutLinearStitchDropOrder(leftRightQuarters, neckDepthRows);
 
