@@ -638,7 +638,7 @@ public class SweaterOutline extends AppCompatActivity {
         double crossback = project.getBodyShoulderWidth();
         // Figure out difference between garment width and crossback, and then divide by 2 to split that measurement between each armhole
         double halfOfDiff = (garmentWidth - crossback) / 2.0;
-        int stsToDrop = (int) (halfOfDiff * project.getSwStsPerInch());
+        int stsToDrop = (int) Math.round(halfOfDiff * project.getSwStsPerInch());
         return stsToDrop;
     }
 
