@@ -14,7 +14,8 @@ public class FrontNeckVneck extends FrontNeck {
     }
 
     @Override
-    public void frontNeckArray(int neckStsWide, int neckDepthRows, int totalRows, int shoulderStsWide) {
+    public void frontNeckArray(Project project, int neckStsWide, int neckDepthRows, int totalRows,
+                               int shoulderStsWide) {
         int hiddenSquares;
         // Set an initial middle bind-off
         int middleBindOff = 1;
@@ -27,9 +28,11 @@ public class FrontNeckVneck extends FrontNeck {
 
         leftRightSides = neckStsWide - middleBindOff;
 
-        // Leave 5 rows at the top before we start our slope (plus 2 that are hidden already)
-        int rowsToLeaveAtTop = 5 + 2;
-        int usableNeckDepthRows = neckDepthRows - rowsToLeaveAtTop;
+        // Leave 1/2" of row gauge at the top, rounded to nearest even (and add the 2 that are
+        //  hidden already, and subtract 1 as per Mari's examples)
+        //int rowsToLeaveAtTop = 5 + 2;
+        int rowsToLeaveAtTop = (int) roundToNearestEven(0.5 * project.getSwRowsPerInch()) + 1;
+        int usableNeckDepthRows = neckDepthRows - rowsToLeaveAtTop + 2; // Testing - all of the testing showed we needed 2 more rows in the neck rows dropped, so going to add here
 
         ArrayList<Integer> stitchDrops = stitchDropOrderFrontNeck(usableNeckDepthRows, leftRightSides);
 

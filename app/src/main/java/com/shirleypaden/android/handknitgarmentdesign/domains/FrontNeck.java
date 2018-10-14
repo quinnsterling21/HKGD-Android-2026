@@ -72,7 +72,7 @@ public class FrontNeck extends SweaterOutline {
         // Create the combined array of the 3 parts
         leftShoulderArray(shaped, shoulderRowsDropped, shoulderStsWide, totalGraphicRows,
                 frontNeckAndShouldersGraphicArray);
-        frontNeckArray(neckStsWide, neckRowsDropped, totalGraphicRows, shoulderStsWide);
+        frontNeckArray(project, neckStsWide, neckRowsDropped, totalGraphicRows, shoulderStsWide);
         rightShoulderArray(shaped, shoulderRowsDropped, shoulderStsWide, totalGraphicRows, neckStsWide,
                 frontNeckAndShouldersGraphicArray);
 
@@ -94,7 +94,8 @@ public class FrontNeck extends SweaterOutline {
         return frontNeckAndShouldersGraphicArray;
     }
 
-    public void frontNeckArray(int neckStsWide, int neckDepthRows, int totalRows, int shoulderStsWide) {
+    public void frontNeckArray(Project project, int neckStsWide, int neckDepthRows, int totalRows,
+                               int shoulderStsWide) {
         int hiddenSquares;
         int leftRightThirds = (int) Math.floor(neckStsWide / 3.0);
         int middleThird = neckStsWide - (2 * leftRightThirds);
