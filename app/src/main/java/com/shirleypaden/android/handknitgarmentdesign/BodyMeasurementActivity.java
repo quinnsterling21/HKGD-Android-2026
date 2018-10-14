@@ -576,8 +576,10 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             et.setOnFocusChangeListener(new BodyMeasurementValidatorEase(et));
         }*/
         for (int i = 0; i < etListEase.size(); i++) {
-            etListEase.get(i).addTextChangedListener(new BodyMeasurementValidatorEase(etListEase.get(i), etListMain.get(i)));
-            etListEase.get(i).setOnFocusChangeListener(new BodyMeasurementValidatorEase(etListEase.get(i), etListMain.get(i)));
+            if (etListEase.get(i) != null) {
+                etListEase.get(i).addTextChangedListener(new BodyMeasurementValidatorEase(etListEase.get(i), etListMain.get(i)));
+                etListEase.get(i).setOnFocusChangeListener(new BodyMeasurementValidatorEase(etListEase.get(i), etListMain.get(i)));
+            }
         }
     }
 
@@ -627,12 +629,15 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private boolean finalValidateMeasurementsEase(List<EditText> ets) {
         // Use this method to check the required fields just before saving and moving to image views
         // Check all of the EditTexts in the array that we set up for projType
-        for (EditText et : ets) {
-            if (TextUtils.isEmpty(et.getText().toString())) {
-                // If any of the checks fail, pop up a long toast, and return false
-                Toast.makeText(this, "Please enter valid ease measurements before proceeding.",
-                        Toast.LENGTH_LONG).show();
-                return false;
+        //for (EditText et : ets) {
+        for (int i = 0; i < ets.size(); i++) {
+            if (ets.get(i) != null) {
+                if (TextUtils.isEmpty(ets.get(i).getText().toString())) {
+                    // If any of the checks fail, pop up a long toast, and return false
+                    Toast.makeText(this, "Please enter valid ease measurements before proceeding.",
+                            Toast.LENGTH_LONG).show();
+                    return false;
+                }
             }
         }
         // Otherwise, return true
@@ -868,18 +873,24 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etLenWaistToBottomEdgeOfGarment, etLenWaistToBottomEdgeOfGarmentEase, etCircumferenceOfGarment,
                 etCircumferenceOfGarmentEase, etNeckToWrist));
 
+        // MAKE SURE - classic/doubleTaper/droppedShoulder lists for main and ease must have the
+        // same size (thus the nulls for the ease items we do not show in the app. This is because
+        // we link the main and ease based on their position in the arraylist for validation
+        // purposes. If there are no nulls (so the array list sizes are different), the ease for
+        // one measurement will end up linked to the main for another measurement, leading to
+        // validation errors appearing in the app when they shouldn't be.
         classicEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth,
                 etNeckDepth, etUpperArm));
-        classicEtListEase = new ArrayList<>(Arrays.asList(etChestBustEase, etArmholeDepthEase,
-                etUpperArmEase));
+        classicEtListEase = new ArrayList<>(Arrays.asList(null, etChestBustEase, etArmholeDepthEase,
+                null, etUpperArmEase));
 
         doubleTaperEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth,
                 etNeckDepth, etUpperArm, etWaist, etHips, etLenWaistToHip, etLenWaistToUnderarm));
-        doubleTaperEtListEase = new ArrayList<>(Arrays.asList(etChestBustEase, etArmholeDepthEase,
-                etUpperArmEase, etWaistEase, etHipsEase, etLenWaistToHipEase, etLenWaistToUnderarmEase));
+        doubleTaperEtListEase = new ArrayList<>(Arrays.asList(null, etChestBustEase, etArmholeDepthEase,
+                null, etUpperArmEase, etWaistEase, etHipsEase, etLenWaistToHipEase, etLenWaistToUnderarmEase));
 
         droppedShoulderEtListMain = new ArrayList<>(Arrays.asList(etChestBust, etNeckDepth));
-        droppedShoulderEtListEase = new ArrayList<>(Arrays.asList(etChestBustEase));
+        droppedShoulderEtListEase = new ArrayList<>(Arrays.asList(etChestBustEase, null));
 
         swatchEtList = new ArrayList<>(Arrays.asList(etSwStsPerInch, etSwRowsPerInch));
         selvedgeEtList = new ArrayList<>(Arrays.asList(etSWSelvedgeSts));
