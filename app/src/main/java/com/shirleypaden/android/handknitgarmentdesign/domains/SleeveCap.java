@@ -8,15 +8,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 public class SleeveCap extends SweaterOutline {
-    private boolean[][] sleeveCapGraphicArray;
-
     public SleeveCap(Project project, int sqSizeInPixels, Context context, View rootView) {
-        sleeveCapGraphicArray = sleeveCapArray(project);
+        boolean[][] sleeveCapGraphicArray = sleeveCapArray(project);
         //outputGraphicToLogcat(sleeveCapGraphicArray[0].length, sleeveCapGraphicArray.length, sleeveCapGraphicArray);
         createGraphic(sleeveCapGraphicArray, sqSizeInPixels, context, rootView);
     }
 
-    public boolean[][] sleeveCapArray(Project project) {
+    private boolean[][] sleeveCapArray(Project project) {
         // Section 1: Armhole Bond-Off Match
         ArrayList<Integer> armholeStitchDrops = armholeStitchDropsArrayList(project);
         // Reverse it so the largest drop is first
@@ -278,8 +276,8 @@ public class SleeveCap extends SweaterOutline {
                     }
                 }
                 // Now add the other half
-                ArrayList<Integer> stsListOtherHalf = new ArrayList<>();
-                stsListOtherHalf = (ArrayList<Integer>) stsList.clone();
+                //noinspection unchecked
+                ArrayList<Integer> stsListOtherHalf = (ArrayList<Integer>) stsList.clone();
                 Collections.reverse(stsListOtherHalf);
                 stsList.addAll(stsListOtherHalf);
 
@@ -331,63 +329,7 @@ public class SleeveCap extends SweaterOutline {
                     }
                 }
             }
-
-            // TODO - remove this since it is not needed anymore?  See notes within method.
-            //stsList = mirrorCenterCapArraylist(stsList);
         }
         return stsList;
-    }
-
-    private ArrayList<Integer> mirrorCenterCapArraylist(ArrayList<Integer> arrayList) {
-        /* If the arraylist size is odd, take the last item and split it into two,
-         * and insert one of the new halves right in the middle (for symmetry),
-         * unless it is a 1 in which case we should take the first item and split it in two at the front.
-         */
-        // TODO - take the one to split from the middle of the array
-        // TODO - we shouldn't hit this code anymore since we always have an even row count to drop over
-        if (arrayList.size() % 2 == 1) {
-            int itemToSplit = arrayList.get(arrayList.size() - 1);
-            int middlePosition = arrayList.size() / 2;
-            int newStsDrop1;
-            int newStsDrop2;
-
-            if (itemToSplit == 1) {
-                // We should instead take the first item
-                itemToSplit = arrayList.get(0);
-                newStsDrop1 = itemToSplit / 2;
-                newStsDrop2 = itemToSplit - newStsDrop1;
-                arrayList.set(0, newStsDrop1);
-                arrayList.add(middlePosition, newStsDrop2);
-            } else {
-                newStsDrop1 = itemToSplit / 2;
-                newStsDrop2 = itemToSplit - newStsDrop1;
-                arrayList.set(arrayList.size() - 1, newStsDrop1);
-                arrayList.add(middlePosition, newStsDrop2);
-            }
-        }
-
-        // If the arraylist is even, let's make sure it mirrors over its center
-        if (arrayList.size() % 2 == 0) {
-            ArrayList<Integer> stsListHalf = new ArrayList<>();
-            for (int i = 0; i < (arrayList.size() / 2); i++) {
-                // Get the left half of the arraylist
-                stsListHalf.add(arrayList.get(i));
-            }
-            // Clear the current stsList
-            arrayList.clear();
-            // Add the left half
-            arrayList.addAll(stsListHalf);
-            // Add the right (mirrored) half
-            Collections.reverse(stsListHalf);
-            arrayList.addAll(stsListHalf);
-        }
-
-        return arrayList;
-    }
-
-    private boolean isUpperArmStitchCountEven(Project project) {
-        int upperArmStitchCount = (int) (Math.round((project.getBodyUpperArm()
-                + project.getBodyUpperArmEase()) * project.getSwStsPerInch()));
-        return upperArmStitchCount % 2 == 0;
     }
 }
