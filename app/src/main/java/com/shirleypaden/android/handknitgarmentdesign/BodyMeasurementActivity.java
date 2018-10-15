@@ -99,11 +99,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private EditText etUpperArm;
     private EditText etUpperArmEase;
     private EditText etLenWaistToUnderarm;
-    private EditText etLenWaistToUnderarmEase;
     private EditText etLenShoulderToWaist;
     private EditText etLenShoulderToWaistEase;
     private EditText etLenWaistToHip;
-    private EditText etLenWaistToHipEase;
     private EditText etLenWaistToBottomEdgeOfGarment;
     private EditText etLenWaistToBottomEdgeOfGarmentEase;
     private EditText etCircumferenceOfGarment;
@@ -121,16 +119,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_body_measurement);
-
-        // ############################################################
-        // TODO - remove this when incorporating the straight shoulder
-        //LinearLayout ll_straight_shoulder = (LinearLayout) findViewById(R.id.ll_shoulder_shaping_holder);
-        //ll_straight_shoulder.setVisibility(View.GONE);
-        // ############################################################
-        // TODO - remove this when incorporating the Vneck
-        //LinearLayout ll_vneck = (LinearLayout) findViewById(R.id.ll_vneck_holder);
-        //ll_vneck.setVisibility(View.GONE);
-        // ############################################################
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar_activity_body_measurement);
         setSupportActionBar(toolbar);
@@ -241,9 +229,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etNeckDepth.setNextFocusDownId(R.id.UpperArm);
                 etUpperArm.setNextFocusDownId(R.id.UpperArmEase);
                 etUpperArmEase.setNextFocusDownId(R.id.LenWaistToUnderarm);
-                etLenWaistToUnderarm.setNextFocusDownId(R.id.LenWaistToUnderarmEase);
-                etLenWaistToUnderarmEase.setNextFocusDownId(R.id.LenWaistToHip);
-                etLenWaistToHip.setNextFocusDownId(R.id.LenWaistToHipEase);
+                etLenWaistToUnderarm.setNextFocusDownId(R.id.LenWaistToHip);
+                //etLenWaistToUnderarmEase.setNextFocusDownId(R.id.LenWaistToHip);
+                //etLenWaistToHip.setNextFocusDownId(R.id.LenWaistToHipEase);
                 //etLenWaistToHipEase.setNextFocusDownId(R.id.LenWaistToUnderarm);
                 break;
             case "Dropped Shoulder":
@@ -675,11 +663,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         etUpperArm = (EditText) findViewById(R.id.UpperArm);
         etUpperArmEase = (EditText) findViewById(R.id.UpperArmEase);
         etLenWaistToUnderarm = (EditText) findViewById(R.id.LenWaistToUnderarm);
-        etLenWaistToUnderarmEase = (EditText) findViewById(R.id.LenWaistToUnderarmEase);
         etLenShoulderToWaist = (EditText) findViewById(R.id.LenShoulderToWaist);
         etLenShoulderToWaistEase = (EditText) findViewById(R.id.LenShoulderToWaistEase);
         etLenWaistToHip = (EditText) findViewById(R.id.LenWaistToHip);
-        etLenWaistToHipEase = (EditText) findViewById(R.id.LenWaistToHipEase);
         etLenWaistToBottomEdgeOfGarment = (EditText) findViewById(R.id.LenWaistToBottomEdgeOfGarment);
         etLenWaistToBottomEdgeOfGarmentEase = (EditText) findViewById(R.id.LenWaistToBottomEdgeOfGarmentEase);
         etCircumferenceOfGarment = (EditText) findViewById(R.id.CircumferenceOfGarment);
@@ -730,11 +716,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         etUpperArm.setText(Double.toString(roundToThou(project.getBodyUpperArm())));
         etUpperArmEase.setText(Double.toString(roundToThou(project.getBodyUpperArmEase())));
         etLenWaistToUnderarm.setText(Double.toString(roundToThou(project.getBodyLenWaistToUnderarm())));
-        etLenWaistToUnderarmEase.setText(Double.toString(roundToThou(project.getBodyLenWaistToUnderarmEase())));
         etLenShoulderToWaist.setText(Double.toString(roundToThou(project.getBodyLenShoulderToWaist())));
         etLenShoulderToWaistEase.setText(Double.toString(roundToThou(project.getBodyLenShoulderToWaistEase())));
         etLenWaistToHip.setText(Double.toString(roundToThou(project.getBodyLenWaistToHip())));
-        etLenWaistToHipEase.setText(Double.toString(roundToThou(project.getBodyLenWaistToHipEase())));
         etLenWaistToBottomEdgeOfGarment.setText(Double.toString(roundToThou(project.getBodyLenWaistToBottomEdgeOfGarment())));
         etLenWaistToBottomEdgeOfGarmentEase.setText(Double.toString(roundToThou(project.getBodyLenWaistToBottomEdgeOfGarmentEase())));
         etCircumferenceOfGarment.setText(Double.toString(roundToThou(project.getBodyCircumferenceOfGarment())));
@@ -804,11 +788,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                     !project.setBodyUpperArm(roundToThou(Double.parseDouble(etUpperArm.getText().toString()))) ||
                     !project.setBodyUpperArmEase(roundToThou(Double.parseDouble(etUpperArmEase.getText().toString()))) ||
                     !project.setBodyLenWaistToUnderarm(roundToThou(Double.parseDouble(etLenWaistToUnderarm.getText().toString()))) ||
-                    !project.setBodyLenWaistToUnderarmEase(roundToThou(Double.parseDouble(etLenWaistToUnderarmEase.getText().toString()))) ||
                     !project.setBodyLenShoulderToWaist(roundToThou(Double.parseDouble(etLenShoulderToWaist.getText().toString()))) ||
                     !project.setBodyLenShoulderToWaistEase(roundToThou(Double.parseDouble(etLenShoulderToWaistEase.getText().toString()))) ||
                     !project.setBodyLenWaistToHip(roundToThou(Double.parseDouble(etLenWaistToHip.getText().toString()))) ||
-                    !project.setBodyLenWaistToHipEase(roundToThou(Double.parseDouble(etLenWaistToHipEase.getText().toString()))) ||
                     !project.setBodyLenWaistToBottomEdgeOfGarment(roundToThou(Double.parseDouble(etLenWaistToBottomEdgeOfGarment.getText().toString()))) ||
                     !project.setBodyLenWaistToBottomEdgeOfGarmentEase(roundToThou(Double.parseDouble(etLenWaistToBottomEdgeOfGarmentEase.getText().toString()))) ||
                     !project.setBodyCircumferenceOfGarment(roundToThou(Double.parseDouble(etCircumferenceOfGarment.getText().toString()))) ||
@@ -869,7 +851,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etNeckWidth, etNeckWidthEase, etNeckDepth, etLenAtBack, etLenAtBackEase, etLenAtFront,
                 etLenAtFrontEase, etLenArmholeToLowerFrontEdge, etLenArmholeToLowerFrontEdgeEase, etSleeveLength,
                 etSleeveLengthEase, etUpperArm, etUpperArmEase, etLenWaistToUnderarm,
-                etLenWaistToUnderarmEase, etLenShoulderToWaist, etLenShoulderToWaistEase, etLenWaistToHip, etLenWaistToHipEase,
+                etLenShoulderToWaist, etLenShoulderToWaistEase, etLenWaistToHip,
                 etLenWaistToBottomEdgeOfGarment, etLenWaistToBottomEdgeOfGarmentEase, etCircumferenceOfGarment,
                 etCircumferenceOfGarmentEase, etNeckToWrist));
 
