@@ -887,7 +887,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         doubleTaperEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth,
                 etNeckDepth, etUpperArm, etWaist, etHips, etLenWaistToHip, etLenWaistToUnderarm));
         doubleTaperEtListEase = new ArrayList<>(Arrays.asList(null, etChestBustEase, etArmholeDepthEase,
-                null, etUpperArmEase, etWaistEase, etHipsEase, etLenWaistToHipEase, etLenWaistToUnderarmEase));
+                null, etUpperArmEase, etWaistEase, etHipsEase, null, null));
 
         droppedShoulderEtListMain = new ArrayList<>(Arrays.asList(etChestBust, etNeckDepth));
         droppedShoulderEtListEase = new ArrayList<>(Arrays.asList(etChestBustEase, null));
