@@ -54,11 +54,16 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         // Per Shirley's email on 2/12/18, use 1.5 inches for this measurement
         double measWaistHeight = 1.5;
         // Per Craftsy class, work even for 3 inches from the bottom, then start decreasing
-        double measLowerWorkEven = 3.0;
+        // On 10/18/18 Shirley requested that we have the user pick this value (limited to
+        // between 1” and 36”).
+        double measLowerWorkEven = project.getBodyHipHeight();
+        // For some of our calcs we still need the 3" measurement
+        double measLowerWorkEvenForCalcs = 3.0;
+
         // Per Shirley's email on 2/12/18, this is waist to bust measurement
         double measWaistToBust = project.getBodyLenWaistToUnderarm() + project.getBodyLenWaistToUnderarmEase();
         double measWaistToHip = project.getBodyLenWaistToHip() + project.getBodyLenWaistToHipEase();
-        double measLowerShapingArea = measWaistToHip - measLowerWorkEven - (0.5 * measWaistHeight);
+        double measLowerShapingArea = measWaistToHip - measLowerWorkEvenForCalcs - (0.5 * measWaistHeight);
         double measUpperShapingArea = measWaistToBust - measUpperWorkEven - (0.5 * measWaistHeight);
 
         // Handle cases where the user inputs bad measurements
@@ -143,12 +148,14 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         int rowsUpperWorkEven = (int) roundToNearestEven(rpi * measUpperWorkEven);
         int rowsUpperShapingArea = (int) roundToNearestEven(rpi * measUpperShapingArea);
         int rowsLowerWorkEven = (int) roundToNearestEven(rpi * measLowerWorkEven);
+        int rowsLowerWorkEvenForCalcs = (int) roundToNearestEven(rpi * measLowerWorkEvenForCalcs);
+
         int rowsLowerShapingArea = (int) roundToNearestEven(rpi * measLowerShapingArea);
         // Figure out the total rows, and determine the waist rows as the left overs
         double hipToUnderarm = measWaistToHip + measWaistToBust;
         int totalRows = (int) roundToNearestEven(rpi * hipToUnderarm);
         //int rowsWaist = (int) roundToNearestEven(rpi * measWaistHeight);
-        int rowsWaist = totalRows - rowsUpperWorkEven - rowsUpperShapingArea - rowsLowerShapingArea - rowsLowerWorkEven;
+        int rowsWaist = totalRows - rowsUpperWorkEven - rowsUpperShapingArea - rowsLowerShapingArea - rowsLowerWorkEvenForCalcs;
 
         // Figure out stitch drop input values for lower shaping area
         // Per class and book, remove one stitch and one row since we do the first stitch decrease immediately.

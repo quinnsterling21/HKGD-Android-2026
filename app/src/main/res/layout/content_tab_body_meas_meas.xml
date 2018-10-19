@@ -1341,6 +1341,42 @@
 
         </LinearLayout>
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/HipHeightLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:layout_weight="@integer/body_meas_col_weight_left"
+                android:labelFor="@id/HipHeight"
+                android:text="@string/label_hipheight"
+                android:textAlignment="textEnd"
+                android:textSize="@dimen/body_meas_text_size" />
+
+            <EditText
+                android:id="@+id/HipHeight"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:layout_weight="@integer/body_meas_col_weight_mid"
+                android:inputType="number|numberDecimal"
+                android:maxLines="1"
+                android:textAlignment="center"
+                android:textSize="@dimen/body_meas_text_size" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:layout_weight="@integer/body_meas_col_weight_right" />
+
+        </LinearLayout>
+
     </LinearLayout>
 
 </ScrollView>
