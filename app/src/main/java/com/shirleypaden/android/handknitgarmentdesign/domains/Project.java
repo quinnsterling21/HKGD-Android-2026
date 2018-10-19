@@ -785,8 +785,13 @@ public class Project implements Parcelable {
         return bodyHipHeight;
     }
 
-    public void setBodyHipHeight(double bodyHipHeight) {
-        this.bodyHipHeight = bodyHipHeight;
+    public boolean setBodyHipHeight(double bodyHipHeight) {
+        if (bodyHipHeight >= 0d) {
+            this.bodyHipHeight = bodyHipHeight;
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public boolean convertToMetric() {
