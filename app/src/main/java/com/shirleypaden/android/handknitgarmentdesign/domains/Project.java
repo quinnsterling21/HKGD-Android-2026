@@ -65,6 +65,7 @@ public class Project implements Parcelable {
     private double bodyCircumferenceOfGarment;
     private double bodyCircumferenceOfGarmentEase;
     private double bodyNeckToWrist; // no ease on this one
+    private double bodyHipHeight; // no ease on this one
     private double metricConversionFactor = 2.54d;
 
     public Project() {
@@ -122,6 +123,7 @@ public class Project implements Parcelable {
         this.bodyCircumferenceOfGarment = 0d;
         this.bodyCircumferenceOfGarmentEase = 0d;
         this.bodyNeckToWrist = 0d;
+        this.bodyHipHeight = 3.0d;
     }
 
     public Project(Long projId, String projName, String projDetail, String projType,
@@ -142,7 +144,7 @@ public class Project implements Parcelable {
                    double bodyLenWaistToHip, double bodyLenWaistToHipEase,
                    double bodyLenWaistToBottomEdgeOfGarment, double bodyLenWaistToBottomEdgeOfGarmentEase,
                    double bodyCircumferenceOfGarment, double bodyCircumferenceOfGarmentEase,
-                   double bodyNeckToWrist) {
+                   double bodyNeckToWrist, double bodyHipHeight) {
         this.projId = projId;
         this.projName = projName;
         this.projDetail = projDetail;
@@ -196,6 +198,7 @@ public class Project implements Parcelable {
         this.bodyCircumferenceOfGarment = bodyCircumferenceOfGarment;
         this.bodyCircumferenceOfGarmentEase = bodyCircumferenceOfGarmentEase;
         this.bodyNeckToWrist = bodyNeckToWrist;
+        this.bodyHipHeight = bodyHipHeight;
     }
 
     private Long getUnixTime() {
@@ -778,6 +781,14 @@ public class Project implements Parcelable {
         }
     }
 
+    public double getBodyHipHeight() {
+        return bodyHipHeight;
+    }
+
+    public void setBodyHipHeight(double bodyHipHeight) {
+        this.bodyHipHeight = bodyHipHeight;
+    }
+
     public boolean convertToMetric() {
         this.swStsPerInch = this.swStsPerInch / metricConversionFactor;
         this.swRowsPerInch = this.swRowsPerInch / metricConversionFactor;
@@ -820,6 +831,7 @@ public class Project implements Parcelable {
         this.bodyCircumferenceOfGarment = this.bodyCircumferenceOfGarment * metricConversionFactor;
         this.bodyCircumferenceOfGarmentEase = this.bodyCircumferenceOfGarmentEase * metricConversionFactor;
         this.bodyNeckToWrist = this.bodyNeckToWrist * metricConversionFactor;
+        this.bodyHipHeight = this.bodyHipHeight * metricConversionFactor;
         return true;
     }
 
@@ -865,6 +877,7 @@ public class Project implements Parcelable {
         this.bodyCircumferenceOfGarment = this.bodyCircumferenceOfGarment / metricConversionFactor;
         this.bodyCircumferenceOfGarmentEase = this.bodyCircumferenceOfGarmentEase / metricConversionFactor;
         this.bodyNeckToWrist = this.bodyNeckToWrist / metricConversionFactor;
+        this.bodyHipHeight = this.bodyHipHeight / metricConversionFactor;
         return true;
     }
 
@@ -923,6 +936,7 @@ public class Project implements Parcelable {
         bodyCircumferenceOfGarment = in.readDouble();
         bodyCircumferenceOfGarmentEase = in.readDouble();
         bodyNeckToWrist = in.readDouble();
+        bodyHipHeight = in.readDouble();
     }
 
     @Override
@@ -990,7 +1004,7 @@ public class Project implements Parcelable {
         dest.writeDouble(bodyCircumferenceOfGarment);
         dest.writeDouble(bodyCircumferenceOfGarmentEase);
         dest.writeDouble(bodyNeckToWrist);
-
+        dest.writeDouble(bodyHipHeight);
     }
 
     //@SuppressWarnings("unused")
