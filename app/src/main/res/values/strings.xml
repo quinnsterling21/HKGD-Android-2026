@@ -30,6 +30,7 @@
     <string name="label_lenwaisttobottomedgeofgarment">Waist to Garment End</string>
     <string name="label_circumferenceofgarment">Circumference at Garment End</string>
     <string name="label_necktowrist">Neck to Wrist</string>
+    <string name="label_hipheight">Hip Height</string>
     <string name="action_print">Print</string>
     <string name="action_save">Save</string>
     <string name="bm_type">Type</string>
