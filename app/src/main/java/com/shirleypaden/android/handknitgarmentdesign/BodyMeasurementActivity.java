@@ -25,6 +25,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.shirleypaden.android.handknitgarmentdesign.customclasses.BodyMeasurementValidatorEase;
+import com.shirleypaden.android.handknitgarmentdesign.customclasses.BodyMeasurementValidatorHipHeight;
 import com.shirleypaden.android.handknitgarmentdesign.customclasses.BodyMeasurementValidatorMain;
 import com.shirleypaden.android.handknitgarmentdesign.customclasses.BodyMeasurementValidatorSelvedge;
 import com.shirleypaden.android.handknitgarmentdesign.customclasses.BodyMeasurementValidatorSwatch;
@@ -107,6 +108,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private EditText etCircumferenceOfGarment;
     private EditText etCircumferenceOfGarmentEase;
     private EditText etNeckToWrist;
+    private EditText etHipHeight;
     private ScrollView measTab;
     private ScrollView descTab;
     private ScrollView imageTab;
@@ -230,6 +232,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etUpperArm.setNextFocusDownId(R.id.UpperArmEase);
                 etUpperArmEase.setNextFocusDownId(R.id.LenWaistToUnderarm);
                 etLenWaistToUnderarm.setNextFocusDownId(R.id.LenWaistToHip);
+                etLenWaistToHip.setNextFocusDownId(R.id.HipHeight);
                 //etLenWaistToUnderarmEase.setNextFocusDownId(R.id.LenWaistToHip);
                 //etLenWaistToHip.setNextFocusDownId(R.id.LenWaistToHipEase);
                 //etLenWaistToHipEase.setNextFocusDownId(R.id.LenWaistToUnderarm);
@@ -262,6 +265,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         TextView lenWaistToBottomEdgeOfGarment = (TextView) findViewById(R.id.LenWaistToBottomEdgeOfGarmentLabel);
         TextView circumferenceOfGarment = (TextView) findViewById(R.id.CircumferenceOfGarmentLabel);
         TextView neckToWrist = (TextView) findViewById(R.id.NeckToWristLabel);
+        TextView hipHeight = (TextView) findViewById(R.id.HipHeightLabel);
 
         shoulderWidth.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
@@ -415,6 +419,14 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 return true;
             }
         });
+        hipHeight.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_21,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
     }
 
     private void setSpinnerSelection(Project project) {
@@ -512,6 +524,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         addValidationEase(currentEtListEase, currentEtListMain);
         addValidationSwatch(swatchEtList);
         addValidationSelvedge(selvedgeEtList);
+        addValidationHipHeight(etHipHeight);
 
         // We only have to do this with the main array list since we are actually hiding the parent, so the ease array list will be handled as well
         showHideReqdFields(currentEtListMain);
@@ -584,6 +597,11 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             et.addTextChangedListener(new BodyMeasurementValidatorSelvedge(et));
             et.setOnFocusChangeListener(new BodyMeasurementValidatorSelvedge(et));
         }
+    }
+
+    private void addValidationHipHeight(EditText etHH) {
+        etHH.addTextChangedListener(new BodyMeasurementValidatorHipHeight(etHH));
+        etHH.setOnFocusChangeListener(new BodyMeasurementValidatorHipHeight(etHH));
     }
 
     public void onClickSaveBtn(View v) {
@@ -671,6 +689,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         etCircumferenceOfGarment = (EditText) findViewById(R.id.CircumferenceOfGarment);
         etCircumferenceOfGarmentEase = (EditText) findViewById(R.id.CircumferenceOfGarmentEase);
         etNeckToWrist = (EditText) findViewById(R.id.NeckToWrist);
+        etHipHeight = (EditText) findViewById(R.id.HipHeight);
     }
 
     private Double roundToThou(Double num) {
@@ -724,6 +743,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         etCircumferenceOfGarment.setText(Double.toString(roundToThou(project.getBodyCircumferenceOfGarment())));
         etCircumferenceOfGarmentEase.setText(Double.toString(roundToThou(project.getBodyCircumferenceOfGarmentEase())));
         etNeckToWrist.setText(Double.toString(roundToThou(project.getBodyNeckToWrist())));
+        etHipHeight.setText(Double.toString(roundToThou(project.getBodyHipHeight())));
     }
 
     private void setEditTextSelectionToEnd() {
@@ -795,7 +815,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                     !project.setBodyLenWaistToBottomEdgeOfGarmentEase(roundToThou(Double.parseDouble(etLenWaistToBottomEdgeOfGarmentEase.getText().toString()))) ||
                     !project.setBodyCircumferenceOfGarment(roundToThou(Double.parseDouble(etCircumferenceOfGarment.getText().toString()))) ||
                     !project.setBodyCircumferenceOfGarmentEase(roundToThou(Double.parseDouble(etCircumferenceOfGarmentEase.getText().toString()))) ||
-                    !project.setBodyNeckToWrist(roundToThou(Double.parseDouble(etNeckToWrist.getText().toString())))) {
+                    !project.setBodyNeckToWrist(roundToThou(Double.parseDouble(etNeckToWrist.getText().toString()))) ||
+                    !project.setBodyHipHeight(roundToThou(Double.parseDouble(etHipHeight.getText().toString())))) {
                 Toast.makeText(this, "One or more of your measurements contain an invalid number.",
                         Toast.LENGTH_LONG).show();
                 return false;
@@ -853,7 +874,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etSleeveLengthEase, etUpperArm, etUpperArmEase, etLenWaistToUnderarm,
                 etLenShoulderToWaist, etLenShoulderToWaistEase, etLenWaistToHip,
                 etLenWaistToBottomEdgeOfGarment, etLenWaistToBottomEdgeOfGarmentEase, etCircumferenceOfGarment,
-                etCircumferenceOfGarmentEase, etNeckToWrist));
+                etCircumferenceOfGarmentEase, etNeckToWrist, etHipHeight));
 
         // MAKE SURE - classic/doubleTaper/droppedShoulder lists for main and ease must have the
         // same size (thus the nulls for the ease items we do not show in the app. This is because
@@ -867,9 +888,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 null, etUpperArmEase));
 
         doubleTaperEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth,
-                etNeckDepth, etUpperArm, etWaist, etHips, etLenWaistToHip, etLenWaistToUnderarm));
+                etNeckDepth, etUpperArm, etWaist, etHips, etLenWaistToHip, etLenWaistToUnderarm, etHipHeight));
         doubleTaperEtListEase = new ArrayList<>(Arrays.asList(null, etChestBustEase, etArmholeDepthEase,
-                null, etUpperArmEase, etWaistEase, etHipsEase, null, null));
+                null, etUpperArmEase, etWaistEase, etHipsEase, null, null, null));
 
         droppedShoulderEtListMain = new ArrayList<>(Arrays.asList(etChestBust, etNeckDepth));
         droppedShoulderEtListEase = new ArrayList<>(Arrays.asList(etChestBustEase, null));
