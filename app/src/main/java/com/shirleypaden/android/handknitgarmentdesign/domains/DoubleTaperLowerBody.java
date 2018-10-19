@@ -54,7 +54,11 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         // Per Shirley's email on 2/12/18, use 1.5 inches for this measurement
         double measWaistHeight = 1.5;
         // Per Craftsy class, work even for 3 inches from the bottom, then start decreasing
-        double measLowerWorkEven = 3.0;
+        // On 10/18/18 Shirley requested that we have the user pick this value (limited to
+        // between 1” and 36”).
+        // double measLowerWorkEven = 3.0;
+        double measLowerWorkEven = project.getBodyHipHeight();
+
         // Per Shirley's email on 2/12/18, this is waist to bust measurement
         double measWaistToBust = project.getBodyLenWaistToUnderarm() + project.getBodyLenWaistToUnderarmEase();
         double measWaistToHip = project.getBodyLenWaistToHip() + project.getBodyLenWaistToHipEase();
