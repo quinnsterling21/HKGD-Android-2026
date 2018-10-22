@@ -62,7 +62,8 @@ public class DoubleTaperLowerBody extends SweaterOutline {
 
         // Per Shirley's email on 2/12/18, this is waist to bust measurement
         double measWaistToBust = project.getBodyLenWaistToUnderarm() + project.getBodyLenWaistToUnderarmEase();
-        double measWaistToHip = project.getBodyLenWaistToHip() + project.getBodyLenWaistToHipEase();
+        //double measWaistToHip = project.getBodyLenWaistToHip() + project.getBodyLenWaistToHipEase();
+        double measWaistToHip = project.getBodyLenWaistToHip();
         double measLowerShapingArea = measWaistToHip - measLowerWorkEvenForCalcs - (0.5 * measWaistHeight);
         double measUpperShapingArea = measWaistToBust - measUpperWorkEven - (0.5 * measWaistHeight);
 
