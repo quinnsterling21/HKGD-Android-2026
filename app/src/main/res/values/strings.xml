@@ -26,7 +26,7 @@
     <string name="label_wristbottom">Wrist (Sleeve Bottom)</string>
     <string name="label_lenwaisttounderarm">Waist to Underarm</string>
     <string name="label_lenshouldertowaist">Shoulder to Waist</string>
-    <string name="label_lenwaisttohip">Waist to Hip</string>
+    <string name="label_lenwaisttohip">Hip to Waist</string>
     <string name="label_lenwaisttobottomedgeofgarment">Waist to Garment End</string>
     <string name="label_circumferenceofgarment">Circumference at Garment End</string>
     <string name="label_necktowrist">Neck to Wrist</string>
@@ -133,7 +133,7 @@
         "<b>Length from Shoulder to Waist:</b> Measure from the top of the back shoulder bone to the top of the waist."
     </string>
     <string name="body_meas_desc_17">
-        "<b>Length from Waist to Hip:</b> Measure from the base of the waist to widest place on the hip that the garment must cross."
+        "<b>Length from Hip to Waist:</b> Measure from the base of the waist to widest place on the hip that the garment must cross."
     </string>
     <string name="body_meas_desc_18">
         "<b>Length from Waist to the Bottom Edge of the Garment:</b> Measure from the base of the waist to the planned place on the body where the garment will end."
