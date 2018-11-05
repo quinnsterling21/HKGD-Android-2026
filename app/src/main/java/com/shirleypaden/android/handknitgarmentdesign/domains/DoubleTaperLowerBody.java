@@ -57,8 +57,14 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         // On 10/18/18 Shirley requested that we have the user pick this value (limited to
         // between 1” and 36”).
         double measLowerWorkEven = project.getBodyHipHeight();
-        // For some of our calcs we still need the 3" measurement
-        double measLowerWorkEvenForCalcs = 3.0;
+        // For some of our calcs we still need the 3" measurement, for example when the hip
+        // height is greater than 3" for when we are making a dress
+        double measLowerWorkEvenForCalcs;
+        if (measLowerWorkEven > 3.0) {
+            measLowerWorkEvenForCalcs = 3.0;
+        } else {
+            measLowerWorkEvenForCalcs = measLowerWorkEven;
+        }
 
         // Per Shirley's email on 2/12/18, this is waist to bust measurement
         double measWaistToBust = project.getBodyLenWaistToUnderarm() + project.getBodyLenWaistToUnderarmEase();
@@ -68,14 +74,16 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         double measUpperShapingArea = measWaistToBust - measUpperWorkEven - (0.5 * measWaistHeight);
 
         // Handle cases where the user inputs bad measurements
-        while ((measLowerShapingArea < 0.0) && (measLowerWorkEven > 0.0)) {
-            measLowerWorkEven = measLowerWorkEven - 1.0;
-            measLowerShapingArea = measWaistToHip - measLowerWorkEven - measWaistHeight;
-        }
-        // If the user puts in bad measurements (i.e. measWaistToHip is less than 1.5) we will end
+        /* Removed since the user does not enter measLowerWorkEvenForCalcs.  It is fixed at 3.0.
+        while ((measLowerShapingArea < 0.0) && (measLowerWorkEvenForCalcs > 1.0)) {
+            measLowerWorkEvenForCalcs = measLowerWorkEvenForCalcs - 1.0;
+            measLowerShapingArea = measWaistToHip - measLowerWorkEvenForCalcs - (0.5 * measWaistHeight);
+        }*/
+
+        // If the user puts in bad measurements (i.e. measWaistToHip is less than 3.5) we will end
         // this loop with the shaping area as a negative, so we must set a default value to avoid crash
         if (measLowerShapingArea < 0.0) {
-            measLowerShapingArea = 1.0;
+            measLowerShapingArea = 0.0;
         }
 
         // Handle cases where user puts in impossible measurements
