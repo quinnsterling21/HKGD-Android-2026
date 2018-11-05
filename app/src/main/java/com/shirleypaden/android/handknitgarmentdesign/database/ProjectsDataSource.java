@@ -34,6 +34,7 @@ public class ProjectsDataSource {
             MeasurementContract.Projects.COLUMN_STSODDEVENSLEEVE,
             MeasurementContract.Projects.COLUMN_NECKTYPE,
             MeasurementContract.Projects.COLUMN_SHOULDERTYPE,
+            MeasurementContract.Projects.COLUMN_CROPTYPE,
             MeasurementContract.Projects.COLUMN_BODYSHOULDERWIDTH,
             MeasurementContract.Projects.COLUMN_BODYSHOULDERWIDTHEASE,
             MeasurementContract.Projects.COLUMN_BODYCHESTBUST,
@@ -109,7 +110,8 @@ public class ProjectsDataSource {
 
     public Project createProject(String projName, String projDetail, String projType,
                                  double stsPerInch, double rowsPerInch, int selvedgeSts,
-                                 int stsAutoManual, int stsOddEvenBody, int stsOddEvenSleeve, String neckType, String bodyShoulderType,
+                                 int stsAutoManual, int stsOddEvenBody, int stsOddEvenSleeve,
+                                 String neckType, String bodyShoulderType, String cropType,
                                  double bodyShoulderWidth, double bodyShoulderWidthEase,
                                  double bodyChestBust, double bodyChestBustEase, double bodyArmholeDepth,
                                  double bodyArmholeDepthEase, double bodyRaglanDepth, double bodyRaglanDepthEase,
@@ -140,6 +142,7 @@ public class ProjectsDataSource {
         values.put(MeasurementContract.Projects.COLUMN_STSODDEVENSLEEVE, stsOddEvenSleeve);
         values.put(MeasurementContract.Projects.COLUMN_NECKTYPE, neckType);
         values.put(MeasurementContract.Projects.COLUMN_SHOULDERTYPE, bodyShoulderType);
+        values.put(MeasurementContract.Projects.COLUMN_CROPTYPE, cropType);
         values.put(MeasurementContract.Projects.COLUMN_BODYSHOULDERWIDTH, bodyShoulderWidth);
         values.put(MeasurementContract.Projects.COLUMN_BODYSHOULDERWIDTHEASE, bodyShoulderWidthEase);
         values.put(MeasurementContract.Projects.COLUMN_BODYCHESTBUST, bodyChestBust);
@@ -206,6 +209,7 @@ public class ProjectsDataSource {
         values.put(MeasurementContract.Projects.COLUMN_STSODDEVENSLEEVE, project.getStsCountEvenSleeve());
         values.put(MeasurementContract.Projects.COLUMN_NECKTYPE, project.getNeckType());
         values.put(MeasurementContract.Projects.COLUMN_SHOULDERTYPE, project.getBodyShoulderType());
+        values.put(MeasurementContract.Projects.COLUMN_CROPTYPE, project.getCropType());
         values.put(MeasurementContract.Projects.COLUMN_BODYSHOULDERWIDTH, project.getBodyShoulderWidth());
         values.put(MeasurementContract.Projects.COLUMN_BODYSHOULDERWIDTHEASE, project.getBodyShoulderWidthEase());
         values.put(MeasurementContract.Projects.COLUMN_BODYCHESTBUST, project.getBodyChestBust());
@@ -264,7 +268,8 @@ public class ProjectsDataSource {
     public Project updateProject(
             Long projectId, String projName, String projDetail, String projType,
             double stsPerInch, double rowsPerInch, int selvedgeSts,
-            int stsAutoManual, int stsOddEvenBody, int stsOddEvenSleeve, String neckType, String bodyShoulderType,
+            int stsAutoManual, int stsOddEvenBody, int stsOddEvenSleeve,
+            String neckType, String bodyShoulderType, String cropType,
             double bodyShoulderWidth, double bodyShoulderWidthEase,
             double bodyChestBust, double bodyChestBustEase, double bodyArmholeDepth,
             double bodyArmholeDepthEase, double bodyRaglanDepth, double bodyRaglanDepthEase,
@@ -295,6 +300,7 @@ public class ProjectsDataSource {
         values.put(MeasurementContract.Projects.COLUMN_STSODDEVENSLEEVE, stsOddEvenSleeve);
         values.put(MeasurementContract.Projects.COLUMN_NECKTYPE, neckType);
         values.put(MeasurementContract.Projects.COLUMN_SHOULDERTYPE, bodyShoulderType);
+        values.put(MeasurementContract.Projects.COLUMN_CROPTYPE, cropType);
         values.put(MeasurementContract.Projects.COLUMN_BODYSHOULDERWIDTH, bodyShoulderWidth);
         values.put(MeasurementContract.Projects.COLUMN_BODYSHOULDERWIDTHEASE, bodyShoulderWidthEase);
         values.put(MeasurementContract.Projects.COLUMN_BODYCHESTBUST, bodyChestBust);
@@ -365,6 +371,7 @@ public class ProjectsDataSource {
         values.put(MeasurementContract.Projects.COLUMN_STSODDEVENSLEEVE, project.getStsCountEvenSleeve());
         values.put(MeasurementContract.Projects.COLUMN_NECKTYPE, project.getNeckType());
         values.put(MeasurementContract.Projects.COLUMN_SHOULDERTYPE, project.getBodyShoulderType());
+        values.put(MeasurementContract.Projects.COLUMN_CROPTYPE, project.getCropType());
         values.put(MeasurementContract.Projects.COLUMN_BODYSHOULDERWIDTH, project.getBodyShoulderWidth());
         values.put(MeasurementContract.Projects.COLUMN_BODYSHOULDERWIDTHEASE, project.getBodyShoulderWidthEase());
         values.put(MeasurementContract.Projects.COLUMN_BODYCHESTBUST, project.getBodyChestBust());
@@ -466,7 +473,7 @@ public class ProjectsDataSource {
                 cursor.getInt(11),
                 cursor.getString(12),
                 cursor.getString(13),
-                cursor.getDouble(14),
+                cursor.getString(14),
                 cursor.getDouble(15),
                 cursor.getDouble(16),
                 cursor.getDouble(17),
@@ -505,7 +512,8 @@ public class ProjectsDataSource {
                 cursor.getDouble(50),
                 cursor.getDouble(51),
                 cursor.getDouble(52),
-                cursor.getDouble(53));
+                cursor.getDouble(53),
+                cursor.getDouble(54));
         return project;
     }
 
