@@ -1026,12 +1026,26 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         // Check which radio button was clicked
         switch(view.getId()) {
             case R.id.rb_cropped:
-                if (checked)
+                if (checked) {
                     project.setCropType("Crop");
+                    // Hide the Hip Height
+                    ((View) etHipHeight.getParent()).setVisibility(View.GONE);
+                    // Make sure what was entered for hip height before hiding was valid, otherwise reset it
+                    if (roundToThou(Double.parseDouble(etHipHeight.getText().toString())) < 1.0 ||
+                            roundToThou(Double.parseDouble(etHipHeight.getText().toString())) > 36.0) {
+                        // Set it to 3.0, the default, so we don't have validation problems
+                        project.setBodyHipHeight(3.0);
+                        // Reset the Hip Height edittext to the new value as well.
+                        etHipHeight.setText(Double.toString(roundToThou(project.getBodyHipHeight())));
+                    }
+                }
                 break;
             case R.id.rb_hourglass:
-                if (checked)
+                if (checked) {
                     project.setCropType("Hourglass");
+                    // Show the Hip Height
+                    ((View) etHipHeight.getParent()).setVisibility(View.VISIBLE);
+                }
                 break;
         }
     }
