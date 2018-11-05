@@ -358,6 +358,7 @@ public class Project implements Parcelable {
     }
 
     public void setCropType(String cropType) {
+        // Two options are "Hourglass" and "Crop"
         this.cropType = cropType;
     }
 

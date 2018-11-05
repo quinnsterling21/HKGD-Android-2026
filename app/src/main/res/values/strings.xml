@@ -51,6 +51,9 @@
     <string name="bm_shoulder_shaping_label">Shoulder</string>
     <string name="bm_shoulder_straight">Straight</string>
     <string name="bm_shoulder_shaped">Shaped</string>
+    <string name="bm_crop_label">Cropped</string>
+    <string name="bm_crop_yes">Yes</string>
+    <string name="bm_crop_no">No</string>
     <string name="bm_sw_sts_per_inch">Stitches Per Inch</string>
     <string name="bm_sw_sts_per_cm">Stitches Per CM</string>
     <string name="bm_sw_rows_per_inch">Rows Per Inch</string>

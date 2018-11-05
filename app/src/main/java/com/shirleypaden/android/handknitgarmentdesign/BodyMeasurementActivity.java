@@ -53,6 +53,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private RadioButton radioVneck;
     private RadioButton radioStraight;
     private RadioButton radioShaped;
+    private RadioButton radioHourglass;
+    private RadioButton radioCropped;
     private String projName;
     private String projDesc;
     private String projType;
@@ -114,6 +116,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private ScrollView imageTab;
     private LinearLayout oddEvenBodyHolder;
     private LinearLayout oddEvenSleeveHolder;
+    private LinearLayout croppedRadioGroupHolder;
     private View oddEvenDivider;
     private boolean show_metric;
 
@@ -461,6 +464,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         radioVneck = (RadioButton) findViewById(R.id.rb_vneck);
         radioStraight = (RadioButton) findViewById(R.id.rb_straight);
         radioShaped = (RadioButton) findViewById(R.id.rb_shaped);
+        radioHourglass = (RadioButton) findViewById(R.id.rb_hourglass);
+        radioCropped = (RadioButton) findViewById(R.id.rb_cropped);
 
         if (project.getStsCountAutoManual() == 0) {
             radioAuto.setChecked(true);
@@ -500,6 +505,13 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             radioStraight.setChecked(false);
             radioShaped.setChecked(true);
         }
+        if (project.getCropType().equals("Crop")) {
+            radioCropped.setChecked(true);
+            radioHourglass.setChecked(false);
+        } else {
+            radioCropped.setChecked(false);
+            radioHourglass.setChecked(true);
+        }
     }
 
     public void onItemSelected(AdapterView<?> parent, View view, int pos, long id) {
@@ -511,14 +523,20 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             currentEtListMain = classicEtListMain;
             currentEtListEase = classicEtListEase;
             setNextFocusItems("Classic");
+            // Hide crop selection radio buttons
+            hideCropRadioGroup(true);
         } else if (projType.equals("Double Taper")) {
             currentEtListMain = doubleTaperEtListMain;
             currentEtListEase = doubleTaperEtListEase;
             setNextFocusItems("Double Taper");
+            // Show crop selection radio buttons
+            hideCropRadioGroup(false);
         } else if (projType.equals("Dropped Shoulder")) {
             currentEtListMain = droppedShoulderEtListMain;
             currentEtListEase = droppedShoulderEtListEase;
             setNextFocusItems("Dropped Shoulder");
+            // Hide crop selection radio buttons
+            hideCropRadioGroup(true);
         }
         addValidationMain(currentEtListMain);
         addValidationEase(currentEtListEase, currentEtListMain);
@@ -1001,6 +1019,23 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         }
     }
 
+    public void onCropRadioButtonClicked(View view) {
+        // Is the button now checked?
+        boolean checked = ((RadioButton) view).isChecked();
+
+        // Check which radio button was clicked
+        switch(view.getId()) {
+            case R.id.rb_cropped:
+                if (checked)
+                    project.setCropType("Crop");
+                break;
+            case R.id.rb_hourglass:
+                if (checked)
+                    project.setCropType("Hourglass");
+                break;
+        }
+    }
+
     private void hideOddEvenSelectors() {
         oddEvenBodyHolder.setVisibility(View.GONE);
         oddEvenSleeveHolder.setVisibility(View.GONE);
@@ -1017,6 +1052,15 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             oddEvenBodyHolder.setVisibility(View.VISIBLE);
             oddEvenSleeveHolder.setVisibility(View.VISIBLE);
             oddEvenDivider.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private void hideCropRadioGroup(boolean hide) {
+        croppedRadioGroupHolder = (LinearLayout) findViewById(R.id.ll_crop_holder);
+        if (hide) {
+            croppedRadioGroupHolder.setVisibility(View.GONE);
+        } else {
+            croppedRadioGroupHolder.setVisibility(View.VISIBLE);
         }
     }
 }
