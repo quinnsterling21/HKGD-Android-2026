@@ -547,6 +547,11 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         // We only have to do this with the main array list since we are actually hiding the parent, so the ease array list will be handled as well
         showHideReqdFields(currentEtListMain);
 
+        // If this is a cropped top, we need to hide hip height
+        if (project.getCropType().equals("Crop")) {
+            showHipHeight(false);
+        }
+
         // If the spinner is changed we need to check if we should be showing all of the odd/even radio buttons
         RadioButton radioButton = (RadioButton) findViewById(R.id.rb_manual);
         if (radioButton.isChecked()) {
@@ -1038,25 +1043,33 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 if (checked) {
                     project.setCropType("Crop");
                     // Hide the Hip Height
-                    ((View) etHipHeight.getParent()).setVisibility(View.GONE);
-                    // Make sure what was entered for hip height before hiding was valid, otherwise reset it
-                    // TODO - need to make this metric compliant
-                    if (roundToThou(Double.parseDouble(etHipHeight.getText().toString())) < 1.0 ||
-                            roundToThou(Double.parseDouble(etHipHeight.getText().toString())) > 36.0) {
-                        // Set it to 3.0 inches, the default, so we don't have validation problems
-                        project.setBodyHipHeight(3.0);
-                        // Reset the Hip Height edittext to the new value as well.
-                        etHipHeight.setText(Double.toString(roundToThou(project.getBodyHipHeight())));
-                    }
+                    showHipHeight(false);
                 }
                 break;
             case R.id.rb_hourglass:
                 if (checked) {
                     project.setCropType("Hourglass");
                     // Show the Hip Height
-                    ((View) etHipHeight.getParent()).setVisibility(View.VISIBLE);
+                    showHipHeight(true);
                 }
                 break;
+        }
+    }
+
+    private void showHipHeight(boolean show) {
+        if (show) {
+            ((View) etHipHeight.getParent()).setVisibility(View.VISIBLE);
+        } else {
+            ((View) etHipHeight.getParent()).setVisibility(View.GONE);
+            // Make sure what was entered for hip height before hiding was valid, otherwise reset it
+            // TODO - need to make this metric compliant
+            if (roundToThou(Double.parseDouble(etHipHeight.getText().toString())) < 1.0 ||
+                    roundToThou(Double.parseDouble(etHipHeight.getText().toString())) > 36.0) {
+                // Set it to 3.0 inches, the default, so we don't have validation problems
+                project.setBodyHipHeight(3.0);
+                // Reset the Hip Height edittext to the new value as well.
+                etHipHeight.setText(Double.toString(roundToThou(project.getBodyHipHeight())));
+            }
         }
     }
 
