@@ -19,6 +19,7 @@ public class DoubleTaperLowerBody extends SweaterOutline {
     private boolean[][] dtLowerBodyGraphicArray;
     private int dt_top_cols;
     private boolean stsEven;
+    private boolean cropped;
     private final int numBlankCols = 4;
     private int leftSideFinalColumn; // This is the left inside edge of middle of the double taper graphic
 
@@ -66,38 +67,37 @@ public class DoubleTaperLowerBody extends SweaterOutline {
             measLowerWorkEvenForCalcs = measLowerWorkEven;
         }
 
+        cropped = project.getCropType().equals("Crop");
+        // If we have a crop top, the lower work even doesn't exist so set it to zero
+        if (cropped) {
+            measLowerWorkEven = 0.0;
+            measLowerWorkEvenForCalcs = 0.0;
+        }
+
         // Per Shirley's email on 2/12/18, this is waist to bust measurement
         double measWaistToBust = project.getBodyLenWaistToUnderarm() + project.getBodyLenWaistToUnderarmEase();
         //double measWaistToHip = project.getBodyLenWaistToHip() + project.getBodyLenWaistToHipEase();
         double measWaistToHip = project.getBodyLenWaistToHip();
-        double measLowerShapingArea = measWaistToHip - measLowerWorkEvenForCalcs - (0.5 * measWaistHeight);
         double measUpperShapingArea = measWaistToBust - measUpperWorkEven - (0.5 * measWaistHeight);
+        double measLowerShapingArea = measWaistToHip - measLowerWorkEvenForCalcs - (0.5 * measWaistHeight);
 
-        // Handle cases where the user inputs bad measurements
-        /* Removed since the user does not enter measLowerWorkEvenForCalcs.  It is fixed at 3.0.
-        while ((measLowerShapingArea < 0.0) && (measLowerWorkEvenForCalcs > 1.0)) {
-            measLowerWorkEvenForCalcs = measLowerWorkEvenForCalcs - 1.0;
-            measLowerShapingArea = measWaistToHip - measLowerWorkEvenForCalcs - (0.5 * measWaistHeight);
-        }*/
-
-        // If the user puts in bad measurements (i.e. measWaistToHip is less than 3.5) we will end
-        // this loop with the shaping area as a negative, so we must set a default value to avoid crash
+        // Make sure lower shaping area is not negative
         if (measLowerShapingArea < 0.0) {
             measLowerShapingArea = 0.0;
         }
 
         // Handle cases where user puts in impossible measurements
-        if (measUpperShapingArea < 0) {
+        if (measUpperShapingArea < 0.0) {
             measUpperWorkEven = 1.0;
             measUpperShapingArea = measWaistToBust - measUpperWorkEven;
         }
         // Check one more time
-        if (measUpperShapingArea < 0) {
+        if (measUpperShapingArea < 0.0) {
             measUpperWorkEven = 0.0;
             measUpperShapingArea = measWaistToBust - measUpperWorkEven;
         }
         // And add a default value if measUpperShapingArea is still negative so we avoid a crash
-        if (measUpperShapingArea < 0) {
+        if (measUpperShapingArea < 0.0) {
             measUpperShapingArea = 1.0;
         }
 
@@ -156,8 +156,15 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         // 9/18/18 - Changed this to be just round to the nearest even instead of the round up/down to the nearest even as per pg 108
         int rowsUpperWorkEven = (int) roundToNearestEven(rpi * measUpperWorkEven);
         int rowsUpperShapingArea = (int) roundToNearestEven(rpi * measUpperShapingArea);
-        int rowsLowerWorkEven = (int) roundToNearestEven(rpi * measLowerWorkEven);
-        int rowsLowerWorkEvenForCalcs = (int) roundToNearestEven(rpi * measLowerWorkEvenForCalcs);
+        int rowsLowerWorkEven;
+        int rowsLowerWorkEvenForCalcs;
+        if (cropped) {
+            rowsLowerWorkEven = 0;
+            rowsLowerWorkEvenForCalcs = 0;
+        } else {
+            rowsLowerWorkEven = (int) roundToNearestEven(rpi * measLowerWorkEven);
+            rowsLowerWorkEvenForCalcs = (int) roundToNearestEven(rpi * measLowerWorkEvenForCalcs);
+        }
 
         int rowsLowerShapingArea = (int) roundToNearestEven(rpi * measLowerShapingArea);
         // Figure out the total rows, and determine the waist rows as the left overs
@@ -228,6 +235,9 @@ public class DoubleTaperLowerBody extends SweaterOutline {
             // No increase or decrease, just stright up
             dtLowerBodyTaperNoTaper(dtUpperBodyGraphicArray, stsWaist, totalRowsUpperPart);
         }
+
+        //outputGraphicToLogcat(dtUpperBodyGraphicArray);
+        //outputGraphicToLogcat(dtLowerBodyGraphicArray);
 
         // Remove rows on the top and bottom that are all false
         dtLowerBodyGraphicArray = dtRemoveBlankRows(dtLowerBodyGraphicArray);
@@ -446,19 +456,38 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         int colNum = 0;
         int lastIndex = stsDrops.size() - 1;
 
+        Log.d("GraphicArray", "stsDrops after: " + stsDrops.toString());
+        Log.d("GraphicArray", "Cols: " + graphicArray.length);
+        Log.d("GraphicArray", "Rows: " + graphicArray[0].length);
+        //Log.d("GraphicArray", "stsDrops: " + stsDrops.toString());
+
         // Left side
         // Lower shaping area increases
         for (int i = 0; i < stsDrops.size(); i++) {
-            if (stsDrops.get(i) != 0) {
-                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
-                if (colNum < (graphicArray.length - 1)) {
-                    // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
-                    colNum++;
+            if (cropped) {
+                if (i <= lastIndex) {
+                    // Each drop happens over 2 rows
+                    shownSquares += 2;
                 }
-            }
-            if (i <= lastIndex) {
-                // Each drop happens over 2 rows
-                shownSquares = shownSquares + 2;
+                if (stsDrops.get(i) != 0) {
+                    graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+                    if (colNum < (graphicArray.length - 1)) {
+                        // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                        colNum++;
+                    }
+                }
+            } else {
+                if (stsDrops.get(i) != 0) {
+                    graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+                    if (colNum < (graphicArray.length - 1)) {
+                        // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                        colNum++;
+                    }
+                }
+                if (i <= lastIndex) {
+                    // Each drop happens over 2 rows
+                    shownSquares = shownSquares + 2;
+                }
             }
         }
         // Drop the final stitch we took away
@@ -489,14 +518,27 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         Collections.reverse(stsDrops);
         // Lower shaping area increases
         for (int j = 0; j < stsDrops.size(); j++) {
-            if (j <= lastIndex) {
-                shownSquares = shownSquares - 2;
-            }
-            if (stsDrops.get(j) != 0) {
-                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
-                if (colNum < (graphicArray.length - 1)) {
-                    // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
-                    colNum++;
+            if (cropped) {
+                if (stsDrops.get(j) != 0) {
+                    graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+                    if (colNum < (graphicArray.length - 1)) {
+                        // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                        colNum++;
+                    }
+                }
+                if (j <= lastIndex) {
+                    shownSquares = shownSquares - 2;
+                }
+            } else {
+                if (j <= lastIndex) {
+                    shownSquares = shownSquares - 2;
+                }
+                if (stsDrops.get(j) != 0) {
+                    graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
+                    if (colNum < (graphicArray.length - 1)) {
+                        // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
+                        colNum++;
+                    }
                 }
             }
         }
