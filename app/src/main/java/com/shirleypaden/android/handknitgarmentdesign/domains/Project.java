@@ -808,6 +808,16 @@ public class Project implements Parcelable {
         }
     }
 
+    public double convertItemToMetric(double item) {
+        // Converts from inches to cm
+        return (item * metricConversionFactor);
+    }
+
+    public double convertItemFromMetric(double item) {
+        // Converts to inches from cm
+        return (item / metricConversionFactor);
+    }
+
     public boolean convertToMetric() {
         this.swStsPerInch = this.swStsPerInch / metricConversionFactor;
         this.swRowsPerInch = this.swRowsPerInch / metricConversionFactor;

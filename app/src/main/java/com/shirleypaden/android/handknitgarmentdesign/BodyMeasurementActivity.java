@@ -1062,13 +1062,24 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         } else {
             ((View) etHipHeight.getParent()).setVisibility(View.GONE);
             // Make sure what was entered for hip height before hiding was valid, otherwise reset it
-            // TODO - need to make this metric compliant
-            if (roundToThou(Double.parseDouble(etHipHeight.getText().toString())) < 1.0 ||
-                    roundToThou(Double.parseDouble(etHipHeight.getText().toString())) > 36.0) {
+            // Determine if the numbers are between 1 and 36 inches (or the metric equivalent)
+            boolean outOfRange;
+            if (show_metric) {
+                outOfRange = project.convertItemFromMetric(roundToThou(Double.parseDouble(etHipHeight.getText().toString()))) < 1.0 ||
+                        project.convertItemFromMetric(roundToThou(Double.parseDouble(etHipHeight.getText().toString()))) > 36.0;
+            } else {
+                outOfRange = roundToThou(Double.parseDouble(etHipHeight.getText().toString())) < 1.0 ||
+                        roundToThou(Double.parseDouble(etHipHeight.getText().toString())) > 36.0;
+            }
+            if (outOfRange) {
                 // Set it to 3.0 inches, the default, so we don't have validation problems
                 project.setBodyHipHeight(3.0);
                 // Reset the Hip Height edittext to the new value as well.
-                etHipHeight.setText(Double.toString(roundToThou(project.getBodyHipHeight())));
+                if (show_metric) {
+                    etHipHeight.setText(Double.toString(project.convertItemToMetric(roundToThou(project.getBodyHipHeight()))));
+                } else {
+                    etHipHeight.setText(Double.toString(roundToThou(project.getBodyHipHeight())));
+                }
             }
         }
     }
