@@ -174,8 +174,10 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         int rowsWaist = totalRows - rowsUpperWorkEven - rowsUpperShapingArea - rowsLowerShapingArea - rowsLowerWorkEvenForCalcs;
 
         // Figure out stitch drop input values for lower shaping area
-        // Per class and book, remove one stitch and one row since we do the first stitch decrease immediately.
+        // Per class and book, remove one stitch and one row since we do the first stitch decrease
+        // immediately.
         int stitchesToDropLowerShaping = (Math.abs(stsHips - stsWaist) / 2) - 1;
+
         // Remove an extra stitch so that we can add it right at the end before we do the waist
         stitchesToDropLowerShaping--;
         if (stitchesToDropLowerShaping < 0) {
