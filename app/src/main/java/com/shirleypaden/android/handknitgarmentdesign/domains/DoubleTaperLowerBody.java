@@ -720,38 +720,6 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         return shiftedGraphicArray;
     }
 
-    private int roundDownToNearestOdd(double numToRound) {
-        int roundedNum = (int) numToRound;
-        if (roundedNum % 2 == 0) {
-            roundedNum = roundedNum - 1;
-        }
-        return roundedNum;
-    }
-
-    private int roundUpToNearestOdd(double numToRound) {
-        int roundedNum = (int) numToRound + 1;
-        if (roundedNum % 2 == 0) {
-            roundedNum = roundedNum + 1;
-        }
-        return roundedNum;
-    }
-
-    private int roundDownToNearestEven(double numToRound) {
-        int roundedNum = (int) numToRound;
-        if (roundedNum % 2 == 1) {
-            roundedNum = roundedNum - 1;
-        }
-        return roundedNum;
-    }
-
-    private int roundUpToNearestEven(double numToRound) {
-        int roundedNum = (int) numToRound + 1;
-        if (roundedNum % 2 == 1) {
-            roundedNum = roundedNum + 1;
-        }
-        return roundedNum;
-    }
-
     @Override
     public void addStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels,
                                              RelativeLayout relativeLayout) {
