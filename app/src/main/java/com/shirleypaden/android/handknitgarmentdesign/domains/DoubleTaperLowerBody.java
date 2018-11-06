@@ -196,7 +196,7 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         // Figure out the stitch drop order
         ArrayList<Integer> dtLowerShapingStsDrops = shapingFormulaDoubleTaper(stitchesToDropLowerShaping,
                 rowsToDropOverLowerShaping / 2,
-                true);
+                false);
         ArrayList<Integer> dtUpperShapingStsDrops = shapingFormulaDoubleTaper(stitchesToDropUpperShaping,
                 rowsToDropOverUpperShaping / 2,
                 false);
