@@ -37,6 +37,8 @@ public class DoubleTaperLowerBody extends SweaterOutline {
     }
 
     private boolean[][] dtLowerBodyArray(Project project) {
+        // Testing something
+
         // This will help us with the graphic for the Double Taper lower body (the "hourglass" shape)
         // Swatch
         double rpi = project.getSwRowsPerInch();
