@@ -78,6 +78,11 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         double measWaistToBust = project.getBodyLenWaistToUnderarm() + project.getBodyLenWaistToUnderarmEase();
         //double measWaistToHip = project.getBodyLenWaistToHip() + project.getBodyLenWaistToHipEase();
         double measWaistToHip = project.getBodyLenWaistToHip();
+        // Make sure hip to waist measurement is at least 1.5 inches
+        if (measWaistToHip < 1.5) {
+            measWaistToHip = 1.5;
+        }
+
         double measUpperShapingArea = measWaistToBust - measUpperWorkEven - (0.5 * measWaistHeight);
         double measLowerShapingArea = measWaistToHip - measLowerWorkEvenForCalcs - (0.5 * measWaistHeight);
 
@@ -219,11 +224,11 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         if (stsWaist < stsHips) {
             dtLowerBodyTaperBottomWaistSmaller(rowsLowerWorkEven, totalRowsLowerPart, stsWaist, dtLowerShapingStsDrops,
                     dtLowerBodyGraphicArray, rowsWaist, totalStsDroppedPerSide);
-        } else if (stsWaist > stsHips) {
+        /*} else if (stsWaist > stsHips) {
             dtLowerBodyTaperBottomWaistBigger(rowsLowerWorkEven, totalRowsLowerPart, stsHips, dtLowerShapingStsDrops,
-                    dtLowerBodyGraphicArray, rowsWaist);
+                    dtLowerBodyGraphicArray, rowsWaist);*/
         } else {
-            // No increase or decrease, just stright up
+            // No increase or decrease, just straight up
             dtLowerBodyTaperNoTaper(dtLowerBodyGraphicArray, stsWaist, totalRowsLowerPart);
         }
 
@@ -231,11 +236,11 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         if (stsWaist < stsBust) {
             dtLowerBodyTaperTopWaistSmaller(rowsUpperWorkEven, totalRowsUpperPart, stsWaist, dtUpperShapingStsDrops,
                     dtUpperBodyGraphicArray);
-        } else if (stsWaist > stsBust) {
+        /*} else if (stsWaist > stsBust) {
             dtLowerBodyTaperTopWaistBigger(rowsUpperWorkEven, totalRowsUpperPart, stsBust, dtUpperShapingStsDrops,
-                    dtUpperBodyGraphicArray);
+                    dtUpperBodyGraphicArray);*/
         } else {
-            // No increase or decrease, just stright up
+            // No increase or decrease, just straight up
             dtLowerBodyTaperNoTaper(dtUpperBodyGraphicArray, stsWaist, totalRowsUpperPart);
         }
 
@@ -803,7 +808,9 @@ public class DoubleTaperLowerBody extends SweaterOutline {
 
         // Evenly spread list
         if (spread && (stsList.size() > 0)) {
+            //Log.d("spreadSts", "Before: " + stsList.toString());
             spreadSts(stsList);
+            //Log.d("spreadSts", "After: " + stsList.toString());
         }
 
         return stsList;
