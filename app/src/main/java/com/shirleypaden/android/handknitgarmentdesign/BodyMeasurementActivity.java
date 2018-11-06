@@ -646,6 +646,14 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 return false;
             }
         }
+        // Make sure the hip height is between 1 and 36 inches
+        // TODO - need to make this metric compliant
+        if ((Double.parseDouble(etHipHeight.getText().toString()) < 1d) ||
+                (Double.parseDouble(etHipHeight.getText().toString()) > 36d)) {
+            Toast.makeText(this, "Hip Height must be between 1 and 36 inches.",
+                    Toast.LENGTH_LONG).show();
+            return false;
+        }
         // Otherwise, return true
         return true;
     }
@@ -725,6 +733,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private void setEditTexts(Project project) {
         etProjTitle.setText(project.getProjName());
         etProjDesc.setText(project.getProjDetail());
+        // TODO - deal with this set locale issue as per https://stackoverflow.com/questions/33051309/number-formatting-does-not-take-into-account-locale-settings-consider-using-str
         etSwStsPerInch.setText(Double.toString(roundToHun(project.getSwStsPerInch())));
         etSwRowsPerInch.setText(Double.toString(roundToHun(project.getSwRowsPerInch())));
         etSWSelvedgeSts.setText(Integer.toString(project.getSwSelvedgeSts()));
@@ -1031,9 +1040,10 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                     // Hide the Hip Height
                     ((View) etHipHeight.getParent()).setVisibility(View.GONE);
                     // Make sure what was entered for hip height before hiding was valid, otherwise reset it
+                    // TODO - need to make this metric compliant
                     if (roundToThou(Double.parseDouble(etHipHeight.getText().toString())) < 1.0 ||
                             roundToThou(Double.parseDouble(etHipHeight.getText().toString())) > 36.0) {
-                        // Set it to 3.0, the default, so we don't have validation problems
+                        // Set it to 3.0 inches, the default, so we don't have validation problems
                         project.setBodyHipHeight(3.0);
                         // Reset the Hip Height edittext to the new value as well.
                         etHipHeight.setText(Double.toString(roundToThou(project.getBodyHipHeight())));
