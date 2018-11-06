@@ -196,7 +196,7 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         // Figure out the stitch drop order
         ArrayList<Integer> dtLowerShapingStsDrops = shapingFormulaDoubleTaper(stitchesToDropLowerShaping,
                 rowsToDropOverLowerShaping / 2,
-                false);
+                true);
         ArrayList<Integer> dtUpperShapingStsDrops = shapingFormulaDoubleTaper(stitchesToDropUpperShaping,
                 rowsToDropOverUpperShaping / 2,
                 false);
@@ -216,8 +216,6 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         boolean[][] dtUpperBodyGraphicArray = new boolean[totalCols][totalRowsUpperPart];
 
         // Lower Shaping Area
-        Log.d("Sts", "Waist: " + stsWaist);
-        Log.d("Sts", "Hips: " + stsHips);
         if (stsWaist < stsHips) {
             dtLowerBodyTaperBottomWaistSmaller(rowsLowerWorkEven, totalRowsLowerPart, stsWaist, dtLowerShapingStsDrops,
                     dtLowerBodyGraphicArray, rowsWaist, totalStsDroppedPerSide);
@@ -462,11 +460,6 @@ public class DoubleTaperLowerBody extends SweaterOutline {
             int shownSquares = rowsWorkEven;
             int colNum = 0;
             int lastIndex = stsDrops.size() - 1;
-
-            Log.d("GraphicArray", "stsDrops after: " + stsDrops.toString());
-            Log.d("GraphicArray", "Cols: " + graphicArray.length);
-            Log.d("GraphicArray", "Rows: " + graphicArray[0].length);
-            //Log.d("GraphicArray", "stsDrops: " + stsDrops.toString());
 
             // Left side
             // Lower shaping area increases
@@ -849,132 +842,232 @@ public class DoubleTaperLowerBody extends SweaterOutline {
     }
 
     private void spreadSts(ArrayList<Integer> stsList) {
-        // Get the distinct values in the stsList
-        boolean abortReorder = false;
-        Set<Integer> uniqueStsSet = new HashSet<Integer>(stsList);
-        ArrayList<Integer> uniqueStsList = new ArrayList<Integer>(uniqueStsSet);
-        Collections.sort(uniqueStsList);
-        if (uniqueStsList.get(0) == 0 && uniqueStsList.get(1) == 1 && uniqueStsList.size() == 2) {
-            // We only apply this method if we only have 0's and 1's (it is a use case that will cover
-            // most scenarios, and all of the other scenarios are not worth the complexity
-            // First, figure out the count of 0's and 1's
-            int numZero = Collections.frequency(stsList, 0);
-            int numOne = Collections.frequency(stsList, 1);
-            // Then get the integer half (so rounded down)
-            int halfNumZero = numZero / 2;
-            int halfNumOne = numOne / 2;
-            // Make sure we don't ever divide by 0
-            if (halfNumZero == 0 || halfNumOne == 0) {
-                halfNumZero = Math.max(halfNumZero, 1);
-                halfNumOne = Math.max(halfNumOne, 1);
-                abortReorder = true;
-            }
-            // middleItem is the middle object if we need it.  For now we set it to -1 to make sure
-            // it is no used if the conditions are not met
-            int middleItem = -1;
-            boolean oddSize = stsList.size() % 2 == 1;
-            if (oddSize && numZero % 2 == 1) {
-                // If stsList size is odd, and the number of 0's is odd, then the middle item is zero
-                middleItem = 0;
-            } else if (oddSize && numOne % 2 == 1) {
-                // If stsList size is odd, and the number of 1's is odd, then the middle item is one
-                middleItem = 1;
-            }
+        boolean oldWay = false;
+        if (oldWay) {
+            // Get the distinct values in the stsList
+            boolean abortReorder = false;
+            Set<Integer> uniqueStsSet = new HashSet<Integer>(stsList);
+            ArrayList<Integer> uniqueStsList = new ArrayList<Integer>(uniqueStsSet);
+            Collections.sort(uniqueStsList);
+            if (uniqueStsList.get(0) == 0 && uniqueStsList.get(1) == 1 && uniqueStsList.size() == 2) {
+                // We only apply this method if we only have 0's and 1's (it is a use case that will cover
+                // most scenarios, and all of the other scenarios are not worth the complexity
+                // First, figure out the count of 0's and 1's
+                int numZero = Collections.frequency(stsList, 0);
+                int numOne = Collections.frequency(stsList, 1);
+                // Then get the integer half (so rounded down)
+                int halfNumZero = numZero / 2;
+                int halfNumOne = numOne / 2;
+                // Make sure we don't ever divide by 0
+                if (halfNumZero == 0 || halfNumOne == 0) {
+                    halfNumZero = Math.max(halfNumZero, 1);
+                    halfNumOne = Math.max(halfNumOne, 1);
+                    abortReorder = true;
+                }
+                // middleItem is the middle object if we need it.  For now we set it to -1 to make sure
+                // it is no used if the conditions are not met
+                int middleItem = -1;
+                boolean oddSize = stsList.size() % 2 == 1;
+                if (oddSize && numZero % 2 == 1) {
+                    // If stsList size is odd, and the number of 0's is odd, then the middle item is zero
+                    middleItem = 0;
+                } else if (oddSize && numOne % 2 == 1) {
+                    // If stsList size is odd, and the number of 1's is odd, then the middle item is one
+                    middleItem = 1;
+                }
 
-            // Figure out the left half
-            ArrayList<Integer> orderedStsList = new ArrayList<Integer>();
-            int midpointOfHalf = ((halfNumZero + halfNumOne) / 2);
-            int itemsInLeftHalf = halfNumZero + halfNumOne;
-            if (halfNumZero == 1) {
-                // Put a zero right in the middle of the left half
-                for (int i = 0; i < (itemsInLeftHalf); i++) {
-                    if (i == midpointOfHalf) {
-                        orderedStsList.add(0);
-                        halfNumZero--;
-                    } else {
-                        orderedStsList.add(1);
-                        halfNumOne--;
-                    }
-                }
-            } else if (halfNumOne == 1) {
-                // Put a one right in the middle of the left half
-                for (int i = 0; i < (itemsInLeftHalf); i++) {
-                    if (i == midpointOfHalf) {
-                        orderedStsList.add(1);
-                        halfNumOne--;
-                    } else {
-                        orderedStsList.add(0);
-                        halfNumZero--;
-                    }
-                }
-            } else {
-                // Safety markers
-                int safetyCounter = 25;
-                int ratio;
-                int leftSize = stsList.size() / 2;
-                if (halfNumZero >= halfNumOne) {
-                    orderedStsList.add(0);
-                    halfNumZero--;
-                    ratio = halfNumZero / halfNumOne;
-                    while (orderedStsList.size() < leftSize && safetyCounter > 0) {
-                        if (halfNumOne > 0) {
+                // Figure out the left half
+                ArrayList<Integer> orderedStsList = new ArrayList<Integer>();
+                int midpointOfHalf = ((halfNumZero + halfNumOne) / 2);
+                int itemsInLeftHalf = halfNumZero + halfNumOne;
+                if (halfNumZero == 1) {
+                    // Put a zero right in the middle of the left half
+                    for (int i = 0; i < (itemsInLeftHalf); i++) {
+                        if (i == midpointOfHalf) {
+                            orderedStsList.add(0);
+                            halfNumZero--;
+                        } else {
                             orderedStsList.add(1);
                             halfNumOne--;
                         }
-                        for (int j = 0; j < ratio; j++) {
-                            if (halfNumZero > 0) {
-                                orderedStsList.add(0);
-                                halfNumZero--;
-                            }
-                        }
-                        safetyCounter--;
-                        if (safetyCounter == 1) {
-                            abortReorder = true;
-                        }
                     }
-                } else {
-                    orderedStsList.add(1);
-                    halfNumOne--;
-                    ratio = halfNumOne / halfNumZero;
-                    while (orderedStsList.size() < leftSize && safetyCounter > 0) {
-                        if (halfNumZero > 0) {
+                } else if (halfNumOne == 1) {
+                    // Put a one right in the middle of the left half
+                    for (int i = 0; i < (itemsInLeftHalf); i++) {
+                        if (i == midpointOfHalf) {
+                            orderedStsList.add(1);
+                            halfNumOne--;
+                        } else {
                             orderedStsList.add(0);
                             halfNumZero--;
                         }
-                        for (int j = 0; j < ratio; j++) {
+                    }
+                } else {
+                    // Safety markers
+                    int safetyCounter = 25;
+                    int ratio;
+                    int leftSize = stsList.size() / 2;
+                    if (halfNumZero >= halfNumOne) {
+                        orderedStsList.add(0);
+                        halfNumZero--;
+                        ratio = halfNumZero / halfNumOne;
+                        while (orderedStsList.size() < leftSize && safetyCounter > 0) {
                             if (halfNumOne > 0) {
                                 orderedStsList.add(1);
                                 halfNumOne--;
                             }
+                            for (int j = 0; j < ratio; j++) {
+                                if (halfNumZero > 0) {
+                                    orderedStsList.add(0);
+                                    halfNumZero--;
+                                }
+                            }
+                            safetyCounter--;
+                            if (safetyCounter == 1) {
+                                abortReorder = true;
+                            }
                         }
-                        safetyCounter--;
-                        if (safetyCounter == 1) {
-                            abortReorder = true;
+                    } else {
+                        orderedStsList.add(1);
+                        halfNumOne--;
+                        ratio = halfNumOne / halfNumZero;
+                        while (orderedStsList.size() < leftSize && safetyCounter > 0) {
+                            if (halfNumZero > 0) {
+                                orderedStsList.add(0);
+                                halfNumZero--;
+                            }
+                            for (int j = 0; j < ratio; j++) {
+                                if (halfNumOne > 0) {
+                                    orderedStsList.add(1);
+                                    halfNumOne--;
+                                }
+                            }
+                            safetyCounter--;
+                            if (safetyCounter == 1) {
+                                abortReorder = true;
+                            }
                         }
                     }
                 }
+
+                if (!abortReorder) {
+                    // Now create updated list
+                    stsList.clear();
+                    // Left
+                    stsList.addAll(orderedStsList);
+                    // Middle, if any
+                    if (oddSize && middleItem != -1) {
+                        orderedStsList.add(middleItem);
+                    }
+                    // Right
+                    Collections.reverse(orderedStsList);
+                    stsList.addAll(orderedStsList);
+                }
+            }
+        } else {
+            // Add up the sum of all elements
+            int sumOfAllElements = 0;
+            for (int i = 0; i < stsList.size(); i++) {
+                sumOfAllElements += stsList.get(i);
             }
 
-            if (!abortReorder) {
-                // Now create updated list
-                stsList.clear();
-                // Left
-                stsList.addAll(orderedStsList);
-                // Middle, if any
-                if (oddSize && middleItem != -1) {
-                    orderedStsList.add(middleItem);
+            // If sumOfAllElements is odd, subtract 1 and put it right in the middle (or close to it if arraylist size is even)
+            boolean isArrayListSizeEven = (stsList.size() % 2) == 0;
+            boolean isSumOfAllElementsEven = (sumOfAllElements % 2 ) == 0;
+            if (!isSumOfAllElementsEven) {
+                sumOfAllElements--;
+            }
+
+            // sumOfAllElements is now even, so divide by two, and then take that number divided by the number of spots is half of the arraylist
+            int stsToSpread = sumOfAllElements / 2;
+            int sizeOfHalfOfArrayList = stsList.size() / 2;
+            double fractionPerSpot = (double) stsToSpread / (double) sizeOfHalfOfArrayList;
+
+            // Make a remainder object, and add the fraction from directly above to it for each iteration
+            double partialSts = 0d;
+
+            // If the remainder object is <1, add a zero to the arraylist, else add a 1 and then subtract 1 from the remainder object
+            ArrayList<Integer> stsListPartial = new ArrayList<>();
+            if (isSumOfAllElementsEven && isArrayListSizeEven) {
+                for (int i = 0; i < sizeOfHalfOfArrayList; i++) {
+                    partialSts += fractionPerSpot;
+                    if (partialSts >= 0.99) {
+                        stsListPartial.add(1);
+                        partialSts -= 1.0;
+                    } else {
+                        stsListPartial.add(0);
+                    }
                 }
-                // Right
-                Collections.reverse(orderedStsList);
-                stsList.addAll(orderedStsList);
+                stsList.clear();
+                // Add the first half
+                stsList.addAll(stsListPartial);
+                // Flip the partial arraylist
+                Collections.reverse(stsListPartial);
+                // Add the second half
+                stsList.addAll(stsListPartial);
+            } else if (!isSumOfAllElementsEven && isArrayListSizeEven) {
+                fractionPerSpot = (double) stsToSpread / (double) (sizeOfHalfOfArrayList - 1);
+                for (int i = 0; i < (sizeOfHalfOfArrayList - 1); i++) {
+                    partialSts += fractionPerSpot;
+                    if (partialSts >= 0.99) {
+                        stsListPartial.add(1);
+                        partialSts -= 1.0;
+                    } else {
+                        stsListPartial.add(0);
+                    }
+                }
+                stsList.clear();
+                // Add the first half
+                stsList.addAll(stsListPartial);
+                // Add in the middle two items
+                stsList.add(1);
+                stsList.add(0);
+                // Flip the partial arraylist
+                Collections.reverse(stsListPartial);
+                // Add the second half
+                stsList.addAll(stsListPartial);
+            } else if (!isSumOfAllElementsEven && !isArrayListSizeEven) {
+                fractionPerSpot = (double) stsToSpread / (double) sizeOfHalfOfArrayList;
+                for (int i = 0; i < sizeOfHalfOfArrayList; i++) {
+                    partialSts += fractionPerSpot;
+                    if (partialSts >= 0.99) {
+                        stsListPartial.add(1);
+                        partialSts -= 1.0;
+                    } else {
+                        stsListPartial.add(0);
+                    }
+                }
+                stsList.clear();
+                // Add the first half
+                stsList.addAll(stsListPartial);
+                // Add in the middle 1
+                stsList.add(1);
+                // Flip the partial arraylist
+                Collections.reverse(stsListPartial);
+                // Add the second half
+                stsList.addAll(stsListPartial);
+            }  else if (isSumOfAllElementsEven && !isArrayListSizeEven) {
+                fractionPerSpot = (double) stsToSpread / (double) sizeOfHalfOfArrayList;
+                for (int i = 0; i < sizeOfHalfOfArrayList; i++) {
+                    partialSts += fractionPerSpot;
+                    if (partialSts >= 0.99) {
+                        stsListPartial.add(1);
+                        partialSts -= 1.0;
+                    } else {
+                        stsListPartial.add(0);
+                    }
+                }
+                stsList.clear();
+                // Add the first half
+                stsList.addAll(stsListPartial);
+                // Add in the middle zero
+                stsList.add(0);
+                // Flip the partial arraylist
+                Collections.reverse(stsListPartial);
+                // Add the second half
+                stsList.addAll(stsListPartial);
             }
         }
-
-        /* Manual method for fixing
-        if (stsList.size() == 6 && stsList.get(2) == 0) {
-            stsList.remove(2);
-            stsList.add(1, 0);
-        } */
     }
 
     @Override
