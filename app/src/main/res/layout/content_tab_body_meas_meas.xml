@@ -395,6 +395,66 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/ll_crop_holder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="5dp"
+            android:layout_marginRight="5dp"
+            android:background="@color/sp_background"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tv_crop"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="@integer/body_meas_col_weight_radio_left"
+                android:layout_marginTop="@dimen/body_meas_text_margin"
+                android:layout_marginLeft="@dimen/body_meas_text_margin"
+                android:layout_marginRight="@dimen/body_meas_text_margin"
+                android:layout_gravity="center_vertical|end"
+                android:labelFor="@id/rb_shoulder_shaping"
+                android:textAlignment="textEnd"
+                android:text="@string/bm_crop_label"
+                android:textSize="@dimen/body_meas_text_size" />
+
+            <RadioGroup
+                android:id="@+id/rb_crop_group"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="@integer/body_meas_col_weight_radio_mid"
+                android:layout_marginTop="@dimen/body_meas_text_margin"
+                android:layout_marginLeft="@dimen/body_meas_text_margin"
+                android:layout_marginRight="@dimen/body_meas_text_margin"
+                android:orientation="horizontal"
+                android:layout_gravity="center_vertical">
+                <RadioButton android:id="@+id/rb_hourglass"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="@integer/body_meas_col_weight_radio_item_left"
+                    android:text="@string/bm_crop_no"
+                    android:textSize="@dimen/body_meas_text_size"
+                    android:textColor="@color/sp_font"
+                    android:maxLines="1"
+                    android:onClick="onCropRadioButtonClicked" />
+                <RadioButton android:id="@+id/rb_cropped"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="@integer/body_meas_col_weight_radio_item_right"
+                    android:text="@string/bm_crop_yes"
+                    android:textSize="@dimen/body_meas_text_size"
+                    android:textColor="@color/sp_font"
+                    android:maxLines="1"
+                    android:onClick="onCropRadioButtonClicked" />
+            </RadioGroup>
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:layout_weight="@integer/body_meas_col_weight_radio_right" />
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="5dp"

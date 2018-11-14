@@ -26,6 +26,7 @@ public class Project implements Parcelable {
     private int stsCountEvenSleeve;
     private String neckType;
     private String bodyShoulderType;
+    private String cropType;
     private double bodyShoulderWidth;
     private double bodyShoulderWidthEase;
     private double bodyChestBust;
@@ -84,6 +85,7 @@ public class Project implements Parcelable {
         this.stsCountEvenSleeve = 0;
         this.neckType = "Round";
         this.bodyShoulderType = "Shaped";
+        this.cropType = "Hourglass";
         this.bodyShoulderWidth = 0d;
         this.bodyShoulderWidthEase = 0d;
         this.bodyChestBust = 0d;
@@ -127,8 +129,9 @@ public class Project implements Parcelable {
     }
 
     public Project(Long projId, String projName, String projDetail, String projType,
-                   Long projCreated, Long projModified, double swStsPerInch, double swRowsPerInch, int swSelvedgeSts,
-                   int stsCountAutoManual, int stsCountEvenBody, int stsCountEvenSleeve, String neckType, String bodyShoulderType,
+                   Long projCreated, Long projModified, double swStsPerInch, double swRowsPerInch,
+                   int swSelvedgeSts, int stsCountAutoManual, int stsCountEvenBody, int stsCountEvenSleeve,
+                   String neckType, String bodyShoulderType, String cropType,
                    double bodyShoulderWidth, double bodyShoulderWidthEase,
                    double bodyChestBust, double bodyChestBustEase, double bodyArmholeDepth,
                    double bodyArmholeDepthEase, double bodyRaglanDepth, double bodyRaglanDepthEase,
@@ -159,6 +162,7 @@ public class Project implements Parcelable {
         this.stsCountEvenSleeve = stsCountEvenSleeve;
         this.neckType = neckType;
         this.bodyShoulderType = bodyShoulderType;
+        this.cropType = cropType;
         this.bodyShoulderWidth = bodyShoulderWidth;
         this.bodyShoulderWidthEase = bodyShoulderWidthEase;
         this.bodyChestBust = bodyChestBust;
@@ -346,6 +350,16 @@ public class Project implements Parcelable {
     public void setBodyShoulderType(String bodyShoulderType) {
         // Two options are "Shaped" and "Straight"
         this.bodyShoulderType = bodyShoulderType;
+    }
+
+    public String getCropType() {
+        // Two options are "Hourglass" and "Crop"
+        return cropType;
+    }
+
+    public void setCropType(String cropType) {
+        // Two options are "Hourglass" and "Crop"
+        this.cropType = cropType;
     }
 
     public double getBodyShoulderWidth() {
@@ -794,6 +808,16 @@ public class Project implements Parcelable {
         }
     }
 
+    public double convertItemToMetric(double item) {
+        // Converts from inches to cm
+        return (item * metricConversionFactor);
+    }
+
+    public double convertItemFromMetric(double item) {
+        // Converts to inches from cm
+        return (item / metricConversionFactor);
+    }
+
     public boolean convertToMetric() {
         this.swStsPerInch = this.swStsPerInch / metricConversionFactor;
         this.swRowsPerInch = this.swRowsPerInch / metricConversionFactor;
@@ -902,6 +926,7 @@ public class Project implements Parcelable {
         stsCountEvenSleeve = in.readInt();
         neckType = in.readString();
         bodyShoulderType = in.readString();
+        cropType = in.readString();
         bodyShoulderWidth = in.readDouble();
         bodyShoulderWidthEase = in.readDouble();
         bodyChestBust = in.readDouble();
@@ -970,6 +995,7 @@ public class Project implements Parcelable {
         dest.writeInt(stsCountEvenSleeve);
         dest.writeString(neckType);
         dest.writeString(bodyShoulderType);
+        dest.writeString(cropType);
         dest.writeDouble(bodyShoulderWidth);
         dest.writeDouble(bodyShoulderWidthEase);
         dest.writeDouble(bodyChestBust);

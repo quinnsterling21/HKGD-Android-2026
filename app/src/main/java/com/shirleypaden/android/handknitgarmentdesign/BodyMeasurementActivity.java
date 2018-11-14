@@ -53,6 +53,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private RadioButton radioVneck;
     private RadioButton radioStraight;
     private RadioButton radioShaped;
+    private RadioButton radioHourglass;
+    private RadioButton radioCropped;
     private String projName;
     private String projDesc;
     private String projType;
@@ -114,6 +116,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private ScrollView imageTab;
     private LinearLayout oddEvenBodyHolder;
     private LinearLayout oddEvenSleeveHolder;
+    private LinearLayout croppedRadioGroupHolder;
     private View oddEvenDivider;
     private boolean show_metric;
 
@@ -461,6 +464,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         radioVneck = (RadioButton) findViewById(R.id.rb_vneck);
         radioStraight = (RadioButton) findViewById(R.id.rb_straight);
         radioShaped = (RadioButton) findViewById(R.id.rb_shaped);
+        radioHourglass = (RadioButton) findViewById(R.id.rb_hourglass);
+        radioCropped = (RadioButton) findViewById(R.id.rb_cropped);
 
         if (project.getStsCountAutoManual() == 0) {
             radioAuto.setChecked(true);
@@ -500,6 +505,13 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             radioStraight.setChecked(false);
             radioShaped.setChecked(true);
         }
+        if (project.getCropType().equals("Crop")) {
+            radioCropped.setChecked(true);
+            radioHourglass.setChecked(false);
+        } else {
+            radioCropped.setChecked(false);
+            radioHourglass.setChecked(true);
+        }
     }
 
     public void onItemSelected(AdapterView<?> parent, View view, int pos, long id) {
@@ -511,14 +523,20 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             currentEtListMain = classicEtListMain;
             currentEtListEase = classicEtListEase;
             setNextFocusItems("Classic");
+            // Hide crop selection radio buttons
+            hideCropRadioGroup(true);
         } else if (projType.equals("Double Taper")) {
             currentEtListMain = doubleTaperEtListMain;
             currentEtListEase = doubleTaperEtListEase;
             setNextFocusItems("Double Taper");
+            // Show crop selection radio buttons
+            hideCropRadioGroup(false);
         } else if (projType.equals("Dropped Shoulder")) {
             currentEtListMain = droppedShoulderEtListMain;
             currentEtListEase = droppedShoulderEtListEase;
             setNextFocusItems("Dropped Shoulder");
+            // Hide crop selection radio buttons
+            hideCropRadioGroup(true);
         }
         addValidationMain(currentEtListMain);
         addValidationEase(currentEtListEase, currentEtListMain);
@@ -528,6 +546,11 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
 
         // We only have to do this with the main array list since we are actually hiding the parent, so the ease array list will be handled as well
         showHideReqdFields(currentEtListMain);
+
+        // If this is a cropped top, we need to hide hip height
+        if (project.getCropType().equals("Crop")) {
+            showHipHeight(false);
+        }
 
         // If the spinner is changed we need to check if we should be showing all of the odd/even radio buttons
         RadioButton radioButton = (RadioButton) findViewById(R.id.rb_manual);
@@ -628,6 +651,14 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 return false;
             }
         }
+        // Make sure the hip height is between 1 and 36 inches
+        // TODO - need to make this metric compliant
+        if ((Double.parseDouble(etHipHeight.getText().toString()) < 1d) ||
+                (Double.parseDouble(etHipHeight.getText().toString()) > 36d)) {
+            Toast.makeText(this, "Hip Height must be between 1 and 36 inches.",
+                    Toast.LENGTH_LONG).show();
+            return false;
+        }
         // Otherwise, return true
         return true;
     }
@@ -707,6 +738,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private void setEditTexts(Project project) {
         etProjTitle.setText(project.getProjName());
         etProjDesc.setText(project.getProjDetail());
+        // TODO - deal with this set locale issue as per https://stackoverflow.com/questions/33051309/number-formatting-does-not-take-into-account-locale-settings-consider-using-str
         etSwStsPerInch.setText(Double.toString(roundToHun(project.getSwStsPerInch())));
         etSwRowsPerInch.setText(Double.toString(roundToHun(project.getSwRowsPerInch())));
         etSWSelvedgeSts.setText(Integer.toString(project.getSwSelvedgeSts()));
@@ -1001,6 +1033,57 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         }
     }
 
+    public void onCropRadioButtonClicked(View view) {
+        // Is the button now checked?
+        boolean checked = ((RadioButton) view).isChecked();
+
+        // Check which radio button was clicked
+        switch(view.getId()) {
+            case R.id.rb_cropped:
+                if (checked) {
+                    project.setCropType("Crop");
+                    // Hide the Hip Height
+                    showHipHeight(false);
+                }
+                break;
+            case R.id.rb_hourglass:
+                if (checked) {
+                    project.setCropType("Hourglass");
+                    // Show the Hip Height
+                    showHipHeight(true);
+                }
+                break;
+        }
+    }
+
+    private void showHipHeight(boolean show) {
+        if (show) {
+            ((View) etHipHeight.getParent()).setVisibility(View.VISIBLE);
+        } else {
+            ((View) etHipHeight.getParent()).setVisibility(View.GONE);
+            // Make sure what was entered for hip height before hiding was valid, otherwise reset it
+            // Determine if the numbers are between 1 and 36 inches (or the metric equivalent)
+            boolean outOfRange;
+            if (show_metric) {
+                outOfRange = project.convertItemFromMetric(roundToThou(Double.parseDouble(etHipHeight.getText().toString()))) < 1.0 ||
+                        project.convertItemFromMetric(roundToThou(Double.parseDouble(etHipHeight.getText().toString()))) > 36.0;
+            } else {
+                outOfRange = roundToThou(Double.parseDouble(etHipHeight.getText().toString())) < 1.0 ||
+                        roundToThou(Double.parseDouble(etHipHeight.getText().toString())) > 36.0;
+            }
+            if (outOfRange) {
+                // Set it to 3.0 inches, the default, so we don't have validation problems
+                project.setBodyHipHeight(3.0);
+                // Reset the Hip Height edittext to the new value as well.
+                if (show_metric) {
+                    etHipHeight.setText(Double.toString(project.convertItemToMetric(roundToThou(project.getBodyHipHeight()))));
+                } else {
+                    etHipHeight.setText(Double.toString(roundToThou(project.getBodyHipHeight())));
+                }
+            }
+        }
+    }
+
     private void hideOddEvenSelectors() {
         oddEvenBodyHolder.setVisibility(View.GONE);
         oddEvenSleeveHolder.setVisibility(View.GONE);
@@ -1017,6 +1100,15 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             oddEvenBodyHolder.setVisibility(View.VISIBLE);
             oddEvenSleeveHolder.setVisibility(View.VISIBLE);
             oddEvenDivider.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private void hideCropRadioGroup(boolean hide) {
+        croppedRadioGroupHolder = (LinearLayout) findViewById(R.id.ll_crop_holder);
+        if (hide) {
+            croppedRadioGroupHolder.setVisibility(View.GONE);
+        } else {
+            croppedRadioGroupHolder.setVisibility(View.VISIBLE);
         }
     }
 }

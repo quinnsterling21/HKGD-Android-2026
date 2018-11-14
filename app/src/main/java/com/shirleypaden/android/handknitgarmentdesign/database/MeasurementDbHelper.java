@@ -31,7 +31,7 @@ public class MeasurementDbHelper extends SQLiteOpenHelper {
     }
 
     public void onCreate(SQLiteDatabase db) {
-        db.execSQL(MeasurementContract.Projects.SQL_CREATE_PROJECTS_V5);
+        db.execSQL(MeasurementContract.Projects.SQL_CREATE_PROJECTS_V6);
     }
 
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
@@ -61,6 +61,12 @@ public class MeasurementDbHelper extends SQLiteOpenHelper {
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V4_TO_V5_4_OF_4);
                 // we want both updates, so no break statement here...
             case 5:
+                db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V5_TO_V6_1_OF_4);
+                db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V5_TO_V6_2_OF_4);
+                db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V5_TO_V6_3_OF_4);
+                db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V5_TO_V6_4_OF_4);
+                // we want both updates, so no break statement here...
+            case 6:
                 // the next item we need to update
         }
     }
