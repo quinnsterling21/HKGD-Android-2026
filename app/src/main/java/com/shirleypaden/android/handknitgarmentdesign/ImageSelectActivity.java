@@ -17,6 +17,7 @@ public class ImageSelectActivity extends AppCompatActivity {
     private Button btnBackNeck;
     private Button btnFrontNeck;
     private Button btnDtLowerBody;
+    private Button btnStLowerBody;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +39,7 @@ public class ImageSelectActivity extends AppCompatActivity {
         btnBackNeck = (Button) findViewById(R.id.btn_back_neck);
         btnFrontNeck = (Button) findViewById(R.id.btn_front_neck);
         btnDtLowerBody = (Button) findViewById(R.id.btn_dt_lower_body);
+        btnStLowerBody = (Button) findViewById(R.id.btn_st_lower_body);
 
         // Add button click listeners
         btnCap.setOnClickListener(new View.OnClickListener() {
@@ -94,6 +96,16 @@ public class ImageSelectActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+        btnStLowerBody.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Bundle bundle = new Bundle();
+                bundle.putParcelable("PROJECT", project);
+                Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
+                intent.putExtras(bundle);
+                intent.putExtra(IMAGE_TYPE, "STLOWERBODY");
+                startActivity(intent);
+            }
+        });
 
         // Show and hide the correct buttons
         showCorrectButtons();
@@ -106,18 +118,28 @@ public class ImageSelectActivity extends AppCompatActivity {
             btnBackNeck.setVisibility(View.VISIBLE);
             btnFrontNeck.setVisibility(View.VISIBLE);
             btnDtLowerBody.setVisibility(View.GONE);
+            btnStLowerBody.setVisibility(View.GONE);
+        } else if (project.getProjType().equals("Single Taper")) {
+            btnCap.setVisibility(View.VISIBLE);
+            btnArmhole.setVisibility(View.VISIBLE);
+            btnBackNeck.setVisibility(View.VISIBLE);
+            btnFrontNeck.setVisibility(View.VISIBLE);
+            btnDtLowerBody.setVisibility(View.GONE);
+            btnStLowerBody.setVisibility(View.VISIBLE);
         } else if (project.getProjType().equals("Double Taper")) {
             btnCap.setVisibility(View.VISIBLE);
             btnArmhole.setVisibility(View.VISIBLE);
             btnBackNeck.setVisibility(View.VISIBLE);
             btnFrontNeck.setVisibility(View.VISIBLE);
             btnDtLowerBody.setVisibility(View.VISIBLE);
+            btnStLowerBody.setVisibility(View.GONE);
         } else if (project.getProjType().equals("Dropped Shoulder")) {
             btnCap.setVisibility(View.GONE);
             btnArmhole.setVisibility(View.GONE);
             btnBackNeck.setVisibility(View.VISIBLE);
             btnFrontNeck.setVisibility(View.VISIBLE);
             btnDtLowerBody.setVisibility(View.GONE);
+            btnStLowerBody.setVisibility(View.GONE);
         }
     }
 

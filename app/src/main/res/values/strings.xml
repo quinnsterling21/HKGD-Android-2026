@@ -61,6 +61,7 @@
     <string name="bm_sw_selvedge_sts">Selvedge Stitches</string>
     <string-array name="design_types_array">
         <item>Classic</item>
+        <item>Single Taper</item>
         <item>Double Taper</item>
         <item>Dropped Shoulder</item>
     </string-array>

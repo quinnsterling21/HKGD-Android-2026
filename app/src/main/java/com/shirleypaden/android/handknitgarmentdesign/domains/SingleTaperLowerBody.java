@@ -1,6 +1,7 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
 import android.content.Context;
+import android.util.Log;
 import android.view.View;
 
 import java.util.ArrayList;
@@ -258,9 +259,6 @@ public class SingleTaperLowerBody extends SweaterOutline {
                 shownSquares = shownSquares + 2;
             }
         }
-        // Drop the final stitch we took away
-        graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
-        colNum++;
 
         // Middle section
         // Since we are including the waist rows add them here
@@ -274,12 +272,8 @@ public class SingleTaperLowerBody extends SweaterOutline {
             }
         }
 
-        // Since we are including the waist, we need to drop the waist rows so we can start the lower shaping area increases
+        // Remove the upper work even rows
         shownSquares = shownSquares - rowsUpperWorkEven;
-
-        // Pop the first stitch
-        graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
-        colNum++;
 
         // Right section
         // First reverse the stitch drops
@@ -290,6 +284,8 @@ public class SingleTaperLowerBody extends SweaterOutline {
                 shownSquares = shownSquares - 2;
             }
             if (stsDrops.get(j) != 0) {
+                Log.d("ST TEST", "colNum: " + colNum);
+                Log.d("ST TEST", "GraphicArray size: " + graphicArray.length);
                 graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
                 if (colNum < (graphicArray.length - 1)) {
                     // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
