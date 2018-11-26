@@ -1,8 +1,14 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
 import android.content.Context;
+import android.graphics.Color;
+import android.graphics.Typeface;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -230,6 +236,20 @@ public class SingleTaperLowerBody extends SweaterOutline {
             }
         }
 
+        // Distribute zeros, half on front and half on back
+        int initialZeroCount = 0;
+        for (int i = 0; i < stitchDrops.size(); i++) {
+            if (stitchDrops.get(i) == 0) {
+                initialZeroCount++;
+            } else {
+                break;
+            }
+        }
+        for (int j = 0; j < (initialZeroCount / 2); j++) {
+            stitchDrops.remove(0);
+            stitchDrops.add(0);
+        }
+
         return stitchDrops;
     }
 
@@ -323,5 +343,79 @@ public class SingleTaperLowerBody extends SweaterOutline {
                 stLowerBodyGraphicArray[j][i] = tempGraphicArray[j][totalRows - 1 - i];
             }
         }
+    }
+
+    @Override
+    public void addStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels,
+                                              RelativeLayout relativeLayout) {
+        boolean emptyCol;
+        int startCol = 0;
+        int endCol = 0;
+
+        // Find the start and end of the gap
+        for (int i = 0; i < graphicArray.length; i++) {
+            emptyCol = true;
+            for (int j = 0; j < graphicArray[0].length; j++) {
+                // Loop through every row in the column, and if we hit a true then set emptyCol to false and break out
+                if (graphicArray[i][j] == true) {
+                    emptyCol = false;
+                    break;
+                }
+            }
+            if (emptyCol) {
+                if (startCol == 0) {
+                    startCol = i;
+                    endCol = i;
+                } else {
+                    if (i > endCol) {
+                        endCol = i;
+                    }
+                }
+            }
+        }
+
+        // Add shelf textviews with the width of the missing rows
+        // At the top
+        addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
+                5, graphicArray[0].length, "- -" + dt_top_cols + "- -");
+        // In the middle
+        //addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
+        //        graphicArray[0].length / 2 - 1, graphicArray[0].length, "- - -");
+        addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
+                graphicArray[0].length / 2, graphicArray[0].length, "- -" + dt_top_cols + "- -");
+        // At the bottom
+        addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
+                graphicArray[0].length - 5, graphicArray[0].length, "- -" + dt_top_cols + "- -");
+    }
+
+    public void addShelfTextViewMiddleCols(Context context, RelativeLayout relativeLayout, int sqSizeInPixels, int leftSquareCount,
+                                           int squaresWide, int rowOfShelf, int totalRows, String tvText) {
+        int leftMargin = leftSquareCount * sqSizeInPixels;
+        int topMargin;
+        if (rowOfShelf > 1) {
+            topMargin = (rowOfShelf - 2) * sqSizeInPixels;
+        } else if (rowOfShelf > 0) {
+            topMargin = (rowOfShelf - 1) * sqSizeInPixels;
+        } else {
+            topMargin = rowOfShelf * sqSizeInPixels;
+        }
+        int bottomMargin = (totalRows - rowOfShelf) * sqSizeInPixels;
+        TextView textView = new TextView(context);
+        RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        );
+        tvparams.setMargins(leftMargin, topMargin, 0, bottomMargin);
+        tvparams.width = squaresWide * sqSizeInPixels;
+        textView.setLayoutParams(tvparams);
+        textView.setTextSize(18);
+        textView.setTextColor(Color.parseColor("#000000"));
+        textView.setGravity(Gravity.CENTER);
+        textView.setPadding(5, 0, 5, 0);
+        textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
+        textView.setLines(1);
+        textView.setText(tvText);
+
+        relativeLayout.addView(textView);
     }
 }
