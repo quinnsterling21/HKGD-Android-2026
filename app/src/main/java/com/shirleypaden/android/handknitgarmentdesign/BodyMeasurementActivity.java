@@ -231,7 +231,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etHipsEase.setNextFocusDownId(R.id.NeckDepth);
                 etNeckDepth.setNextFocusDownId(R.id.UpperArm);
                 etUpperArm.setNextFocusDownId(R.id.UpperArmEase);
-                etUpperArmEase.setNextFocusDownId(R.id.HipHeight);
+                etUpperArmEase.setNextFocusDownId(R.id.LenWaistToUnderarm);
+                etLenWaistToUnderarm.setNextFocusDownId(R.id.LenWaistToHip);
+                etLenWaistToHip.setNextFocusDownId(R.id.HipHeight);
                 break;
             case "Double Taper":
                 etShoulderWidth.setNextFocusDownId(R.id.ChestBust);
