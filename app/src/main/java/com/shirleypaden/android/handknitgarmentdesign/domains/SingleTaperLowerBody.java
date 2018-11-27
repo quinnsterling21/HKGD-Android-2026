@@ -3,7 +3,6 @@ package com.shirleypaden.android.handknitgarmentdesign.domains;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -77,9 +76,9 @@ public class SingleTaperLowerBody extends SweaterOutline {
             measWaistToHip = 1.5;
         }
 
-        double measShapingArea = measWaistToBust + measWaistToHip - measBustWorkEven - measLowerWorkEvenForCalcs;
+        double measShapingArea = measWaistToBust + measWaistToHip - measBustWorkEven - measHipWorkEven;
 
-        // Ddd a default value if measShapingArea is negative so we avoid a crash
+        // Add a default value if measShapingArea is negative so we avoid a crash
         if (measShapingArea < 0.0) {
             measShapingArea = 1.0;
         }
@@ -123,30 +122,33 @@ public class SingleTaperLowerBody extends SweaterOutline {
             narrowestCols = stsBust;
         }
 
+        // Figure out the total rows
+        double hipToUnderarm = measWaistToHip + measWaistToBust;
+        int totalRows = (int) roundToNearestEven(rpi * hipToUnderarm);
+
         // Calculate rows between the major measurements
         // Rounding up or down here is according to pg 108 of Knitwear Design Workshop
         // 9/18/18 - Changed this to be just round to the nearest even instead of the round up/down to the nearest even as per pg 108
         int rowsBustWorkEven = (int) roundToNearestEven(rpi * measBustWorkEven);
-        int rowsShapingArea = (int) roundToNearestEven(rpi * measShapingArea);
         int rowsHipWorkEven;
         int rowsLowerWorkEvenForCalcs;
         if (cropped) {
-            rowsHipWorkEven = 0;
-            rowsLowerWorkEvenForCalcs = 0;
+            // We need to add one (or two?) rows to the bottom (as the work even) or it will seem
+            // like the first stitch drop disappeared
+            rowsHipWorkEven = 2;
         } else {
             rowsHipWorkEven = (int) roundToNearestEven(rpi * measHipWorkEven);
             rowsLowerWorkEvenForCalcs = (int) roundToNearestEven(rpi * measLowerWorkEvenForCalcs);
         }
-
-        // Figure out the total rows, and determine the waist rows as the left overs
-        double hipToUnderarm = measWaistToHip + measWaistToBust;
-        int totalRows = (int) roundToNearestEven(rpi * hipToUnderarm);
+        // Whatever is left over goes into the shaping area
+        //int rowsShapingArea = (int) roundToNearestEven(rpi * measShapingArea);
+        int rowsShapingArea = totalRows - rowsBustWorkEven - rowsHipWorkEven;
 
         // Figure out stitch drop input values for lower shaping area
         int totalStsDroppedPerSide = (Math.abs(stsHips - stsBust) / 2);
 
         // Figure out the stitch drop order
-        ArrayList<Integer> stShapingStsDrops = stitchDropOrderSingleTaper(totalRows, totalStsDroppedPerSide);
+        ArrayList<Integer> stShapingStsDrops = stitchDropOrderSingleTaper(rowsShapingArea, totalStsDroppedPerSide);
 
         // The graphic array
         stLowerBodyGraphicArray = new boolean[totalCols][totalRows];
@@ -258,7 +260,7 @@ public class SingleTaperLowerBody extends SweaterOutline {
         // Lower work even and lower shaping area
         int shownSquares = rowsLowerWorkEven;
         int colNum = 0;
-        int lastIndex = stsDrops.size() - 1;
+        int lastIndex = stsDrops.size();
 
         if (flip) {
             Collections.reverse(stsDrops);
@@ -267,14 +269,14 @@ public class SingleTaperLowerBody extends SweaterOutline {
         // Left side
         // Lower shaping area increases
         for (int i = 0; i < stsDrops.size(); i++) {
-            if (stsDrops.get(i) != 0) {
+            for (int j = 0; j < stsDrops.get(i); j++) {
                 graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
                 if (colNum < (graphicArray.length - 1)) {
                     // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
                     colNum++;
                 }
             }
-            if (i <= lastIndex) {
+            if (i < lastIndex) {
                 // Each drop happens over 2 rows
                 shownSquares = shownSquares + 2;
             }
@@ -299,13 +301,11 @@ public class SingleTaperLowerBody extends SweaterOutline {
         // First reverse the stitch drops
         Collections.reverse(stsDrops);
         // Lower shaping area increases
-        for (int j = 0; j < stsDrops.size(); j++) {
-            if (j <= lastIndex) {
+        for (int i = 0; i < stsDrops.size(); i++) {
+            if (i < lastIndex) {
                 shownSquares = shownSquares - 2;
             }
-            if (stsDrops.get(j) != 0) {
-                Log.d("ST TEST", "colNum: " + colNum);
-                Log.d("ST TEST", "GraphicArray size: " + graphicArray.length);
+            for (int j = 0; j < stsDrops.get(i); j++) {
                 graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
                 if (colNum < (graphicArray.length - 1)) {
                     // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
