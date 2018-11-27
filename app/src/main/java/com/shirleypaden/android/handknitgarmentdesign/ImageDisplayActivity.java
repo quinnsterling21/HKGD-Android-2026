@@ -166,7 +166,12 @@ public class ImageDisplayActivity extends AppCompatActivity
     public void clickPrint(View view) {
         View content = findViewById(R.id.rl_image_display);
         if (content != null) {
-            Bitmap bitmap = loadBitmapFromView(content);
+            Bitmap bitmap = null;
+            try {
+                bitmap = loadBitmapFromView(content);
+            } catch (OutOfMemoryError oome) {
+                // TODO - what should we do with this error?
+            }
             if (bitmap != null) {
                 printBitmap(bitmap);
             }
