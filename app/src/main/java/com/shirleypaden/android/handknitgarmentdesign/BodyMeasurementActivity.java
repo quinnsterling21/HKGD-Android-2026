@@ -425,7 +425,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         circumferenceOfGarment.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View v) {
-                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_19,
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_20,
                         Toast.LENGTH_LONG).show();
                 return true;
             }
@@ -433,7 +433,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         neckToWrist.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View v) {
-                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_20,
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_21,
                         Toast.LENGTH_LONG).show();
                 return true;
             }
@@ -441,7 +441,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         hipHeight.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View v) {
-                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_21,
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_19,
                         Toast.LENGTH_LONG).show();
                 return true;
             }
