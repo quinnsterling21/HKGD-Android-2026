@@ -63,6 +63,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private List<EditText> currentEtListEase;
     private List<EditText> classicEtListMain;
     private List<EditText> classicEtListEase;
+    private List<EditText> singleTaperEtListMain;
+    private List<EditText> singleTaperEtListEase;
     private List<EditText> doubleTaperEtListMain;
     private List<EditText> doubleTaperEtListEase;
     private List<EditText> droppedShoulderEtListMain;
@@ -218,6 +220,20 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etNeckDepth.setNextFocusDownId(R.id.UpperArm);
                 etUpperArm.setNextFocusDownId(R.id.UpperArmEase);
                 //etUpperArmEase.setNextFocusDownId(R.id.);
+                break;
+            case "Single Taper":
+                etShoulderWidth.setNextFocusDownId(R.id.ChestBust);
+                etChestBust.setNextFocusDownId(R.id.ChestBustEase);
+                etChestBustEase.setNextFocusDownId(R.id.ArmholeDepth);
+                etArmholeDepth.setNextFocusDownId(R.id.ArmholeDepthEase);
+                etArmholeDepthEase.setNextFocusDownId(R.id.Hips);
+                etHips.setNextFocusDownId(R.id.HipsEase);
+                etHipsEase.setNextFocusDownId(R.id.NeckDepth);
+                etNeckDepth.setNextFocusDownId(R.id.UpperArm);
+                etUpperArm.setNextFocusDownId(R.id.UpperArmEase);
+                etUpperArmEase.setNextFocusDownId(R.id.LenWaistToUnderarm);
+                etLenWaistToUnderarm.setNextFocusDownId(R.id.LenWaistToHip);
+                etLenWaistToHip.setNextFocusDownId(R.id.HipHeight);
                 break;
             case "Double Taper":
                 etShoulderWidth.setNextFocusDownId(R.id.ChestBust);
@@ -409,7 +425,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         circumferenceOfGarment.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View v) {
-                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_19,
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_20,
                         Toast.LENGTH_LONG).show();
                 return true;
             }
@@ -417,7 +433,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         neckToWrist.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View v) {
-                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_20,
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_21,
                         Toast.LENGTH_LONG).show();
                 return true;
             }
@@ -425,7 +441,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         hipHeight.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View v) {
-                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_21,
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_19,
                         Toast.LENGTH_LONG).show();
                 return true;
             }
@@ -525,6 +541,12 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             setNextFocusItems("Classic");
             // Hide crop selection radio buttons
             hideCropRadioGroup(true);
+        } else if (projType.equals("Single Taper")) {
+            currentEtListMain = singleTaperEtListMain;
+            currentEtListEase = singleTaperEtListEase;
+            setNextFocusItems("Single Taper");
+            // Show crop selection radio buttons
+            hideCropRadioGroup(false);
         } else if (projType.equals("Double Taper")) {
             currentEtListMain = doubleTaperEtListMain;
             currentEtListEase = doubleTaperEtListEase;
@@ -918,6 +940,11 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etNeckDepth, etUpperArm));
         classicEtListEase = new ArrayList<>(Arrays.asList(null, etChestBustEase, etArmholeDepthEase,
                 null, etUpperArmEase));
+
+        singleTaperEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth,
+                etNeckDepth, etUpperArm, etHips, etLenWaistToHip, etLenWaistToUnderarm, etHipHeight));
+        singleTaperEtListEase = new ArrayList<>(Arrays.asList(null, etChestBustEase, etArmholeDepthEase,
+                null, etUpperArmEase, etHipsEase, null, null, null));
 
         doubleTaperEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth,
                 etNeckDepth, etUpperArm, etWaist, etHips, etLenWaistToHip, etLenWaistToUnderarm, etHipHeight));

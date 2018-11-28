@@ -14,6 +14,7 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.DoubleTaperLowerBo
 import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeckVneck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
+import com.shirleypaden.android.handknitgarmentdesign.domains.SingleTaperLowerBody;
 import com.shirleypaden.android.handknitgarmentdesign.domains.SleeveCap;
 
 /**
@@ -104,6 +105,10 @@ public class ImageFragment extends Fragment {
                 case "DTLOWERBODY":
                     // Double taper lower body
                     new DoubleTaperLowerBody(project, sqSizeInPixels, getActivity(), rootView);
+                    break;
+                case "STLOWERBODY":
+                    // Double taper lower body
+                    new SingleTaperLowerBody(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 default:
                     break;

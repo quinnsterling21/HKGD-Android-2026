@@ -201,19 +201,33 @@ public class ImageDisplayActivity extends AppCompatActivity
 
             // Now pad our bitmap and return it
             return padBitmap(bitmap, paddingToAdd_x, paddingToAdd_y);
-        } catch (Exception e) {
+        } catch (OutOfMemoryError e) {
             return null;
         }
     }
 
-    public Bitmap padBitmap(Bitmap Src, int padding_x, int padding_y) {
+    public Bitmap padBitmap(Bitmap src, int padding_x, int padding_y) {
+        Bitmap workingImage = src;
+        if (src.getByteCount() > 100000000) {
+            // If the image is large, we decrease its width and height by half, thus reducing its
+            // size in memory to a quarter of where we started.
+            workingImage = Bitmap.createScaledBitmap(
+                    src,
+                    src.getWidth() / 2,
+                    src.getHeight() / 2,
+                    true);
+        }
+
+        // Now let's pad the bitmap
         Bitmap outputImage = Bitmap.createBitmap(
-                Src.getWidth() + (2 * padding_x),
-                Src.getHeight() + (2 * padding_y),
+                workingImage.getWidth() + (2 * padding_x),
+                workingImage.getHeight() + (2 * padding_y),
                 Bitmap.Config.ARGB_8888);
+
         Canvas can = new Canvas(outputImage);
-        can.drawARGB(0,0,0,0); //This represents "drawing" a clear background
-        can.drawBitmap(Src, padding_x, padding_y, null); // This will offset the image by x, y
+        can.drawARGB(0, 0, 0, 0); //This represents "drawing" a clear background
+        can.drawBitmap(workingImage, padding_x, padding_y, null); // This will offset the image by x, y
+
         return outputImage;
     }
 
