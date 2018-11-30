@@ -822,4 +822,96 @@ public class SweaterOutline extends AppCompatActivity {
     public int getNeckStsWide(int totalStsWide, int shoulderStsWide) {
         return (totalStsWide - (shoulderStsWide * 2));
     }
+
+    public ArrayList<Integer> linearStitchDropOrder(int rowsToDropOver, int stsToDrop) {
+        ArrayList<Integer> stitchDrops = new ArrayList<>();
+
+        // We can only drop sts every two rows
+        int totalDropsPerSide = rowsToDropOver / 2;
+
+        // This is the linear sts per drop
+        double slope = (double) stsToDrop / (double) totalDropsPerSide;
+
+        double stsHolder = 0;
+        for (int i = 0; i < totalDropsPerSide; i++) {
+            if (i == (totalDropsPerSide - 1)) {
+                // Figure out how many stitches are in the drops array so far
+                int sumOfStitchDrops = 0;
+                for (int sts : stitchDrops) {
+                    sumOfStitchDrops += sts;
+                }
+                // Add the remaining sts in the last drop
+                int finalSts = Math.max(0, stsToDrop - sumOfStitchDrops);
+                stitchDrops.add(finalSts);
+            } else {
+                stsHolder += slope;
+                if (stsHolder >= 1.0) {
+                    stitchDrops.add((int) stsHolder);
+                    stsHolder -= (int) stsHolder;
+                } else {
+                    stitchDrops.add(0);
+                }
+            }
+        }
+
+        // Distribute the initial zeros, half on front and half on back. This changes this
+        // array [0,0,0,0,1,0,0,0,0,1] to [0,0,1,0,0,0,0,1,0,0] which is more even.
+        int initialZeroCount = 0;
+        for (int i = 0; i < stitchDrops.size(); i++) {
+            if (stitchDrops.get(i) == 0) {
+                initialZeroCount++;
+            } else {
+                break;
+            }
+        }
+        for (int j = 0; j < (initialZeroCount / 2); j++) {
+            stitchDrops.remove(0);
+            stitchDrops.add(0);
+        }
+
+        return stitchDrops;
+    }
+
+    private ArrayList<Integer> shirleysShapingFormula(int divisor, int dividend) {
+        /*
+         * @param   divisor     The divisor represents the stitches to drop/add
+         * @param   dividend    The dividend represents the number of rows to drop/add over
+         * @return              An array with the sts to drop per row
+         */
+
+        // This is the shaping formula from page 70 of Shirley's book
+
+        ArrayList<Integer> stsList = new ArrayList<>();
+
+        if (divisor != 0) {
+            // The quotient is the number of stitches in the first decrease (or increase) interval
+            int quotient = Math.abs(dividend) / Math.abs(divisor);
+            // The remainder is the number of stitches in the second decrease (or increase) interval
+            int remainder = Math.abs(dividend) % Math.abs(divisor);
+
+            int expandedRemainder = Math.abs(divisor) - remainder;
+            int expandedQuotient = quotient + 1;
+
+            /*
+             * Add/drop one stitch every <quotient> rows <expanded remainder> times,
+             * then add/drop one stitch every <expanded quotient> rows <remainder> times
+             */
+
+            for (int i = 0; i < expandedRemainder; i++) {
+                for (int j = 0; j < (quotient - 1); j++) {
+                    stsList.add(0);
+                }
+                stsList.add(1);
+            }
+
+            for (int k = 0; k < remainder; k++) {
+                for (int m = 0; m < (expandedQuotient - 1); m++) {
+                    stsList.add(0);
+                }
+                stsList.add(1);
+            }
+        }
+
+        return stsList;
+    }
 }

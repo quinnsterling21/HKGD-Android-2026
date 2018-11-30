@@ -52,20 +52,11 @@ public class SingleTaperLowerBody extends SweaterOutline {
         // On 10/18/18 Shirley requested that we have the user pick this value (limited to
         // between 1” and 36”).
         double measHipWorkEven = project.getBodyHipHeight();
-        // For some of our calcs we still need the 3" measurement, for example when the hip
-        // height is greater than 3" for when we are making a dress
-        double measLowerWorkEvenForCalcs;
-        if (measHipWorkEven > 3.0) {
-            measLowerWorkEvenForCalcs = 3.0;
-        } else {
-            measLowerWorkEvenForCalcs = measHipWorkEven;
-        }
 
         cropped = project.getCropType().equals("Crop");
         // If we have a crop top, the lower work even doesn't exist so set it to zero
         if (cropped) {
             measHipWorkEven = 0.0;
-            measLowerWorkEvenForCalcs = 0.0;
         }
 
         // Per Shirley's email on 2/12/18, this is waist to bust measurement
@@ -74,13 +65,6 @@ public class SingleTaperLowerBody extends SweaterOutline {
         // Make sure hip to waist measurement is at least 1.5 inches
         if (measWaistToHip < 1.5) {
             measWaistToHip = 1.5;
-        }
-
-        double measShapingArea = measWaistToBust + measWaistToHip - measBustWorkEven - measHipWorkEven;
-
-        // Add a default value if measShapingArea is negative so we avoid a crash
-        if (measShapingArea < 0.0) {
-            measShapingArea = 1.0;
         }
 
         // Calculate stitches across each major measurement
@@ -131,24 +115,21 @@ public class SingleTaperLowerBody extends SweaterOutline {
         // 9/18/18 - Changed this to be just round to the nearest even instead of the round up/down to the nearest even as per pg 108
         int rowsBustWorkEven = (int) roundToNearestEven(rpi * measBustWorkEven);
         int rowsHipWorkEven;
-        int rowsLowerWorkEvenForCalcs;
         if (cropped) {
             // We need to add one (or two?) rows to the bottom (as the work even) or it will seem
             // like the first stitch drop disappeared
             rowsHipWorkEven = 2;
         } else {
             rowsHipWorkEven = (int) roundToNearestEven(rpi * measHipWorkEven);
-            rowsLowerWorkEvenForCalcs = (int) roundToNearestEven(rpi * measLowerWorkEvenForCalcs);
         }
         // Whatever is left over goes into the shaping area
-        //int rowsShapingArea = (int) roundToNearestEven(rpi * measShapingArea);
         int rowsShapingArea = totalRows - rowsBustWorkEven - rowsHipWorkEven;
 
         // Figure out stitch drop input values for lower shaping area
         int totalStsDroppedPerSide = (Math.abs(stsHips - stsBust) / 2);
 
         // Figure out the stitch drop order
-        ArrayList<Integer> stShapingStsDrops = stitchDropOrderSingleTaper(rowsShapingArea, totalStsDroppedPerSide);
+        ArrayList<Integer> stShapingStsDrops = linearStitchDropOrder(rowsShapingArea, totalStsDroppedPerSide);
 
         // The graphic array
         stLowerBodyGraphicArray = new boolean[totalCols][totalRows];
@@ -205,54 +186,6 @@ public class SingleTaperLowerBody extends SweaterOutline {
         }
 
         return dtSmallerGraphicArray;
-    }
-
-    public ArrayList<Integer> stitchDropOrderSingleTaper(int rowsToDropOver, int stsToDrop) {
-        ArrayList<Integer> stitchDrops = new ArrayList<>();
-
-        // We can only drop sts every two rows
-        int totalDropsPerSide = rowsToDropOver / 2;
-
-        // This is the linear sts per drop
-        double slope = (double) stsToDrop / (double) totalDropsPerSide;
-
-        double stsHolder = 0;
-        for (int i = 0; i < totalDropsPerSide; i++) {
-            if (i == (totalDropsPerSide - 1)) {
-                // Figure out how many stitches are in the drops array so far
-                int sumOfStitchDrops = 0;
-                for (int sts : stitchDrops) {
-                    sumOfStitchDrops += sts;
-                }
-                // Add the remaining sts in the last drop
-                int finalSts = Math.max(0, stsToDrop - sumOfStitchDrops);
-                stitchDrops.add(finalSts);
-            } else {
-                stsHolder += slope;
-                if (stsHolder >= 1.0) {
-                    stitchDrops.add((int) stsHolder);
-                    stsHolder -= (int) stsHolder;
-                } else {
-                    stitchDrops.add(0);
-                }
-            }
-        }
-
-        // Distribute zeros, half on front and half on back
-        int initialZeroCount = 0;
-        for (int i = 0; i < stitchDrops.size(); i++) {
-            if (stitchDrops.get(i) == 0) {
-                initialZeroCount++;
-            } else {
-                break;
-            }
-        }
-        for (int j = 0; j < (initialZeroCount / 2); j++) {
-            stitchDrops.remove(0);
-            stitchDrops.add(0);
-        }
-
-        return stitchDrops;
     }
 
     private void stTaper(int rowsLowerWorkEven, int rowsUpperWorkEven, int totalRows, int stsMiddleCols,
