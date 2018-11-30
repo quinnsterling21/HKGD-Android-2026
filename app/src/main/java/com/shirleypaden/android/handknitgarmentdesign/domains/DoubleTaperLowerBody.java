@@ -12,8 +12,6 @@ import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
-import java.util.Set;
 
 public class DoubleTaperLowerBody extends SweaterOutline {
     private boolean[][] dtLowerBodyGraphicArray;
@@ -58,52 +56,11 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         // On 10/18/18 Shirley requested that we have the user pick this value (limited to
         // between 1” and 36”).
         double measLowerWorkEven = project.getBodyHipHeight();
-        // For some of our calcs we still need the 3" measurement, for example when the hip
-        // height is greater than 3" for when we are making a dress
-        double measLowerWorkEvenForCalcs;
-        if (measLowerWorkEven > 3.0) {
-            measLowerWorkEvenForCalcs = 3.0;
-        } else {
-            measLowerWorkEvenForCalcs = measLowerWorkEven;
-        }
 
         cropped = project.getCropType().equals("Crop");
         // If we have a crop top, the lower work even doesn't exist so set it to zero
         if (cropped) {
             measLowerWorkEven = 0.0;
-            measLowerWorkEvenForCalcs = 0.0;
-        }
-
-        // Per Shirley's email on 2/12/18, this is waist to bust measurement
-        double measWaistToBust = project.getBodyLenWaistToUnderarm() + project.getBodyLenWaistToUnderarmEase();
-        //double measWaistToHip = project.getBodyLenWaistToHip() + project.getBodyLenWaistToHipEase();
-        double measWaistToHip = project.getBodyLenWaistToHip();
-        // Make sure hip to waist measurement is at least 1.5 inches
-        if (measWaistToHip < 1.5) {
-            measWaistToHip = 1.5;
-        }
-
-        double measUpperShapingArea = measWaistToBust - measUpperWorkEven - (0.5 * measWaistHeight);
-        double measLowerShapingArea = measWaistToHip - measLowerWorkEvenForCalcs - (0.5 * measWaistHeight);
-
-        // Make sure lower shaping area is not negative
-        if (measLowerShapingArea < 0.0) {
-            measLowerShapingArea = 0.0;
-        }
-
-        // Handle cases where user puts in impossible measurements
-        if (measUpperShapingArea < 0.0) {
-            measUpperWorkEven = 1.0;
-            measUpperShapingArea = measWaistToBust - measUpperWorkEven;
-        }
-        // Check one more time
-        if (measUpperShapingArea < 0.0) {
-            measUpperWorkEven = 0.0;
-            measUpperShapingArea = measWaistToBust - measUpperWorkEven;
-        }
-        // And add a default value if measUpperShapingArea is still negative so we avoid a crash
-        if (measUpperShapingArea < 0.0) {
-            measUpperShapingArea = 1.0;
         }
 
         // Calculate stitches across each major measurement
@@ -156,27 +113,40 @@ public class DoubleTaperLowerBody extends SweaterOutline {
             narrowestCols = stsBust;
         }
 
+        // Figure out total rows
+        // Per Shirley's email on 2/12/18, this is waist to bust measurement
+        double measWaistToBust = project.getBodyLenWaistToUnderarm() + project.getBodyLenWaistToUnderarmEase();
+        double measWaistToHip = project.getBodyLenWaistToHip();
+
+        double measUpperShapingArea = measWaistToBust - measUpperWorkEven - (0.5 * measWaistHeight);
+        double measLowerShapingArea = measWaistToHip - (0.5 * measWaistHeight);
+
         // Calculate rows between the major measurements
         // Rounding up or down here is according to pg 108 of Knitwear Design Workshop
         // 9/18/18 - Changed this to be just round to the nearest even instead of the round up/down to the nearest even as per pg 108
         int rowsUpperWorkEven = (int) roundToNearestEven(rpi * measUpperWorkEven);
         int rowsUpperShapingArea = (int) roundToNearestEven(rpi * measUpperShapingArea);
         int rowsLowerWorkEven;
-        int rowsLowerWorkEvenForCalcs;
+
         if (cropped) {
             rowsLowerWorkEven = 0;
-            rowsLowerWorkEvenForCalcs = 0;
         } else {
             rowsLowerWorkEven = (int) roundToNearestEven(rpi * measLowerWorkEven);
-            rowsLowerWorkEvenForCalcs = (int) roundToNearestEven(rpi * measLowerWorkEvenForCalcs);
         }
 
         int rowsLowerShapingArea = (int) roundToNearestEven(rpi * measLowerShapingArea);
+
         // Figure out the total rows, and determine the waist rows as the left overs
         double hipToUnderarm = measWaistToHip + measWaistToBust;
         int totalRows = (int) roundToNearestEven(rpi * hipToUnderarm);
         //int rowsWaist = (int) roundToNearestEven(rpi * measWaistHeight);
-        int rowsWaist = totalRows - rowsUpperWorkEven - rowsUpperShapingArea - rowsLowerShapingArea - rowsLowerWorkEvenForCalcs;
+        int rowsWaist = totalRows - rowsUpperWorkEven - rowsUpperShapingArea - rowsLowerShapingArea;
+
+        // Make sure we have positive numbers for row counts so we don't crash
+        rowsUpperWorkEven = Math.max(rowsUpperWorkEven, 2);
+        rowsUpperShapingArea = Math.max(rowsUpperShapingArea, 2);
+        rowsWaist = Math.max(rowsWaist, 2);
+        rowsLowerShapingArea = Math.max(rowsLowerShapingArea, 2);
 
         // Figure out stitch drop input values for lower shaping area
         int totalStsDroppedPerSide = (Math.abs(stsHips - stsWaist) / 2);
@@ -199,12 +169,10 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         stitchesToDropUpperShaping--;
 
         // Figure out the stitch drop order
-        ArrayList<Integer> dtLowerShapingStsDrops = shapingFormulaDoubleTaper(stitchesToDropLowerShaping,
-                rowsToDropOverLowerShaping / 2,
-                true);
-        ArrayList<Integer> dtUpperShapingStsDrops = shapingFormulaDoubleTaper(stitchesToDropUpperShaping,
-                rowsToDropOverUpperShaping / 2,
-                false);
+        ArrayList<Integer> dtLowerShapingStsDrops = linearStitchDropOrder(rowsToDropOverLowerShaping,
+                stitchesToDropLowerShaping);
+        ArrayList<Integer> dtUpperShapingStsDrops = linearStitchDropOrder(rowsToDropOverUpperShaping,
+                stitchesToDropUpperShaping);
 
         // Add back the initially dropped stitch and 2 rows from above, if needed
         if (stitchesToDropLowerShaping != 0) {
@@ -393,63 +361,6 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         }
     }
 
-    private void dtLowerBodyTaperTopWaistBigger(int rowsWorkEven, int totalRows, int stsMiddleCols,
-                                                       ArrayList<Integer> stsDrops, boolean[][] graphicArray) {
-        int shownSquares = 0;
-        int colNum = 0;
-        int lastIndex = stsDrops.size() - 1;
-
-        // Add a square as an offset
-        shownSquares++;
-
-        // Left side
-        // Lower shaping area increases
-        for (int i = 0; i < stsDrops.size(); i++) {
-            if (stsDrops.get(i) != 0) {
-                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
-                if (colNum < (graphicArray.length - 1)) {
-                    // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
-                    colNum++;
-                }
-            }
-            if (i < lastIndex) {
-                shownSquares = shownSquares + 2;
-            }
-        }
-
-        // Middle section
-        // Since we are including the bust rows add them here, and remove the offset we added above
-        shownSquares = shownSquares + rowsWorkEven - 1;
-
-        for (int i = 0; i < stsMiddleCols; i++) {
-            graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
-            if (colNum < (graphicArray.length - 1)) {
-                // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
-                colNum++;
-            }
-        }
-
-        // Since we are including the bust, we need to drop the bust rows so we can start the lower shaping area increases
-        shownSquares = shownSquares - rowsWorkEven;
-
-        // Right section
-        // First reverse the stitch drops
-        Collections.reverse(stsDrops);
-        // Lower shaping area increases
-        for (int j = 0; j < stsDrops.size(); j++) {
-            if (stsDrops.get(j) != 0) {
-                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
-                if (colNum < (graphicArray.length - 1)) {
-                    // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
-                    colNum++;
-                }
-            }
-            if (j < lastIndex) {
-                shownSquares = shownSquares - 2;
-            }
-        }
-    }
-
     private void dtLowerBodyTaperNoTaper(boolean[][] graphicArray, int stsWaist, int rowsTotal) {
         for (int i = 0; i < stsWaist; i++) {
             graphicArrayColumn(graphicArray, i, 0, rowsTotal);
@@ -581,77 +492,6 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         }
     }
 
-    private void dtLowerBodyTaperBottomWaistBigger(int rowsWorkEven, int totalRows,
-                                                          int stsMiddleCols, ArrayList<Integer> stsDrops,
-                                                          boolean[][] graphicArray, int rowsWaist) {
-        // waist
-        int shownSquares = rowsWaist;
-        int colNum = 0;
-
-        // Reverse stsDrops since we are going to invert the image
-        Collections.reverse(stsDrops);
-        int lastIndex = stsDrops.size() - 1;
-
-        // Left side
-        // Lower shaping area increases
-        for (int i = 0; i < stsDrops.size(); i++) {
-            if (stsDrops.get(i) != 0) {
-                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
-                if (colNum < (graphicArray.length - 1)) {
-                    // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
-                    colNum++;
-                }
-            }
-            if (i < lastIndex) {
-                shownSquares = shownSquares + 2;
-            }
-        }
-
-        // Middle section
-        // Since we are starting off inverted (since waist is bigger), we now need to add the lower work even squares
-        shownSquares = shownSquares + rowsWorkEven;
-
-        for (int i = 0; i < stsMiddleCols; i++) {
-            graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
-            if (colNum < (graphicArray.length - 1)) {
-                // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
-                colNum++;
-            }
-        }
-
-        // Since we are starting off inverted (since waist is bigger), we now need to drop the lower work even squares
-        shownSquares = shownSquares - rowsWorkEven;
-
-        // Add one to offset the row numbers
-        shownSquares++;
-
-        // Right section
-        // First reverse the stitch drops
-        Collections.reverse(stsDrops);
-        // Lower shaping area increases
-        for (int j = 0; j < stsDrops.size(); j++) {
-            if (stsDrops.get(j) != 0) {
-                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
-                if (colNum < (graphicArray.length - 1)) {
-                    // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
-                    colNum++;
-                }
-            }
-            if (j < lastIndex) {
-                shownSquares = shownSquares - 2;
-            }
-        }
-
-        // Invert the array about the horizontal axis (put the bottom to the top and vice versa)
-        for(int k = 0; k < graphicArray.length; k++) {
-            for (int m = 0; m < graphicArray[k].length / 2; m++) {
-                boolean temp = graphicArray[k][m];
-                graphicArray[k][m] = graphicArray[k][graphicArray[k].length - m - 1];
-                graphicArray[k][graphicArray[k].length - m - 1] = temp;
-            }
-        }
-    }
-
     private boolean[][] dtRemoveBlankRows(boolean[][] graphicArray) {
         boolean removeRow;
         ArrayList<Integer> rowsToKeep = new ArrayList<>();
@@ -678,9 +518,7 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         }
 
         // Make sure graphics are centered horizontally
-        boolean[][] trimmedAndCenteredGraphicArray = dtCenterHorizontally(trimmedGraphicArray);
-
-        return trimmedAndCenteredGraphicArray;
+        return dtCenterHorizontally(trimmedGraphicArray);
     }
 
     private boolean[][] dtCenterHorizontally(boolean[][] graphicArray) {
@@ -766,283 +604,6 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         // At the bottom
         addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
                 graphicArray[0].length - 5, graphicArray[0].length, "- -" + dt_top_cols + "- -");
-    }
-
-    private ArrayList<Integer> shapingFormulaDoubleTaper(int divisor, int dividend, boolean spread) {
-        /*
-         * @param   divisor     The divisor represents the stitches to drop/add
-         * @param   dividend    The dividend represents the number of rows to drop/add over
-         * @return              An array with the sts to drop per row
-         */
-
-        ArrayList<Integer> stsList = new ArrayList<>();
-
-        if (divisor != 0) {
-            // The quotient is the number of stitches in the first decrease (or increase) interval
-            int quotient = Math.abs(dividend) / Math.abs(divisor);
-            // The remainder is the number of stitches in the second decrease (or increase) interval
-            int remainder = Math.abs(dividend) % Math.abs(divisor);
-
-            int expandedRemainder = Math.abs(divisor) - remainder;
-            int expandedQuotient = quotient + 1;
-
-            /*
-             * Add/drop one stitch every <quotient> rows <expanded remainder> times,
-             * then add/drop one stitch every <expanded quotient> rows <remainder> times
-             */
-
-            for (int i = 0; i < expandedRemainder; i++) {
-                for (int j = 0; j < (quotient - 1); j++) {
-                    stsList.add(0);
-                }
-                stsList.add(1);
-            }
-
-            for (int k = 0; k < remainder; k++) {
-                for (int m = 0; m < (expandedQuotient - 1); m++) {
-                    stsList.add(0);
-                }
-                stsList.add(1);
-            }
-        }
-
-        // Evenly spread list
-        if (spread && (stsList.size() > 0)) {
-            //Log.d("spreadSts", "Before: " + stsList.toString());
-            spreadSts(stsList);
-            //Log.d("spreadSts", "After: " + stsList.toString());
-        }
-
-        return stsList;
-    }
-
-    private void spreadSts(ArrayList<Integer> stsList) {
-        boolean oldWay = false;
-        if (oldWay) {
-            // Get the distinct values in the stsList
-            boolean abortReorder = false;
-            Set<Integer> uniqueStsSet = new HashSet<Integer>(stsList);
-            ArrayList<Integer> uniqueStsList = new ArrayList<Integer>(uniqueStsSet);
-            Collections.sort(uniqueStsList);
-            if (uniqueStsList.get(0) == 0 && uniqueStsList.get(1) == 1 && uniqueStsList.size() == 2) {
-                // We only apply this method if we only have 0's and 1's (it is a use case that will cover
-                // most scenarios, and all of the other scenarios are not worth the complexity
-                // First, figure out the count of 0's and 1's
-                int numZero = Collections.frequency(stsList, 0);
-                int numOne = Collections.frequency(stsList, 1);
-                // Then get the integer half (so rounded down)
-                int halfNumZero = numZero / 2;
-                int halfNumOne = numOne / 2;
-                // Make sure we don't ever divide by 0
-                if (halfNumZero == 0 || halfNumOne == 0) {
-                    halfNumZero = Math.max(halfNumZero, 1);
-                    halfNumOne = Math.max(halfNumOne, 1);
-                    abortReorder = true;
-                }
-                // middleItem is the middle object if we need it.  For now we set it to -1 to make sure
-                // it is no used if the conditions are not met
-                int middleItem = -1;
-                boolean oddSize = stsList.size() % 2 == 1;
-                if (oddSize && numZero % 2 == 1) {
-                    // If stsList size is odd, and the number of 0's is odd, then the middle item is zero
-                    middleItem = 0;
-                } else if (oddSize && numOne % 2 == 1) {
-                    // If stsList size is odd, and the number of 1's is odd, then the middle item is one
-                    middleItem = 1;
-                }
-
-                // Figure out the left half
-                ArrayList<Integer> orderedStsList = new ArrayList<Integer>();
-                int midpointOfHalf = ((halfNumZero + halfNumOne) / 2);
-                int itemsInLeftHalf = halfNumZero + halfNumOne;
-                if (halfNumZero == 1) {
-                    // Put a zero right in the middle of the left half
-                    for (int i = 0; i < (itemsInLeftHalf); i++) {
-                        if (i == midpointOfHalf) {
-                            orderedStsList.add(0);
-                            halfNumZero--;
-                        } else {
-                            orderedStsList.add(1);
-                            halfNumOne--;
-                        }
-                    }
-                } else if (halfNumOne == 1) {
-                    // Put a one right in the middle of the left half
-                    for (int i = 0; i < (itemsInLeftHalf); i++) {
-                        if (i == midpointOfHalf) {
-                            orderedStsList.add(1);
-                            halfNumOne--;
-                        } else {
-                            orderedStsList.add(0);
-                            halfNumZero--;
-                        }
-                    }
-                } else {
-                    // Safety markers
-                    int safetyCounter = 25;
-                    int ratio;
-                    int leftSize = stsList.size() / 2;
-                    if (halfNumZero >= halfNumOne) {
-                        orderedStsList.add(0);
-                        halfNumZero--;
-                        ratio = halfNumZero / halfNumOne;
-                        while (orderedStsList.size() < leftSize && safetyCounter > 0) {
-                            if (halfNumOne > 0) {
-                                orderedStsList.add(1);
-                                halfNumOne--;
-                            }
-                            for (int j = 0; j < ratio; j++) {
-                                if (halfNumZero > 0) {
-                                    orderedStsList.add(0);
-                                    halfNumZero--;
-                                }
-                            }
-                            safetyCounter--;
-                            if (safetyCounter == 1) {
-                                abortReorder = true;
-                            }
-                        }
-                    } else {
-                        orderedStsList.add(1);
-                        halfNumOne--;
-                        ratio = halfNumOne / halfNumZero;
-                        while (orderedStsList.size() < leftSize && safetyCounter > 0) {
-                            if (halfNumZero > 0) {
-                                orderedStsList.add(0);
-                                halfNumZero--;
-                            }
-                            for (int j = 0; j < ratio; j++) {
-                                if (halfNumOne > 0) {
-                                    orderedStsList.add(1);
-                                    halfNumOne--;
-                                }
-                            }
-                            safetyCounter--;
-                            if (safetyCounter == 1) {
-                                abortReorder = true;
-                            }
-                        }
-                    }
-                }
-
-                if (!abortReorder) {
-                    // Now create updated list
-                    stsList.clear();
-                    // Left
-                    stsList.addAll(orderedStsList);
-                    // Middle, if any
-                    if (oddSize && middleItem != -1) {
-                        orderedStsList.add(middleItem);
-                    }
-                    // Right
-                    Collections.reverse(orderedStsList);
-                    stsList.addAll(orderedStsList);
-                }
-            }
-        } else {
-            // Add up the sum of all elements
-            int sumOfAllElements = 0;
-            for (int i = 0; i < stsList.size(); i++) {
-                sumOfAllElements += stsList.get(i);
-            }
-
-            // If sumOfAllElements is odd, subtract 1 and put it right in the middle (or close to it if arraylist size is even)
-            boolean isArrayListSizeEven = (stsList.size() % 2) == 0;
-            boolean isSumOfAllElementsEven = (sumOfAllElements % 2 ) == 0;
-            if (!isSumOfAllElementsEven) {
-                sumOfAllElements--;
-            }
-
-            // sumOfAllElements is now even, so divide by two, and then take that number divided by the number of spots is half of the arraylist
-            int stsToSpread = sumOfAllElements / 2;
-            int sizeOfHalfOfArrayList = stsList.size() / 2;
-            double fractionPerSpot = (double) stsToSpread / (double) sizeOfHalfOfArrayList;
-
-            // Make a remainder object, and add the fraction from directly above to it for each iteration
-            double partialSts = 0d;
-
-            // If the remainder object is <1, add a zero to the arraylist, else add a 1 and then subtract 1 from the remainder object
-            ArrayList<Integer> stsListPartial = new ArrayList<>();
-            if (isSumOfAllElementsEven && isArrayListSizeEven) {
-                for (int i = 0; i < sizeOfHalfOfArrayList; i++) {
-                    partialSts += fractionPerSpot;
-                    if (partialSts >= 0.99) {
-                        stsListPartial.add(1);
-                        partialSts -= 1.0;
-                    } else {
-                        stsListPartial.add(0);
-                    }
-                }
-                stsList.clear();
-                // Add the first half
-                stsList.addAll(stsListPartial);
-                // Flip the partial arraylist
-                Collections.reverse(stsListPartial);
-                // Add the second half
-                stsList.addAll(stsListPartial);
-            } else if (!isSumOfAllElementsEven && isArrayListSizeEven) {
-                fractionPerSpot = (double) stsToSpread / (double) (sizeOfHalfOfArrayList - 1);
-                for (int i = 0; i < (sizeOfHalfOfArrayList - 1); i++) {
-                    partialSts += fractionPerSpot;
-                    if (partialSts >= 0.99) {
-                        stsListPartial.add(1);
-                        partialSts -= 1.0;
-                    } else {
-                        stsListPartial.add(0);
-                    }
-                }
-                stsList.clear();
-                // Add the first half
-                stsList.addAll(stsListPartial);
-                // Add in the middle two items
-                stsList.add(1);
-                stsList.add(0);
-                // Flip the partial arraylist
-                Collections.reverse(stsListPartial);
-                // Add the second half
-                stsList.addAll(stsListPartial);
-            } else if (!isSumOfAllElementsEven && !isArrayListSizeEven) {
-                fractionPerSpot = (double) stsToSpread / (double) sizeOfHalfOfArrayList;
-                for (int i = 0; i < sizeOfHalfOfArrayList; i++) {
-                    partialSts += fractionPerSpot;
-                    if (partialSts >= 0.99) {
-                        stsListPartial.add(1);
-                        partialSts -= 1.0;
-                    } else {
-                        stsListPartial.add(0);
-                    }
-                }
-                stsList.clear();
-                // Add the first half
-                stsList.addAll(stsListPartial);
-                // Add in the middle 1
-                stsList.add(1);
-                // Flip the partial arraylist
-                Collections.reverse(stsListPartial);
-                // Add the second half
-                stsList.addAll(stsListPartial);
-            }  else if (isSumOfAllElementsEven && !isArrayListSizeEven) {
-                fractionPerSpot = (double) stsToSpread / (double) sizeOfHalfOfArrayList;
-                for (int i = 0; i < sizeOfHalfOfArrayList; i++) {
-                    partialSts += fractionPerSpot;
-                    if (partialSts >= 0.99) {
-                        stsListPartial.add(1);
-                        partialSts -= 1.0;
-                    } else {
-                        stsListPartial.add(0);
-                    }
-                }
-                stsList.clear();
-                // Add the first half
-                stsList.addAll(stsListPartial);
-                // Add in the middle zero
-                stsList.add(0);
-                // Flip the partial arraylist
-                Collections.reverse(stsListPartial);
-                // Add the second half
-                stsList.addAll(stsListPartial);
-            }
-        }
     }
 
     @Override
