@@ -129,7 +129,8 @@ public class SingleTaperLowerBody extends SweaterOutline {
         int totalStsDroppedPerSide = (Math.abs(stsHips - stsBust) / 2);
 
         // Figure out the stitch drop order
-        ArrayList<Integer> stShapingStsDrops = linearStitchDropOrder(rowsShapingArea, totalStsDroppedPerSide);
+        ArrayList<Integer> stShapingStsDrops = linearStitchDropOrder(rowsShapingArea,
+                totalStsDroppedPerSide, true);
 
         // The graphic array
         stLowerBodyGraphicArray = new boolean[totalCols][totalRows];

@@ -823,7 +823,8 @@ public class SweaterOutline extends AppCompatActivity {
         return (totalStsWide - (shoulderStsWide * 2));
     }
 
-    public ArrayList<Integer> linearStitchDropOrder(int rowsToDropOver, int stsToDrop) {
+    public ArrayList<Integer> linearStitchDropOrder(int rowsToDropOver, int stsToDrop,
+                                                    boolean distributeZeroes) {
         ArrayList<Integer> stitchDrops = new ArrayList<>();
 
         // We can only drop sts every two rows
@@ -854,19 +855,21 @@ public class SweaterOutline extends AppCompatActivity {
             }
         }
 
-        // Distribute the initial zeros, half on front and half on back. This changes this
-        // array [0,0,0,0,1,0,0,0,0,1] to [0,0,1,0,0,0,0,1,0,0] which is more even.
-        int initialZeroCount = 0;
-        for (int i = 0; i < stitchDrops.size(); i++) {
-            if (stitchDrops.get(i) == 0) {
-                initialZeroCount++;
-            } else {
-                break;
+        if (distributeZeroes) {
+            // Distribute the initial zeros, half on front and half on back. This changes this
+            // array [0,0,0,0,1,0,0,0,0,1] to [0,0,1,0,0,0,0,1,0,0] which is more even.
+            int initialZeroCount = 0;
+            for (int i = 0; i < stitchDrops.size(); i++) {
+                if (stitchDrops.get(i) == 0) {
+                    initialZeroCount++;
+                } else {
+                    break;
+                }
             }
-        }
-        for (int j = 0; j < (initialZeroCount / 2); j++) {
-            stitchDrops.remove(0);
-            stitchDrops.add(0);
+            for (int j = 0; j < (initialZeroCount / 2); j++) {
+                stitchDrops.remove(0);
+                stitchDrops.add(0);
+            }
         }
 
         return stitchDrops;

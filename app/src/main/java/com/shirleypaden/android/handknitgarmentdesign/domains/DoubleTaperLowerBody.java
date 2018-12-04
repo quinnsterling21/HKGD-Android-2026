@@ -147,6 +147,7 @@ public class DoubleTaperLowerBody extends SweaterOutline {
         rowsUpperShapingArea = Math.max(rowsUpperShapingArea, 2);
         rowsWaist = Math.max(rowsWaist, 2);
         rowsLowerShapingArea = Math.max(rowsLowerShapingArea, 2);
+        totalRows = Math.max(totalRows, 8);
 
         // Figure out stitch drop input values for lower shaping area
         int totalStsDroppedPerSide = (Math.abs(stsHips - stsWaist) / 2);
@@ -170,9 +171,9 @@ public class DoubleTaperLowerBody extends SweaterOutline {
 
         // Figure out the stitch drop order
         ArrayList<Integer> dtLowerShapingStsDrops = linearStitchDropOrder(rowsToDropOverLowerShaping,
-                stitchesToDropLowerShaping);
+                stitchesToDropLowerShaping, true);
         ArrayList<Integer> dtUpperShapingStsDrops = linearStitchDropOrder(rowsToDropOverUpperShaping,
-                stitchesToDropUpperShaping);
+                stitchesToDropUpperShaping, false);
 
         // Add back the initially dropped stitch and 2 rows from above, if needed
         if (stitchesToDropLowerShaping != 0) {
