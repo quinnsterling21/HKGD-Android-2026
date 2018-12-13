@@ -137,7 +137,7 @@
         "<b>Length from Shoulder to Waist:</b> Measure from the top of the back shoulder bone to the top of the waist."
     </string>
     <string name="body_meas_desc_17">
-        "<b>Length from Hip to Waist:</b> Measure from the base of the waist to widest place on the hip that the garment must cross."
+        "<b>Length from Hip to Waist:</b> Measure from the base of the waist to widest place on the hip that the garment must cross, or to the planned place on the body where a cropped garment will end."
     </string>
     <string name="body_meas_desc_18">
         "<b>Length from Waist to the Bottom Edge of the Garment:</b> Measure from the base of the waist to the planned place on the body where the garment will end."
