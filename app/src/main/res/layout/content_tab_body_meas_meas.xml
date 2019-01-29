@@ -381,9 +381,9 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="@integer/body_meas_col_weight_radio_item_right"
                     android:text="@string/bm_shoulder_straight"
-                    android:textSize="@dimen/body_meas_text_size"
+                    android:textSize="@dimen/body_meas_text_size_sm"
                     android:textColor="@color/sp_font"
-                    android:maxLines="1"
+                    android:maxLines="2"
                     android:onClick="onShoulderShapingRadioButtonClicked" />
             </RadioGroup>
 
