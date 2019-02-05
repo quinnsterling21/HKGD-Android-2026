@@ -3,6 +3,8 @@ package com.shirleypaden.android.handknitgarmentdesign;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.support.annotation.NonNull;
 import android.support.design.widget.BottomNavigationView;
@@ -150,6 +152,25 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         measTab = (ScrollView) findViewById(R.id.body_meas_meas_tab);
         descTab = (ScrollView) findViewById(R.id.body_meas_desc_tab);
         imageTab = (ScrollView) findViewById(R.id.body_meas_image_tab);
+
+        int[][] states = new int[][] {
+                new int[] { android.R.attr.state_pressed},  // pressed
+                new int[] {-android.R.attr.state_checked}, // unchecked
+                new int[] { android.R.attr.state_enabled}, // enabled
+                new int[] {-android.R.attr.state_enabled} // disabled
+        };
+
+        int[] colors = new int[] {
+                this.getResources().getColor(R.color.sp_font),
+                Color.GRAY,
+                this.getResources().getColor(R.color.sp_font),
+                Color.GRAY
+        };
+
+        ColorStateList myColorStateList = new ColorStateList(states, colors);
+
+        bottomNav.setItemIconTintList(myColorStateList);
+        bottomNav.setItemTextColor(myColorStateList);
 
         // Set the listener on the bottom nav
         bottomNav.setOnNavigationItemSelectedListener(mOnNavigationItemSelectedListener);

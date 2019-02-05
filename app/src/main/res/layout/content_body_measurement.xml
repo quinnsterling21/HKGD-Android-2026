@@ -19,7 +19,8 @@
         android:layout_alignParentBottom="true"
         android:layout_gravity="bottom"
         android:background="@color/sp_toolbar"
-
+        app:itemTextColor="@color/sp_font"
+        app:itemIconTint="@color/sp_font"
         app:menu="@menu/navigation" />
 
 </RelativeLayout>
