@@ -604,14 +604,21 @@ public class SweaterOutline extends AppCompatActivity {
         } else if (armholeHeight <= 1.0) {
             // We need to split the drops into more drops
             int safetyCounter = 0;
+            int stsToMove;
             int tempHolder;
-            while ((armholeHeight <= 1.0) && (safetyCounter < 10)) {
+            while ((armholeHeight <= 1.0) && (safetyCounter < stitchDrops.size())) {
                 tempHolder = stitchDrops.get(safetyCounter);
                 if (tempHolder > 1) {
+                    if (tempHolder > 4) {
+                        stsToMove = 2;
+                    } else {
+                        stsToMove = 1;
+                    }
+                    //stsToMove = tempHolder / 2;
                     // Strip a stitch off here, and add it to the end of the arraylist
                     stitchDrops.remove(safetyCounter);
-                    stitchDrops.add(safetyCounter,tempHolder - 1);
-                    stitchDrops.add(1);
+                    stitchDrops.add(safetyCounter,tempHolder - stsToMove);
+                    stitchDrops.add(stsToMove);
                 }
                 armholeHeight = stitchDrops.size() * 2 / project.getSwRowsPerInch();
                 safetyCounter++;
