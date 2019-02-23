@@ -21,6 +21,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
+import com.google.firebase.analytics.FirebaseAnalytics;
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
 
 public class MainActivity extends AppCompatActivity
@@ -28,6 +29,7 @@ public class MainActivity extends AppCompatActivity
 
     private ProjectsDataSource projectsDataSource;
     private CheckBox checkBox;
+    private FirebaseAnalytics mFirebaseAnalytics;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -118,6 +120,12 @@ public class MainActivity extends AppCompatActivity
         *  if (UnitLocale.getDefault() == UnitLocale.Imperial) convertToimperial();
         *
         *  */
+
+        // Obtain the FirebaseAnalytics instance.
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
+
+        // Test Firebase Crashlytics
+        //Crashlytics.log("Main activity loaded");
     }
 
     @Override
@@ -126,13 +134,11 @@ public class MainActivity extends AppCompatActivity
     }
 
     private void goToPrevDesActivity() {
-        // TODO - need to handle what happens if we are going to a new project, i.e. create an empty project for user to modify
         Intent intent = new Intent(this, PreviousDesignsActivity.class);
         startActivity(intent);
     }
 
     private void goToNewDesActivity() {
-        // TODO - need to handle what happens if we are going to a new project, i.e. create an empty project for user to modify
         Intent intent = new Intent(this, BodyMeasurementActivity.class);
         intent.putExtra("newProject", true);
         intent.putExtra("projId", -1L);
