@@ -56,10 +56,10 @@
             android:name=".ImageSelectActivity"
             android:label="@string/title_activity_image_select"
             android:theme="@style/AppTheme.NoActionBar"
-            android:parentActivityName="com.shirleypaden.android.handknitgarmentdesign.PreviousDesignsActivity">
+            android:parentActivityName="com.shirleypaden.android.handknitgarmentdesign.MainActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value="com.shirleypaden.android.handknitgarmentdesign.PreviousDesignsActivity" />
+                android:value="com.shirleypaden.android.handknitgarmentdesign.MainActivity" />
         </activity>
         <activity
             android:name=".ImageDisplayActivity"
