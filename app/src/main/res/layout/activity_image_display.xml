@@ -9,38 +9,44 @@
     android:fitsSystemWindows="true"
     tools:context="com.shirleypaden.android.handknitgarmentdesign.ImageDisplayActivity">
 
-    <android.support.design.widget.AppBarLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:theme="@style/AppTheme.AppBarOverlay">
-
-        <android.support.v7.widget.Toolbar
-            android:id="@+id/toolbar_activity_image_display"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:theme="@style/ToolBarStyle"
-            app:popupTheme="@style/AppTheme.PopupOverlay" />
-
-    </android.support.design.widget.AppBarLayout>
-
-    <com.shirleypaden.android.handknitgarmentdesign.customclasses.VScroll
-        android:id="@+id/vScroll"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/sp_background"
-        android:paddingBottom="10dp"
-        android:paddingLeft="10dp"
-        android:paddingRight="10dp"
-        android:paddingTop="60dp">
+        android:orientation="vertical">
 
-        <com.shirleypaden.android.handknitgarmentdesign.customclasses.HScroll
-            android:id="@+id/hScroll"
+        <android.support.design.widget.AppBarLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content"
+            android:theme="@style/AppTheme.AppBarOverlay">
 
-            <include layout="@layout/content_image_display" />
+            <android.support.v7.widget.Toolbar
+                android:id="@+id/toolbar_activity_image_display"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:theme="@style/ToolBarStyle"
+                app:popupTheme="@style/AppTheme.PopupOverlay" />
 
-        </com.shirleypaden.android.handknitgarmentdesign.customclasses.HScroll>
-    </com.shirleypaden.android.handknitgarmentdesign.customclasses.VScroll>
+        </android.support.design.widget.AppBarLayout>
+
+        <com.shirleypaden.android.handknitgarmentdesign.customclasses.VScroll
+            android:id="@+id/vScroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingLeft="10dp"
+            android:paddingTop="10dp"
+            android:paddingRight="10dp"
+            android:paddingBottom="10dp">
+
+            <com.shirleypaden.android.handknitgarmentdesign.customclasses.HScroll
+                android:id="@+id/hScroll"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <include layout="@layout/content_image_display" />
+
+            </com.shirleypaden.android.handknitgarmentdesign.customclasses.HScroll>
+        </com.shirleypaden.android.handknitgarmentdesign.customclasses.VScroll>
+
+    </LinearLayout>
 
 </android.support.design.widget.CoordinatorLayout>
