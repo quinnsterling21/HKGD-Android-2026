@@ -111,6 +111,19 @@ public class ImageSelectActivity extends AppCompatActivity {
         showCorrectButtons();
     }
 
+    @Override
+    public void onRestart() {
+        super.onRestart();
+        goBackToMainActivity();
+    }
+
+    private void goBackToMainActivity() {
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        startActivity(intent);
+        finish();
+    }
+
     private void showCorrectButtons() {
         if (project.getProjType().equals("Classic")) {
             btnCap.setVisibility(View.VISIBLE);

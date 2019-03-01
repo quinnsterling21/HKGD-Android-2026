@@ -40,10 +40,11 @@ public class ImageDisplayActivity extends AppCompatActivity
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_image_display);
 
-        vScroll = (ScrollView) findViewById(R.id.vScroll);
-        hScroll = (HorizontalScrollView) findViewById(R.id.hScroll);
+        vScroll = findViewById(R.id.vScroll);
+        hScroll = findViewById(R.id.hScroll);
+        imageRelativeLayout = findViewById(R.id.rl_image_display);
 
-        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar_activity_image_display);
+        Toolbar toolbar = findViewById(R.id.toolbar_activity_image_display);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -51,23 +52,35 @@ public class ImageDisplayActivity extends AppCompatActivity
 
         // Get the Intent that started this activity and extract the string
         Intent intent = getIntent();
-        imageType = intent.getStringExtra(ImageSelectActivity.IMAGE_TYPE);
-
-        Bundle data = getIntent().getExtras();
-        project = (Project) data.getParcelable("PROJECT");
-
-        imageRelativeLayout = (RelativeLayout) findViewById(R.id.rl_image_display);
-
-        // Check that the activity is using the layout version with
-        // the ll_image_display LinearLayout
-        if (imageRelativeLayout != null) {
-            // However, if we're being restored from a previous state,
-            // then we don't need to do anything and should return or else
-            // we could end up with overlapping fragments.
-            if (savedInstanceState != null) {
-                return;
-            }
+        if (intent == null) {
+            goBackToMainActivity();
         }
+        imageType = intent.getStringExtra(ImageSelectActivity.IMAGE_TYPE);
+        if (imageType == null) {
+            goBackToMainActivity();
+        }
+
+        Bundle data = intent.getExtras();
+        if (data == null) {
+            goBackToMainActivity();
+        }
+        project = data.getParcelable("PROJECT");
+        if (project == null) {
+            goBackToMainActivity();
+        }
+    }
+
+    @Override
+    public void onRestart() {
+        super.onRestart();
+        goBackToMainActivity();
+    }
+
+    private void goBackToMainActivity() {
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        startActivity(intent);
+        finish();
     }
 
     @Override
