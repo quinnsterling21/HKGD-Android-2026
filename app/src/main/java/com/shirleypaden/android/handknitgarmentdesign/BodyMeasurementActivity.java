@@ -239,11 +239,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etChestBustEase.setNextFocusDownId(R.id.ArmholeDepth);
                 etArmholeDepth.setNextFocusDownId(R.id.ArmholeDepthEase);
                 etArmholeDepthEase.setNextFocusDownId(R.id.NeckDepth);
-                //etRaglanDepth.setNextFocusDownId(R.id.RaglanDepthEase);
-                //etRaglanDepthEase.setNextFocusDownId(R.id.NeckDepth);
                 etNeckDepth.setNextFocusDownId(R.id.UpperArm);
                 etUpperArm.setNextFocusDownId(R.id.UpperArmEase);
-                //etUpperArmEase.setNextFocusDownId(R.id.);
                 break;
             case "Single Taper":
                 etShoulderWidth.setNextFocusDownId(R.id.ChestBust);
@@ -265,8 +262,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etChestBustEase.setNextFocusDownId(R.id.ArmholeDepth);
                 etArmholeDepth.setNextFocusDownId(R.id.ArmholeDepthEase);
                 etArmholeDepthEase.setNextFocusDownId(R.id.Waist);
-                //etRaglanDepth.setNextFocusDownId(R.id.RaglanDepthEase);
-                //etRaglanDepthEase.setNextFocusDownId(R.id.Waist);
                 etWaist.setNextFocusDownId(R.id.WaistEase);
                 etWaistEase.setNextFocusDownId(R.id.Hips);
                 etHips.setNextFocusDownId(R.id.HipsEase);
@@ -276,14 +271,10 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 etUpperArmEase.setNextFocusDownId(R.id.LenWaistToUnderarm);
                 etLenWaistToUnderarm.setNextFocusDownId(R.id.LenWaistToHip);
                 etLenWaistToHip.setNextFocusDownId(R.id.HipHeight);
-                //etLenWaistToUnderarmEase.setNextFocusDownId(R.id.LenWaistToHip);
-                //etLenWaistToHip.setNextFocusDownId(R.id.LenWaistToHipEase);
-                //etLenWaistToHipEase.setNextFocusDownId(R.id.LenWaistToUnderarm);
                 break;
             case "Dropped Shoulder":
                 etChestBust.setNextFocusDownId(R.id.ChestBustEase);
                 etChestBustEase.setNextFocusDownId(R.id.NeckDepth);
-                //etNeckDepth.setNextFocusDownId(R.id.);
                 break;
         }
     }
