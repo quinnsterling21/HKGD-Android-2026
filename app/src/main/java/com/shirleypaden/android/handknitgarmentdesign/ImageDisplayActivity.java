@@ -20,6 +20,7 @@ import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 
+import com.shirleypaden.android.handknitgarmentdesign.domains.CustomSquare;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 
 public class ImageDisplayActivity extends AppCompatActivity
@@ -105,6 +106,32 @@ public class ImageDisplayActivity extends AppCompatActivity
                 new CreateImageTask().execute();
             } catch (Exception exception) {
                 goToPrevDesignsActivity();
+            }
+
+            testDrawing();
+        }
+    }
+
+    private void testDrawing() {
+        int loops = 100;
+        int sqSize = 20 * (int) this.getResources().getDisplayMetrics().density;
+
+        for (int i = 0; i < loops; i++) {
+            for (int j = 0; j < loops; j++) {
+                CustomSquare newsquare = new CustomSquare(this, sqSize, 2, 0, 0);
+
+                RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(
+                        RelativeLayout.LayoutParams.WRAP_CONTENT,
+                        RelativeLayout.LayoutParams.WRAP_CONTENT);
+                layoutParams.setMargins(i * sqSize, j * sqSize, 0, 0);
+
+                newsquare.setLayoutParams(layoutParams);
+
+                newsquare.getLayoutParams().height = sqSize * 2;
+                newsquare.getLayoutParams().width = sqSize * 2;
+
+                RelativeLayout rl = findViewById(fragContainer);
+                rl.addView(newsquare);
             }
         }
     }
