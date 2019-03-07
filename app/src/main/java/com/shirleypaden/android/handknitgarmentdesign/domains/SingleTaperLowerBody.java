@@ -13,24 +13,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class SingleTaperLowerBody extends Sweater {
-
-    //private int leftSideFinalColumn; // This is the left inside edge of middle of the double taper graphic
-
-    /*public SingleTaperLowerBody(Project project, int sqSizeInPixels, Context context, View rootView) {
-
-        booleanGraphicArray = stLowerBodyArray(project);
-
-        if (booleanGraphicArray.length % 2 == 0) {
-            leftSideFinalColumn = (booleanGraphicArray.length / 2) - (numBlankCols / 2);
-        } else {
-            leftSideFinalColumn = (booleanGraphicArray.length / 2) - ((numBlankCols / 2) - 1);
-        }
-
-        createGraphics(sqSizeInPixels, context);
-        //outputGraphicToLogcat(dtLowerBodyGraphicArray[0].length, dtLowerBodyGraphicArray.length, dtLowerBodyGraphicArray);
-    } */
-
+public class SingleTaperLowerBody extends Taper {
     public SingleTaperLowerBody(Project project) {
     //private void stLowerBodyArray(Project project) {
         // This will help us with the graphic for the Double Taper lower body (the "hourglass" shape)
@@ -150,17 +133,14 @@ public class SingleTaperLowerBody extends Sweater {
 
         // Remove the 'extra' middle columns
         int colsToRemove = narrowestCols - 6;
-        boolean[][] dtSmallerBodyGraphicArray;
-        dtSmallerBodyGraphicArray = dtRemoveMiddleCols(booleanGraphicArray, colsToRemove);
+
+        booleanGraphicArray = dtRemoveMiddleCols(booleanGraphicArray, colsToRemove);
 
         // Store colsToRemove value
         removedMiddleCols = colsToRemove;
 
-        // Output to logcat
-        //outputGraphicToLogcat(totalRowsUpperPart, totalCols, dtUpperBodyGraphicArray);
-        //outputGraphicToLogcat(totalRowsLowerPart, totalCols, dtLowerBodyGraphicArray);
-
-        booleanGraphicArray = dtSmallerBodyGraphicArray;
+        // Set the left final column
+        setLeftSideFinalColumn();
     }
 
     private  boolean[][] dtRemoveMiddleCols(boolean[][] dtFullBodyGraphicArray, int colsToRemove) {
@@ -368,6 +348,7 @@ public class SingleTaperLowerBody extends Sweater {
         }
         out.writeInt(rowStartOffset);
         out.writeInt(removedMiddleCols);
+        out.writeInt(leftSideFinalColumn);
     }
 
     // This is used to regenerate the SingleTaperLowerBody object. All Parcelables must have a CREATOR that
@@ -392,5 +373,6 @@ public class SingleTaperLowerBody extends Sweater {
         }
         rowStartOffset = in.readInt();
         removedMiddleCols = in.readInt();
+        leftSideFinalColumn = in.readInt();
     }
 }

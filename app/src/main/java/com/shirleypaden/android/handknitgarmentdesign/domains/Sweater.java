@@ -33,6 +33,8 @@ public class Sweater extends AppCompatActivity implements Parcelable {
     public final int numBlankCols = 4;
     // In the double and single taper, we remove a lot of the middle columns. This is the count of those.
     public int removedMiddleCols;
+    // This is the left inside edge of middle of the single and double taper graphic
+    public int leftSideFinalColumn;
     // This is the value that lets us start the first row number higher up on the graphic, perhaps in row 4
     public int rowStartOffset;
 
@@ -100,29 +102,29 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         int invertedRowNum;
         int leftMargin;
         int topMargin;
+        String squareCode;
 
         // Figure out how to center the thick lines.  We don't want a thick line in the center, but offset 5 cols from the center
         int centerColumnOffset = (graphicArray.length / 2) - 5;
         centerColumnOffset = centerColumnOffset % 10;
 
-        for (int i = 0; i < cols; i++) {
-            leftMargin = i * sqSizeInPixels;
-            for (int j = 0; j < rows; j++) {
-                topMargin = j * sqSizeInPixels;
+        for (int col = 0; col < cols; col++) {
+            leftMargin = col * sqSizeInPixels;
+            for (int row = 0; row < rows; row++) {
+                topMargin = row * sqSizeInPixels;
                 // Calculate the row number starting at the bottom of the graphic (invert the number)
-                invertedRowNum = rows - j - 1;
+                invertedRowNum = rows - row - 1;
                 // Add a NON-blank square since this is part of the graphic
-                addColoredSquare(graphicArray, i, j, context, invertedRowNum,
-                        leftMargin, topMargin, centerColumnOffset);
+                if (graphicArray[col][row]) {
+                    squareCode = getSquareCode(graphicArray, col, row, invertedRowNum, centerColumnOffset);
+                    determineSquareType(squareCode, context, leftMargin, topMargin, cols, invertedRowNum, col);
+                }
             }
         }
     }
 
-    public void addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
-                                         int invertedRowNum, int leftMargin,
-                                         int topMargin, int centerColumnOffset) {
-
-        if (graphicArray[col][row]) {
+    public String getSquareCode(boolean[][] graphicArray, int col, int row,
+                                         int invertedRowNum, int centerColumnOffset) {
             String squareLabel = "";
 
             // Check left side
@@ -166,66 +168,123 @@ public class Sweater extends AppCompatActivity implements Parcelable {
                 squareLabel += "_tr";
             }
 
-            switch (squareLabel) {
-                case "0bb":
-                    addSquare(context, square_0bb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-                case "0br":
-                    addSquare(context, square_0br, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-                case "0rb":
-                    addSquare(context, square_0rb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-                case "0rr":
-                    addSquare(context, square_0rr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-                case "rbb":
-                    addSquare(context, square_rbb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-                case "rbr":
-                    addSquare(context, square_rbr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-                case "rrb":
-                    addSquare(context, square_rrb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-                case "rrr":
-                    addSquare(context, square_rrr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-                case "rbb_tb":
-                    addSquare(context, square_rbb_tb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-                case "0bb_tb":
-                    addSquare(context, square_0bb_tb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-                case "rbr_tt":
-                    addSquare(context, square_rbr_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-                case "rbb_tt":
-                    addSquare(context, square_rbb_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-                case "0br_tt":
-                    addSquare(context, square_0br_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-                case "0bb_tt":
-                    addSquare(context, square_0bb_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-                case "rrb_tr":
-                    addSquare(context, square_rrb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-                case "rbb_tr":
-                    addSquare(context, square_rbb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-                case "0rb_tr":
-                    addSquare(context, square_0rb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-                case "0bb_tr":
-                    addSquare(context, square_0bb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-                default:
-                    // set the default case to 0bb so we can see it
-                    addSquare(context, square_0bb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
-                    break;
-            }
+
+        return squareLabel;
+    }
+
+    private void determineSquareType(String squareLabel, Context context, int leftMargin,
+                                     int topMargin, int totalCols, int invertedRowNum, int col) {
+        switch (squareLabel) {
+            case "000":
+                addSquare(context, square_000, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "0b0":
+                addSquare(context, square_0b0, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "0b0_tt":
+                addSquare(context, square_0b0_tt, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "0b0r":
+                addSquare(context, square_0b0r, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "0bb":
+                addSquare(context, square_0bb, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "0bbr":
+                addSquare(context, square_0bbr, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "0bbr_tr":
+                addSquare(context, square_0bbr_tr, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "0br":
+                addSquare(context, square_0br, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "0brr":
+                addSquare(context, square_0brr, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "0brr_tt":
+                addSquare(context, square_0brr_tt, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "0rb":
+                addSquare(context, square_0rb, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "0rr":
+                addSquare(context, square_0rr, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "rbb":
+                addSquare(context, square_rbb, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "rbr":
+                addSquare(context, square_rbr, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "rrb":
+                addSquare(context, square_rrb, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "rrr":
+                addSquare(context, square_rrr, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "00b":
+                addSquare(context, square_00b, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "00b_tr":
+                addSquare(context, square_00b_tr, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "00r":
+                addSquare(context, square_00r, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "r0b":
+                addSquare(context, square_r0b, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "rbbr":
+                addSquare(context, square_rbbr, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "rbbr_tb":
+                addSquare(context, square_rbbr_tb, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "rbbr_tr":
+                addSquare(context, square_rbbr_tr, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "rbbr_tt":
+                addSquare(context, square_rbbr_tt, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "rbb_tb":
+                addSquare(context, square_rbb_tb, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "0bb_tb":
+                addSquare(context, square_0bb_tb, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "rbr_tt":
+                addSquare(context, square_rbr_tt, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "rbb_tt":
+                addSquare(context, square_rbb_tt, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "0br_tt":
+                addSquare(context, square_0br_tt, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "0bb_tt":
+                addSquare(context, square_0bb_tt, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "rrb_tr":
+                addSquare(context, square_rrb_tr, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "rbb_tr":
+                addSquare(context, square_rbb_tr, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "0rb_tr":
+                addSquare(context, square_0rb_tr, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "r0b_tr":
+                addSquare(context, square_r0b_tr, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            case "0bb_tr":
+                addSquare(context, square_0bb_tr, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
+            default:
+                // set the default case to 0bb so we can see it
+                Log.d("squareLabel", squareLabel);
+                addSquare(context, square_000, invertedRowNum, col, totalCols, leftMargin, topMargin);
+                break;
         }
     }
 
@@ -843,6 +902,15 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         }
 
         return stitchDrops;
+    }
+
+    public void setLeftSideFinalColumn() {
+        // Calculate the leftSideFinalColumn
+        if (booleanGraphicArray.length % 2 == 0) {
+            leftSideFinalColumn = (booleanGraphicArray.length / 2) - (numBlankCols / 2);
+        } else {
+            leftSideFinalColumn = (booleanGraphicArray.length / 2) - ((numBlankCols / 2) - 1);
+        }
     }
 
     @Override
