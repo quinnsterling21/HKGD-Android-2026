@@ -187,17 +187,17 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         Paint paintBlack = new Paint();
         paintBlack.setColor(Color.BLACK);
         paintBlack.setStyle(Paint.Style.STROKE);
-        paintBlack.setStrokeWidth(displayDensity);
+        paintBlack.setStrokeWidth(displayDensity * 2);
         // Thin red line
         Paint paintRed = new Paint();
         paintRed.setColor(Color.RED);
         paintRed.setStyle(Paint.Style.STROKE);
-        paintRed.setStrokeWidth(displayDensity);
+        paintRed.setStrokeWidth(displayDensity * 2);
         // Thick black line
         Paint paintBlackThick = new Paint();
         paintBlackThick.setColor(Color.BLACK);
         paintBlackThick.setStyle(Paint.Style.STROKE);
-        paintBlackThick.setStrokeWidth(displayDensity * 2);
+        paintBlackThick.setStrokeWidth(displayDensity * 4);
 
         switch (squareLabel) {
             case "000":
@@ -322,8 +322,8 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         layoutParams.setMargins(leftMargin, topMargin, 0, 0);
         square.setLayoutParams(layoutParams);
 
-        square.getLayoutParams().height = sqSizeInPixels * 2;
-        square.getLayoutParams().width = sqSizeInPixels * 2;
+        square.getLayoutParams().height = sqSizeInPixels;
+        square.getLayoutParams().width = sqSizeInPixels;
 
         int viewId = square.generateViewId();
         square.setId(viewId);
