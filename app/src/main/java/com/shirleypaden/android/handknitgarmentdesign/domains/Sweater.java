@@ -31,6 +31,8 @@ public class Sweater extends AppCompatActivity implements Parcelable {
 
     // Set the number of columns in the middle of the graphic, separating the left and right sides. Must be even!
     public final int numBlankCols = 4;
+    // In the double and single taper, we remove a lot of the middle columns. This is the count of those.
+    public int removedMiddleCols;
     // This is the value that lets us start the first row number higher up on the graphic, perhaps in row 4
     public int rowStartOffset;
 
