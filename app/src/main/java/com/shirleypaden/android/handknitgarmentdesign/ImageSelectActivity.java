@@ -16,7 +16,6 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeckVneck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.SingleTaperLowerBody;
 import com.shirleypaden.android.handknitgarmentdesign.domains.SleeveCap;
-import com.shirleypaden.android.handknitgarmentdesign.domains.Sweater;
 
 public class ImageSelectActivity extends AppCompatActivity {
     public static final String IMAGE_TYPE = "ImageType";
@@ -28,12 +27,12 @@ public class ImageSelectActivity extends AppCompatActivity {
     private Button btnDtLowerBody;
     private Button btnStLowerBody;
     private Armhole armhole;
-    private Sweater backNeck;
-    private Sweater doubleTaperLowerBody;
-    private Sweater frontNeck;
-    private Sweater frontNeckVneck;
-    private Sweater singleTaperLowerBody;
-    private Sweater sleeveCap;
+    private BackNeck backNeck;
+    private DoubleTaperLowerBody doubleTaperLowerBody;
+    private FrontNeck frontNeck;
+    private FrontNeckVneck frontNeckVneck;
+    private SingleTaperLowerBody singleTaperLowerBody;
+    private SleeveCap sleeveCap;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
