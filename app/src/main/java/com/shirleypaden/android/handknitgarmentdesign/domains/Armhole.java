@@ -155,7 +155,7 @@ public class Armhole extends Sweater implements Parcelable {
         shelfItem[2] = row;
         listOfShelves.add(shelfItem);
 
-        // Put textviews where we have at least 3 columns wide
+        // Put textviews where we have at least 1 columns wide
         int squaresWide;
         for (int i = 0; i < listOfShelves.size(); i++) {
             squaresWide = listOfShelves.get(i)[1] - listOfShelves.get(i)[0];
