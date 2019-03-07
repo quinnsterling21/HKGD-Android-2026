@@ -67,14 +67,13 @@ public class ImageDisplayActivity extends AppCompatActivity
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        // TODO - figure out the right size to use
         displayDensity = this.getResources().getDisplayMetrics().density;
         //sqSize = 20 * (int) displayDensity;
 
         // Figure out how big the squares will be in pixels
         sqSizeInPixels = (int) getResources().getDimensionPixelSize(R.dimen.image_square_size_half);
         sqSizeInPixels = 2 * sqSizeInPixels; // Double it since single is only half of the square size
-
+        //Log.d("SQUARE size", "" + (20 * (int) displayDensity) + "|" + sqSizeInPixels);
 
         // Get the Intent that started this activity and extract the string
         Intent intent = getIntent();
@@ -171,31 +170,85 @@ public class ImageDisplayActivity extends AppCompatActivity
                 // Armhole
                 armhole.outputGraphicToLogcat();
                 armhole.createGraphics(sqSizeInPixels, this);
+                for (View item : armhole.visibleGraphicSquares) {
+                    rl.addView(item);
+                }
+                for (TextView item : armhole.rowLabels) {
+                    rl.addView(item);
+                }
+                for (TextView item : armhole.columnLabels) {
+                    rl.addView(item);
+                }
                 break;
             case "NECK_BACK":
                 // Back neck and shoulders
                 backNeck.outputGraphicToLogcat();
                 backNeck.createGraphics(sqSizeInPixels, this);
+                for (View item : backNeck.visibleGraphicSquares) {
+                    rl.addView(item);
+                }
+                for (TextView item : backNeck.rowLabels) {
+                    rl.addView(item);
+                }
+                for (TextView item : backNeck.columnLabels) {
+                    rl.addView(item);
+                }
                 break;
             case "NECK_FRONT":
                 // Front neck and shoulders
                 frontNeck.outputGraphicToLogcat();
                 frontNeck.createGraphics(sqSizeInPixels, this);
+                for (View item : frontNeck.visibleGraphicSquares) {
+                    rl.addView(item);
+                }
+                for (TextView item : frontNeck.rowLabels) {
+                    rl.addView(item);
+                }
+                for (TextView item : frontNeck.columnLabels) {
+                    rl.addView(item);
+                }
                 break;
             case "V_NECK_FRONT":
                 // Front V-neck and shoulders
                 frontNeckVneck.outputGraphicToLogcat();
                 frontNeckVneck.createGraphics(sqSizeInPixels, this);
+                for (View item : frontNeckVneck.visibleGraphicSquares) {
+                    rl.addView(item);
+                }
+                for (TextView item : frontNeckVneck.rowLabels) {
+                    rl.addView(item);
+                }
+                for (TextView item : frontNeckVneck.columnLabels) {
+                    rl.addView(item);
+                }
                 break;
             case "DTLOWERBODY":
                 // Double taper lower body
                 doubleTaperLowerBody.outputGraphicToLogcat();
                 doubleTaperLowerBody.createGraphics(sqSizeInPixels, this);
+                for (View item : doubleTaperLowerBody.visibleGraphicSquares) {
+                    rl.addView(item);
+                }
+                for (TextView item : doubleTaperLowerBody.rowLabels) {
+                    rl.addView(item);
+                }
+                for (TextView item : doubleTaperLowerBody.columnLabels) {
+                    rl.addView(item);
+                }
                 break;
             case "STLOWERBODY":
                 // Double taper lower body
                 singleTaperLowerBody.outputGraphicToLogcat();
                 singleTaperLowerBody.createGraphics(sqSizeInPixels, this);
+                for (View item : singleTaperLowerBody.visibleGraphicSquares) {
+                    rl.addView(item);
+                }
+                for (TextView item : singleTaperLowerBody.rowLabels) {
+                    rl.addView(item);
+                }
+                for (TextView item : singleTaperLowerBody.columnLabels) {
+                    rl.addView(item);
+                }
                 break;
             default:
                 break;
