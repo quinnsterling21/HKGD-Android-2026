@@ -928,6 +928,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         for (int i = 0; i < numberOfColumns; i++) {
             out.writeBooleanArray(booleanGraphicArray[i]);
         }
+        out.writeInt(rowStartOffset);
     }
 
     // This is used to regenerate the Sweater object. All Parcelables must have a CREATOR that
@@ -950,5 +951,6 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         for (int i = 0; i < numberOfColumns; i++) {
             booleanGraphicArray[i] = in.createBooleanArray();
         }
+        rowStartOffset = in.readInt();
     }
 }

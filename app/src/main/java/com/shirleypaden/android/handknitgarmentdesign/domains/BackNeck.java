@@ -1,5 +1,8 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import java.util.ArrayList;
 import java.util.Collections;
 
@@ -156,5 +159,46 @@ public class BackNeck extends Sweater {
                 hiddenSquares = hiddenSquares - 2;
             }
         }
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    // Write object's data to the Parcel
+    @Override
+    public void writeToParcel(Parcel out, int flags) {
+        int numberOfColumns = booleanGraphicArray.length;
+        int numberOfRows = booleanGraphicArray[0].length;
+        out.writeInt(numberOfColumns); // save number of arrays
+        out.writeInt(numberOfRows);
+        for (int i = 0; i < numberOfColumns; i++) {
+            out.writeBooleanArray(booleanGraphicArray[i]);
+        }
+        out.writeInt(rowStartOffset);
+    }
+
+    // This is used to regenerate the BackNeck object. All Parcelables must have a CREATOR that
+    // implements these two methods
+    public static final Parcelable.Creator<BackNeck> CREATOR = new Parcelable.Creator<BackNeck>() {
+        public BackNeck createFromParcel(Parcel in) {
+            return new BackNeck(in);
+        }
+
+        public BackNeck[] newArray(int size) {
+            return new BackNeck[size];
+        }
+    };
+
+    // Constructor that takes a Parcel and gives you an object populated with it's values
+    private BackNeck(Parcel in) {
+        int numberOfColumns = in.readInt();
+        int numberOfRows = in.readInt();
+        booleanGraphicArray = new boolean[numberOfColumns][numberOfRows];
+        for (int i = 0; i < numberOfColumns; i++) {
+            booleanGraphicArray[i] = in.createBooleanArray();
+        }
+        rowStartOffset = in.readInt();
     }
 }

@@ -1,5 +1,8 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import java.util.ArrayList;
 import java.util.Collections;
 
@@ -116,5 +119,46 @@ public class FrontNeckVneck extends FrontNeck {
         }
 
         return stitchDrops;
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    // Write object's data to the Parcel
+    @Override
+    public void writeToParcel(Parcel out, int flags) {
+        int numberOfColumns = booleanGraphicArray.length;
+        int numberOfRows = booleanGraphicArray[0].length;
+        out.writeInt(numberOfColumns); // save number of arrays
+        out.writeInt(numberOfRows);
+        for (int i = 0; i < numberOfColumns; i++) {
+            out.writeBooleanArray(booleanGraphicArray[i]);
+        }
+        out.writeInt(rowStartOffset);
+    }
+
+    // This is used to regenerate the FrontNeckVneck object. All Parcelables must have a CREATOR that
+    // implements these two methods
+    public static final Parcelable.Creator<FrontNeckVneck> CREATOR = new Parcelable.Creator<FrontNeckVneck>() {
+        public FrontNeckVneck createFromParcel(Parcel in) {
+            return new FrontNeckVneck(in);
+        }
+
+        public FrontNeckVneck[] newArray(int size) {
+            return new FrontNeckVneck[size];
+        }
+    };
+
+    // Constructor that takes a Parcel and gives you an object populated with it's values
+    private FrontNeckVneck(Parcel in) {
+        int numberOfColumns = in.readInt();
+        int numberOfRows = in.readInt();
+        booleanGraphicArray = new boolean[numberOfColumns][numberOfRows];
+        for (int i = 0; i < numberOfColumns; i++) {
+            booleanGraphicArray[i] = in.createBooleanArray();
+        }
+        rowStartOffset = in.readInt();
     }
 }

@@ -1,5 +1,7 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
+import android.os.Parcel;
+import android.os.Parcelable;
 import android.util.Log;
 
 import java.util.ArrayList;
@@ -330,5 +332,46 @@ public class SleeveCap extends Sweater {
             }
         }
         return stsList;
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    // Write object's data to the Parcel
+    @Override
+    public void writeToParcel(Parcel out, int flags) {
+        int numberOfColumns = booleanGraphicArray.length;
+        int numberOfRows = booleanGraphicArray[0].length;
+        out.writeInt(numberOfColumns); // save number of arrays
+        out.writeInt(numberOfRows);
+        for (int i = 0; i < numberOfColumns; i++) {
+            out.writeBooleanArray(booleanGraphicArray[i]);
+        }
+        out.writeInt(rowStartOffset);
+    }
+
+    // This is used to regenerate the SleeveCap object. All Parcelables must have a CREATOR that
+    // implements these two methods
+    public static final Parcelable.Creator<SleeveCap> CREATOR = new Parcelable.Creator<SleeveCap>() {
+        public SleeveCap createFromParcel(Parcel in) {
+            return new SleeveCap(in);
+        }
+
+        public SleeveCap[] newArray(int size) {
+            return new SleeveCap[size];
+        }
+    };
+
+    // Constructor that takes a Parcel and gives you an object populated with it's values
+    private SleeveCap(Parcel in) {
+        int numberOfColumns = in.readInt();
+        int numberOfRows = in.readInt();
+        booleanGraphicArray = new boolean[numberOfColumns][numberOfRows];
+        for (int i = 0; i < numberOfColumns; i++) {
+            booleanGraphicArray[i] = in.createBooleanArray();
+        }
+        rowStartOffset = in.readInt();
     }
 }
