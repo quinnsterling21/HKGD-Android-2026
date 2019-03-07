@@ -2,6 +2,7 @@ package com.shirleypaden.android.handknitgarmentdesign.domains;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -10,7 +11,6 @@ import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -103,6 +103,10 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         int leftMargin;
         int topMargin;
         String squareCode;
+        View square;
+        int viewId;
+
+        float displayDensity = context.getResources().getDisplayMetrics().density;
 
         // Figure out how to center the thick lines.  We don't want a thick line in the center, but offset 5 cols from the center
         int centerColumnOffset = (graphicArray.length / 2) - 5;
@@ -117,7 +121,10 @@ public class Sweater extends AppCompatActivity implements Parcelable {
                 // Add a NON-blank square since this is part of the graphic
                 if (graphicArray[col][row]) {
                     squareCode = getSquareCode(graphicArray, col, row, invertedRowNum, centerColumnOffset);
-                    determineSquareType(squareCode, context, leftMargin, topMargin, cols, invertedRowNum, col);
+                    square = getGraphicSquare(squareCode, context, sqSizeInPixels, displayDensity);
+                    viewId = addSquare(square, leftMargin, topMargin, sqSizeInPixels);
+                    // Add the row number if needed
+                    addRowNumber(context, squareCode, invertedRowNum, col, cols, viewId);
                 }
             }
         }
@@ -172,7 +179,161 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         return squareLabel;
     }
 
-    private void determineSquareType(String squareLabel, Context context, int leftMargin,
+    private View getGraphicSquare(String squareLabel, Context context, int sqSizeInPixels, float displayDensity) {
+        Square square;
+
+        // Create the Paint and set its options
+        // Thin black line
+        Paint paintBlack = new Paint();
+        paintBlack.setColor(Color.BLACK);
+        paintBlack.setStyle(Paint.Style.STROKE);
+        paintBlack.setStrokeWidth(displayDensity);
+        // Thin red line
+        Paint paintRed = new Paint();
+        paintRed.setColor(Color.RED);
+        paintRed.setStyle(Paint.Style.STROKE);
+        paintRed.setStrokeWidth(displayDensity);
+        // Thick black line
+        Paint paintBlackThick = new Paint();
+        paintBlackThick.setColor(Color.BLACK);
+        paintBlackThick.setStyle(Paint.Style.STROKE);
+        paintBlackThick.setStrokeWidth(displayDensity * 2);
+
+        switch (squareLabel) {
+            case "000":
+                square = new Square(context, sqSizeInPixels, null, null, null, null);
+                break;
+            case "0b0":
+                square = new Square(context, sqSizeInPixels, null, paintBlack, null, null);
+                break;
+            case "0b0_tt":
+                square = new Square(context, sqSizeInPixels, null, paintBlackThick, null, null);
+                break;
+            case "0b0r":
+                square = new Square(context, sqSizeInPixels, null, paintBlack, null, paintRed);
+                break;
+            case "0bb":
+                square = new Square(context, sqSizeInPixels, null, paintBlack, paintBlack, null);
+                break;
+            case "0bbr":
+                square = new Square(context, sqSizeInPixels, null, paintBlack, paintBlack, paintRed);
+                break;
+            case "0bbr_tr":
+                square = new Square(context, sqSizeInPixels, null, paintBlack, paintBlackThick, paintRed);
+                break;
+            case "0br":
+                square = new Square(context, sqSizeInPixels, null, paintBlack, paintRed, null);
+                break;
+            case "0brr":
+                square = new Square(context, sqSizeInPixels, null, paintBlack, paintRed, paintRed);
+                break;
+            case "0brr_tt":
+                square = new Square(context, sqSizeInPixels, null, paintBlackThick, paintRed, paintRed);
+                break;
+            case "0rb":
+                square = new Square(context, sqSizeInPixels, null, paintRed, paintBlack, null);
+                break;
+            case "0rr":
+                square = new Square(context, sqSizeInPixels, null, paintRed, paintRed, null);
+                break;
+            case "rbb":
+                square = new Square(context, sqSizeInPixels, paintRed, paintBlack, paintBlack, null);
+                break;
+            case "rbr":
+                square = new Square(context, sqSizeInPixels, paintRed, paintBlack, paintRed, null);
+                break;
+            case "rrb":
+                square = new Square(context, sqSizeInPixels, paintRed, paintRed, paintBlack, null);
+                break;
+            case "rrr":
+                square = new Square(context, sqSizeInPixels, paintRed, paintRed, paintRed, null);
+                break;
+            case "00b":
+                square = new Square(context, sqSizeInPixels, null, null, paintBlack, null);
+                break;
+            case "00b_tr":
+                square = new Square(context, sqSizeInPixels, null, null, paintBlackThick, null);
+                break;
+            case "00r":
+                square = new Square(context, sqSizeInPixels, null, null, paintRed, null);
+                break;
+            case "r0b":
+                square = new Square(context, sqSizeInPixels, paintRed, null, paintBlack, null);
+                break;
+            case "rbbr":
+                square = new Square(context, sqSizeInPixels, paintRed, paintBlack, paintBlack, paintRed);
+                break;
+            case "rbbr_tb":
+                square = new Square(context, sqSizeInPixels, paintRed, paintBlackThick, paintBlackThick, paintRed);
+                break;
+            case "rbbr_tr":
+                square = new Square(context, sqSizeInPixels, paintRed, paintBlack, paintBlackThick, paintRed);
+                break;
+            case "rbbr_tt":
+                square = new Square(context, sqSizeInPixels, paintRed, paintBlackThick, paintBlack, paintRed);
+                break;
+            case "rbb_tb":
+                square = new Square(context, sqSizeInPixels, paintRed, paintBlackThick, paintBlackThick, null);
+                break;
+            case "0bb_tb":
+                square = new Square(context, sqSizeInPixels, null, paintBlackThick, paintBlackThick, null);
+                break;
+            case "rbr_tt":
+                square = new Square(context, sqSizeInPixels, paintRed, paintBlackThick, paintRed, null);
+                break;
+            case "rbb_tt":
+                square = new Square(context, sqSizeInPixels, paintRed, paintBlackThick, paintBlack, null);
+                break;
+            case "0br_tt":
+                square = new Square(context, sqSizeInPixels, null, paintBlackThick, paintRed, null);
+                break;
+            case "0bb_tt":
+                square = new Square(context, sqSizeInPixels, null, paintBlackThick, paintBlack, null);
+                break;
+            case "rrb_tr":
+                square = new Square(context, sqSizeInPixels, paintRed, paintRed, paintBlackThick, null);
+                break;
+            case "rbb_tr":
+                square = new Square(context, sqSizeInPixels, paintRed, paintBlack, paintBlackThick, null);
+                break;
+            case "0rb_tr":
+                square = new Square(context, sqSizeInPixels, null, paintRed, paintBlackThick, null);
+                break;
+            case "r0b_tr":
+                square = new Square(context, sqSizeInPixels, paintRed, null, paintBlackThick, null);
+                break;
+            case "0bb_tr":
+                square = new Square(context, sqSizeInPixels, null, paintBlack, paintBlackThick, null);
+                break;
+            default:
+                // set the default case to 0bb so we can see it
+                Log.d("squareLabel", "This square label is missing.  Please add it: " + squareLabel);
+                square = new Square(context, sqSizeInPixels, null, paintBlack, paintBlack, null);
+                break;
+        }
+
+        return square;
+    }
+
+    public int addSquare(View square, int leftMargin, int topMargin, int sqSizeInPixels) {
+        RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(
+                RelativeLayout.LayoutParams.WRAP_CONTENT,
+                RelativeLayout.LayoutParams.WRAP_CONTENT);
+        layoutParams.setMargins(leftMargin, topMargin, 0, 0);
+        square.setLayoutParams(layoutParams);
+
+        square.getLayoutParams().height = sqSizeInPixels * 2;
+        square.getLayoutParams().width = sqSizeInPixels * 2;
+
+        int viewId = square.generateViewId();
+        square.setId(viewId);
+
+        visibleGraphicSquares.add(square);
+
+        return viewId;
+    }
+
+    /*private void getGraphicSquare(String squareLabel, Context context, int leftMargin,
                                      int topMargin, int totalCols, int invertedRowNum, int col) {
         switch (squareLabel) {
             case "000":
@@ -286,9 +447,9 @@ public class Sweater extends AppCompatActivity implements Parcelable {
                 addSquare(context, square_000, invertedRowNum, col, totalCols, leftMargin, topMargin);
                 break;
         }
-    }
+    } */
 
-    public void addSquare(Context context, int imgResource, int rowNum, int colNum, int totalCols,
+    /*public void addSquare(Context context, int imgResource, int rowNum, int colNum, int totalCols,
                                   int leftMargin, int topMargin) {
         // Put the square defined by imgResource into the Relative Layout
         ImageView image = new ImageView(context);
@@ -307,9 +468,9 @@ public class Sweater extends AppCompatActivity implements Parcelable {
 
         // Add the row number if needed
         addRowNumber(context, imgResource, rowNum, colNum, totalCols, viewId);
-    }
+    } */
 
-    private void addRowNumber(Context context, int imgResource, int rowNum, int colNum, int totalCols, int viewId) {
+    private void addRowNumber(Context context, String squareCode, int rowNum, int colNum, int totalCols, int viewId) {
         // Now add the row number containing textview where appropriate
         /* NOTE:
          * Odd numbered row numbers are on the right side, and even row numbers are on the left side
@@ -317,18 +478,18 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         // Flag to tell if we are on the left half of the graphic image or not
         boolean leftSide = totalCols / 2 > colNum;
         int actualRowNum = rowNum - (rowStartOffset - 2);
-        if ((imgResource == square_rbb ||
-                imgResource == square_r0b ||
-                imgResource == square_r0b_tr ||
-                imgResource == square_rbb_tt ||
-                imgResource == square_rbb_tr ||
-                imgResource == square_rbb_tb ||
-                imgResource == square_rrb ||
-                imgResource == square_rrb_tr ||
-                imgResource == square_rbbr ||
-                imgResource == square_rbbr_tt ||
-                imgResource == square_rbbr_tr ||
-                imgResource == square_rbbr_tb) &&
+        if ((squareCode.equals("rbb") ||
+                squareCode.equals("r0b") ||
+                squareCode.equals("r0b_tr") ||
+                squareCode.equals("rbb_tt") ||
+                squareCode.equals("rbb_tr") ||
+                squareCode.equals("rbb_tb") ||
+                squareCode.equals("rrb") ||
+                squareCode.equals("rrb_tr") ||
+                squareCode.equals("rbbr") ||
+                squareCode.equals("rbbr_tt") ||
+                squareCode.equals("rbbr_tr") ||
+                squareCode.equals("rbbr_tb")) &&
                 leftSide &&
                 actualRowNum % 2 == 0 &&
                 actualRowNum > 0) {
@@ -352,12 +513,12 @@ public class Sweater extends AppCompatActivity implements Parcelable {
 
             // Add it to the arraylist so we can add it on later
             rowLabels.add(textView);
-        } else if ((imgResource == square_0br ||
-                imgResource == square_0br_tt ||
-                imgResource == square_00r ||
-                imgResource == square_0rr ||
-                imgResource == square_0brr ||
-                imgResource == square_0brr_tt) &&
+        } else if ((squareCode.equals("0br") ||
+                squareCode.equals("0br_tt") ||
+                squareCode.equals("00r") ||
+                squareCode.equals("0rr") ||
+                squareCode.equals("0brr") ||
+                squareCode.equals("0brr_tt")) &&
                 !leftSide &&
                 actualRowNum % 2 == 1 &&
                 actualRowNum > 0) {

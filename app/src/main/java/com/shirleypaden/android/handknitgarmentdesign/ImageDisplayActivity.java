@@ -151,10 +151,6 @@ public class ImageDisplayActivity extends AppCompatActivity
     }
 
     private void showGraphic(int fragContainer) {
-        //Log.d("visibleGraphicSquares", "" + sleeveCap.visibleGraphicSquares.size());
-        //Log.d("rowLabels", "" + sleeveCap.rowLabels.size());
-        //Log.d("columnLabels", "" + sleeveCap.columnLabels.size());
-
         RelativeLayout rl = findViewById(fragContainer);
 
         switch (imageType) {
