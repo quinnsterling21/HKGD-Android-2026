@@ -23,6 +23,7 @@ import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import com.shirleypaden.android.handknitgarmentdesign.domains.Armhole;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Square;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Sweater;
@@ -40,7 +41,7 @@ public class ImageDisplayActivity extends AppCompatActivity
     private ScrollView vScroll;
     private HorizontalScrollView hScroll;
 
-    private Sweater armhole;
+    private Armhole armhole;
     private Sweater backNeck;
     private Sweater doubleTaperLowerBody;
     private Sweater frontNeck;

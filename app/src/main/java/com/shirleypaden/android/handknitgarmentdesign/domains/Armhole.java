@@ -1,18 +1,15 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
 import android.content.Context;
+import android.os.Parcel;
 import android.os.Parcelable;
+import android.util.Log;
 
 import java.util.ArrayList;
 
 public class Armhole extends Sweater implements Parcelable {
     private int maxHeight = 1000;
-    private int middleColCount = 4; // Must be even! This is the count of columns in the middle of the graphic, separating the left and right sides
-    private int cols;
-    private int rows;
-
-    // This array stores the row at which we have the first true (shown square) for each column
-    private int[] topOfGraphic;
+    int[] topOfGraphic;
 
     /*public Armhole(Project project, int sqSizeInPixels, Context context, View rootView) {
         booleanGraphicArray = armholeArray(project);
@@ -48,11 +45,11 @@ public class Armhole extends Sweater implements Parcelable {
         // armholeGraphicArray[columns][rows]
         armholeGraphicArrayRight = new boolean[graphicCols][graphicRows];
         armholeGraphicArrayLeft = new boolean[graphicCols][graphicRows];
-        middleBlankCols = new boolean[middleColCount][graphicRows];
-        combinedGraphicArray = new boolean[graphicCols + middleColCount + graphicCols][graphicRows];
+        middleBlankCols = new boolean[numBlankCols][graphicRows];
+        combinedGraphicArray = new boolean[graphicCols + numBlankCols + graphicCols][graphicRows];
 
         // Set up middle blank columns
-        for (int i = 0; i < middleColCount; i++) {
+        for (int i = 0; i < numBlankCols; i++) {
             graphicArrayColumn(middleBlankCols, i, graphicRows, graphicRows);
         }
 
@@ -99,8 +96,10 @@ public class Armhole extends Sweater implements Parcelable {
             combinedGraphicArray[armholeGraphicArrayLeft.length + middleBlankCols.length + i] = armholeGraphicArrayRight[i];
         }
 
-        cols = combinedGraphicArray.length;
-        rows = combinedGraphicArray[0].length;
+        int cols = combinedGraphicArray.length;
+        int rows = combinedGraphicArray[0].length;
+
+        // This array stores the row at which we have the first true (shown square) for each column
         topOfGraphic = new int[cols];
 
         // Find the top edge of the graphic
@@ -122,6 +121,8 @@ public class Armhole extends Sweater implements Parcelable {
 
     @Override
     public void createStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels) {
+        int rows = graphicArray[0].length;
+
         int startCol = 0;
         int endCol = 1;
         int row = topOfGraphic[0];
@@ -140,7 +141,6 @@ public class Armhole extends Sweater implements Parcelable {
                     shelfItem[2] = row;
                     listOfShelves.add(shelfItem);
                 }
-
 
                 // And now start the new 'shelf' array
                 shelfItem = new int[3];
@@ -173,11 +173,12 @@ public class Armhole extends Sweater implements Parcelable {
                                      int invertedRowNum, int leftMargin,
                                      int topMargin, int centerColumnOffset) {
 
+        Log.d("maxHeight", "" + maxHeight);
         if (graphicArray[col][row]) {
             String squareLabel = "";
 
             // Check left side
-            if (col == ((graphicArray.length + middleColCount) / 2)) {
+            if (col == ((graphicArray.length + numBlankCols) / 2)) {
                 // This is the column that is on the left side of the right-hand armhole graphic, so we want it to start with a 0
                 squareLabel += "0";
             } else if ((col - 1) < 0 || !graphicArray[col - 1][row]) {
@@ -191,6 +192,7 @@ public class Armhole extends Sweater implements Parcelable {
             // Check top side
             if (row == maxHeight) {
                 // top edge is empty
+                Log.d("TOP EDGE", "HIT");
                 squareLabel += "0";
             } else if ((row - 1) < 0 || !graphicArray[col][row - 1]) {
                 // top edge is red
@@ -201,7 +203,7 @@ public class Armhole extends Sweater implements Parcelable {
             }
 
             // Check right side
-            if (col == ((graphicArray.length - middleColCount) / 2) - 1) {
+            if (col == ((graphicArray.length - numBlankCols) / 2) - 1) {
                 // This is the column that is on the right side of the left-hand armhole graphic, so we want it to end with a 0
                 squareLabel += "0";
             } else if ((col + 1) > (graphicArray.length - 1) || !graphicArray[col + 1][row]) {
@@ -322,7 +324,6 @@ public class Armhole extends Sweater implements Parcelable {
         }
     }
 
-    /*
     @Override
     public int describeContents() {
         return 0;
@@ -338,6 +339,9 @@ public class Armhole extends Sweater implements Parcelable {
         for (int i = 0; i < numberOfColumns; i++) {
             out.writeBooleanArray(booleanGraphicArray[i]);
         }
+        out.writeInt(maxHeight);
+        out.writeInt(rowStartOffset);
+        out.writeIntArray(topOfGraphic);
     }
 
     // This is used to regenerate the Armhole object. All Parcelables must have a CREATOR that
@@ -360,6 +364,8 @@ public class Armhole extends Sweater implements Parcelable {
         for (int i = 0; i < numberOfColumns; i++) {
             booleanGraphicArray[i] = in.createBooleanArray();
         }
+        maxHeight = in.readInt();
+        rowStartOffset = in.readInt();
+        topOfGraphic = in.createIntArray();
     }
-    */
 }

@@ -16,7 +16,6 @@ public class SingleTaperLowerBody extends Sweater {
     private int dt_top_cols;
     private boolean stsEven;
     private boolean cropped;
-    private final int numBlankCols = 4;
     private int leftSideFinalColumn; // This is the left inside edge of middle of the double taper graphic
 
     /*public SingleTaperLowerBody(Project project, int sqSizeInPixels, Context context, View rootView) {

@@ -29,6 +29,11 @@ public class Sweater extends AppCompatActivity implements Parcelable {
     public ArrayList<TextView> columnLabels = new ArrayList<>();
     public boolean[][] booleanGraphicArray;
 
+    // Set the number of columns in the middle of the graphic, separating the left and right sides. Must be even!
+    public final int numBlankCols = 4;
+    // This is the value that lets us start the first row number higher up on the graphic, perhaps in row 4
+    public int rowStartOffset;
+
     public static int square_test = R.drawable.square_test;
     public static int square_rrr = R.drawable.square_rrr;
     public static int square_rbr = R.drawable.square_rbr;
@@ -65,7 +70,6 @@ public class Sweater extends AppCompatActivity implements Parcelable {
     public static int square_0b0r = R.drawable.square_0b0r; // Added 9/18/18
     public static int square_0bbr = R.drawable.square_0bbr; // Added 9/18/18
     public static int square_0bbr_tr = R.drawable.square_0bbr_tr; // Added 9/18/18
-    public int rowStartOffset; // This is the value that lets us start the first row number higher up on the graphic, perhaps in row 4
 
     public Sweater() {
         // Empty constructor
@@ -330,12 +334,10 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         int rows = graphicArray[0].length;
 
         // This array stores the row at which we have the first true (shown square) for each column
-        int[] topOfGraphic;
-        topOfGraphic = new int[cols];
+        int[] topOfGraphic = new int[cols];
 
         // Find the top edge of the graphic
         for (int i = 0; i < cols; i++) {
-
             for (int j = 0; j < rows; j++) {
                 // Find the first square that is true
                 if (graphicArray[i][j]) {
@@ -375,7 +377,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         shelfItem[2] = row;
         listOfShelves.add(shelfItem);
 
-        // Put textviews where we have at least 3 columns wide
+        // Put textviews where we have at least 1 columns wide
         int squaresWide;
         for (int i = 0; i < listOfShelves.size(); i++) {
             squaresWide = listOfShelves.get(i)[1] - listOfShelves.get(i)[0];

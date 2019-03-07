@@ -27,7 +27,7 @@ public class ImageSelectActivity extends AppCompatActivity {
     private Button btnFrontNeck;
     private Button btnDtLowerBody;
     private Button btnStLowerBody;
-    private Sweater armhole;
+    private Armhole armhole;
     private Sweater backNeck;
     private Sweater doubleTaperLowerBody;
     private Sweater frontNeck;
