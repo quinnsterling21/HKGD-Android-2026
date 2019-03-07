@@ -8,14 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
-import com.shirleypaden.android.handknitgarmentdesign.domains.Armhole;
-import com.shirleypaden.android.handknitgarmentdesign.domains.BackNeck;
-import com.shirleypaden.android.handknitgarmentdesign.domains.DoubleTaperLowerBody;
-import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeck;
-import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeckVneck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
-import com.shirleypaden.android.handknitgarmentdesign.domains.SingleTaperLowerBody;
-import com.shirleypaden.android.handknitgarmentdesign.domains.SleeveCap;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -84,31 +77,31 @@ public class ImageFragment extends Fragment {
             switch (imageType) {
                 case "CAP":
                     // Cap shaping
-                    new SleeveCap(project, sqSizeInPixels, getActivity(), rootView);
+                    //new SleeveCap(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 case "ARMHOLE":
                     // Armhole
-                    new Armhole(project, sqSizeInPixels, getActivity(), rootView);
+                    //new Armhole(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 case "NECK_BACK":
                     // Back neck and shoulders
-                    new BackNeck(project, sqSizeInPixels, getActivity(), rootView);
+                    //new BackNeck(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 case "NECK_FRONT":
                     // Front neck and shoulders
-                    new FrontNeck(project, sqSizeInPixels, getActivity(), rootView);
+                    //new FrontNeck(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 case "V_NECK_FRONT":
                     // Front V-neck and shoulders
-                    new FrontNeckVneck(project, sqSizeInPixels, getActivity(), rootView);
+                    //new FrontNeckVneck(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 case "DTLOWERBODY":
                     // Double taper lower body
-                    new DoubleTaperLowerBody(project, sqSizeInPixels, getActivity(), rootView);
+                    //new DoubleTaperLowerBody(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 case "STLOWERBODY":
                     // Double taper lower body
-                    new SingleTaperLowerBody(project, sqSizeInPixels, getActivity(), rootView);
+                    //new SingleTaperLowerBody(project, sqSizeInPixels, getActivity(), rootView);
                     break;
                 default:
                     break;

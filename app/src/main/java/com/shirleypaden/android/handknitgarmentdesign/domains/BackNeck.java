@@ -1,20 +1,17 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
-import android.content.Context;
-import android.view.View;
-
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class BackNeck extends SweaterOutline {
+public class BackNeck extends Sweater {
     private boolean[][] backNeckAndShouldersGraphicArray;
     int bottomPadding = 4;
 
-    public BackNeck(Project project, int sqSizeInPixels, Context context, View rootView) {
+    /*public BackNeck(Project project, int sqSizeInPixels, Context context, View rootView) {
         backNeckAndShouldersGraphicArray = backNeckAndShouldersArray(project);
         //outputGraphicToLogcat(backNeckAndShouldersGraphicArray[0].length, backNeckAndShouldersGraphicArray.length, backNeckAndShouldersGraphicArray);
-        createGraphic(backNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView);
-    }
+        createGraphics(backNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView);
+    } */
 
     @Override
     public void setRowStartOffset(boolean[][] graphicArray) {
@@ -30,7 +27,8 @@ public class BackNeck extends SweaterOutline {
         this.rowStartOffset = graphicArray[0].length - maxDepth;
     }
 
-    private boolean[][] backNeckAndShouldersArray(Project project) {
+    public BackNeck(Project project) {
+    //private boolean[][] backNeckAndShouldersArray(Project project) {
         // Use one-half initial bind off method (pg 78 of Knitwear Design Workshop)
         // [#1 Shoulder Width] * [swatch stitches per inch]
         int totalStsWide = getTotalNeckAndShouldersStsWide(project);
@@ -75,7 +73,7 @@ public class BackNeck extends SweaterOutline {
         rightShoulderArray(shaped, shoulderRowsDropped, shoulderStsWide, totalGraphicRows, neckStsWide,
                 backNeckAndShouldersGraphicArray);
 
-        return backNeckAndShouldersGraphicArray;
+        booleanGraphicArray = backNeckAndShouldersGraphicArray;
     }
 
     private void backNeckArray(int neckStsWide, int neckDepthRows, int totalRows, int shoulderStsWide) {

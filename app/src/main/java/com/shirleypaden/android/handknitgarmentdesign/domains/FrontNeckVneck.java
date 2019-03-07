@@ -1,21 +1,20 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
-import android.content.Context;
-import android.view.View;
-
 import java.util.ArrayList;
 import java.util.Collections;
 
 public class FrontNeckVneck extends FrontNeck {
 
-    public FrontNeckVneck(Project project, int sqSizeInPixels, Context context, View rootView) {
+    /* public FrontNeckVneck(Project project, int sqSizeInPixels, Context context, View rootView) {
         frontNeckAndShouldersGraphicArray = frontNeckAndShouldersArray(project);
-        createGraphic(frontNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView);
+        createGraphics(frontNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView);
+    } */
+
+    public FrontNeckVneck(Project project) {
+        createFrontNeckBooleanArray(project);
     }
 
-    @Override
-    public void frontNeckArray(Project project, int neckStsWide, int neckDepthRows, int totalRows,
-                               int shoulderStsWide) {
+    public void frontNeckArray(Project project, int neckStsWide, int neckDepthRows, int totalRows, int shoulderStsWide) {
         int hiddenSquares;
         // Set an initial middle bind-off
         int middleBindOff = 1;
@@ -52,7 +51,7 @@ public class FrontNeckVneck extends FrontNeck {
             if (stitchDrops.get(i) > 0) {
                 for (int j = 0; j < stitchDrops.get(i); j++) {
                     // Since this is the second section (after the left shoulder, we need to add shoulderStsWide to neckColCounter
-                    graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+                    graphicArrayColumn(booleanGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
                     neckColCounter++;
                 }
             }
@@ -61,7 +60,7 @@ public class FrontNeckVneck extends FrontNeck {
 
         // Middle part of neck
         for (int k = 0; k < middleBindOff; k++) {
-            graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+            graphicArrayColumn(booleanGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
             neckColCounter++;
         }
 
@@ -73,7 +72,7 @@ public class FrontNeckVneck extends FrontNeck {
         for (int l = 0; l < stitchDrops.size(); l++) {
             if (stitchDrops.get(l) > 0) {
                 for (int m = 0; m < stitchDrops.get(l); m++) {
-                    graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+                    graphicArrayColumn(booleanGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
                     neckColCounter++;
                 }
             }

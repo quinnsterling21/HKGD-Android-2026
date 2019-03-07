@@ -1,20 +1,19 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
-import android.content.Context;
 import android.util.Log;
-import android.view.View;
 
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class SleeveCap extends SweaterOutline {
-    public SleeveCap(Project project, int sqSizeInPixels, Context context, View rootView) {
+public class SleeveCap extends Sweater {
+    /*public SleeveCap(Project project, int sqSizeInPixels, Context context, View rootView) {
         boolean[][] sleeveCapGraphicArray = sleeveCapArray(project);
         //outputGraphicToLogcat(sleeveCapGraphicArray[0].length, sleeveCapGraphicArray.length, sleeveCapGraphicArray);
-        createGraphic(sleeveCapGraphicArray, sqSizeInPixels, context, rootView);
-    }
+        createGraphics(sleeveCapGraphicArray, sqSizeInPixels, context, rootView);
+    } */
 
-    private boolean[][] sleeveCapArray(Project project) {
+    public SleeveCap(Project project) {
+    //private boolean[][] sleeveCapArray(Project project) {
         // Section 1: Armhole Bond-Off Match
         ArrayList<Integer> armholeStitchDrops = armholeStitchDropsArrayList(project);
         // Reverse it so the largest drop is first
@@ -196,7 +195,7 @@ public class SleeveCap extends SweaterOutline {
 
         //outputGraphicToLogcat(centerCapArrayRows, centerCapArrayCols, centerCapGraphicArray);
 
-        return centerCapGraphicArray;
+        booleanGraphicArray = centerCapGraphicArray;
     }
 
     private ArrayList<Integer> shapingFormulaCenterCap(int divisor, int dividend) {

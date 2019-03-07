@@ -1,23 +1,24 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
-import android.content.Context;
-import android.view.View;
-
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class FrontNeck extends SweaterOutline {
-    public boolean[][] frontNeckAndShouldersGraphicArray;
+public class FrontNeck extends Sweater {
     public static int bottomPadding = 4;
 
     public FrontNeck() {
-
+        // Empty constructor which we should never hit
+        //throw new RuntimeException();
     }
 
-    public FrontNeck(Project project, int sqSizeInPixels, Context context, View rootView) {
+    public FrontNeck(Project project) {
+        createFrontNeckBooleanArray(project);
+    }
+
+    /*public FrontNeck(Project project, int sqSizeInPixels, Context context, View rootView) {
         frontNeckAndShouldersGraphicArray = frontNeckAndShouldersArray(project);
-        createGraphic(frontNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView);
-    }
+        createGraphics(frontNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView);
+    } */
 
     @Override
     public void setRowStartOffset(boolean[][] graphicArray) {
@@ -33,7 +34,7 @@ public class FrontNeck extends SweaterOutline {
         this.rowStartOffset = graphicArray[0].length - maxDepth;
     }
 
-    public boolean[][] frontNeckAndShouldersArray(Project project) {
+    public void createFrontNeckBooleanArray(Project project) {
         // [#1 Shoulder Width] * [swatch stitches per inch]
         int totalStsWide = getTotalNeckAndShouldersStsWide(project);
 
@@ -63,7 +64,7 @@ public class FrontNeck extends SweaterOutline {
         }
 
         // Create 2D array that contains the hidden and shown squares for the graphic
-        frontNeckAndShouldersGraphicArray = new boolean[(shoulderStsWide * 2) + neckStsWide][totalGraphicRows];
+        booleanGraphicArray = new boolean[(shoulderStsWide * 2) + neckStsWide][totalGraphicRows];
 
         // Determine if we have a shaped shoulder
         String shoulderShaping = project.getBodyShoulderType();
@@ -71,16 +72,16 @@ public class FrontNeck extends SweaterOutline {
 
         // Create the combined array of the 3 parts
         leftShoulderArray(shaped, shoulderRowsDropped, shoulderStsWide, totalGraphicRows,
-                frontNeckAndShouldersGraphicArray);
+                booleanGraphicArray);
         frontNeckArray(project, neckStsWide, neckRowsDropped, totalGraphicRows, shoulderStsWide);
         rightShoulderArray(shaped, shoulderRowsDropped, shoulderStsWide, totalGraphicRows, neckStsWide,
-                frontNeckAndShouldersGraphicArray);
+                booleanGraphicArray);
 
         StringBuilder testOutput = new StringBuilder();
         for (int i = 0; i < totalGraphicRows; i++) {
             for (int j = 0; j < ((shoulderStsWide * 2) + neckStsWide); j++) {
                 //testOutput = testOutput + graphicArray[j][i] + " ";
-                if (frontNeckAndShouldersGraphicArray[j][i]) {
+                if (booleanGraphicArray[j][i]) {
                     testOutput.append("1 ");
                 } else {
                     testOutput.append("0 ");
@@ -88,10 +89,6 @@ public class FrontNeck extends SweaterOutline {
             }
             testOutput.append("\n");
         }
-
-        //largeLog("FrontNeckGraphicArray", testOutput.toString());
-
-        return frontNeckAndShouldersGraphicArray;
     }
 
     public void frontNeckArray(Project project, int neckStsWide, int neckDepthRows, int totalRows,
@@ -111,7 +108,7 @@ public class FrontNeck extends SweaterOutline {
         for (int i = 0; i < stitchDrops.size(); i++) {
             for (int j = 0; j < stitchDrops.get(i); j++) {
                 // Since this is the second section (after the left shoulder, we need to add shoulderStsWide to neckColCounter
-                graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+                graphicArrayColumn(booleanGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
                 neckColCounter++;
             }
             hiddenSquares = hiddenSquares + 2;
@@ -119,7 +116,7 @@ public class FrontNeck extends SweaterOutline {
 
         // middle third of neck
         for (int k = 0; k < middleThird; k++) {
-            graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+            graphicArrayColumn(booleanGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
             neckColCounter++;
         }
 
@@ -131,7 +128,7 @@ public class FrontNeck extends SweaterOutline {
         for (int l = 0; l < stitchDrops.size(); l++) {
             int numStitches = stitchDrops.get(l);
             for (int m = 0; m < numStitches; m++) {
-                graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+                graphicArrayColumn(booleanGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
                 neckColCounter++;
             }
             hiddenSquares = hiddenSquares - 2;

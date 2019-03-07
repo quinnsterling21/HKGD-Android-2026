@@ -3,6 +3,8 @@ package com.shirleypaden.android.handknitgarmentdesign.domains;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.os.Parcel;
+import android.os.Parcelable;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.view.Gravity;
@@ -21,7 +23,12 @@ import java.util.Collections;
  * Created by johnkennedy on 3/2/17.
  */
 
-public class SweaterOutline extends AppCompatActivity {
+public class Sweater extends AppCompatActivity implements Parcelable {
+    public ArrayList<View> visibleGraphicSquares = new ArrayList<>();
+    public ArrayList<TextView> rowLabels =  new ArrayList<>();
+    public ArrayList<TextView> columnLabels = new ArrayList<>();
+    public boolean[][] booleanGraphicArray;
+
     public static int square_test = R.drawable.square_test;
     public static int square_rrr = R.drawable.square_rrr;
     public static int square_rbr = R.drawable.square_rbr;
@@ -60,34 +67,33 @@ public class SweaterOutline extends AppCompatActivity {
     public static int square_0bbr_tr = R.drawable.square_0bbr_tr; // Added 9/18/18
     public int rowStartOffset; // This is the value that lets us start the first row number higher up on the graphic, perhaps in row 4
 
-    public void createGraphic(boolean[][] graphicArray, int sqSizeInPixels, Context context, View rootView) {
-        setRowStartOffset(graphicArray);
+    public Sweater() {
+        // Empty constructor
+    }
 
-        RelativeLayout relativeLayout = (RelativeLayout) rootView.findViewById(R.id.rl_image_display);
-        ArrayList<ViewAndPosition> tvArray = new ArrayList<>();
+    public void createGraphics(int sqSizeInPixels, Context context) {
+        setRowStartOffset(booleanGraphicArray);
 
         // Add main graphic squares
-        addMainGraphicSquares(graphicArray, relativeLayout, context, tvArray, sqSizeInPixels);
+        addMainGraphicSquares(booleanGraphicArray, sqSizeInPixels, context);
 
         // Now add all the row value textviews with text on top of image
-        addRowCountTextviews(tvArray, relativeLayout);
+        //addRowCountTextviews(tvArray, relativeLayout);
 
         // Now add all of the stitch (column) count numbers
-        addStitchColumnCountTextviews(graphicArray, context, sqSizeInPixels, relativeLayout);
+        createStitchColumnCountTextviews(booleanGraphicArray, context, sqSizeInPixels);
     }
 
     public void setRowStartOffset(boolean[][] graphicArray) {
         this.rowStartOffset = 2;
     }
 
-    public void addMainGraphicSquares(boolean[][] graphicArray, RelativeLayout relativeLayout, Context context, ArrayList<ViewAndPosition> tvArray, int sqSizeInPixels) {
+    public void addMainGraphicSquares(boolean[][] graphicArray, int sqSizeInPixels, Context context) {
         int cols = graphicArray.length;
         int rows = graphicArray[0].length;
         int invertedRowNum;
         int leftMargin;
         int topMargin;
-
-        TextView tv;
 
         // Figure out how to center the thick lines.  We don't want a thick line in the center, but offset 5 cols from the center
         int centerColumnOffset = (graphicArray.length / 2) - 5;
@@ -100,20 +106,15 @@ public class SweaterOutline extends AppCompatActivity {
                 // Calculate the row number starting at the bottom of the graphic (invert the number)
                 invertedRowNum = rows - j - 1;
                 // Add a NON-blank square since this is part of the graphic
-                tv = addColoredSquare(graphicArray, i, j, context, sqSizeInPixels, invertedRowNum, leftMargin, topMargin, relativeLayout, centerColumnOffset);
-                if (tv != null) {
-                    // Create a new object that contains the row, column and textview
-                    ViewAndPosition obj = new ViewAndPosition(tv, j, i, true);
-                    tvArray.add(obj);
-                }
+                addColoredSquare(graphicArray, i, j, context, invertedRowNum,
+                        leftMargin, topMargin, centerColumnOffset);
             }
         }
     }
 
-    public TextView addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
-                                         int sqSizeInPixels, int invertedRowNum, int leftMargin,
-                                         int topMargin, RelativeLayout relativeLayout, int centerColumnOffset) {
-        TextView tv = null;
+    public void addColoredSquare(boolean[][] graphicArray, int col, int row, Context context,
+                                         int invertedRowNum, int leftMargin,
+                                         int topMargin, int centerColumnOffset) {
 
         if (graphicArray[col][row]) {
             String squareLabel = "";
@@ -125,8 +126,6 @@ public class SweaterOutline extends AppCompatActivity {
             } else if (graphicArray[col - 1][row]) {
                 // left edge is 0 (nothing, i.e. blank)
                 squareLabel += "0";
-            } else {
-                // should never hit this
             }
 
             // Check top side
@@ -136,9 +135,6 @@ public class SweaterOutline extends AppCompatActivity {
             } else if (graphicArray[col][row - 1]) {
                 // top edge is black
                 squareLabel += "b";
-            } else {
-                // should never hit this
-                //Log.d("Problem", "We should never have hit this else statement.");
             }
 
             // Check right side
@@ -148,9 +144,6 @@ public class SweaterOutline extends AppCompatActivity {
             } else if (graphicArray[col + 1][row]) {
                 // right edge is black
                 squareLabel += "b";
-            } else {
-                // should never hit this
-                //Log.d("Problem", "We should never have hit this else statement.");
             }
 
             // Use (col + 1) here since col starts at 0 and we want to consider the first column as 1
@@ -169,70 +162,69 @@ public class SweaterOutline extends AppCompatActivity {
 
             switch (squareLabel) {
                 case "0bb":
-                    tv = addSquare(context, square_0bb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_0bb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
                 case "0br":
-                    tv = addSquare(context, square_0br, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_0br, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
                 case "0rb":
-                    tv = addSquare(context, square_0rb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_0rb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
                 case "0rr":
-                    tv = addSquare(context, square_0rr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_0rr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
                 case "rbb":
-                    tv = addSquare(context, square_rbb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_rbb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
                 case "rbr":
-                    tv = addSquare(context, square_rbr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_rbr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
                 case "rrb":
-                    tv = addSquare(context, square_rrb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_rrb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
                 case "rrr":
-                    tv = addSquare(context, square_rrr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_rrr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
                 case "rbb_tb":
-                    tv = addSquare(context, square_rbb_tb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_rbb_tb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
                 case "0bb_tb":
-                    tv = addSquare(context, square_0bb_tb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_0bb_tb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
                 case "rbr_tt":
-                    tv = addSquare(context, square_rbr_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_rbr_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
                 case "rbb_tt":
-                    tv = addSquare(context, square_rbb_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_rbb_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
                 case "0br_tt":
-                    tv = addSquare(context, square_0br_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_0br_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
                 case "0bb_tt":
-                    tv = addSquare(context, square_0bb_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_0bb_tt, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
                 case "rrb_tr":
-                    tv = addSquare(context, square_rrb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_rrb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
                 case "rbb_tr":
-                    tv = addSquare(context, square_rbb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_rbb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
                 case "0rb_tr":
-                    tv = addSquare(context, square_0rb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_0rb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
                 case "0bb_tr":
-                    tv = addSquare(context, square_0bb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_0bb_tr, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
                 default:
                     // set the default case to 0bb so we can see it
-                    tv = addSquare(context, square_0bb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin, relativeLayout);
+                    addSquare(context, square_0bb, invertedRowNum, col, graphicArray.length, leftMargin, topMargin);
                     break;
             }
         }
-        return tv;
     }
 
-    public TextView addSquare(Context context, int imgResource, int rowNum, int colNum, int totalCols,
-                                  int leftMargin, int topMargin, RelativeLayout relativeLayout) {
+    public void addSquare(Context context, int imgResource, int rowNum, int colNum, int totalCols,
+                                  int leftMargin, int topMargin) {
         // Put the square defined by imgResource into the Relative Layout
         ImageView image = new ImageView(context);
         int viewId = image.generateViewId();
@@ -246,8 +238,13 @@ public class SweaterOutline extends AppCompatActivity {
         params.setMargins(leftMargin, topMargin, 0, 0);
         image.setLayoutParams(params);
 
-        relativeLayout.addView(image);
+        visibleGraphicSquares.add(image);
 
+        // Add the row number if needed
+        addRowNumber(context, imgResource, rowNum, colNum, totalCols, viewId);
+    }
+
+    private void addRowNumber(Context context, int imgResource, int rowNum, int colNum, int totalCols, int viewId) {
         // Now add the row number containing textview where appropriate
         /* NOTE:
          * Odd numbered row numbers are on the right side, and even row numbers are on the left side
@@ -287,8 +284,9 @@ public class SweaterOutline extends AppCompatActivity {
             textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
             textView.setIncludeFontPadding(false);
             textView.setText(Integer.toString(actualRowNum));
-            // We need to return this textview so we can add it at the end so it is on top.
-            return textView;
+
+            // Add it to the arraylist so we can add it on later
+            rowLabels.add(textView);
         } else if ((imgResource == square_0br ||
                 imgResource == square_0br_tt ||
                 imgResource == square_00r ||
@@ -315,10 +313,10 @@ public class SweaterOutline extends AppCompatActivity {
             textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
             textView.setIncludeFontPadding(false);
             textView.setText(Integer.toString(rowNum - (rowStartOffset - 2)));
-            // We need to return this textview so we can add it at the end so it is on top.
-            return textView;
+
+            // Add it to the arraylist so we can add it on later
+            rowLabels.add(textView);
         }
-        return null;
     }
 
     public void graphicArrayColumn(boolean[][] graphicArray, int columnNumber, int hiddenSquares, int totalSquares) {
@@ -327,8 +325,7 @@ public class SweaterOutline extends AppCompatActivity {
         }
     }
 
-    public void addStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels,
-                                                      RelativeLayout relativeLayout) {
+    public void createStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels) {
         int cols = graphicArray.length;
         int rows = graphicArray[0].length;
 
@@ -385,7 +382,7 @@ public class SweaterOutline extends AppCompatActivity {
             // Set minimum column squares wide to show the column count textview
             if (squaresWide > 0) {
                 // Add shelf textview with the width
-                addShelfTextView(context, relativeLayout, sqSizeInPixels, listOfShelves.get(i)[0], squaresWide,
+                addShelfTextView(context, sqSizeInPixels, listOfShelves.get(i)[0], squaresWide,
                         listOfShelves.get(i)[2], rows, squaresWide);
             }
         }
@@ -424,7 +421,7 @@ public class SweaterOutline extends AppCompatActivity {
         }
     }
 
-    public void addShelfTextView(Context context, RelativeLayout relativeLayout, int sqSizeInPixels, int leftSquareCount,
+    public void addShelfTextView(Context context, int sqSizeInPixels, int leftSquareCount,
                                          int squaresWide, int rowOfShelf, int totalRows, int tvText) {
         int leftMargin = leftSquareCount * sqSizeInPixels;
         int topMargin;
@@ -452,20 +449,20 @@ public class SweaterOutline extends AppCompatActivity {
         //textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
         textView.setText(Integer.toString(tvText));
 
-        relativeLayout.addView(textView);
+        columnLabels.add(textView);
     }
 
-    public void outputGraphicToLogcat(boolean[][] graphicArray) {
-        int arrayRows = graphicArray[0].length;
-        int arrayCols = graphicArray.length;
+    public void outputGraphicToLogcat() {
+        int arrayRows = booleanGraphicArray[0].length;
+        int arrayCols = booleanGraphicArray.length;
 
         StringBuilder testOutput = new StringBuilder();
         for (int i = 0; i < arrayRows; i++) {
             for (int j = 0; j < arrayCols; j++) {
-                if (graphicArray[j][i]) {
-                    testOutput.append("1 ");
-                } else {
+                if (booleanGraphicArray[j][i]) {
                     testOutput.append("0 ");
+                } else {
+                    testOutput.append("  ");
                 }
             }
             testOutput.append("\n");
@@ -487,44 +484,6 @@ public class SweaterOutline extends AppCompatActivity {
         int stitchesToDrop = armholeStsToDrop(project);
         return figureOutStitchDropOrderArmhole(stitchesToDrop, project);
     }
-
-    private int armholeRowsToDropOver(Project project) {
-        // 7/24/18 - NO LONGER USING THIS. We just assume two rows per stitch drop
-        // from KDW pg 75: drop stitches over 1.5 to 3 inches, so let's use 2.25
-        Double exactRowsToDropOverCalc = project.getSwRowsPerInch() * 2.25;
-        return exactRowsToDropOverCalc.intValue();
-    }
-
-    /* Original (replaced 8/23/18 based on new instructions from Shirley email dated 8/8/18 with subject "Testing 5X"
-    private ArrayList<Integer> figureOutStitchDropOrderArmhole(int stitchesToDrop, Project project) {
-        // This figures out the order of stitch drops for the armhole (and part of the sleeve cap)
-        // From KDW pg 75: "It usually begins with an initial bind off that measures 1/2" to 1" in width at each side,
-        // followed by successively fewer stitches bound off and ending with one or more single stitch bind offs."
-        // We'll use 0.75" for the initial bind off since it is right in the middle.
-        int stitchesLeft = stitchesToDrop;
-        ArrayList<Integer> stitchDrops = new ArrayList<>();
-        int initialBindOff = (int) (project.getSwStsPerInch() * 0.75);
-
-        // Remove the initial bind-off from stitchesLeft
-        stitchesLeft -= initialBindOff;
-
-        int stsItem;
-        while (stitchesLeft > 0) {
-            stsItem = 1;
-            while ((stsItem <= initialBindOff) && (stitchesLeft >= stsItem)) {
-                stitchDrops.add(stsItem);
-                stitchesLeft -= stsItem;
-                stsItem++;
-            }
-        }
-
-        // Sort first
-        Collections.sort(stitchDrops);
-        // Add back the initial bind off
-        stitchDrops.add(initialBindOff);
-        return stitchDrops;
-    }
-    */
 
     private ArrayList<Integer> figureOutStitchDropOrderArmhole(int stitchesToDrop, Project project) {
         // This figures out the order of stitch drops for the armhole (and part of the sleeve cap)
@@ -882,46 +841,42 @@ public class SweaterOutline extends AppCompatActivity {
         return stitchDrops;
     }
 
-    private ArrayList<Integer> shirleysShapingFormula(int divisor, int dividend) {
-        /*
-         * @param   divisor     The divisor represents the stitches to drop/add
-         * @param   dividend    The dividend represents the number of rows to drop/add over
-         * @return              An array with the sts to drop per row
-         */
+    @Override
+    public int describeContents() {
+        return 0;
+    }
 
-        // This is the shaping formula from page 70 of Shirley's book
+    // Write object's data to the Parcel
+    @Override
+    public void writeToParcel(Parcel out, int flags) {
+        int numberOfColumns = booleanGraphicArray.length;
+        int numberOfRows = booleanGraphicArray[0].length;
+        out.writeInt(numberOfColumns); // save number of arrays
+        out.writeInt(numberOfRows);
+        for (int i = 0; i < numberOfColumns; i++) {
+            out.writeBooleanArray(booleanGraphicArray[i]);
+        }
+    }
 
-        ArrayList<Integer> stsList = new ArrayList<>();
-
-        if (divisor != 0) {
-            // The quotient is the number of stitches in the first decrease (or increase) interval
-            int quotient = Math.abs(dividend) / Math.abs(divisor);
-            // The remainder is the number of stitches in the second decrease (or increase) interval
-            int remainder = Math.abs(dividend) % Math.abs(divisor);
-
-            int expandedRemainder = Math.abs(divisor) - remainder;
-            int expandedQuotient = quotient + 1;
-
-            /*
-             * Add/drop one stitch every <quotient> rows <expanded remainder> times,
-             * then add/drop one stitch every <expanded quotient> rows <remainder> times
-             */
-
-            for (int i = 0; i < expandedRemainder; i++) {
-                for (int j = 0; j < (quotient - 1); j++) {
-                    stsList.add(0);
-                }
-                stsList.add(1);
-            }
-
-            for (int k = 0; k < remainder; k++) {
-                for (int m = 0; m < (expandedQuotient - 1); m++) {
-                    stsList.add(0);
-                }
-                stsList.add(1);
-            }
+    // This is used to regenerate the Sweater object. All Parcelables must have a CREATOR that
+    // implements these two methods
+    public static final Parcelable.Creator<Sweater> CREATOR = new Parcelable.Creator<Sweater>() {
+        public Sweater createFromParcel(Parcel in) {
+            return new Sweater(in);
         }
 
-        return stsList;
+        public Sweater[] newArray(int size) {
+            return new Sweater[size];
+        }
+    };
+
+    // Constructor that takes a Parcel and gives you an object populated with it's values
+    private Sweater(Parcel in) {
+        int numberOfColumns = in.readInt();
+        int numberOfRows = in.readInt();
+        booleanGraphicArray = new boolean[numberOfColumns][numberOfRows];
+        for (int i = 0; i < numberOfColumns; i++) {
+            booleanGraphicArray[i] = in.createBooleanArray();
+        }
     }
 }

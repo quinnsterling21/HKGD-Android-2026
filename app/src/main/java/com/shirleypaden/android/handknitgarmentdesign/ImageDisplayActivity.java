@@ -4,6 +4,8 @@ import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.support.v4.app.NavUtils;
@@ -19,9 +21,11 @@ import android.widget.HorizontalScrollView;
 import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.ScrollView;
+import android.widget.TextView;
 
-import com.shirleypaden.android.handknitgarmentdesign.domains.CustomSquare;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
+import com.shirleypaden.android.handknitgarmentdesign.domains.Square;
+import com.shirleypaden.android.handknitgarmentdesign.domains.Sweater;
 
 public class ImageDisplayActivity extends AppCompatActivity
         implements ImageFragment.OnFragmentInteractionListener {
@@ -35,6 +39,18 @@ public class ImageDisplayActivity extends AppCompatActivity
 
     private ScrollView vScroll;
     private HorizontalScrollView hScroll;
+
+    private Sweater armhole;
+    private Sweater backNeck;
+    private Sweater doubleTaperLowerBody;
+    private Sweater frontNeck;
+    private Sweater frontNeckVneck;
+    private Sweater singleTaperLowerBody;
+    private Sweater sleeveCap;
+
+    private float displayDensity;
+    //private int sqSize;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,6 +66,15 @@ public class ImageDisplayActivity extends AppCompatActivity
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
+
+        // TODO - figure out the right size to use
+        displayDensity = this.getResources().getDisplayMetrics().density;
+        //sqSize = 20 * (int) displayDensity;
+
+        // Figure out how big the squares will be in pixels
+        sqSizeInPixels = (int) getResources().getDimensionPixelSize(R.dimen.image_square_size_half);
+        sqSizeInPixels = 2 * sqSizeInPixels; // Double it since single is only half of the square size
+
 
         // Get the Intent that started this activity and extract the string
         Intent intent = getIntent();
@@ -69,6 +94,14 @@ public class ImageDisplayActivity extends AppCompatActivity
         if (project == null) {
             goBackToMainActivity();
         }
+
+        armhole = data.getParcelable("ARMHOLE");
+        backNeck = data.getParcelable("NECK_BACK");
+        doubleTaperLowerBody = data.getParcelable("DTLOWERBODY");
+        frontNeck = data.getParcelable("NECK_FRONT");
+        frontNeckVneck = data.getParcelable("V_NECK_FRONT");
+        singleTaperLowerBody = data.getParcelable("STLOWERBODY");
+        sleeveCap = data.getParcelable("CAP");
     }
 
     @Override
@@ -88,9 +121,6 @@ public class ImageDisplayActivity extends AppCompatActivity
     public void onResume() {
         super.onResume(); // Always call the superclass method first
         if (imageRelativeLayout != null) {
-            // Figure out how big the squares will be in pixels
-            sqSizeInPixels = (int) getResources().getDimensionPixelSize(R.dimen.image_square_size_half);
-            sqSizeInPixels = 2 * sqSizeInPixels; // Double it since single is only half of the square size
 
             // Create a new Fragment to be placed in the activity layout
             //ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType, project, sqSizeInPixels);
@@ -103,32 +133,110 @@ public class ImageDisplayActivity extends AppCompatActivity
             // Wrap in try/catch to prevent app crash when app is in background and Android kills the app and we try to reload this activity.
             try {
                 // Call asynctask
-                new CreateImageTask().execute();
+                //new CreateImageTask().execute();
             } catch (Exception exception) {
                 goToPrevDesignsActivity();
             }
 
             testDrawing();
+
+            showGraphic(fragContainer);
+            //armhole.outputGraphicToLogcat();
+        }
+    }
+
+    private void showGraphic(int fragContainer) {
+        //Log.d("visibleGraphicSquares", "" + sleeveCap.visibleGraphicSquares.size());
+        //Log.d("rowLabels", "" + sleeveCap.rowLabels.size());
+        //Log.d("columnLabels", "" + sleeveCap.columnLabels.size());
+
+        RelativeLayout rl = findViewById(fragContainer);
+
+        switch (imageType) {
+            case "CAP":
+                // Cap shaping
+                sleeveCap.outputGraphicToLogcat();
+                sleeveCap.createGraphics(sqSizeInPixels, this);
+                for (View item : sleeveCap.visibleGraphicSquares) {
+                    rl.addView(item);
+                }
+                for (TextView item : sleeveCap.rowLabels) {
+                    rl.addView(item);
+                }
+                for (TextView item : sleeveCap.columnLabels) {
+                    rl.addView(item);
+                }
+                break;
+            case "ARMHOLE":
+                // Armhole
+                armhole.outputGraphicToLogcat();
+                armhole.createGraphics(sqSizeInPixels, this);
+                break;
+            case "NECK_BACK":
+                // Back neck and shoulders
+                backNeck.outputGraphicToLogcat();
+                backNeck.createGraphics(sqSizeInPixels, this);
+                break;
+            case "NECK_FRONT":
+                // Front neck and shoulders
+                frontNeck.outputGraphicToLogcat();
+                frontNeck.createGraphics(sqSizeInPixels, this);
+                break;
+            case "V_NECK_FRONT":
+                // Front V-neck and shoulders
+                frontNeckVneck.outputGraphicToLogcat();
+                frontNeckVneck.createGraphics(sqSizeInPixels, this);
+                break;
+            case "DTLOWERBODY":
+                // Double taper lower body
+                doubleTaperLowerBody.outputGraphicToLogcat();
+                doubleTaperLowerBody.createGraphics(sqSizeInPixels, this);
+                break;
+            case "STLOWERBODY":
+                // Double taper lower body
+                singleTaperLowerBody.outputGraphicToLogcat();
+                singleTaperLowerBody.createGraphics(sqSizeInPixels, this);
+                break;
+            default:
+                break;
         }
     }
 
     private void testDrawing() {
-        int loops = 100;
-        int sqSize = 20 * (int) this.getResources().getDisplayMetrics().density;
+        int loops = 1;
+        //float displayDensity = this.getResources().getDisplayMetrics().density;
+        //int sqSize = 20 * (int) displayDensity;
+
+        // Create the Paint and set its options
+        // Thin black line
+        Paint paintBlack = new Paint();
+        paintBlack.setColor(Color.BLACK);
+        paintBlack.setStyle(Paint.Style.STROKE);
+        paintBlack.setStrokeWidth(displayDensity);
+        // Thin red line
+        Paint paintRed = new Paint();
+        paintRed.setColor(Color.RED);
+        paintRed.setStyle(Paint.Style.STROKE);
+        paintRed.setStrokeWidth(displayDensity);
+        // Thick black line
+        Paint paintBlackThick = new Paint();
+        paintBlackThick.setColor(Color.BLACK);
+        paintBlackThick.setStyle(Paint.Style.STROKE);
+        paintBlackThick.setStrokeWidth(displayDensity * 2);
 
         for (int i = 0; i < loops; i++) {
             for (int j = 0; j < loops; j++) {
-                CustomSquare newsquare = new CustomSquare(this, sqSize, 2, 0, 0);
+                Square newsquare = new Square(this, sqSizeInPixels, paintBlack, paintRed, paintBlackThick, null);
 
                 RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(
                         RelativeLayout.LayoutParams.WRAP_CONTENT,
                         RelativeLayout.LayoutParams.WRAP_CONTENT);
-                layoutParams.setMargins(i * sqSize, j * sqSize, 0, 0);
+                layoutParams.setMargins(i * sqSizeInPixels, j * sqSizeInPixels, 0, 0);
 
                 newsquare.setLayoutParams(layoutParams);
 
-                newsquare.getLayoutParams().height = sqSize * 2;
-                newsquare.getLayoutParams().width = sqSize * 2;
+                newsquare.getLayoutParams().height = sqSizeInPixels * 4;
+                newsquare.getLayoutParams().width = sqSizeInPixels * 4;
 
                 RelativeLayout rl = findViewById(fragContainer);
                 rl.addView(newsquare);
@@ -306,7 +414,6 @@ public class ImageDisplayActivity extends AppCompatActivity
         @Override
         protected ImageFragment doInBackground(Void... params) {
             ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType, project, sqSizeInPixels);
-            //getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
             return frag;
         }
 
