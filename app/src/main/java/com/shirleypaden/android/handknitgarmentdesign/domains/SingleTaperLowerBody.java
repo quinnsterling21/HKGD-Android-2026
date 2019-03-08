@@ -300,6 +300,11 @@ public class SingleTaperLowerBody extends Taper {
                 graphicArray[0].length - 5, graphicArray[0].length, "- -" + removedMiddleCols + "- -");
     }
 
+    @Override
+    public void setRowStartOffset(boolean[][] graphicArray) {
+        this.rowStartOffset = 1;
+    }
+
     public void addShelfTextViewMiddleCols(Context context, int sqSizeInPixels, int leftSquareCount,
                                            int squaresWide, int rowOfShelf, int totalRows, String tvText) {
         int leftMargin = leftSquareCount * sqSizeInPixels;
