@@ -3,8 +3,9 @@ package com.shirleypaden.android.handknitgarmentdesign.domains;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.os.Parcel;
+import android.os.Parcelable;
 import android.view.Gravity;
-import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -12,29 +13,9 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class SingleTaperLowerBody extends SweaterOutline {
-    private boolean[][] stLowerBodyGraphicArray;
-    private int dt_top_cols;
-    private boolean stsEven;
-    private boolean cropped;
-    private final int numBlankCols = 4;
-    private int leftSideFinalColumn; // This is the left inside edge of middle of the double taper graphic
-
-    public SingleTaperLowerBody(Project project, int sqSizeInPixels, Context context, View rootView) {
-        stsEven = isStitchCountEvenBody(project);
-        stLowerBodyGraphicArray = stLowerBodyArray(project);
-
-        if (stLowerBodyGraphicArray.length % 2 == 0) {
-            leftSideFinalColumn = (stLowerBodyGraphicArray.length / 2) - (numBlankCols / 2);
-        } else {
-            leftSideFinalColumn = (stLowerBodyGraphicArray.length / 2) - ((numBlankCols / 2) - 1);
-        }
-
-        createGraphic(stLowerBodyGraphicArray, sqSizeInPixels, context, rootView);
-        //outputGraphicToLogcat(dtLowerBodyGraphicArray[0].length, dtLowerBodyGraphicArray.length, dtLowerBodyGraphicArray);
-    }
-
-    private boolean[][] stLowerBodyArray(Project project) {
+public class SingleTaperLowerBody extends Taper {
+    public SingleTaperLowerBody(Project project) {
+    //private void stLowerBodyArray(Project project) {
         // This will help us with the graphic for the Double Taper lower body (the "hourglass" shape)
         // Swatch
         double rpi = project.getSwRowsPerInch();
@@ -53,7 +34,7 @@ public class SingleTaperLowerBody extends SweaterOutline {
         // between 1” and 36”).
         double measHipWorkEven = project.getBodyHipHeight();
 
-        cropped = project.getCropType().equals("Crop");
+        boolean cropped = project.getCropType().equals("Crop");
         // If we have a crop top, the lower work even doesn't exist so set it to zero
         if (cropped) {
             measHipWorkEven = 0.0;
@@ -68,6 +49,7 @@ public class SingleTaperLowerBody extends SweaterOutline {
         }
 
         // Calculate stitches across each major measurement
+        boolean stsEven = isStitchCountEvenBody(project);
         int stsBust;
         int stsHips;
         if (project.getStsCountAutoManual() == 0) {
@@ -133,35 +115,32 @@ public class SingleTaperLowerBody extends SweaterOutline {
                 totalStsDroppedPerSide, true);
 
         // The graphic array
-        stLowerBodyGraphicArray = new boolean[totalCols][totalRows];
+        booleanGraphicArray = new boolean[totalCols][totalRows];
 
         // Shaping Area
         if (stsBust < stsHips) {
             // This is a reverse single taper, where the hip measurement is wider than the bust
             stTaper(rowsHipWorkEven, rowsBustWorkEven, totalRows, stsBust, stShapingStsDrops,
-                    stLowerBodyGraphicArray, false);
+                    booleanGraphicArray, false);
         } else if (stsBust > stsHips) {
             // This is a regular single taper
             stTaper(rowsBustWorkEven, rowsHipWorkEven, totalRows, stsHips, stShapingStsDrops,
-                    stLowerBodyGraphicArray, true);
+                    booleanGraphicArray, true);
         } else {
             // No increase or decrease, just straight up
-            stNoTaper(stLowerBodyGraphicArray, stsBust, totalRows);
+            stNoTaper(booleanGraphicArray, stsBust, totalRows);
         }
 
         // Remove the 'extra' middle columns
         int colsToRemove = narrowestCols - 6;
-        boolean[][] dtSmallerBodyGraphicArray;
-        dtSmallerBodyGraphicArray = dtRemoveMiddleCols(stLowerBodyGraphicArray, colsToRemove);
+
+        booleanGraphicArray = dtRemoveMiddleCols(booleanGraphicArray, colsToRemove);
 
         // Store colsToRemove value
-        dt_top_cols = colsToRemove;
+        removedMiddleCols = colsToRemove;
 
-        // Output to logcat
-        //outputGraphicToLogcat(totalRowsUpperPart, totalCols, dtUpperBodyGraphicArray);
-        //outputGraphicToLogcat(totalRowsLowerPart, totalCols, dtLowerBodyGraphicArray);
-
-        return dtSmallerBodyGraphicArray;
+        // Set the left final column
+        setLeftSideFinalColumn();
     }
 
     private  boolean[][] dtRemoveMiddleCols(boolean[][] dtFullBodyGraphicArray, int colsToRemove) {
@@ -270,18 +249,17 @@ public class SingleTaperLowerBody extends SweaterOutline {
         boolean[][] tempGraphicArray = graphicArray;
 
         // Make a fresh array
-        stLowerBodyGraphicArray = new boolean[totalCols][totalRows];
+        booleanGraphicArray = new boolean[totalCols][totalRows];
 
         for (int i = 0; i < totalRows; i++) {
             for (int j = 0; j < totalCols; j++) {
-                stLowerBodyGraphicArray[j][i] = tempGraphicArray[j][totalRows - 1 - i];
+                booleanGraphicArray[j][i] = tempGraphicArray[j][totalRows - 1 - i];
             }
         }
     }
 
     @Override
-    public void addStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels,
-                                              RelativeLayout relativeLayout) {
+    public void createStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels) {
         boolean emptyCol;
         int startCol = 0;
         int endCol = 0;
@@ -310,19 +288,24 @@ public class SingleTaperLowerBody extends SweaterOutline {
 
         // Add shelf textviews with the width of the missing rows
         // At the top
-        addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
-                5, graphicArray[0].length, "- -" + dt_top_cols + "- -");
+        addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
+                5, graphicArray[0].length, "- -" + removedMiddleCols + "- -");
         // In the middle
         //addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
         //        graphicArray[0].length / 2 - 1, graphicArray[0].length, "- - -");
-        addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
-                graphicArray[0].length / 2, graphicArray[0].length, "- -" + dt_top_cols + "- -");
+        addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
+                graphicArray[0].length / 2, graphicArray[0].length, "- -" + removedMiddleCols + "- -");
         // At the bottom
-        addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
-                graphicArray[0].length - 5, graphicArray[0].length, "- -" + dt_top_cols + "- -");
+        addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
+                graphicArray[0].length - 5, graphicArray[0].length, "- -" + removedMiddleCols + "- -");
     }
 
-    public void addShelfTextViewMiddleCols(Context context, RelativeLayout relativeLayout, int sqSizeInPixels, int leftSquareCount,
+    @Override
+    public void setRowStartOffset(boolean[][] graphicArray) {
+        this.rowStartOffset = 1;
+    }
+
+    public void addShelfTextViewMiddleCols(Context context, int sqSizeInPixels, int leftSquareCount,
                                            int squaresWide, int rowOfShelf, int totalRows, String tvText) {
         int leftMargin = leftSquareCount * sqSizeInPixels;
         int topMargin;
@@ -350,6 +333,51 @@ public class SingleTaperLowerBody extends SweaterOutline {
         textView.setLines(1);
         textView.setText(tvText);
 
-        relativeLayout.addView(textView);
+        columnLabels.add(textView);
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    // Write object's data to the Parcel
+    @Override
+    public void writeToParcel(Parcel out, int flags) {
+        int numberOfColumns = booleanGraphicArray.length;
+        int numberOfRows = booleanGraphicArray[0].length;
+        out.writeInt(numberOfColumns); // save number of arrays
+        out.writeInt(numberOfRows);
+        for (int i = 0; i < numberOfColumns; i++) {
+            out.writeBooleanArray(booleanGraphicArray[i]);
+        }
+        out.writeInt(rowStartOffset);
+        out.writeInt(removedMiddleCols);
+        out.writeInt(leftSideFinalColumn);
+    }
+
+    // This is used to regenerate the SingleTaperLowerBody object. All Parcelables must have a CREATOR that
+    // implements these two methods
+    public static final Parcelable.Creator<SingleTaperLowerBody> CREATOR = new Parcelable.Creator<SingleTaperLowerBody>() {
+        public SingleTaperLowerBody createFromParcel(Parcel in) {
+            return new SingleTaperLowerBody(in);
+        }
+
+        public SingleTaperLowerBody[] newArray(int size) {
+            return new SingleTaperLowerBody[size];
+        }
+    };
+
+    // Constructor that takes a Parcel and gives you an object populated with it's values
+    private SingleTaperLowerBody(Parcel in) {
+        int numberOfColumns = in.readInt();
+        int numberOfRows = in.readInt();
+        booleanGraphicArray = new boolean[numberOfColumns][numberOfRows];
+        for (int i = 0; i < numberOfColumns; i++) {
+            booleanGraphicArray[i] = in.createBooleanArray();
+        }
+        rowStartOffset = in.readInt();
+        removedMiddleCols = in.readInt();
+        leftSideFinalColumn = in.readInt();
     }
 }

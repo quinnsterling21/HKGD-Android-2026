@@ -1,26 +1,36 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
+import android.content.Context;
 import android.content.Intent;
-import android.content.res.ColorStateList;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.os.AsyncTask;
 import android.os.Bundle;
 import android.support.v4.app.NavUtils;
 import android.support.v4.print.PrintHelper;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.HorizontalScrollView;
-import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.ScrollView;
+import android.widget.TextView;
 
+import com.crashlytics.android.Crashlytics;
+import com.shirleypaden.android.handknitgarmentdesign.domains.Armhole;
+import com.shirleypaden.android.handknitgarmentdesign.domains.BackNeck;
+import com.shirleypaden.android.handknitgarmentdesign.domains.DoubleTaperLowerBody;
+import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeck;
+import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeckVneck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
+import com.shirleypaden.android.handknitgarmentdesign.domains.ProjectJson;
+import com.shirleypaden.android.handknitgarmentdesign.domains.SingleTaperLowerBody;
+import com.shirleypaden.android.handknitgarmentdesign.domains.SleeveCap;
 
 public class ImageDisplayActivity extends AppCompatActivity
         implements ImageFragment.OnFragmentInteractionListener {
@@ -28,12 +38,18 @@ public class ImageDisplayActivity extends AppCompatActivity
     private static String imageType;
     private int sqSizeInPixels;
     private float mx, my;
-    private float curX, curY;
-    private int fragContainer;
-    private RelativeLayout imageRelativeLayout;
+    private RelativeLayout graphicRelativeLayout;
 
     private ScrollView vScroll;
     private HorizontalScrollView hScroll;
+
+    private Armhole armhole;
+    private BackNeck backNeck;
+    private DoubleTaperLowerBody doubleTaperLowerBody;
+    private FrontNeck frontNeck;
+    private FrontNeckVneck frontNeckVneck;
+    private SingleTaperLowerBody singleTaperLowerBody;
+    private SleeveCap sleeveCap;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,7 +58,7 @@ public class ImageDisplayActivity extends AppCompatActivity
 
         vScroll = findViewById(R.id.vScroll);
         hScroll = findViewById(R.id.hScroll);
-        imageRelativeLayout = findViewById(R.id.rl_image_display);
+        graphicRelativeLayout = findViewById(R.id.rl_image_display);
 
         Toolbar toolbar = findViewById(R.id.toolbar_activity_image_display);
         setSupportActionBar(toolbar);
@@ -50,22 +66,53 @@ public class ImageDisplayActivity extends AppCompatActivity
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
+        // Figure out how big the squares will be in pixels
+        sqSizeInPixels = (int) getResources().getDimensionPixelSize(R.dimen.image_square_size_half);
+        sqSizeInPixels = 2 * sqSizeInPixels; // Double it since single is only half of the square size
+
         // Get the Intent that started this activity and extract the string
         Intent intent = getIntent();
         if (intent == null) {
+            Log.d("DISPLAY ISSUE", "Going back to MainActivity 1.");
             goBackToMainActivity();
         }
         imageType = intent.getStringExtra(ImageSelectActivity.IMAGE_TYPE);
         if (imageType == null) {
+            Log.d("DISPLAY ISSUE", "Going back to MainActivity 2.");
             goBackToMainActivity();
         }
 
         Bundle data = intent.getExtras();
         if (data == null) {
+            Log.d("DISPLAY ISSUE", "Going back to MainActivity 3.");
             goBackToMainActivity();
         }
         project = data.getParcelable("PROJECT");
         if (project == null) {
+            Log.d("DISPLAY ISSUE", "Going back to MainActivity 4.");
+            goBackToMainActivity();
+        }
+
+        try {
+            armhole = data.getParcelable("ARMHOLE");
+            backNeck = data.getParcelable("NECK_BACK");
+            doubleTaperLowerBody = data.getParcelable("DTLOWERBODY");
+            frontNeck = data.getParcelable("NECK_FRONT");
+            frontNeckVneck = data.getParcelable("V_NECK_FRONT");
+            singleTaperLowerBody = data.getParcelable("STLOWERBODY");
+            sleeveCap = data.getParcelable("CAP");
+        } catch (Exception e) {
+            // Get our shared pref so we know if we are using metric
+            Context context = this;
+            SharedPreferences metricPref = context.getSharedPreferences(
+                    getString(R.string.metric_preference_file_key), Context.MODE_PRIVATE);
+            boolean show_metric = metricPref.getBoolean(getString(R.string.saved_metric_pref_key), false);
+
+            ProjectJson projectJson = new ProjectJson(project, show_metric);
+            Crashlytics.log("Android ImageDisplayActivity: There was a problem extracting the different Parcelables.");
+            Crashlytics.log("Android Project JSON: " + projectJson.getProjectJson());
+
+            Log.d("DISPLAY ISSUE", "Going back to MainActivity 5.");
             goBackToMainActivity();
         }
     }
@@ -73,7 +120,18 @@ public class ImageDisplayActivity extends AppCompatActivity
     @Override
     public void onRestart() {
         super.onRestart();
-        goBackToMainActivity();
+
+        if ((project == null || imageType == null) ||
+                (armhole == null && imageType.equals("ARMHOLE")) ||
+                (backNeck == null && imageType.equals("NECK_BACK")) ||
+                (doubleTaperLowerBody == null && imageType.equals("DTLOWERBODY")) ||
+                (frontNeck == null && imageType.equals("NECK_FRONT")) ||
+                (frontNeckVneck == null && imageType.equals("V_NECK_FRONT")) ||
+                (singleTaperLowerBody == null && imageType.equals("STLOWERBODY")) ||
+                (sleeveCap == null && imageType.equals("CAP"))) {
+            Log.d("DISPLAY ISSUE", "Going back to MainActivity 6.");
+            goBackToMainActivity();
+        }
     }
 
     private void goBackToMainActivity() {
@@ -86,26 +144,116 @@ public class ImageDisplayActivity extends AppCompatActivity
     @Override
     public void onResume() {
         super.onResume(); // Always call the superclass method first
-        if (imageRelativeLayout != null) {
-            // Figure out how big the squares will be in pixels
-            sqSizeInPixels = (int) getResources().getDimensionPixelSize(R.dimen.image_square_size_half);
-            sqSizeInPixels = 2 * sqSizeInPixels; // Double it since single is only half of the square size
-
-            // Create a new Fragment to be placed in the activity layout
-            //ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType, project, sqSizeInPixels);
-
+        if (graphicRelativeLayout != null) {
             // Get the ids of the containers for the fragments
-            fragContainer = R.id.rl_image_display;
+            //graphicContainer = R.id.rl_image_display;
 
-            //getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
+            showGraphic(graphicRelativeLayout);
+        }
+    }
 
-            // Wrap in try/catch to prevent app crash when app is in background and Android kills the app and we try to reload this activity.
-            try {
-                // Call asynctask
-                new CreateImageTask().execute();
-            } catch (Exception exception) {
-                goToPrevDesignsActivity();
-            }
+    private void showGraphic(RelativeLayout graphicRelativeLayout) {
+        switch (imageType) {
+            case "CAP":
+                // Cap shaping
+                sleeveCap.outputGraphicToLogcat();
+                sleeveCap.createGraphics(sqSizeInPixels, this);
+                for (View item : sleeveCap.visibleGraphicSquares) {
+                    graphicRelativeLayout.addView(item);
+                }
+                for (TextView item : sleeveCap.rowLabels) {
+                    graphicRelativeLayout.addView(item);
+                }
+                for (TextView item : sleeveCap.columnLabels) {
+                    graphicRelativeLayout.addView(item);
+                }
+                break;
+            case "ARMHOLE":
+                // Armhole
+                armhole.outputGraphicToLogcat();
+                armhole.createGraphics(sqSizeInPixels, this);
+                for (View item : armhole.visibleGraphicSquares) {
+                    graphicRelativeLayout.addView(item);
+                }
+                for (TextView item : armhole.rowLabels) {
+                    graphicRelativeLayout.addView(item);
+                }
+                for (TextView item : armhole.columnLabels) {
+                    graphicRelativeLayout.addView(item);
+                }
+                break;
+            case "NECK_BACK":
+                // Back neck and shoulders
+                backNeck.outputGraphicToLogcat();
+                backNeck.createGraphics(sqSizeInPixels, this);
+                for (View item : backNeck.visibleGraphicSquares) {
+                    graphicRelativeLayout.addView(item);
+                }
+                for (TextView item : backNeck.rowLabels) {
+                    graphicRelativeLayout.addView(item);
+                }
+                for (TextView item : backNeck.columnLabels) {
+                    graphicRelativeLayout.addView(item);
+                }
+                break;
+            case "NECK_FRONT":
+                // Front neck and shoulders
+                frontNeck.outputGraphicToLogcat();
+                frontNeck.createGraphics(sqSizeInPixels, this);
+                for (View item : frontNeck.visibleGraphicSquares) {
+                    graphicRelativeLayout.addView(item);
+                }
+                for (TextView item : frontNeck.rowLabels) {
+                    graphicRelativeLayout.addView(item);
+                }
+                for (TextView item : frontNeck.columnLabels) {
+                    graphicRelativeLayout.addView(item);
+                }
+                break;
+            case "V_NECK_FRONT":
+                // Front V-neck and shoulders
+                frontNeckVneck.outputGraphicToLogcat();
+                frontNeckVneck.createGraphics(sqSizeInPixels, this);
+                for (View item : frontNeckVneck.visibleGraphicSquares) {
+                    graphicRelativeLayout.addView(item);
+                }
+                for (TextView item : frontNeckVneck.rowLabels) {
+                    graphicRelativeLayout.addView(item);
+                }
+                for (TextView item : frontNeckVneck.columnLabels) {
+                    graphicRelativeLayout.addView(item);
+                }
+                break;
+            case "DTLOWERBODY":
+                // Double taper lower body
+                doubleTaperLowerBody.outputGraphicToLogcat();
+                doubleTaperLowerBody.createGraphics(sqSizeInPixels, this);
+                for (View item : doubleTaperLowerBody.visibleGraphicSquares) {
+                    graphicRelativeLayout.addView(item);
+                }
+                for (TextView item : doubleTaperLowerBody.rowLabels) {
+                    graphicRelativeLayout.addView(item);
+                }
+                for (TextView item : doubleTaperLowerBody.columnLabels) {
+                    graphicRelativeLayout.addView(item);
+                }
+                break;
+            case "STLOWERBODY":
+                // Double taper lower body
+                singleTaperLowerBody.outputGraphicToLogcat();
+                singleTaperLowerBody.createGraphics(sqSizeInPixels, this);
+                for (View item : singleTaperLowerBody.visibleGraphicSquares) {
+                    graphicRelativeLayout.addView(item);
+                }
+                for (TextView item : singleTaperLowerBody.rowLabels) {
+                    graphicRelativeLayout.addView(item);
+                }
+                for (TextView item : singleTaperLowerBody.columnLabels) {
+                    graphicRelativeLayout.addView(item);
+                }
+                break;
+            default:
+                break;
         }
     }
 
@@ -113,10 +261,8 @@ public class ImageDisplayActivity extends AppCompatActivity
     public void onPause() {
         super.onPause(); // Always call the superclass method first
 
-        // TODO - do we need to handle this: If the Asynctask is running, cancel it
-
         // Remove the views
-        imageRelativeLayout.removeAllViews();
+        graphicRelativeLayout.removeAllViews();
     }
 
     @Override
@@ -249,46 +395,6 @@ public class ImageDisplayActivity extends AppCompatActivity
         intent.putExtra("newProject", newProject);
         intent.putExtra("projId", projId);
         startActivity(intent);
-    }
-
-    public void goToPrevDesignsActivity() {
-        Intent intent = new Intent(this, PreviousDesignsActivity.class);
-        startActivity(intent);
-    }
-
-    private class CreateImageTask extends AsyncTask<Void, Void, ImageFragment> {
-        RelativeLayout relativeLayout = (RelativeLayout) findViewById(fragContainer);
-        ProgressBar progressBar = new ProgressBar(ImageDisplayActivity.this,null, android.R.attr.progressBarStyle);
-        //ProgressBar pb = (ProgressBar) findViewById(R.id.progressbar);
-
-        @Override
-        protected void onPreExecute() {
-            super.onPreExecute();
-
-            //RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(100,100);
-            RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(RelativeLayout.LayoutParams.MATCH_PARENT,
-                    RelativeLayout.LayoutParams.MATCH_PARENT);
-            //params.addRule(RelativeLayout.CENTER_IN_PARENT);
-
-            progressBar.setProgressTintList(ColorStateList.valueOf(getResources().getColor(R.color.sp_font)));
-
-            relativeLayout.addView(progressBar, params);
-            progressBar.setVisibility(View.VISIBLE);  //To show ProgressBar
-        }
-
-        @Override
-        protected ImageFragment doInBackground(Void... params) {
-            ImageFragment frag = ImageFragment.getImageFragmentInstance(imageType, project, sqSizeInPixels);
-            //getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
-            return frag;
-        }
-
-        @Override
-        protected void onPostExecute(ImageFragment frag) {
-            getSupportFragmentManager().beginTransaction().add(fragContainer, frag).commit();
-
-            progressBar.setVisibility(View.GONE);     // To Hide ProgressBar
-        }
     }
 }
 

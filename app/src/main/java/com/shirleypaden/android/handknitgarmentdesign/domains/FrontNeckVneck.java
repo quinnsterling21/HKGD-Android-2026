@@ -1,21 +1,23 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
-import android.content.Context;
-import android.view.View;
+import android.os.Parcel;
+import android.os.Parcelable;
 
 import java.util.ArrayList;
 import java.util.Collections;
 
 public class FrontNeckVneck extends FrontNeck {
 
-    public FrontNeckVneck(Project project, int sqSizeInPixels, Context context, View rootView) {
+    /* public FrontNeckVneck(Project project, int sqSizeInPixels, Context context, View rootView) {
         frontNeckAndShouldersGraphicArray = frontNeckAndShouldersArray(project);
-        createGraphic(frontNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView);
+        createGraphics(frontNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView);
+    } */
+
+    public FrontNeckVneck(Project project) {
+        createFrontNeckBooleanArray(project);
     }
 
-    @Override
-    public void frontNeckArray(Project project, int neckStsWide, int neckDepthRows, int totalRows,
-                               int shoulderStsWide) {
+    public void frontNeckArray(Project project, int neckStsWide, int neckDepthRows, int totalRows, int shoulderStsWide) {
         int hiddenSquares;
         // Set an initial middle bind-off
         int middleBindOff = 1;
@@ -52,7 +54,7 @@ public class FrontNeckVneck extends FrontNeck {
             if (stitchDrops.get(i) > 0) {
                 for (int j = 0; j < stitchDrops.get(i); j++) {
                     // Since this is the second section (after the left shoulder, we need to add shoulderStsWide to neckColCounter
-                    graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+                    graphicArrayColumn(booleanGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
                     neckColCounter++;
                 }
             }
@@ -61,7 +63,7 @@ public class FrontNeckVneck extends FrontNeck {
 
         // Middle part of neck
         for (int k = 0; k < middleBindOff; k++) {
-            graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+            graphicArrayColumn(booleanGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
             neckColCounter++;
         }
 
@@ -73,7 +75,7 @@ public class FrontNeckVneck extends FrontNeck {
         for (int l = 0; l < stitchDrops.size(); l++) {
             if (stitchDrops.get(l) > 0) {
                 for (int m = 0; m < stitchDrops.get(l); m++) {
-                    graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+                    graphicArrayColumn(booleanGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
                     neckColCounter++;
                 }
             }
@@ -117,5 +119,46 @@ public class FrontNeckVneck extends FrontNeck {
         }
 
         return stitchDrops;
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    // Write object's data to the Parcel
+    @Override
+    public void writeToParcel(Parcel out, int flags) {
+        int numberOfColumns = booleanGraphicArray.length;
+        int numberOfRows = booleanGraphicArray[0].length;
+        out.writeInt(numberOfColumns); // save number of arrays
+        out.writeInt(numberOfRows);
+        for (int i = 0; i < numberOfColumns; i++) {
+            out.writeBooleanArray(booleanGraphicArray[i]);
+        }
+        out.writeInt(rowStartOffset);
+    }
+
+    // This is used to regenerate the FrontNeckVneck object. All Parcelables must have a CREATOR that
+    // implements these two methods
+    public static final Parcelable.Creator<FrontNeckVneck> CREATOR = new Parcelable.Creator<FrontNeckVneck>() {
+        public FrontNeckVneck createFromParcel(Parcel in) {
+            return new FrontNeckVneck(in);
+        }
+
+        public FrontNeckVneck[] newArray(int size) {
+            return new FrontNeckVneck[size];
+        }
+    };
+
+    // Constructor that takes a Parcel and gives you an object populated with it's values
+    private FrontNeckVneck(Parcel in) {
+        int numberOfColumns = in.readInt();
+        int numberOfRows = in.readInt();
+        booleanGraphicArray = new boolean[numberOfColumns][numberOfRows];
+        for (int i = 0; i < numberOfColumns; i++) {
+            booleanGraphicArray[i] = in.createBooleanArray();
+        }
+        rowStartOffset = in.readInt();
     }
 }

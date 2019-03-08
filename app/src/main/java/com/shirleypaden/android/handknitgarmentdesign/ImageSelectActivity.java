@@ -8,7 +8,14 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 
+import com.shirleypaden.android.handknitgarmentdesign.domains.Armhole;
+import com.shirleypaden.android.handknitgarmentdesign.domains.BackNeck;
+import com.shirleypaden.android.handknitgarmentdesign.domains.DoubleTaperLowerBody;
+import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeck;
+import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeckVneck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
+import com.shirleypaden.android.handknitgarmentdesign.domains.SingleTaperLowerBody;
+import com.shirleypaden.android.handknitgarmentdesign.domains.SleeveCap;
 
 public class ImageSelectActivity extends AppCompatActivity {
     public static final String IMAGE_TYPE = "ImageType";
@@ -19,6 +26,13 @@ public class ImageSelectActivity extends AppCompatActivity {
     private Button btnFrontNeck;
     private Button btnDtLowerBody;
     private Button btnStLowerBody;
+    private Armhole armhole;
+    private BackNeck backNeck;
+    private DoubleTaperLowerBody doubleTaperLowerBody;
+    private FrontNeck frontNeck;
+    private FrontNeckVneck frontNeckVneck;
+    private SingleTaperLowerBody singleTaperLowerBody;
+    private SleeveCap sleeveCap;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,6 +63,7 @@ public class ImageSelectActivity extends AppCompatActivity {
                 intent.putExtra(IMAGE_TYPE, "CAP");
                 Bundle bundle = new Bundle();
                 bundle.putParcelable("PROJECT", project);
+                bundle.putParcelable("CAP", sleeveCap);
                 intent.putExtras(bundle);
                 startActivity(intent);
             }
@@ -57,6 +72,7 @@ public class ImageSelectActivity extends AppCompatActivity {
             public void onClick(View v) {
                 Bundle bundle = new Bundle();
                 bundle.putParcelable("PROJECT", project);
+                bundle.putParcelable("ARMHOLE", armhole);
                 Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
                 intent.putExtras(bundle);
                 intent.putExtra(IMAGE_TYPE, "ARMHOLE");
@@ -67,6 +83,7 @@ public class ImageSelectActivity extends AppCompatActivity {
             public void onClick(View v) {
                 Bundle bundle = new Bundle();
                 bundle.putParcelable("PROJECT", project);
+                bundle.putParcelable("NECK_BACK", backNeck);
                 Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
                 intent.putExtras(bundle);
                 intent.putExtra(IMAGE_TYPE, "NECK_BACK");
@@ -78,12 +95,14 @@ public class ImageSelectActivity extends AppCompatActivity {
                 Bundle bundle = new Bundle();
                 bundle.putParcelable("PROJECT", project);
                 Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
-                intent.putExtras(bundle);
                 if (project.getNeckType().equals("Vneck")) {
                     intent.putExtra(IMAGE_TYPE, "V_NECK_FRONT");
+                    bundle.putParcelable("V_NECK_FRONT", frontNeckVneck);
                 } else {
                     intent.putExtra(IMAGE_TYPE, "NECK_FRONT");
+                    bundle.putParcelable("NECK_FRONT", frontNeck);
                 }
+                intent.putExtras(bundle);
                 startActivity(intent);
             }
         });
@@ -91,6 +110,7 @@ public class ImageSelectActivity extends AppCompatActivity {
             public void onClick(View v) {
                 Bundle bundle = new Bundle();
                 bundle.putParcelable("PROJECT", project);
+                bundle.putParcelable("DTLOWERBODY", doubleTaperLowerBody);
                 Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
                 intent.putExtras(bundle);
                 intent.putExtra(IMAGE_TYPE, "DTLOWERBODY");
@@ -101,6 +121,7 @@ public class ImageSelectActivity extends AppCompatActivity {
             public void onClick(View v) {
                 Bundle bundle = new Bundle();
                 bundle.putParcelable("PROJECT", project);
+                bundle.putParcelable("STLOWERBODY", singleTaperLowerBody);
                 Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
                 intent.putExtras(bundle);
                 intent.putExtra(IMAGE_TYPE, "STLOWERBODY");
@@ -110,6 +131,8 @@ public class ImageSelectActivity extends AppCompatActivity {
 
         // Show and hide the correct buttons
         showCorrectButtons();
+        // Generate the boolean arrays for the graphics
+        generateBooleanGraphicArrays();
     }
 
     @Override
@@ -168,4 +191,45 @@ public class ImageSelectActivity extends AppCompatActivity {
         }
     }
 
+    private void generateBooleanGraphicArrays() {
+        boolean roundNeck = project.getNeckType().equals("Round");
+
+        if (project.getProjType().equals("Classic")) {
+            armhole = new Armhole(project);
+            backNeck = new BackNeck(project);
+            if (roundNeck) {
+                frontNeck = new FrontNeck(project);
+            } else {
+                frontNeckVneck = new FrontNeckVneck(project);
+            }
+            sleeveCap = new SleeveCap(project);
+        } else if (project.getProjType().equals("Single Taper")) {
+            armhole = new Armhole(project);
+            backNeck = new BackNeck(project);
+            if (roundNeck) {
+                frontNeck = new FrontNeck(project);
+            } else {
+                frontNeckVneck = new FrontNeckVneck(project);
+            }
+            singleTaperLowerBody = new SingleTaperLowerBody(project);
+            sleeveCap = new SleeveCap(project);
+        } else if (project.getProjType().equals("Double Taper")) {
+            armhole = new Armhole(project);
+            backNeck = new BackNeck(project);
+            doubleTaperLowerBody = new DoubleTaperLowerBody(project);
+            if (roundNeck) {
+                frontNeck = new FrontNeck(project);
+            } else {
+                frontNeckVneck = new FrontNeckVneck(project);
+            }
+            sleeveCap = new SleeveCap(project);
+        } else if (project.getProjType().equals("Dropped Shoulder")) {
+            backNeck = new BackNeck(project);
+            if (roundNeck) {
+                frontNeck = new FrontNeck(project);
+            } else {
+                frontNeckVneck = new FrontNeckVneck(project);
+            }
+        }
+    }
 }

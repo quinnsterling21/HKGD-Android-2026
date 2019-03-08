@@ -1,23 +1,27 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
-import android.content.Context;
-import android.view.View;
+import android.os.Parcel;
+import android.os.Parcelable;
 
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class FrontNeck extends SweaterOutline {
-    public boolean[][] frontNeckAndShouldersGraphicArray;
+public class FrontNeck extends Sweater {
     public static int bottomPadding = 4;
 
     public FrontNeck() {
-
+        // Empty constructor which we should never hit
+        //throw new RuntimeException();
     }
 
-    public FrontNeck(Project project, int sqSizeInPixels, Context context, View rootView) {
+    public FrontNeck(Project project) {
+        createFrontNeckBooleanArray(project);
+    }
+
+    /*public FrontNeck(Project project, int sqSizeInPixels, Context context, View rootView) {
         frontNeckAndShouldersGraphicArray = frontNeckAndShouldersArray(project);
-        createGraphic(frontNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView);
-    }
+        createGraphics(frontNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView);
+    } */
 
     @Override
     public void setRowStartOffset(boolean[][] graphicArray) {
@@ -33,7 +37,7 @@ public class FrontNeck extends SweaterOutline {
         this.rowStartOffset = graphicArray[0].length - maxDepth;
     }
 
-    public boolean[][] frontNeckAndShouldersArray(Project project) {
+    public void createFrontNeckBooleanArray(Project project) {
         // [#1 Shoulder Width] * [swatch stitches per inch]
         int totalStsWide = getTotalNeckAndShouldersStsWide(project);
 
@@ -63,7 +67,7 @@ public class FrontNeck extends SweaterOutline {
         }
 
         // Create 2D array that contains the hidden and shown squares for the graphic
-        frontNeckAndShouldersGraphicArray = new boolean[(shoulderStsWide * 2) + neckStsWide][totalGraphicRows];
+        booleanGraphicArray = new boolean[(shoulderStsWide * 2) + neckStsWide][totalGraphicRows];
 
         // Determine if we have a shaped shoulder
         String shoulderShaping = project.getBodyShoulderType();
@@ -71,16 +75,16 @@ public class FrontNeck extends SweaterOutline {
 
         // Create the combined array of the 3 parts
         leftShoulderArray(shaped, shoulderRowsDropped, shoulderStsWide, totalGraphicRows,
-                frontNeckAndShouldersGraphicArray);
+                booleanGraphicArray);
         frontNeckArray(project, neckStsWide, neckRowsDropped, totalGraphicRows, shoulderStsWide);
         rightShoulderArray(shaped, shoulderRowsDropped, shoulderStsWide, totalGraphicRows, neckStsWide,
-                frontNeckAndShouldersGraphicArray);
+                booleanGraphicArray);
 
         StringBuilder testOutput = new StringBuilder();
         for (int i = 0; i < totalGraphicRows; i++) {
             for (int j = 0; j < ((shoulderStsWide * 2) + neckStsWide); j++) {
                 //testOutput = testOutput + graphicArray[j][i] + " ";
-                if (frontNeckAndShouldersGraphicArray[j][i]) {
+                if (booleanGraphicArray[j][i]) {
                     testOutput.append("1 ");
                 } else {
                     testOutput.append("0 ");
@@ -88,10 +92,6 @@ public class FrontNeck extends SweaterOutline {
             }
             testOutput.append("\n");
         }
-
-        //largeLog("FrontNeckGraphicArray", testOutput.toString());
-
-        return frontNeckAndShouldersGraphicArray;
     }
 
     public void frontNeckArray(Project project, int neckStsWide, int neckDepthRows, int totalRows,
@@ -111,7 +111,7 @@ public class FrontNeck extends SweaterOutline {
         for (int i = 0; i < stitchDrops.size(); i++) {
             for (int j = 0; j < stitchDrops.get(i); j++) {
                 // Since this is the second section (after the left shoulder, we need to add shoulderStsWide to neckColCounter
-                graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+                graphicArrayColumn(booleanGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
                 neckColCounter++;
             }
             hiddenSquares = hiddenSquares + 2;
@@ -119,7 +119,7 @@ public class FrontNeck extends SweaterOutline {
 
         // middle third of neck
         for (int k = 0; k < middleThird; k++) {
-            graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+            graphicArrayColumn(booleanGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
             neckColCounter++;
         }
 
@@ -131,7 +131,7 @@ public class FrontNeck extends SweaterOutline {
         for (int l = 0; l < stitchDrops.size(); l++) {
             int numStitches = stitchDrops.get(l);
             for (int m = 0; m < numStitches; m++) {
-                graphicArrayColumn(frontNeckAndShouldersGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
+                graphicArrayColumn(booleanGraphicArray, (shoulderStsWide + neckColCounter), hiddenSquares, totalRows);
                 neckColCounter++;
             }
             hiddenSquares = hiddenSquares - 2;
@@ -267,5 +267,46 @@ public class FrontNeck extends SweaterOutline {
 
     private int rowsPerStitchDropItemFrontNeck(int stitchDropArrayLen, int rowsToDropOver) {
         return rowsToDropOver / stitchDropArrayLen;
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    // Write object's data to the Parcel
+    @Override
+    public void writeToParcel(Parcel out, int flags) {
+        int numberOfColumns = booleanGraphicArray.length;
+        int numberOfRows = booleanGraphicArray[0].length;
+        out.writeInt(numberOfColumns); // save number of arrays
+        out.writeInt(numberOfRows);
+        for (int i = 0; i < numberOfColumns; i++) {
+            out.writeBooleanArray(booleanGraphicArray[i]);
+        }
+        out.writeInt(rowStartOffset);
+    }
+
+    // This is used to regenerate the FrontNeck object. All Parcelables must have a CREATOR that
+    // implements these two methods
+    public static final Parcelable.Creator<FrontNeck> CREATOR = new Parcelable.Creator<FrontNeck>() {
+        public FrontNeck createFromParcel(Parcel in) {
+            return new FrontNeck(in);
+        }
+
+        public FrontNeck[] newArray(int size) {
+            return new FrontNeck[size];
+        }
+    };
+
+    // Constructor that takes a Parcel and gives you an object populated with it's values
+    private FrontNeck(Parcel in) {
+        int numberOfColumns = in.readInt();
+        int numberOfRows = in.readInt();
+        booleanGraphicArray = new boolean[numberOfColumns][numberOfRows];
+        for (int i = 0; i < numberOfColumns; i++) {
+            booleanGraphicArray[i] = in.createBooleanArray();
+        }
+        rowStartOffset = in.readInt();
     }
 }
