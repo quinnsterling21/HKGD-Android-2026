@@ -38,43 +38,6 @@ public class Sweater extends AppCompatActivity implements Parcelable {
     // This is the value that lets us start the first row number higher up on the graphic, perhaps in row 4
     public int rowStartOffset;
 
-    public static int square_test = R.drawable.square_test;
-    public static int square_rrr = R.drawable.square_rrr;
-    public static int square_rbr = R.drawable.square_rbr;
-    public static int square_rbr_tt = R.drawable.square_rbr_thick_top;
-    public static int square_rrb = R.drawable.square_rrb;
-    public static int square_rrb_tr = R.drawable.square_rrb_thick_right;
-    public static int square_rbb = R.drawable.square_rbb;
-    public static int square_rbb_tb = R.drawable.square_rbb_thick_both;
-    public static int square_rbb_tr = R.drawable.square_rbb_thick_right;
-    public static int square_rbb_tt = R.drawable.square_rbb_thick_top;
-    public static int square_0rr = R.drawable.square_0rr;
-    public static int square_0rb = R.drawable.square_0rb;
-    public static int square_0rb_tr = R.drawable.square_0rb_thick_right;
-    public static int square_0br = R.drawable.square_0br;
-    public static int square_0br_tt = R.drawable.square_0br_thick_top;
-    public static int square_0bb = R.drawable.square_0bb;
-    public static int square_0bb_tb = R.drawable.square_0bb_thick_both;
-    public static int square_0bb_tr = R.drawable.square_0bb_thick_right;
-    public static int square_0bb_tt = R.drawable.square_0bb_thick_top;
-    public static int square_000 = R.drawable.square_000; // Added 7/24/18
-    public static int square_00b = R.drawable.square_00b; // Added 7/24/18
-    public static int square_00b_tr = R.drawable.square_00b_thick_right; // Added 7/24/18
-    public static int square_00r = R.drawable.square_00r; // Added 7/24/18
-    public static int square_0b0 = R.drawable.square_0b0; // Added 7/24/18
-    public static int square_0b0_tt = R.drawable.square_0b0_thick_top; // Added 7/24/18
-    public static int square_r0b = R.drawable.square_r0b; // Added 7/24/18
-    public static int square_r0b_tr = R.drawable.square_r0b_thick_right; // Added 7/24/18
-    public static int square_0brr = R.drawable.square_0brr; // Added 9/18/18
-    public static int square_0brr_tt = R.drawable.square_0brr_tt; // Added 9/18/18
-    public static int square_rbbr = R.drawable.square_rbbr; // Added 9/18/18
-    public static int square_rbbr_tb = R.drawable.square_rbbr_tb; // Added 9/18/18
-    public static int square_rbbr_tr = R.drawable.square_rbbr_tr; // Added 9/18/18
-    public static int square_rbbr_tt = R.drawable.square_rbbr_tt; // Added 9/18/18
-    public static int square_0b0r = R.drawable.square_0b0r; // Added 9/18/18
-    public static int square_0bbr = R.drawable.square_0bbr; // Added 9/18/18
-    public static int square_0bbr_tr = R.drawable.square_0bbr_tr; // Added 9/18/18
-
     public Sweater() {
         // Empty constructor
     }
@@ -84,9 +47,6 @@ public class Sweater extends AppCompatActivity implements Parcelable {
 
         // Add main graphic squares
         addMainGraphicSquares(booleanGraphicArray, sqSizeInPixels, context);
-
-        // Now add all the row value textviews with text on top of image
-        //addRowCountTextviews(tvArray, relativeLayout);
 
         // Now add all of the stitch (column) count numbers
         createStitchColumnCountTextviews(booleanGraphicArray, context, sqSizeInPixels);
@@ -333,143 +293,6 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         return viewId;
     }
 
-    /*private void getGraphicSquare(String squareLabel, Context context, int leftMargin,
-                                     int topMargin, int totalCols, int invertedRowNum, int col) {
-        switch (squareLabel) {
-            case "000":
-                addSquare(context, square_000, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "0b0":
-                addSquare(context, square_0b0, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "0b0_tt":
-                addSquare(context, square_0b0_tt, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "0b0r":
-                addSquare(context, square_0b0r, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "0bb":
-                addSquare(context, square_0bb, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "0bbr":
-                addSquare(context, square_0bbr, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "0bbr_tr":
-                addSquare(context, square_0bbr_tr, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "0br":
-                addSquare(context, square_0br, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "0brr":
-                addSquare(context, square_0brr, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "0brr_tt":
-                addSquare(context, square_0brr_tt, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "0rb":
-                addSquare(context, square_0rb, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "0rr":
-                addSquare(context, square_0rr, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "rbb":
-                addSquare(context, square_rbb, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "rbr":
-                addSquare(context, square_rbr, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "rrb":
-                addSquare(context, square_rrb, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "rrr":
-                addSquare(context, square_rrr, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "00b":
-                addSquare(context, square_00b, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "00b_tr":
-                addSquare(context, square_00b_tr, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "00r":
-                addSquare(context, square_00r, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "r0b":
-                addSquare(context, square_r0b, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "rbbr":
-                addSquare(context, square_rbbr, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "rbbr_tb":
-                addSquare(context, square_rbbr_tb, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "rbbr_tr":
-                addSquare(context, square_rbbr_tr, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "rbbr_tt":
-                addSquare(context, square_rbbr_tt, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "rbb_tb":
-                addSquare(context, square_rbb_tb, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "0bb_tb":
-                addSquare(context, square_0bb_tb, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "rbr_tt":
-                addSquare(context, square_rbr_tt, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "rbb_tt":
-                addSquare(context, square_rbb_tt, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "0br_tt":
-                addSquare(context, square_0br_tt, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "0bb_tt":
-                addSquare(context, square_0bb_tt, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "rrb_tr":
-                addSquare(context, square_rrb_tr, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "rbb_tr":
-                addSquare(context, square_rbb_tr, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "0rb_tr":
-                addSquare(context, square_0rb_tr, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "r0b_tr":
-                addSquare(context, square_r0b_tr, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            case "0bb_tr":
-                addSquare(context, square_0bb_tr, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-            default:
-                // set the default case to 0bb so we can see it
-                Log.d("squareLabel", squareLabel);
-                addSquare(context, square_000, invertedRowNum, col, totalCols, leftMargin, topMargin);
-                break;
-        }
-    } */
-
-    /*public void addSquare(Context context, int imgResource, int rowNum, int colNum, int totalCols,
-                                  int leftMargin, int topMargin) {
-        // Put the square defined by imgResource into the Relative Layout
-        ImageView image = new ImageView(context);
-        int viewId = image.generateViewId();
-        image.setId(viewId);
-        image.setBackgroundResource(imgResource);
-
-        RelativeLayout.LayoutParams params = new RelativeLayout.LayoutParams(
-                RelativeLayout.LayoutParams.WRAP_CONTENT,
-                RelativeLayout.LayoutParams.WRAP_CONTENT
-        );
-        params.setMargins(leftMargin, topMargin, 0, 0);
-        image.setLayoutParams(params);
-
-        visibleGraphicSquares.add(image);
-
-        // Add the row number if needed
-        addRowNumber(context, imgResource, rowNum, colNum, totalCols, viewId);
-    } */
-
     private void addRowNumber(Context context, String squareCode, int rowNum, int colNum, int totalCols, int viewId) {
         // Now add the row number containing textview where appropriate
         /* NOTE:
@@ -608,39 +431,6 @@ public class Sweater extends AppCompatActivity implements Parcelable {
                 // Add shelf textview with the width
                 addShelfTextView(context, sqSizeInPixels, listOfShelves.get(i)[0], squaresWide,
                         listOfShelves.get(i)[2], rows, squaresWide);
-            }
-        }
-    }
-
-    public void addRowCountTextviews(ArrayList<ViewAndPosition> tvArray, RelativeLayout relativeLayout) {
-        int numItems = tvArray.size();
-        int rowDiff;
-        int colDiff;
-        boolean skipNextCounter = false;
-        // Figure out if there is another textview within 3 positions (column-wise) or 2 positions (row-wise)
-        // This method will hide the ones that are two close to each other, and then not add the hidden ones to the view
-
-        for (int i = 0; i < numItems; i++) {
-            if (skipNextCounter) {
-                skipNextCounter = false;
-            } else {
-                for (int j = i + 1; j < numItems; j++) {
-                    rowDiff = Math.abs(tvArray.get(i).getRow() - tvArray.get(j).getRow());
-                    colDiff = Math.abs(tvArray.get(i).getColumn() - tvArray.get(j).getColumn());
-                    //if (((rowDiff < 2) && (colDiff < 2)) || ((rowDiff < 2) && (colDiff < 3))) {
-                    if (((rowDiff < 2) && (colDiff < 3))) {
-                        // Mark textview as not visible
-                        tvArray.get(j).setVisible(false);
-                        skipNextCounter = true;
-                    }
-                }
-            }
-        }
-
-        // Now add remaining TextViews
-        for (ViewAndPosition item: tvArray) {
-            if (item.isVisible()) {
-                relativeLayout.addView(item.getTextView());
             }
         }
     }
