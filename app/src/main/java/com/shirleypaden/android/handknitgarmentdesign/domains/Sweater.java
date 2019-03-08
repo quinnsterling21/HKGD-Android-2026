@@ -157,7 +157,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         Paint paintBlackThick = new Paint();
         paintBlackThick.setColor(Color.BLACK);
         paintBlackThick.setStyle(Paint.Style.STROKE);
-        paintBlackThick.setStrokeWidth(displayDensity * 4);
+        paintBlackThick.setStrokeWidth(displayDensity * 6);
 
         switch (squareLabel) {
             case "000":
