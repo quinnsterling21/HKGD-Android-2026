@@ -10,6 +10,7 @@ import android.support.v4.app.NavUtils;
 import android.support.v4.print.PrintHelper;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -72,19 +73,23 @@ public class ImageDisplayActivity extends AppCompatActivity
         // Get the Intent that started this activity and extract the string
         Intent intent = getIntent();
         if (intent == null) {
+            Log.d("DISPLAY ISSUE", "Going back to MainActivity 1.");
             goBackToMainActivity();
         }
         imageType = intent.getStringExtra(ImageSelectActivity.IMAGE_TYPE);
         if (imageType == null) {
+            Log.d("DISPLAY ISSUE", "Going back to MainActivity 2.");
             goBackToMainActivity();
         }
 
         Bundle data = intent.getExtras();
         if (data == null) {
+            Log.d("DISPLAY ISSUE", "Going back to MainActivity 3.");
             goBackToMainActivity();
         }
         project = data.getParcelable("PROJECT");
         if (project == null) {
+            Log.d("DISPLAY ISSUE", "Going back to MainActivity 4.");
             goBackToMainActivity();
         }
 
@@ -107,6 +112,7 @@ public class ImageDisplayActivity extends AppCompatActivity
             Crashlytics.log("Android ImageDisplayActivity: There was a problem extracting the different Parcelables.");
             Crashlytics.log("Android Project JSON: " + projectJson.getProjectJson());
 
+            Log.d("DISPLAY ISSUE", "Going back to MainActivity 5.");
             goBackToMainActivity();
         }
     }
@@ -114,7 +120,18 @@ public class ImageDisplayActivity extends AppCompatActivity
     @Override
     public void onRestart() {
         super.onRestart();
-        goBackToMainActivity();
+
+        if ((project == null || imageType == null) ||
+                (armhole == null && imageType.equals("ARMHOLE")) ||
+                (backNeck == null && imageType.equals("NECK_BACK")) ||
+                (doubleTaperLowerBody == null && imageType.equals("DTLOWERBODY")) ||
+                (frontNeck == null && imageType.equals("NECK_FRONT")) ||
+                (frontNeckVneck == null && imageType.equals("V_NECK_FRONT")) ||
+                (singleTaperLowerBody == null && imageType.equals("STLOWERBODY")) ||
+                (sleeveCap == null && imageType.equals("CAP"))) {
+            Log.d("DISPLAY ISSUE", "Going back to MainActivity 6.");
+            goBackToMainActivity();
+        }
     }
 
     private void goBackToMainActivity() {
