@@ -28,24 +28,13 @@
 
         </android.support.design.widget.AppBarLayout>
 
-        <com.shirleypaden.android.handknitgarmentdesign.customclasses.VScroll
-            android:id="@+id/vScroll"
+        <com.shirleypaden.android.handknitgarmentdesign.customclasses.ScrollablePatternViewGroup
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:paddingLeft="10dp"
-            android:paddingTop="10dp"
-            android:paddingRight="10dp"
-            android:paddingBottom="10dp">
+            android:layout_height="match_parent">
 
-            <com.shirleypaden.android.handknitgarmentdesign.customclasses.HScroll
-                android:id="@+id/hScroll"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent" >
+            <include layout="@layout/content_image_display" />
 
-                <include layout="@layout/content_image_display" />
-
-            </com.shirleypaden.android.handknitgarmentdesign.customclasses.HScroll>
-        </com.shirleypaden.android.handknitgarmentdesign.customclasses.VScroll>
+        </com.shirleypaden.android.handknitgarmentdesign.customclasses.ScrollablePatternViewGroup>
 
     </LinearLayout>
 

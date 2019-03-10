@@ -14,7 +14,6 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
-import android.view.MotionEvent;
 import android.view.View;
 import android.widget.HorizontalScrollView;
 import android.widget.RelativeLayout;
@@ -56,8 +55,8 @@ public class ImageDisplayActivity extends AppCompatActivity
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_image_display);
 
-        vScroll = findViewById(R.id.vScroll);
-        hScroll = findViewById(R.id.hScroll);
+        //vScroll = findViewById(R.id.vScroll);
+        //hScroll = findViewById(R.id.hScroll);
         graphicRelativeLayout = findViewById(R.id.rl_image_display);
 
         Toolbar toolbar = findViewById(R.id.toolbar_activity_image_display);
@@ -265,10 +264,10 @@ public class ImageDisplayActivity extends AppCompatActivity
         graphicRelativeLayout.removeAllViews();
     }
 
-    @Override
+    /*@Override
     public boolean onTouchEvent(MotionEvent event) {
         float curX, curY;
-        // TODO - should we use smoothScrollBy instead of scrollBy?
+
         switch (event.getAction()) {
             case MotionEvent.ACTION_DOWN:
                 mx = event.getX();
@@ -291,7 +290,7 @@ public class ImageDisplayActivity extends AppCompatActivity
         }
 
         return true;
-    }
+    } */
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
