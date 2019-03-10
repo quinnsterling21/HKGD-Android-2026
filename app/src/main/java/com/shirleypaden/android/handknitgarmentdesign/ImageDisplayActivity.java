@@ -107,9 +107,8 @@ public class ImageDisplayActivity extends AppCompatActivity
                     getString(R.string.metric_preference_file_key), Context.MODE_PRIVATE);
             boolean show_metric = metricPref.getBoolean(getString(R.string.saved_metric_pref_key), false);
 
-            ProjectJson projectJson = new ProjectJson(project, show_metric);
             Crashlytics.log("Android ImageDisplayActivity: There was a problem extracting the different Parcelables.");
-            Crashlytics.log("Android Project JSON: " + projectJson.getProjectJson());
+            Crashlytics.log("Android Project JSON: " + ProjectJson.getProjectJson(project, show_metric));
 
             Log.d("DISPLAY ISSUE", "Going back to MainActivity 5.");
             goBackToMainActivity();

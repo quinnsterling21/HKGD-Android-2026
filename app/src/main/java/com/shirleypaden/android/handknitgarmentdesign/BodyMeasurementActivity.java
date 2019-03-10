@@ -672,8 +672,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
                 }
                 project = projectsDataSource.updateOrInsertProject(project);
                 // Send json to crashlytics
-                ProjectJson projectJson = new ProjectJson(project, show_metric);
-                Crashlytics.log("Android Project JSON: " + projectJson.getProjectJson());
+                Crashlytics.log("Android Project JSON: " + ProjectJson.getProjectJson(project, show_metric));
 
                 gotoImageSelectActivity(project);
             }
