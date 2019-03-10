@@ -3,16 +3,9 @@ package com.shirleypaden.android.handknitgarmentdesign.domains;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-public class ProjectJson {
-    private Project project;
-    private boolean show_metric;
+public final class ProjectJson {
 
-    public ProjectJson(Project project, boolean show_metric) {
-        this.project = project;
-        this.show_metric = show_metric;
-    }
-
-    public String getProjectJson() {
+    public static String getProjectJson(Project project, boolean show_metric) {
         JSONObject json = new JSONObject();
         try {
             json.put("Name", project.getProjName());
