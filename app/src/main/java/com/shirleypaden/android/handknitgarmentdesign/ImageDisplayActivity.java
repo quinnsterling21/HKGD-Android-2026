@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.support.v4.app.NavUtils;
 import android.support.v4.print.PrintHelper;
@@ -15,12 +16,14 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.HorizontalScrollView;
 import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.crashlytics.android.Crashlytics;
+import com.shirleypaden.android.handknitgarmentdesign.customclasses.ScrollablePatternViewGroup;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Armhole;
 import com.shirleypaden.android.handknitgarmentdesign.domains.BackNeck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.DoubleTaperLowerBody;
@@ -38,6 +41,7 @@ public class ImageDisplayActivity extends AppCompatActivity
     private int sqSizeInPixels;
     private float mx, my;
     private RelativeLayout graphicRelativeLayout;
+    private ScrollablePatternViewGroup scrollablePatternViewGroup;
 
     private ScrollView vScroll;
     private HorizontalScrollView hScroll;
@@ -58,6 +62,13 @@ public class ImageDisplayActivity extends AppCompatActivity
         //vScroll = findViewById(R.id.vScroll);
         //hScroll = findViewById(R.id.hScroll);
         graphicRelativeLayout = findViewById(R.id.rl_image_display);
+
+        // Set size of scrolling viewgroup
+        scrollablePatternViewGroup = findViewById(R.id.spvg);
+        ViewGroup.LayoutParams params = (ViewGroup.LayoutParams) scrollablePatternViewGroup.getLayoutParams();
+        params.height = 1000;
+        params.width = 5000;
+        scrollablePatternViewGroup.setLayoutParams(params);
 
         Toolbar toolbar = findViewById(R.id.toolbar_activity_image_display);
         setSupportActionBar(toolbar);
@@ -151,6 +162,7 @@ public class ImageDisplayActivity extends AppCompatActivity
     }
 
     private void showGraphic(RelativeLayout graphicRelativeLayout) {
+        graphicRelativeLayout.setBackgroundColor(Color.YELLOW);
         switch (imageType) {
             case "CAP":
                 // Cap shaping
@@ -253,6 +265,17 @@ public class ImageDisplayActivity extends AppCompatActivity
             default:
                 break;
         }
+        //graphicRelativeLayout.getParent().requestLayout();
+        //graphicRelativeLayout.invalidate();
+        Log.d("RL CHILDREN", "" + graphicRelativeLayout.getChildCount());
+        reLayoutChildren(graphicRelativeLayout);
+    }
+
+    private void reLayoutChildren(View view) {
+        view.measure(
+                View.MeasureSpec.makeMeasureSpec(view.getMeasuredWidth(), View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(view.getMeasuredHeight(), View.MeasureSpec.EXACTLY));
+        view.layout(view.getLeft(), view.getTop(), view.getRight(), view.getBottom());
     }
 
     @Override

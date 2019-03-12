@@ -39,10 +39,20 @@ public class ScrollablePatternViewGroup extends ViewGroup {
 
     public ScrollablePatternViewGroup(Context context) {
         super(context);
+        mScaleDetector = new ScaleGestureDetector(context, new ScaleListener());
+        mTranslateMatrix.setTranslate(0, 0);
+        mScaleMatrix.setScale(1, 1);
     }
 
-    public ScrollablePatternViewGroup(Context context, AttributeSet attributeSet) {
-        super(context);
+    public ScrollablePatternViewGroup(Context context, AttributeSet attrs) {
+        super(context, attrs, 0);
+        mScaleDetector = new ScaleGestureDetector(context, new ScaleListener());
+        mTranslateMatrix.setTranslate(0, 0);
+        mScaleMatrix.setScale(1, 1);
+    }
+
+    public ScrollablePatternViewGroup(Context context, AttributeSet attrs, int defStyle) {
+        super(context, attrs, defStyle);
         mScaleDetector = new ScaleGestureDetector(context, new ScaleListener());
         mTranslateMatrix.setTranslate(0, 0);
         mScaleMatrix.setScale(1, 1);
@@ -74,6 +84,27 @@ public class ScrollablePatternViewGroup extends ViewGroup {
             }
         }
     }
+
+    /*@Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+
+        int childCount = getChildCount();
+        Log.d("SPVG", "onMeasure ChildCount: " + childCount);
+        for (int i = 0; i < childCount; i++) {
+            ViewGroup child = (ViewGroup) getChildAt(i);
+            if (child.getVisibility() != GONE) {
+                int innerChildCount = child.getChildCount();
+                Log.d("SPVG", "onMeasure innerChildCount: " + innerChildCount);
+                for (int j = 0; j < innerChildCount; j++) {
+                    View innerChild = child.getChildAt(j);
+                    if (innerChild.getVisibility() != GONE) {
+                        measureChild(innerChild, widthMeasureSpec, heightMeasureSpec);
+                    }
+                }
+            }
+        }
+    } */
 
     @Override
     protected void dispatchDraw(Canvas canvas) {
