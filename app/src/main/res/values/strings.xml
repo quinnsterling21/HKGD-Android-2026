@@ -110,7 +110,7 @@
         "<b>Neck Width:</b> Measure the back of the neck only.  Lean the head forward, stand straight, slide hands along both sides of the neck to the indentations between the end of the neck and the beginning of the shoulders."
     </string>
     <string name="body_meas_desc_8">
-        "<b>Neck Depth:</b> Measure from the center of the clavicle to the waist, then from below the back neck bone to the waist.  Subtract the difference.  This will be your Front Neck Depth."
+        "<b>Neck Depth:</b> Measure from the center of the clavicle to the waist, then from 1\" below the back neck bone to the waist. Subtract the difference. This will be your Front Neck Depth."
     </string>
     <string name="body_meas_desc_9">
         "<b>Length at Back:</b> Measure from the top of the shoulder to the lower edge of the garment back."
@@ -137,7 +137,7 @@
         "<b>Length from Shoulder to Waist:</b> Measure from the top of the back shoulder bone to the top of the waist."
     </string>
     <string name="body_meas_desc_17">
-        "<b>Length from Hip to Waist:</b> Measure from the base of the waist to widest place on the hip that the garment must cross, or to the planned place on the body where a cropped garment will end."
+        "<b>Length from Hip to Waist:</b> Measure from the base of the waist to the widest place on the hip that the garment must cross, or to the planned place on the body where a cropped garment will end."
     </string>
     <string name="body_meas_desc_18">
         "<b>Length from Waist to the Bottom Edge of the Garment:</b> Measure from the base of the waist to the planned place on the body where the garment will end."
@@ -146,7 +146,7 @@
         "<b>Hip Height:</b> Measure from the planned beg of the hip to the planned place on the body where the garment will end."
     </string>
     <string name="body_meas_desc_20">
-        "<b>Circumference of Garment:</b> Planned total width of the garment at the lower edge."
+        "<b>Bottom Edge of Garment:</b> Planned circumference of the lower edge of the garment."
     </string>
     <string name="body_meas_desc_21">
         "<b>Neck-to-Wrist:</b> This is for Drop Shoulder garments.  Measure from the center neck at Back (1” below the neck bone), across the top of the shoulder and down the outside of the arm over a slightly bent elbow to the wrist."
