@@ -85,27 +85,6 @@ public class ScrollablePatternViewGroup extends ViewGroup {
         }
     }
 
-    /*@Override
-    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
-
-        int childCount = getChildCount();
-        Log.d("SPVG", "onMeasure ChildCount: " + childCount);
-        for (int i = 0; i < childCount; i++) {
-            ViewGroup child = (ViewGroup) getChildAt(i);
-            if (child.getVisibility() != GONE) {
-                int innerChildCount = child.getChildCount();
-                Log.d("SPVG", "onMeasure innerChildCount: " + innerChildCount);
-                for (int j = 0; j < innerChildCount; j++) {
-                    View innerChild = child.getChildAt(j);
-                    if (innerChild.getVisibility() != GONE) {
-                        measureChild(innerChild, widthMeasureSpec, heightMeasureSpec);
-                    }
-                }
-            }
-        }
-    } */
-
     @Override
     protected void dispatchDraw(Canvas canvas) {
         canvas.save();

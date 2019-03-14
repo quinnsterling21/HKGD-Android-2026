@@ -864,6 +864,14 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         }
     }
 
+    public int getWidth() {
+        return booleanGraphicArray.length;
+    }
+
+    public int getHeight() {
+        return booleanGraphicArray[0].length;
+    }
+
     @Override
     public int describeContents() {
         return 0;
