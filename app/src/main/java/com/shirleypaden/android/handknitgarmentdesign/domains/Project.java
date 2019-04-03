@@ -67,6 +67,7 @@ public class Project implements Parcelable {
     private double bodyCircumferenceOfGarmentEase;
     private double bodyNeckToWrist; // no ease on this one
     private double bodyHipHeight; // no ease on this one
+    private boolean unitsImperial;
     private double metricConversionFactor = 2.54d;
 
     public Project() {
@@ -126,6 +127,7 @@ public class Project implements Parcelable {
         this.bodyCircumferenceOfGarmentEase = 0d;
         this.bodyNeckToWrist = 0d;
         this.bodyHipHeight = 3.0d;
+        this.unitsImperial = true;
     }
 
     public Project(Long projId, String projName, String projDetail, String projType,
@@ -147,7 +149,7 @@ public class Project implements Parcelable {
                    double bodyLenWaistToHip, double bodyLenWaistToHipEase,
                    double bodyLenWaistToBottomEdgeOfGarment, double bodyLenWaistToBottomEdgeOfGarmentEase,
                    double bodyCircumferenceOfGarment, double bodyCircumferenceOfGarmentEase,
-                   double bodyNeckToWrist, double bodyHipHeight) {
+                   double bodyNeckToWrist, double bodyHipHeight, boolean unitsImperial) {
         this.projId = projId;
         this.projName = projName;
         this.projDetail = projDetail;
@@ -203,6 +205,7 @@ public class Project implements Parcelable {
         this.bodyCircumferenceOfGarmentEase = bodyCircumferenceOfGarmentEase;
         this.bodyNeckToWrist = bodyNeckToWrist;
         this.bodyHipHeight = bodyHipHeight;
+        this.unitsImperial = unitsImperial;
     }
 
     private Long getUnixTime() {
@@ -808,6 +811,14 @@ public class Project implements Parcelable {
         }
     }
 
+    public boolean isUnitsImperial() {
+        return unitsImperial;
+    }
+
+    public void setUnitsImperial(boolean unitsImperial) {
+        this.unitsImperial = unitsImperial;
+    }
+
     public double convertItemToMetric(double item) {
         // Converts from inches to cm
         return (item * metricConversionFactor);
@@ -967,6 +978,7 @@ public class Project implements Parcelable {
         bodyCircumferenceOfGarmentEase = in.readDouble();
         bodyNeckToWrist = in.readDouble();
         bodyHipHeight = in.readDouble();
+        unitsImperial = in.readByte() != 0;
     }
 
     @Override
@@ -1036,6 +1048,7 @@ public class Project implements Parcelable {
         dest.writeDouble(bodyCircumferenceOfGarmentEase);
         dest.writeDouble(bodyNeckToWrist);
         dest.writeDouble(bodyHipHeight);
+        dest.writeByte((byte) (unitsImperial ? 1 : 0));
     }
 
     //@SuppressWarnings("unused")
