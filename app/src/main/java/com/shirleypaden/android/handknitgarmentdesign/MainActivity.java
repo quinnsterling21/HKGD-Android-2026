@@ -1,8 +1,6 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
-import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
 import android.net.Uri;
 import android.os.Bundle;
@@ -16,7 +14,6 @@ import android.text.Html;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Toast;
@@ -28,7 +25,6 @@ public class MainActivity extends AppCompatActivity
         implements NavigationView.OnNavigationItemSelectedListener {
 
     private ProjectsDataSource projectsDataSource;
-    private CheckBox checkBox;
     private FirebaseAnalytics mFirebaseAnalytics;
 
     @Override
@@ -83,43 +79,6 @@ public class MainActivity extends AppCompatActivity
 
         NavigationView navigationView = (NavigationView) findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
-
-        // Load shared prefs for metric option
-        final Context context = this;
-        SharedPreferences metricPref = context.getSharedPreferences(
-                getString(R.string.metric_preference_file_key), Context.MODE_PRIVATE);
-        boolean show_metric = metricPref.getBoolean(getString(R.string.saved_metric_pref_key), false);
-        final SharedPreferences.Editor editor = metricPref.edit();
-
-        // Find our checkbox and check it if the user previously selected metric
-        checkBox = (CheckBox) findViewById(R.id.metric_checkbox);
-        checkBox.setChecked(show_metric);
-        // And add our onclicklistener
-        checkBox.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (checkBox.isChecked()) {
-                    // Checkbox is checked, so write this to shared prefs
-                    editor.putBoolean(getString(R.string.saved_metric_pref_key), true);
-                    editor.apply();
-                }
-                else {
-                    // Unchecked
-                    // Write this to shared prefs
-                    editor.putBoolean(getString(R.string.saved_metric_pref_key), false);
-                    editor.apply();
-                }
-            }
-        });
-
-        /* Something for a future update possibly:
-        *  If we want to autodetect whether the user should default to metric or imperial (on the
-        *  first run of the app only), we can use the class that we added, and detect which to use
-        *  with the following statement:
-        *
-        *  if (UnitLocale.getDefault() == UnitLocale.Imperial) convertToimperial();
-        *
-        *  */
 
         // Obtain the FirebaseAnalytics instance.
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
