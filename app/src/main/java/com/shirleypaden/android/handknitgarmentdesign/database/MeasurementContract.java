@@ -8,7 +8,7 @@ import android.provider.BaseColumns;
 
 public final class MeasurementContract {
     // If you change the database schema, you must increment the database version.
-    public static final int DATABASE_VERSION       = 6;
+    public static final int DATABASE_VERSION       = 7;
     public static final String DATABASE_NAME       = "Measurements.db";
     private static final String TEXT_TYPE          = " TEXT";
     private static final String BIGINT_TYPE        = " BIGINT";
@@ -472,7 +472,7 @@ public final class MeasurementContract {
                 COLUMN_BODYCIRCUMFERENCEOFGARMENTEASE       + DOUBLE_TYPE               + COMMA_SEP +
                 COLUMN_BODYNECKTOWRIST                      + DOUBLE_TYPE               + COMMA_SEP +
                 COLUMN_BODYHIPHEIGHT                        + DOUBLE_TYPE               + COMMA_SEP +
-                COLUMN_UNITSIMPERIAL                        + DOUBLE_TYPE +
+                COLUMN_UNITSIMPERIAL                        + INT_TYPE +
                 " );";
 
         public static final String SQL_DELETE_PROJECTS = "DROP TABLE IF EXISTS " + TABLE_NAME + ";";
@@ -1178,7 +1178,7 @@ public final class MeasurementContract {
                 COLUMN_BODYCIRCUMFERENCEOFGARMENTEASE       + COMMA_SEP +
                 COLUMN_BODYNECKTOWRIST                      + COMMA_SEP +
                 COLUMN_BODYHIPHEIGHT                        + COMMA_SEP +
-                true                                        + " " +
+                1                                           + " " +
                 "FROM tempOldProjectsTable;";
         // Then delete the old (temp) table.
         public static final String SQL_UPGRADE_V6_TO_V7_4_OF_4 = "DROP TABLE IF EXISTS tempOldProjectsTable;";

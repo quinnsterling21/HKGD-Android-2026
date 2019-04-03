@@ -151,6 +151,4 @@
     <string name="body_meas_desc_21">
         "<b>Neck-to-Wrist:</b> This is for Drop Shoulder garments.  Measure from the center neck at Back (1” below the neck bone), across the top of the shoulder and down the outside of the arm over a slightly bent elbow to the wrist."
     </string>
-    <string name="metric_preference_file_key">com.shirleypaden.android.handknitgarmentdesign.METRIC_PREF_FILE</string>
-    <string name="saved_metric_pref_key">com.shirleypaden.android.handknitgarmentdesign.METRIC_PREF_KEY</string>
 </resources>
