@@ -41,32 +41,38 @@ public class MeasurementDbHelper extends SQLiteOpenHelper {
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V1_TO_V2_2_OF_4);
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V1_TO_V2_3_OF_4);
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V1_TO_V2_4_OF_4);
-                // we want both updates, so no break statement here...
+                // we want all updates, so no break statement here...
             case 2:
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V2_TO_V3_1_OF_4);
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V2_TO_V3_2_OF_4);
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V2_TO_V3_3_OF_4);
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V2_TO_V3_4_OF_4);
-                // we want both updates, so no break statement here...
+                // we want all updates, so no break statement here...
             case 3:
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V3_TO_V4_1_OF_4);
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V3_TO_V4_2_OF_4);
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V3_TO_V4_3_OF_4);
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V3_TO_V4_4_OF_4);
-                // we want both updates, so no break statement here...
+                // we want all updates, so no break statement here...
             case 4:
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V4_TO_V5_1_OF_4);
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V4_TO_V5_2_OF_4);
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V4_TO_V5_3_OF_4);
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V4_TO_V5_4_OF_4);
-                // we want both updates, so no break statement here...
+                // we want all updates, so no break statement here...
             case 5:
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V5_TO_V6_1_OF_4);
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V5_TO_V6_2_OF_4);
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V5_TO_V6_3_OF_4);
                 db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V5_TO_V6_4_OF_4);
-                // we want both updates, so no break statement here...
+                // we want all updates, so no break statement here...
             case 6:
+                db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V6_TO_V7_1_OF_4);
+                db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V6_TO_V7_2_OF_4);
+                db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V6_TO_V7_3_OF_4);
+                db.execSQL(MeasurementContract.Projects.SQL_UPGRADE_V6_TO_V7_4_OF_4);
+                // we want all updates, so no break statement here...
+            case 7:
                 // the next item we need to update
         }
     }
