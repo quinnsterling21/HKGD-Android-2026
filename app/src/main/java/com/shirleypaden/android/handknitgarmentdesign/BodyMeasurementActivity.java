@@ -120,7 +120,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private LinearLayout oddEvenBodyHolder;
     private LinearLayout oddEvenSleeveHolder;
     private LinearLayout croppedRadioGroupHolder;
-    private View oddEvenDivider;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -137,7 +136,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         // Grab odd/even selector holders
         oddEvenBodyHolder = (LinearLayout) findViewById(R.id.ll_odd_even_body_holder);
         oddEvenSleeveHolder = (LinearLayout) findViewById(R.id.ll_odd_even_sleeve_holder);
-        oddEvenDivider = (View) findViewById(R.id.odd_even_divider);
 
         // Grab all of the bottom nav pieces
         BottomNavigationView bottomNav = (BottomNavigationView) findViewById(R.id.bottom_nav);
@@ -1114,7 +1112,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private void hideOddEvenSelectors() {
         oddEvenBodyHolder.setVisibility(View.GONE);
         oddEvenSleeveHolder.setVisibility(View.GONE);
-        oddEvenDivider.setVisibility(View.GONE);
     }
 
     private void showOddEvenSelectors() {
@@ -1122,11 +1119,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         if (spinnerText.equals("Dropped Shoulder")) {
             oddEvenBodyHolder.setVisibility(View.VISIBLE);
             oddEvenSleeveHolder.setVisibility(View.GONE);
-            oddEvenDivider.setVisibility(View.VISIBLE);
         } else {
             oddEvenBodyHolder.setVisibility(View.VISIBLE);
             oddEvenSleeveHolder.setVisibility(View.VISIBLE);
-            oddEvenDivider.setVisibility(View.VISIBLE);
         }
     }
 
