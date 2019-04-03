@@ -44,6 +44,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private Project project;
     private ArrayAdapter<CharSequence> adapter;
     private Spinner spinner;
+    private RadioButton radioImperial;
+    private RadioButton radioMetric;
     private RadioButton radioAuto;
     private RadioButton radioManual;
     private RadioButton radioEvenBody;
@@ -468,6 +470,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     }
 
     private void grabAndSetRadioButtons(Project project) {
+        radioImperial = (RadioButton) findViewById(R.id.rb_imperial);
+        radioMetric = (RadioButton) findViewById(R.id.rb_metric);
         radioAuto = (RadioButton) findViewById(R.id.rb_auto);
         radioManual = (RadioButton) findViewById(R.id.rb_manual);
         radioEvenBody = (RadioButton) findViewById(R.id.rb_even_body);
@@ -480,6 +484,14 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         radioShaped = (RadioButton) findViewById(R.id.rb_shaped);
         radioHourglass = (RadioButton) findViewById(R.id.rb_hourglass);
         radioCropped = (RadioButton) findViewById(R.id.rb_cropped);
+
+        if (project.isUnitsImperial()) {
+            radioImperial.setChecked(true);
+            radioMetric.setChecked(false);
+        } else {
+            radioImperial.setChecked(false);
+            radioMetric.setChecked(true);
+        }
 
         if (project.getStsCountAutoManual() == 0) {
             radioAuto.setChecked(true);
@@ -970,6 +982,25 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         for (EditText et : currentEtList) {
             // Show these
             ((View) et.getParent()).setVisibility(View.VISIBLE);
+        }
+    }
+
+    public void onUnitsRadioButtonClicked(View view) {
+        // Is the button now checked?
+        boolean checked = ((RadioButton) view).isChecked();
+
+        // Check which radio button was clicked
+        switch(view.getId()) {
+            case R.id.rb_imperial:
+                if (checked) {
+                    project.setUnitsImperial(true);
+                }
+                break;
+            case R.id.rb_metric:
+                if (checked) {
+                    project.setUnitsImperial(false);
+                }
+                break;
         }
     }
 

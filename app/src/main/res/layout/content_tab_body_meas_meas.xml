@@ -133,7 +133,7 @@
                     android:text="@string/bm_imperial"
                     android:textSize="@dimen/body_meas_text_size_tiny"
                     android:textColor="@color/sp_font"
-                    android:onClick="onAutoManualRadioButtonClicked" />
+                    android:onClick="onUnitsRadioButtonClicked" />
                 <RadioButton android:id="@+id/rb_metric"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -141,7 +141,7 @@
                     android:text="@string/bm_metric"
                     android:textSize="@dimen/body_meas_text_size_tiny"
                     android:textColor="@color/sp_font"
-                    android:onClick="onAutoManualRadioButtonClicked" />
+                    android:onClick="onUnitsRadioButtonClicked" />
             </RadioGroup>
 
             <Space
