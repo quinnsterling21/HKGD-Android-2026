@@ -7,12 +7,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 public class FrontNeckVneck extends FrontNeck {
-
-    /* public FrontNeckVneck(Project project, int sqSizeInPixels, Context context, View rootView) {
-        frontNeckAndShouldersGraphicArray = frontNeckAndShouldersArray(project);
-        createGraphics(frontNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView);
-    } */
-
     public FrontNeckVneck(Project project) {
         createFrontNeckBooleanArray(project);
     }
@@ -33,7 +27,13 @@ public class FrontNeckVneck extends FrontNeck {
         // Leave 1/2" of row gauge at the top, rounded to nearest even (and add the 2 that are
         //  hidden already, and subtract 1 as per Mari's examples)
         //int rowsToLeaveAtTop = 5 + 2;
-        int rowsToLeaveAtTop = (int) roundToNearestEven(0.5 * project.getSwRowsPerInch()) + 1;
+        double distanceAtTop;
+        if (project.isUnitsImperial()) {
+            distanceAtTop = 0.5;
+        } else {
+            distanceAtTop = 0.5 * 2.54;
+        }
+        int rowsToLeaveAtTop = (int) roundToNearestEven(distanceAtTop * project.getSwRowsPerInch()) + 1;
         int usableNeckDepthRows = neckDepthRows - rowsToLeaveAtTop + 2; // Testing - all of the testing showed we needed 2 more rows in the neck rows dropped, so going to add here
 
         ArrayList<Integer> stitchDrops = stitchDropOrderFrontNeck(usableNeckDepthRows, leftRightSides);

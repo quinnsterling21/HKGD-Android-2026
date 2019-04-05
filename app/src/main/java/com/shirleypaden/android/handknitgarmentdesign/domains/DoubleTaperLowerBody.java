@@ -26,11 +26,19 @@ public class DoubleTaperLowerBody extends Taper {
         double measWaistTotal = project.getBodyWaist() + project.getBodyWaistEase();
         double measHipsTotal = project.getBodyHips() + project.getBodyHipsEase();
 
+        boolean imperial = project.isUnitsImperial();
+
         // Vertical measurements
         // Per Shirley's email on 2/12/18, use 2.5 inches for this measurement
         double measUpperWorkEven = 2.5;
+        if (!imperial) {
+            measUpperWorkEven = measUpperWorkEven * 2.54;
+        }
         // Per Shirley's email on 2/12/18, use 1.5 inches for this measurement
         double measWaistHeight = 1.5;
+        if (!imperial) {
+            measWaistHeight = measWaistHeight * 2.54;
+        }
         // Per Craftsy class, work even for 3 inches from the bottom, then start decreasing
         // On 10/18/18 Shirley requested that we have the user pick this value (limited to
         // between 1” and 36”).
@@ -127,7 +135,6 @@ public class DoubleTaperLowerBody extends Taper {
         rowsUpperShapingArea = Math.max(rowsUpperShapingArea, 2);
         rowsWaist = Math.max(rowsWaist, 2);
         rowsLowerShapingArea = Math.max(rowsLowerShapingArea, 2);
-        totalRows = Math.max(totalRows, 8);
 
         // Figure out stitch drop input values for lower shaping area
         //int totalStsDroppedPerSide = (Math.abs(stsHips - stsWaist) / 2);
@@ -185,16 +192,10 @@ public class DoubleTaperLowerBody extends Taper {
         if (stsWaist < stsBust) {
             dtLowerBodyTaperTopWaistSmaller(rowsUpperWorkEven, totalRowsUpperPart, stsWaist, dtUpperShapingStsDrops,
                     dtUpperBodyGraphicArray);
-        /*} else if (stsWaist > stsBust) {
-            dtLowerBodyTaperTopWaistBigger(rowsUpperWorkEven, totalRowsUpperPart, stsBust, dtUpperShapingStsDrops,
-                    dtUpperBodyGraphicArray);*/
         } else {
             // No increase or decrease, just straight up
             dtLowerBodyTaperNoTaper(dtUpperBodyGraphicArray, stsWaist, totalRowsUpperPart);
         }
-
-        //outputGraphicToLogcat(dtUpperBodyGraphicArray);
-        //outputGraphicToLogcat(dtLowerBodyGraphicArray);
 
         // Remove rows on the top and bottom that are all false
         dtLowerBodyGraphicArray = dtRemoveBlankRows(dtLowerBodyGraphicArray);
@@ -551,7 +552,7 @@ public class DoubleTaperLowerBody extends Taper {
             emptyCol = true;
             for (int j = 0; j < graphicArray[0].length; j++) {
                 // Loop through every row in the column, and if we hit a true then set emptyCol to false and break out
-                if (graphicArray[i][j] == true) {
+                if (graphicArray[i][j]) {
                     emptyCol = false;
                     break;
                 }

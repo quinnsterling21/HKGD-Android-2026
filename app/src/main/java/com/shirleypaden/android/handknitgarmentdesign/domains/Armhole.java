@@ -11,13 +11,7 @@ public class Armhole extends Sweater implements Parcelable {
     private int maxHeight = 1000;
     int[] topOfGraphic;
 
-    /*public Armhole(Project project, int sqSizeInPixels, Context context, View rootView) {
-        booleanGraphicArray = armholeArray(project);
-        createGraphics(booleanGraphicArray, sqSizeInPixels, context, rootView);
-    } */
-
     public Armhole(Project project) {
-    //public void armholeArray(Project project) {
         boolean combinedGraphicArray[][];
         boolean armholeGraphicArrayRight[][];
         boolean armholeGraphicArrayLeft[][];

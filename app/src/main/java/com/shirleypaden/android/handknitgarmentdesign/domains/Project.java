@@ -10,7 +10,7 @@ import java.util.Date;
  */
 
 public class Project implements Parcelable {
-    // NOTE: Measurements are always stored in inches
+    // NOTE: Measurements can be stored in inches or cm
     // Taken from chart on pg 16 of Design Master Class handout
     private Long projId;
     private String projName;
@@ -283,7 +283,7 @@ public class Project implements Parcelable {
     }
 
     public boolean setSwRowsPerInch(double swRowsPerInch) {
-        if (swRowsPerInch > 0) {
+        if (swRowsPerInch > 0d) {
             this.swRowsPerInch = swRowsPerInch;
             return true;
         } else {

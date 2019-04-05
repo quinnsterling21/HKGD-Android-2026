@@ -10,12 +10,6 @@ public class BackNeck extends Sweater {
     private boolean[][] backNeckAndShouldersGraphicArray;
     int bottomPadding = 4;
 
-    /*public BackNeck(Project project, int sqSizeInPixels, Context context, View rootView) {
-        backNeckAndShouldersGraphicArray = backNeckAndShouldersArray(project);
-        //outputGraphicToLogcat(backNeckAndShouldersGraphicArray[0].length, backNeckAndShouldersGraphicArray.length, backNeckAndShouldersGraphicArray);
-        createGraphics(backNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView);
-    } */
-
     @Override
     public void setRowStartOffset(boolean[][] graphicArray) {
         // Find the bottom of the neck
@@ -31,7 +25,6 @@ public class BackNeck extends Sweater {
     }
 
     public BackNeck(Project project) {
-    //private boolean[][] backNeckAndShouldersArray(Project project) {
         // Use one-half initial bind off method (pg 78 of Knitwear Design Workshop)
         // [#1 Shoulder Width] * [swatch stitches per inch]
         int totalStsWide = getTotalNeckAndShouldersStsWide(project);
@@ -44,15 +37,27 @@ public class BackNeck extends Sweater {
           */
         int neckStsWide = getNeckStsWide(totalStsWide, shoulderStsWide);
 
+        boolean imperial = project.isUnitsImperial();
+
         // Changed 7/25/18 to be based on KDW pg. 79 which says shaping happens over 1"
-        int shoulderRowsDropped = (int) roundToNearestEven(project.getSwRowsPerInch());
+        int shoulderRowsDropped;
+        if (imperial) {
+            shoulderRowsDropped = (int) roundToNearestEven(project.getSwRowsPerInch() * 1.0);
+        } else {
+            shoulderRowsDropped = (int) roundToNearestEven(project.getSwRowsPerInch() * 2.54);
+        }
         if (shoulderRowsDropped < 0) {
             shoulderRowsDropped = 0;
         }
 
         // [3/4 inch] * [swatch rows per inch]
         // From pg 80 of KDW, "shape the back neck over 3/4", using the one-half initial bind-off method"
-        int neckRowsDropped = ((int) Math.round(0.75 * project.getSwRowsPerInch())) - 1;
+        int neckRowsDropped;
+        if (imperial) {
+            neckRowsDropped = ((int) Math.round(0.75 * project.getSwRowsPerInch())) - 1;
+        } else {
+            neckRowsDropped = ((int) Math.round(0.75 * 2.54 * project.getSwRowsPerInch())) - 1;
+        }
 
         // helper to make graphic
         int totalGraphicRows;

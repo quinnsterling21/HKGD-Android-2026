@@ -8,14 +8,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 public class SleeveCap extends Sweater {
-    /*public SleeveCap(Project project, int sqSizeInPixels, Context context, View rootView) {
-        boolean[][] sleeveCapGraphicArray = sleeveCapArray(project);
-        //outputGraphicToLogcat(sleeveCapGraphicArray[0].length, sleeveCapGraphicArray.length, sleeveCapGraphicArray);
-        createGraphics(sleeveCapGraphicArray, sqSizeInPixels, context, rootView);
-    } */
-
     public SleeveCap(Project project) {
-    //private boolean[][] sleeveCapArray(Project project) {
+        boolean imperial = project.isUnitsImperial();
+
         // Section 1: Armhole Bond-Off Match
         ArrayList<Integer> armholeStitchDrops = armholeStitchDropsArrayList(project);
         // Reverse it so the largest drop is first
@@ -26,7 +21,12 @@ public class SleeveCap extends Sweater {
         // From pg 85 of KDW:
         // First divide the upper arm width by 4, then subtract 1/4" (6 mm) from this number.
         double upperArmMeasurement = project.getBodyUpperArm() + project.getBodyUpperArmEase();
-        double finalBindOffWidth = (upperArmMeasurement / 4.0) - 0.25;
+        double finalBindOffWidth;
+        if (imperial) {
+            finalBindOffWidth = (upperArmMeasurement / 4.0) - 0.25;
+        } else {
+            finalBindOffWidth = (upperArmMeasurement / 4.0) - (0.25 * 2.54);
+        }
 
         // Multiply by stitch gauge to get the number of stitches in this width
         // OLD - We round up to the nearest even/odd (based on if the upper arm stitch count is even or odd (per email to Shirley on 4/11/17)
@@ -58,15 +58,12 @@ public class SleeveCap extends Sweater {
         // 2" of stitches (1" on each side) are bound off over this final 0.5" of rows
         // Use the rounded stitch and row gauges so we end up with an even number (so we can evenly split it for both sides.
         // Per Shirley email 7/28/18, we must round the stitch gauge to the nearest even number in this calculation.
-        int stsToBeBoundOffInTopSlope = ((int) roundToNearestEven(project.getSwStsPerInch())) * 2;
-
-        // The bind-off must occur over an even number of rows
-        /* OLD (changed based on Mari's calculations
-        int roundedRowsPerInch = (int) roundToNearestEven(project.getSwRowsPerInch());
-        int rowsToWorkTheFinalBindOffs = roundedRowsPerInch / 2;
-        if (rowsToWorkTheFinalBindOffs % 2 != 0) {
-            rowsToWorkTheFinalBindOffs++;
-        } */
+        int stsToBeBoundOffInTopSlope;
+        if (imperial) {
+            stsToBeBoundOffInTopSlope = (int) roundToNearestEven(project.getSwStsPerInch() * 2.0);
+        } else {
+            stsToBeBoundOffInTopSlope = (int) roundToNearestEven(project.getSwStsPerInch() * 2.0 * 2.54);
+        }
 
         // The bind-off must occur over an even number of rows
         int rowsToWorkTheFinalBindOffs = (int) roundToNearestEven(0.5 * project.getSwRowsPerInch());
@@ -95,12 +92,22 @@ public class SleeveCap extends Sweater {
          * <= 30" (76 cm), the difference is 2" (5 cm);
          * between 30" and 48" (76 and 122 cm), the difference is 3" (7.5 cm);
          * > 48" (122 cm), the difference is 4" (10 cm); */
-        if (bustMeasurement < 30) {
-            estCapLen = 2.0;
-        } else if (bustMeasurement >= 30 && bustMeasurement <= 48) {
-            estCapLen = 3.0;
+        if (imperial) {
+            if (bustMeasurement < 30) {
+                estCapLen = 2.0;
+            } else if (bustMeasurement >= 30 && bustMeasurement <= 48) {
+                estCapLen = 3.0;
+            } else {
+                estCapLen = 4.0;
+            }
         } else {
-            estCapLen = 4.0;
+            if (bustMeasurement < (30 * 2.54)) {
+                estCapLen = 2.0 * 2.54;
+            } else if (bustMeasurement >= (30 * 2.54) && bustMeasurement <= (48 * 2.54)) {
+                estCapLen = 3.0 * 2.54;
+            } else {
+                estCapLen = 4.0 * 2.54;
+            }
         }
 
         double armholeDepth = project.getBodyArmholeDepth() + project.getBodyArmholeDepthEase();
@@ -203,9 +210,6 @@ public class SleeveCap extends Sweater {
     private ArrayList<Integer> shapingFormulaCenterCap(int divisor, int dividend) {
         // The divisor represents the rows to drop over
         // The dividend represents the stitches to drop over those rows
-
-        //Log.i("Counts", "Sts: " + dividend);
-        //Log.i("Counts", "Rows: " + divisor);
 
         int quotient = dividend / divisor;
         int remainder = dividend % divisor;
