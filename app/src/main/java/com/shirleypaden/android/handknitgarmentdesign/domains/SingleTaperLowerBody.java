@@ -26,9 +26,14 @@ public class SingleTaperLowerBody extends Taper {
         double measBustTotal = project.getBodyChestBust() + project.getBodyChestBustEase();
         double measHipsTotal = project.getBodyHips() + project.getBodyHipsEase();
 
+        boolean imperial = project.isUnitsImperial();
+
         // Vertical measurements
         // Per Shirley's email on 2/12/18, use 2.5 inches for this measurement
         double measBustWorkEven = 2.5;
+        if (!imperial) {
+            measBustWorkEven = measBustWorkEven * 2.54;
+        }
         // Per Craftsy class, work even for 3 inches from the bottom, then start decreasing
         // On 10/18/18 Shirley requested that we have the user pick this value (limited to
         // between 1” and 36”).
@@ -44,8 +49,10 @@ public class SingleTaperLowerBody extends Taper {
         double measWaistToBust = project.getBodyLenWaistToUnderarm() + project.getBodyLenWaistToUnderarmEase();
         double measWaistToHip = project.getBodyLenWaistToHip();
         // Make sure hip to waist measurement is at least 1.5 inches
-        if (measWaistToHip < 1.5) {
+        if (imperial && (measWaistToHip < 1.5)) {
             measWaistToHip = 1.5;
+        } else if (!imperial && (measWaistToHip < (1.5 * 2.54))) {
+            measWaistToHip = 1.5 * 2.54;
         }
 
         // Calculate stitches across each major measurement

@@ -499,24 +499,41 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         return figureOutStitchDropOrderArmhole(stitchesToDrop, project);
     }
 
-    private ArrayList<Integer> figureOutStitchDropOrderArmhole(int stitchesToDrop, Project project) {
+        private ArrayList<Integer> figureOutStitchDropOrderArmhole(int stitchesToDrop, Project project) {
         // This figures out the order of stitch drops for the armhole (and part of the sleeve cap)
         // From KDW pg 75: "It usually begins with an initial bind off that measures 1/2" to 1" in width at each side,
         // followed by successively fewer stitches bound off and ending with one or more single stitch bind offs."
         int stitchesLeft = stitchesToDrop;
         ArrayList<Integer> stitchDrops = new ArrayList<>();
 
+        boolean imperial = project.isUnitsImperial();
+
         double bustMeasurement = project.getBodyChestBust() + project.getBodyChestBustEase();
         int initialBindOff;
-        if (bustMeasurement < 30) {
-            initialBindOff = (int) Math.round(project.getSwStsPerInch() * 0.5);
-        } else if (bustMeasurement >= 30 && bustMeasurement <= 48) {
-            initialBindOff = (int) Math.round(project.getSwStsPerInch() * 0.75);
+
+        if (imperial) {
+            if (bustMeasurement < 30) {
+                initialBindOff = (int) Math.round(project.getSwStsPerInch() * 0.5);
+            } else if (bustMeasurement >= 30 && bustMeasurement <= 48) {
+                initialBindOff = (int) Math.round(project.getSwStsPerInch() * 0.75);
+            } else {
+                initialBindOff = (int) Math.round(project.getSwStsPerInch() * 1.0);
+            }
+            if (initialBindOff == 1) {
+                initialBindOff = (int) Math.round(project.getSwStsPerInch() * 1.0);
+            }
         } else {
-            initialBindOff = (int) Math.round(project.getSwStsPerInch() * 1.0);
-        }
-        if (initialBindOff == 1) {
-            initialBindOff = (int) Math.round(project.getSwStsPerInch() * 1.0);
+            // Use metric values
+            if (bustMeasurement < 76.2) {
+                initialBindOff = (int) Math.round(project.getSwStsPerInch() * 0.5 * 2.54);
+            } else if (bustMeasurement >= 76.2 && bustMeasurement <= 121.92) {
+                initialBindOff = (int) Math.round(project.getSwStsPerInch() * 0.75 * 2.54);
+            } else {
+                initialBindOff = (int) Math.round(project.getSwStsPerInch() * 1.0 * 2.54);
+            }
+            if (initialBindOff == 1) {
+                initialBindOff = (int) Math.round(project.getSwStsPerInch() * 1.0 * 2.54);
+            }
         }
 
         int stsItem;
@@ -536,9 +553,14 @@ public class Sweater extends AppCompatActivity implements Parcelable {
 
         // Now make sure we are under 3.5" for the height of our armhole shaping
         double armholeHeight = stitchDrops.size() * 2 / project.getSwRowsPerInch();
-        if (armholeHeight > 3.5) {
+        if ((imperial && (armholeHeight > 3.5)) || (!imperial && (armholeHeight > 8.89))) {
             // We need to shorten the armhole height
-            int rowsToShorten = (int) Math.ceil((armholeHeight - 3.5) * project.getSwRowsPerInch());
+            int rowsToShorten;
+            if (imperial) {
+                rowsToShorten = (int) Math.ceil((armholeHeight - 3.5) * project.getSwRowsPerInch());
+            } else {
+                rowsToShorten = (int) Math.ceil((armholeHeight - 8.89) * project.getSwRowsPerInch());
+            }
             // Make sure it is even, otherwise add one (since stitch drops happen every two rows on each side)
             if (rowsToShorten % 2 != 0) {
                 rowsToShorten++;
@@ -574,12 +596,12 @@ public class Sweater extends AppCompatActivity implements Parcelable {
                     }
                 }
             }
-        } else if (armholeHeight <= 1.0) {
+        } else if ((imperial && (armholeHeight <= 1.0)) || (!imperial && (armholeHeight <= 2.54))) {
             // We need to split the drops into more drops
             int safetyCounter = 0;
             int stsToMove;
             int tempHolder;
-            while ((armholeHeight <= 1.0) && (safetyCounter < stitchDrops.size())) {
+            while (((imperial && (armholeHeight <= 1.0)) || (!imperial && (armholeHeight <= 2.54))) && (safetyCounter < stitchDrops.size())) {
                 tempHolder = stitchDrops.get(safetyCounter);
                 if (tempHolder > 1) {
                     if (tempHolder > 4) {

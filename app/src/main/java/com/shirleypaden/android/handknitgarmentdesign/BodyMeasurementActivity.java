@@ -1,8 +1,6 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
-import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -46,6 +44,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private Project project;
     private ArrayAdapter<CharSequence> adapter;
     private Spinner spinner;
+    private RadioButton radioImperial;
+    private RadioButton radioMetric;
     private RadioButton radioAuto;
     private RadioButton radioManual;
     private RadioButton radioEvenBody;
@@ -122,8 +122,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private LinearLayout oddEvenBodyHolder;
     private LinearLayout oddEvenSleeveHolder;
     private LinearLayout croppedRadioGroupHolder;
-    private View oddEvenDivider;
-    private boolean show_metric;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -137,16 +135,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        // Get our shared pref so we know if we are using metric
-        Context context = this;
-        SharedPreferences metricPref = context.getSharedPreferences(
-                getString(R.string.metric_preference_file_key), Context.MODE_PRIVATE);
-        show_metric = metricPref.getBoolean(getString(R.string.saved_metric_pref_key), false);
-
         // Grab odd/even selector holders
         oddEvenBodyHolder = (LinearLayout) findViewById(R.id.ll_odd_even_body_holder);
         oddEvenSleeveHolder = (LinearLayout) findViewById(R.id.ll_odd_even_sleeve_holder);
-        oddEvenDivider = (View) findViewById(R.id.odd_even_divider);
 
         // Grab all of the bottom nav pieces
         BottomNavigationView bottomNav = (BottomNavigationView) findViewById(R.id.bottom_nav);
@@ -190,11 +181,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         if (newProject) {
             project = new Project();
         } else if (projId > 0) {
-            // NOTE - if the pref says metric, we convert the project to metric since everything is stored in inches
             project = projectsDataSource.getProject(projId);
-            if (show_metric) {
-                project.convertToMetric();
-            }
         }
         projName = project.getProjName();
         projDesc = project.getProjDetail();
@@ -213,16 +200,16 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         tvUnits = (TextView) findViewById(R.id.MeasurementUnits);
 
         // Update our textview text based on metric preference
-        if (show_metric) {
-            // Show CM
-            tvStsPerInch.setText(R.string.bm_sw_sts_per_cm);
-            tvRowsPerInch.setText(R.string.bm_sw_rows_per_cm);
-            tvUnits.setText(R.string.label_meas_units_cm);
-        } else {
+        if (project.isUnitsImperial()) {
             // Show inches
             tvStsPerInch.setText(R.string.bm_sw_sts_per_inch);
             tvRowsPerInch.setText(R.string.bm_sw_rows_per_inch);
             tvUnits.setText(R.string.label_meas_units_inch);
+        } else {
+            // Show CM
+            tvStsPerInch.setText(R.string.bm_sw_sts_per_cm);
+            tvRowsPerInch.setText(R.string.bm_sw_rows_per_cm);
+            tvUnits.setText(R.string.label_meas_units_cm);
         }
 
         // Add long press tooltips to measurement names
@@ -483,6 +470,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     }
 
     private void grabAndSetRadioButtons(Project project) {
+        radioImperial = (RadioButton) findViewById(R.id.rb_imperial);
+        radioMetric = (RadioButton) findViewById(R.id.rb_metric);
         radioAuto = (RadioButton) findViewById(R.id.rb_auto);
         radioManual = (RadioButton) findViewById(R.id.rb_manual);
         radioEvenBody = (RadioButton) findViewById(R.id.rb_even_body);
@@ -495,6 +484,14 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         radioShaped = (RadioButton) findViewById(R.id.rb_shaped);
         radioHourglass = (RadioButton) findViewById(R.id.rb_hourglass);
         radioCropped = (RadioButton) findViewById(R.id.rb_cropped);
+
+        if (project.isUnitsImperial()) {
+            radioImperial.setChecked(true);
+            radioMetric.setChecked(false);
+        } else {
+            radioImperial.setChecked(false);
+            radioMetric.setChecked(true);
+        }
 
         if (project.getStsCountAutoManual() == 0) {
             radioAuto.setChecked(true);
@@ -666,13 +663,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     public void onClickSaveBtn(View v) {
         if (finalValidateMeasurementsMain(currentEtListMain) && finalValidateMeasurementsEase(currentEtListEase)) {
             if (getEditTextValues()) {
-                // NOTE - we are storing everything in inches, so convert if needed
-                if (show_metric) {
-                    project.convertFromMetric();
-                }
                 project = projectsDataSource.updateOrInsertProject(project);
                 // Send json to crashlytics
-                Crashlytics.log("Android Project JSON: " + ProjectJson.getProjectJson(project, show_metric));
+                Crashlytics.log("Android Project JSON: " + ProjectJson.getProjectJson(project));
 
                 gotoImageSelectActivity(project);
             }
@@ -691,10 +684,14 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             }
         }
         // Make sure the hip height is between 1 and 36 inches
-        // TODO - need to make this metric compliant
-        if ((Double.parseDouble(etHipHeight.getText().toString()) < 1d) ||
-                (Double.parseDouble(etHipHeight.getText().toString()) > 36d)) {
+        if (project.isUnitsImperial() && ((Double.parseDouble(etHipHeight.getText().toString()) < 1d) ||
+                (Double.parseDouble(etHipHeight.getText().toString()) > 36d))) {
             Toast.makeText(this, "Hip Height must be between 1 and 36 inches.",
+                    Toast.LENGTH_LONG).show();
+            return false;
+        } else if (!project.isUnitsImperial() && ((Double.parseDouble(etHipHeight.getText().toString()) < 2.54) ||
+                (Double.parseDouble(etHipHeight.getText().toString()) > 91.44))) {
+            Toast.makeText(this, "Hip Height must be between 2.54 cm and 91.44 cm.",
                     Toast.LENGTH_LONG).show();
             return false;
         }
@@ -988,6 +985,25 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         }
     }
 
+    public void onUnitsRadioButtonClicked(View view) {
+        // Is the button now checked?
+        boolean checked = ((RadioButton) view).isChecked();
+
+        // Check which radio button was clicked
+        switch(view.getId()) {
+            case R.id.rb_imperial:
+                if (checked) {
+                    project.setUnitsImperial(true);
+                }
+                break;
+            case R.id.rb_metric:
+                if (checked) {
+                    project.setUnitsImperial(false);
+                }
+                break;
+        }
+    }
+
     public void onAutoManualRadioButtonClicked(View view) {
         // Is the button now checked?
         boolean checked = ((RadioButton) view).isChecked();
@@ -1108,22 +1124,18 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             // Make sure what was entered for hip height before hiding was valid, otherwise reset it
             // Determine if the numbers are between 1 and 36 inches (or the metric equivalent)
             boolean outOfRange;
-            if (show_metric) {
-                outOfRange = project.convertItemFromMetric(roundToThou(Double.parseDouble(etHipHeight.getText().toString()))) < 1.0 ||
-                        project.convertItemFromMetric(roundToThou(Double.parseDouble(etHipHeight.getText().toString()))) > 36.0;
-            } else {
+            if (project.isUnitsImperial()) {
                 outOfRange = roundToThou(Double.parseDouble(etHipHeight.getText().toString())) < 1.0 ||
                         roundToThou(Double.parseDouble(etHipHeight.getText().toString())) > 36.0;
+            } else {
+                outOfRange = roundToThou(Double.parseDouble(etHipHeight.getText().toString())) < 2.54 ||
+                        roundToThou(Double.parseDouble(etHipHeight.getText().toString())) > 91.44;
             }
             if (outOfRange) {
                 // Set it to 3.0 inches, the default, so we don't have validation problems
                 project.setBodyHipHeight(3.0);
                 // Reset the Hip Height edittext to the new value as well.
-                if (show_metric) {
-                    etHipHeight.setText(Double.toString(project.convertItemToMetric(roundToThou(project.getBodyHipHeight()))));
-                } else {
-                    etHipHeight.setText(Double.toString(roundToThou(project.getBodyHipHeight())));
-                }
+                etHipHeight.setText(Double.toString(roundToThou(project.getBodyHipHeight())));
             }
         }
     }
@@ -1131,7 +1143,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private void hideOddEvenSelectors() {
         oddEvenBodyHolder.setVisibility(View.GONE);
         oddEvenSleeveHolder.setVisibility(View.GONE);
-        oddEvenDivider.setVisibility(View.GONE);
     }
 
     private void showOddEvenSelectors() {
@@ -1139,11 +1150,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         if (spinnerText.equals("Dropped Shoulder")) {
             oddEvenBodyHolder.setVisibility(View.VISIBLE);
             oddEvenSleeveHolder.setVisibility(View.GONE);
-            oddEvenDivider.setVisibility(View.VISIBLE);
         } else {
             oddEvenBodyHolder.setVisibility(View.VISIBLE);
             oddEvenSleeveHolder.setVisibility(View.VISIBLE);
-            oddEvenDivider.setVisibility(View.VISIBLE);
         }
     }
 

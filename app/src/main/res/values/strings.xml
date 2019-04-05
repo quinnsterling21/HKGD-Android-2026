@@ -38,9 +38,13 @@
     <string name="bm_title_hint">Enter a title for your project</string>
     <string name="bm_desc">Notes</string>
     <string name="bm_desc_hint">Enter a description</string>
-    <string name="bm_auto_manual_label">Stitch Count</string>
-    <string name="bm_auto">Auto</string>
-    <string name="bm_manual">Manual</string>
+    <string name="bm_auto_manual_question_label">Does your design require an odd or even body or sleeve stitch count?</string>
+    <string name="bm_auto_manual_label"></string>
+    <string name="bm_imperial_metric_label">Units</string>
+    <string name="bm_imperial">inch</string>
+    <string name="bm_metric">cm</string>
+    <string name="bm_auto">No</string>
+    <string name="bm_manual">Yes</string>
     <string name="bm_odd_even_sts_count_label_body">Body</string>
     <string name="bm_odd_even_sts_count_label_sleeve">Sleeve</string>
     <string name="bm_even_sts_count">Even</string>
@@ -51,9 +55,9 @@
     <string name="bm_shoulder_shaping_label">Shoulder</string>
     <string name="bm_shoulder_straight">Straight</string>
     <string name="bm_shoulder_shaped">Shaped</string>
-    <string name="bm_crop_label">Cropped</string>
-    <string name="bm_crop_yes">Yes</string>
-    <string name="bm_crop_no">No</string>
+    <string name="bm_crop_label">Length</string>
+    <string name="bm_crop_yes">Cropped</string>
+    <string name="bm_crop_no">Standard</string>
     <string name="bm_sw_sts_per_inch">Stitches Per Inch</string>
     <string name="bm_sw_sts_per_cm">Stitches Per CM</string>
     <string name="bm_sw_rows_per_inch">Rows Per Inch</string>
@@ -151,6 +155,4 @@
     <string name="body_meas_desc_21">
         "<b>Neck-to-Wrist:</b> This is for Drop Shoulder garments.  Measure from the center neck at Back (1” below the neck bone), across the top of the shoulder and down the outside of the arm over a slightly bent elbow to the wrist."
     </string>
-    <string name="metric_preference_file_key">com.shirleypaden.android.handknitgarmentdesign.METRIC_PREF_FILE</string>
-    <string name="saved_metric_pref_key">com.shirleypaden.android.handknitgarmentdesign.METRIC_PREF_KEY</string>
 </resources>

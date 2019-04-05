@@ -74,7 +74,8 @@ public class ProjectsDataSource {
             MeasurementContract.Projects.COLUMN_BODYCIRCUMFERENCEOFGARMENT,
             MeasurementContract.Projects.COLUMN_BODYCIRCUMFERENCEOFGARMENTEASE,
             MeasurementContract.Projects.COLUMN_BODYNECKTOWRIST,
-            MeasurementContract.Projects.COLUMN_BODYHIPHEIGHT
+            MeasurementContract.Projects.COLUMN_BODYHIPHEIGHT,
+            MeasurementContract.Projects.COLUMN_UNITSIMPERIAL
     };
 
     public ProjectsDataSource(Context context) {
@@ -127,7 +128,7 @@ public class ProjectsDataSource {
                                  double bodyLenWaistToHip, double bodyLenWaistToHipEase,
                                  double bodyLenWaistToBottomEdgeOfGarment, double bodyLenWaistToBottomEdgeOfGarmentEase,
                                  double bodyCircumferenceOfGarment, double bodyCircumferenceOfGarmentEase,
-                                 double bodyNeckToWrist, double bodyHipHeight) {
+                                 double bodyNeckToWrist, double bodyHipHeight, boolean unitsImperial) {
         ContentValues values = new ContentValues();
         values.put(MeasurementContract.Projects.COLUMN_PROJNAME, projName);
         values.put(MeasurementContract.Projects.COLUMN_PROJDETAIL, projDetail);
@@ -183,6 +184,7 @@ public class ProjectsDataSource {
         values.put(MeasurementContract.Projects.COLUMN_BODYCIRCUMFERENCEOFGARMENTEASE, bodyCircumferenceOfGarmentEase);
         values.put(MeasurementContract.Projects.COLUMN_BODYNECKTOWRIST, bodyNeckToWrist);
         values.put(MeasurementContract.Projects.COLUMN_BODYHIPHEIGHT, bodyHipHeight);
+        values.put(MeasurementContract.Projects.COLUMN_UNITSIMPERIAL, unitsImperial ? 1 : 0);
 
         long insertId = database.insert(MeasurementContract.Projects.TABLE_NAME, null, values);
         //Log.d("INSERT RESULT", "ID: " + insertId);
@@ -250,6 +252,7 @@ public class ProjectsDataSource {
         values.put(MeasurementContract.Projects.COLUMN_BODYCIRCUMFERENCEOFGARMENTEASE, project.getBodyCircumferenceOfGarmentEase());
         values.put(MeasurementContract.Projects.COLUMN_BODYNECKTOWRIST, project.getBodyNeckToWrist());
         values.put(MeasurementContract.Projects.COLUMN_BODYHIPHEIGHT, project.getBodyHipHeight());
+        values.put(MeasurementContract.Projects.COLUMN_UNITSIMPERIAL, project.isUnitsImperial() ? 1 : 0);
 
         long insertId = database.insert(MeasurementContract.Projects.TABLE_NAME, null, values);
         //Log.d("INSERT RESULT", "ID: " + insertId);
@@ -285,7 +288,7 @@ public class ProjectsDataSource {
             double bodyLenWaistToHip, double bodyLenWaistToHipEase,
             double bodyLenWaistToBottomEdgeOfGarment, double bodyLenWaistToBottomEdgeOfGarmentEase,
             double bodyCircumferenceOfGarment, double bodyCircumferenceOfGarmentEase,
-            double bodyNeckToWrist, double bodyHipHeight) {
+            double bodyNeckToWrist, double bodyHipHeight, boolean unitsImperial) {
         ContentValues values = new ContentValues();
         values.put(MeasurementContract.Projects.COLUMN_PROJNAME, projName);
         values.put(MeasurementContract.Projects.COLUMN_PROJDETAIL, projDetail);
@@ -341,6 +344,7 @@ public class ProjectsDataSource {
         values.put(MeasurementContract.Projects.COLUMN_BODYCIRCUMFERENCEOFGARMENTEASE, bodyCircumferenceOfGarmentEase);
         values.put(MeasurementContract.Projects.COLUMN_BODYNECKTOWRIST, bodyNeckToWrist);
         values.put(MeasurementContract.Projects.COLUMN_BODYHIPHEIGHT, bodyHipHeight);
+        values.put(MeasurementContract.Projects.COLUMN_UNITSIMPERIAL, unitsImperial ? 1 : 0);
 
         int rowsAffected = database.update(MeasurementContract.Projects.TABLE_NAME, values,
                 MeasurementContract.Projects._ID + " = " + projectId, null);
@@ -412,6 +416,7 @@ public class ProjectsDataSource {
         values.put(MeasurementContract.Projects.COLUMN_BODYCIRCUMFERENCEOFGARMENTEASE, project.getBodyCircumferenceOfGarmentEase());
         values.put(MeasurementContract.Projects.COLUMN_BODYNECKTOWRIST, project.getBodyNeckToWrist());
         values.put(MeasurementContract.Projects.COLUMN_BODYHIPHEIGHT, project.getBodyHipHeight());
+        values.put(MeasurementContract.Projects.COLUMN_UNITSIMPERIAL, project.isUnitsImperial() ? 1 : 0);
 
         int rowsAffected = database.update(MeasurementContract.Projects.TABLE_NAME, values,
                 MeasurementContract.Projects._ID + " = " + project.getProjId(), null);
@@ -513,7 +518,8 @@ public class ProjectsDataSource {
                 cursor.getDouble(51),
                 cursor.getDouble(52),
                 cursor.getDouble(53),
-                cursor.getDouble(54));
+                cursor.getDouble(54),
+                cursor.getInt(55) > 0);
         return project;
     }
 

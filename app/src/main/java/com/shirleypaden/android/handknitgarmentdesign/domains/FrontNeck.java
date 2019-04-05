@@ -18,11 +18,6 @@ public class FrontNeck extends Sweater {
         createFrontNeckBooleanArray(project);
     }
 
-    /*public FrontNeck(Project project, int sqSizeInPixels, Context context, View rootView) {
-        frontNeckAndShouldersGraphicArray = frontNeckAndShouldersArray(project);
-        createGraphics(frontNeckAndShouldersGraphicArray, sqSizeInPixels, context, rootView);
-    } */
-
     @Override
     public void setRowStartOffset(boolean[][] graphicArray) {
         // Find the bottom of the neck
@@ -49,8 +44,15 @@ public class FrontNeck extends Sweater {
           */
         int neckStsWide = getNeckStsWide(totalStsWide, shoulderStsWide);
 
+        boolean imperial = project.isUnitsImperial();
+
         // Changed 7/25/18 to be based on KDW pg. 79 which says shaping happens over 1"
-        int shoulderRowsDropped = (int) roundToNearestEven(project.getSwRowsPerInch());
+        int shoulderRowsDropped;
+        if (imperial) {
+            shoulderRowsDropped = (int) roundToNearestEven(project.getSwRowsPerInch() * 1.0);
+        } else {
+            shoulderRowsDropped = (int) roundToNearestEven(project.getSwRowsPerInch() * 2.54);
+        }
         if (shoulderRowsDropped < 0) {
             shoulderRowsDropped = 0;
         }
@@ -150,16 +152,6 @@ public class FrontNeck extends Sweater {
         // We are not subtracting 2 rows for the final single stitch drop here
         int actualRowsToDropOver = rowsToDropOver - 4;
         int numberOfAdditionalStsDropItems = actualRowsToDropOver / 2;
-
-        // Add the final single sts drop to the array
-        /*if (numberOfAdditionalStsDropItems > 0) {
-            stitchDrops.add(1);
-            stitchesLeft -= 1;
-        } else {
-            // Handle the potential case where we need to drop all sts at once
-            stitchDrops.add(stitchesToDrop);
-            stitchesLeft -= stitchesToDrop;
-        }*/
 
         while (stitchesLeft > 0) {
             // We're using (numberOfAdditionalStsDropItems + 1) - the +1 is for the final single sts drop which is added below

@@ -10,7 +10,7 @@ import java.util.Date;
  */
 
 public class Project implements Parcelable {
-    // NOTE: Measurements are always stored in inches
+    // NOTE: Measurements can be stored in inches or cm
     // Taken from chart on pg 16 of Design Master Class handout
     private Long projId;
     private String projName;
@@ -67,7 +67,7 @@ public class Project implements Parcelable {
     private double bodyCircumferenceOfGarmentEase;
     private double bodyNeckToWrist; // no ease on this one
     private double bodyHipHeight; // no ease on this one
-    private double metricConversionFactor = 2.54d;
+    private boolean unitsImperial;
 
     public Project() {
         // Generic project for using on new project listings
@@ -126,6 +126,7 @@ public class Project implements Parcelable {
         this.bodyCircumferenceOfGarmentEase = 0d;
         this.bodyNeckToWrist = 0d;
         this.bodyHipHeight = 3.0d;
+        this.unitsImperial = true;
     }
 
     public Project(Long projId, String projName, String projDetail, String projType,
@@ -147,7 +148,7 @@ public class Project implements Parcelable {
                    double bodyLenWaistToHip, double bodyLenWaistToHipEase,
                    double bodyLenWaistToBottomEdgeOfGarment, double bodyLenWaistToBottomEdgeOfGarmentEase,
                    double bodyCircumferenceOfGarment, double bodyCircumferenceOfGarmentEase,
-                   double bodyNeckToWrist, double bodyHipHeight) {
+                   double bodyNeckToWrist, double bodyHipHeight, boolean unitsImperial) {
         this.projId = projId;
         this.projName = projName;
         this.projDetail = projDetail;
@@ -203,6 +204,7 @@ public class Project implements Parcelable {
         this.bodyCircumferenceOfGarmentEase = bodyCircumferenceOfGarmentEase;
         this.bodyNeckToWrist = bodyNeckToWrist;
         this.bodyHipHeight = bodyHipHeight;
+        this.unitsImperial = unitsImperial;
     }
 
     private Long getUnixTime() {
@@ -281,7 +283,7 @@ public class Project implements Parcelable {
     }
 
     public boolean setSwRowsPerInch(double swRowsPerInch) {
-        if (swRowsPerInch > 0) {
+        if (swRowsPerInch > 0d) {
             this.swRowsPerInch = swRowsPerInch;
             return true;
         } else {
@@ -808,106 +810,12 @@ public class Project implements Parcelable {
         }
     }
 
-    public double convertItemToMetric(double item) {
-        // Converts from inches to cm
-        return (item * metricConversionFactor);
+    public boolean isUnitsImperial() {
+        return unitsImperial;
     }
 
-    public double convertItemFromMetric(double item) {
-        // Converts to inches from cm
-        return (item / metricConversionFactor);
-    }
-
-    public boolean convertToMetric() {
-        this.swStsPerInch = this.swStsPerInch / metricConversionFactor;
-        this.swRowsPerInch = this.swRowsPerInch / metricConversionFactor;
-        this.bodyShoulderWidth = this.bodyShoulderWidth * metricConversionFactor;
-        this.bodyShoulderWidthEase = this.bodyShoulderWidthEase * metricConversionFactor;
-        this.bodyChestBust = this.bodyChestBust * metricConversionFactor;
-        this.bodyChestBustEase = this.bodyChestBustEase * metricConversionFactor;
-        this.bodyArmholeDepth = this.bodyArmholeDepth * metricConversionFactor;
-        this.bodyArmholeDepthEase = this.bodyArmholeDepthEase * metricConversionFactor;
-        this.bodyRaglanDepth = this.bodyRaglanDepth * metricConversionFactor;
-        this.bodyRaglanDepthEase = this.bodyRaglanDepthEase * metricConversionFactor;
-        this.bodyWaist = this.bodyWaist * metricConversionFactor;
-        this.bodyWaistEase = this.bodyWaistEase * metricConversionFactor;
-        this.bodyHips = this.bodyHips * metricConversionFactor;
-        this.bodyHipsEase = this.bodyHipsEase * metricConversionFactor;
-        this.bodyNeckWidth = this.bodyNeckWidth * metricConversionFactor;
-        this.bodyNeckWidthEase = this.bodyNeckWidthEase * metricConversionFactor;
-        this.bodyNeckDepth = this.bodyNeckDepth * metricConversionFactor;
-        this.bodyNeckDepthEase = this.bodyNeckDepthEase * metricConversionFactor;
-        this.bodyLenAtBack = this.bodyLenAtBack * metricConversionFactor;
-        this.bodyLenAtBackEase = this.bodyLenAtBackEase * metricConversionFactor;
-        this.bodyLenAtFront = this.bodyLenAtFront * metricConversionFactor;
-        this.bodyLenAtFrontEase = this.bodyLenAtFrontEase * metricConversionFactor;
-        this.bodyLenArmholeToLowerFrontEdge = this.bodyLenArmholeToLowerFrontEdge * metricConversionFactor;
-        this.bodyLenArmholeToLowerFrontEdgeEase = this.bodyLenArmholeToLowerFrontEdgeEase * metricConversionFactor;
-        this.bodySleeveLength = this.bodySleeveLength * metricConversionFactor;
-        this.bodySleeveLengthEase = this.bodySleeveLengthEase * metricConversionFactor;
-        this.bodyUpperArm = this.bodyUpperArm * metricConversionFactor;
-        this.bodyUpperArmEase = this.bodyUpperArmEase * metricConversionFactor;
-        this.bodyWristBottom = this.bodyWristBottom * metricConversionFactor;
-        this.bodyWristBottomEase = this.bodyWristBottomEase * metricConversionFactor;
-        this.bodyLenWaistToUnderarm = this.bodyLenWaistToUnderarm * metricConversionFactor;
-        this.bodyLenWaistToUnderarmEase = this.bodyLenWaistToUnderarmEase * metricConversionFactor;
-        this.bodyLenShoulderToWaist = this.bodyLenShoulderToWaist * metricConversionFactor;
-        this.bodyLenShoulderToWaistEase = this.bodyLenShoulderToWaistEase * metricConversionFactor;
-        this.bodyLenWaistToHip = this.bodyLenWaistToHip * metricConversionFactor;
-        this.bodyLenWaistToHipEase = this.bodyLenWaistToHipEase * metricConversionFactor;
-        this.bodyLenWaistToBottomEdgeOfGarment = this.bodyLenWaistToBottomEdgeOfGarment * metricConversionFactor;
-        this.bodyLenWaistToBottomEdgeOfGarmentEase = this.bodyLenWaistToBottomEdgeOfGarmentEase * metricConversionFactor;
-        this.bodyCircumferenceOfGarment = this.bodyCircumferenceOfGarment * metricConversionFactor;
-        this.bodyCircumferenceOfGarmentEase = this.bodyCircumferenceOfGarmentEase * metricConversionFactor;
-        this.bodyNeckToWrist = this.bodyNeckToWrist * metricConversionFactor;
-        this.bodyHipHeight = this.bodyHipHeight * metricConversionFactor;
-        return true;
-    }
-
-    public boolean convertFromMetric() {
-        this.swStsPerInch = this.swStsPerInch * metricConversionFactor;
-        this.swRowsPerInch = this.swRowsPerInch * metricConversionFactor;
-        this.bodyShoulderWidth = this.bodyShoulderWidth / metricConversionFactor;
-        this.bodyShoulderWidthEase = this.bodyShoulderWidthEase / metricConversionFactor;
-        this.bodyChestBust = this.bodyChestBust / metricConversionFactor;
-        this.bodyChestBustEase = this.bodyChestBustEase / metricConversionFactor;
-        this.bodyArmholeDepth = this.bodyArmholeDepth / metricConversionFactor;
-        this.bodyArmholeDepthEase = this.bodyArmholeDepthEase / metricConversionFactor;
-        this.bodyRaglanDepth = this.bodyRaglanDepth / metricConversionFactor;
-        this.bodyRaglanDepthEase = this.bodyRaglanDepthEase / metricConversionFactor;
-        this.bodyWaist = this.bodyWaist / metricConversionFactor;
-        this.bodyWaistEase = this.bodyWaistEase / metricConversionFactor;
-        this.bodyHips = this.bodyHips / metricConversionFactor;
-        this.bodyHipsEase = this.bodyHipsEase / metricConversionFactor;
-        this.bodyNeckWidth = this.bodyNeckWidth / metricConversionFactor;
-        this.bodyNeckWidthEase = this.bodyNeckWidthEase / metricConversionFactor;
-        this.bodyNeckDepth = this.bodyNeckDepth / metricConversionFactor;
-        this.bodyNeckDepthEase = this.bodyNeckDepthEase / metricConversionFactor;
-        this.bodyLenAtBack = this.bodyLenAtBack / metricConversionFactor;
-        this.bodyLenAtBackEase = this.bodyLenAtBackEase / metricConversionFactor;
-        this.bodyLenAtFront = this.bodyLenAtFront / metricConversionFactor;
-        this.bodyLenAtFrontEase = this.bodyLenAtFrontEase / metricConversionFactor;
-        this.bodyLenArmholeToLowerFrontEdge = this.bodyLenArmholeToLowerFrontEdge / metricConversionFactor;
-        this.bodyLenArmholeToLowerFrontEdgeEase = this.bodyLenArmholeToLowerFrontEdgeEase / metricConversionFactor;
-        this.bodySleeveLength = this.bodySleeveLength / metricConversionFactor;
-        this.bodySleeveLengthEase = this.bodySleeveLengthEase / metricConversionFactor;
-        this.bodyUpperArm = this.bodyUpperArm / metricConversionFactor;
-        this.bodyUpperArmEase = this.bodyUpperArmEase / metricConversionFactor;
-        this.bodyWristBottom = this.bodyWristBottom / metricConversionFactor;
-        this.bodyWristBottomEase = this.bodyWristBottomEase / metricConversionFactor;
-        this.bodyLenWaistToUnderarm = this.bodyLenWaistToUnderarm / metricConversionFactor;
-        this.bodyLenWaistToUnderarmEase = this.bodyLenWaistToUnderarmEase / metricConversionFactor;
-        this.bodyLenShoulderToWaist = this.bodyLenShoulderToWaist / metricConversionFactor;
-        this.bodyLenShoulderToWaistEase = this.bodyLenShoulderToWaistEase / metricConversionFactor;
-        this.bodyLenWaistToHip = this.bodyLenWaistToHip / metricConversionFactor;
-        this.bodyLenWaistToHipEase = this.bodyLenWaistToHipEase / metricConversionFactor;
-        this.bodyLenWaistToBottomEdgeOfGarment = this.bodyLenWaistToBottomEdgeOfGarment / metricConversionFactor;
-        this.bodyLenWaistToBottomEdgeOfGarmentEase = this.bodyLenWaistToBottomEdgeOfGarmentEase / metricConversionFactor;
-        this.bodyCircumferenceOfGarment = this.bodyCircumferenceOfGarment / metricConversionFactor;
-        this.bodyCircumferenceOfGarmentEase = this.bodyCircumferenceOfGarmentEase / metricConversionFactor;
-        this.bodyNeckToWrist = this.bodyNeckToWrist / metricConversionFactor;
-        this.bodyHipHeight = this.bodyHipHeight / metricConversionFactor;
-        return true;
+    public void setUnitsImperial(boolean unitsImperial) {
+        this.unitsImperial = unitsImperial;
     }
 
     // Parcelling part
@@ -967,6 +875,7 @@ public class Project implements Parcelable {
         bodyCircumferenceOfGarmentEase = in.readDouble();
         bodyNeckToWrist = in.readDouble();
         bodyHipHeight = in.readDouble();
+        unitsImperial = in.readByte() != 0;
     }
 
     @Override
@@ -1036,6 +945,7 @@ public class Project implements Parcelable {
         dest.writeDouble(bodyCircumferenceOfGarmentEase);
         dest.writeDouble(bodyNeckToWrist);
         dest.writeDouble(bodyHipHeight);
+        dest.writeByte((byte) (unitsImperial ? 1 : 0));
     }
 
     //@SuppressWarnings("unused")

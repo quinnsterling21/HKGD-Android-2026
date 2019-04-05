@@ -5,13 +5,13 @@ import org.json.JSONObject;
 
 public final class ProjectJson {
 
-    public static String getProjectJson(Project project, boolean show_metric) {
+    public static String getProjectJson(Project project) {
         JSONObject json = new JSONObject();
         try {
             json.put("Name", project.getProjName());
             json.put("Desc", project.getProjDetail());
             json.put("Type", project.getProjType());
-            json.put("isMetric", show_metric);
+            json.put("isImperial", project.isUnitsImperial());
             json.put("stsCountAuto", project.getStsCountAutoManual());
             json.put("stsBodyEven", project.getStsCountEvenBody());
             json.put("stsSleeveEven", project.getStsCountEvenSleeve());

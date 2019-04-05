@@ -1,8 +1,6 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
-import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.os.Bundle;
@@ -102,15 +100,8 @@ public class ImageDisplayActivity extends AppCompatActivity
             singleTaperLowerBody = data.getParcelable("STLOWERBODY");
             sleeveCap = data.getParcelable("CAP");
         } catch (Exception e) {
-            // Get our shared pref so we know if we are using metric
-            Context context = this;
-            SharedPreferences metricPref = context.getSharedPreferences(
-                    getString(R.string.metric_preference_file_key), Context.MODE_PRIVATE);
-            boolean show_metric = metricPref.getBoolean(getString(R.string.saved_metric_pref_key), false);
-
             Crashlytics.log("Android ImageDisplayActivity: There was a problem extracting the different Parcelables.");
-            Crashlytics.log("Android Project JSON: " + ProjectJson.getProjectJson(project, show_metric));
-
+            Crashlytics.log("Android Project JSON: " + ProjectJson.getProjectJson(project));
             Log.d("DISPLAY ISSUE", "Going back to MainActivity 5.");
             goBackToMainActivity();
         }
