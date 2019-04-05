@@ -125,7 +125,7 @@ public class Project implements Parcelable {
         this.bodyCircumferenceOfGarment = 0d;
         this.bodyCircumferenceOfGarmentEase = 0d;
         this.bodyNeckToWrist = 0d;
-        this.bodyHipHeight = 3.0d;
+        this.bodyHipHeight = 0d;
         this.unitsImperial = true;
     }
 
