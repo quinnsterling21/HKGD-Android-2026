@@ -15,8 +15,7 @@ import java.util.Collections;
 
 public class SingleTaperLowerBody extends Taper {
     public SingleTaperLowerBody(Project project) {
-    //private void stLowerBodyArray(Project project) {
-        // This will help us with the graphic for the Double Taper lower body (the "hourglass" shape)
+        // This will help us with the graphic for the Single Taper lower body
         // Swatch
         double rpi = project.getSwRowsPerInch();
         double spi = project.getSwStsPerInch();
