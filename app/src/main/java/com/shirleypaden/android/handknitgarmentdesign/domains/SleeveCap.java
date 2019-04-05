@@ -59,14 +59,15 @@ public class SleeveCap extends Sweater {
         // Use the rounded stitch and row gauges so we end up with an even number (so we can evenly split it for both sides.
         // Per Shirley email 7/28/18, we must round the stitch gauge to the nearest even number in this calculation.
         int stsToBeBoundOffInTopSlope;
+        int rowsToWorkTheFinalBindOffs;
         if (imperial) {
             stsToBeBoundOffInTopSlope = (int) roundToNearestEven(project.getSwStsPerInch() * 2.0);
+            // The bind-off must occur over an even number of rows (final 0.5" of rows)
+            rowsToWorkTheFinalBindOffs = (int) roundToNearestEven(0.5 * project.getSwRowsPerInch());
         } else {
             stsToBeBoundOffInTopSlope = (int) roundToNearestEven(project.getSwStsPerInch() * 2.0 * 2.54);
+            rowsToWorkTheFinalBindOffs = (int) roundToNearestEven(0.5 * 2.54 * project.getSwRowsPerInch());
         }
-
-        // The bind-off must occur over an even number of rows
-        int rowsToWorkTheFinalBindOffs = (int) roundToNearestEven(0.5 * project.getSwRowsPerInch());
 
         ArrayList<Integer> topSlopeBindOffs = new ArrayList<>();
         int stsBoundOffAlready = 0;
