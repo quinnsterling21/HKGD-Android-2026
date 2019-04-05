@@ -199,18 +199,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         tvRowsPerInch = (TextView) findViewById(R.id.tv_sw_rows_per_inch);
         tvUnits = (TextView) findViewById(R.id.MeasurementUnits);
 
-        // Update our textview text based on metric preference
-        if (project.isUnitsImperial()) {
-            // Show inches
-            tvStsPerInch.setText(R.string.bm_sw_sts_per_inch);
-            tvRowsPerInch.setText(R.string.bm_sw_rows_per_inch);
-            tvUnits.setText(R.string.label_meas_units_inch);
-        } else {
-            // Show CM
-            tvStsPerInch.setText(R.string.bm_sw_sts_per_cm);
-            tvRowsPerInch.setText(R.string.bm_sw_rows_per_cm);
-            tvUnits.setText(R.string.label_meas_units_cm);
-        }
+        // Set initial labels for units
+        setTvUnitsLabels(project.isUnitsImperial());
 
         // Add long press tooltips to measurement names
         addTextviewTooltips();
@@ -994,11 +984,13 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             case R.id.rb_imperial:
                 if (checked) {
                     project.setUnitsImperial(true);
+                    setTvUnitsLabels(true);
                 }
                 break;
             case R.id.rb_metric:
                 if (checked) {
                     project.setUnitsImperial(false);
+                    setTvUnitsLabels(false);
                 }
                 break;
         }
@@ -1162,6 +1154,21 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             croppedRadioGroupHolder.setVisibility(View.GONE);
         } else {
             croppedRadioGroupHolder.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private void setTvUnitsLabels(boolean imperial) {
+        // Update our textview text based on metric preference
+        if (imperial) {
+            // Show inches
+            tvStsPerInch.setText(R.string.bm_sw_sts_per_inch);
+            tvRowsPerInch.setText(R.string.bm_sw_rows_per_inch);
+            tvUnits.setText(R.string.label_meas_units_inch);
+        } else {
+            // Show CM
+            tvStsPerInch.setText(R.string.bm_sw_sts_per_cm);
+            tvRowsPerInch.setText(R.string.bm_sw_rows_per_cm);
+            tvUnits.setText(R.string.label_meas_units_cm);
         }
     }
 }
