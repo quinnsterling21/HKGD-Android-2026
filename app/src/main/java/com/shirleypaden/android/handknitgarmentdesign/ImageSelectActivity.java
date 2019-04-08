@@ -1,5 +1,6 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
@@ -192,44 +193,53 @@ public class ImageSelectActivity extends AppCompatActivity {
     }
 
     private void generateBooleanGraphicArrays() {
-        boolean roundNeck = project.getNeckType().equals("Round");
 
-        if (project.getProjType().equals("Classic")) {
-            armhole = new Armhole(project);
-            backNeck = new BackNeck(project);
-            if (roundNeck) {
-                frontNeck = new FrontNeck(project);
-            } else {
-                frontNeckVneck = new FrontNeckVneck(project);
+        try {
+            boolean roundNeck = project.getNeckType().equals("Round");
+
+            if (project.getProjType().equals("Classic")) {
+                armhole = new Armhole(project);
+                backNeck = new BackNeck(project);
+                if (roundNeck) {
+                    frontNeck = new FrontNeck(project);
+                } else {
+                    frontNeckVneck = new FrontNeckVneck(project);
+                }
+                sleeveCap = new SleeveCap(project);
+            } else if (project.getProjType().equals("Single Taper")) {
+                armhole = new Armhole(project);
+                backNeck = new BackNeck(project);
+                if (roundNeck) {
+                    frontNeck = new FrontNeck(project);
+                } else {
+                    frontNeckVneck = new FrontNeckVneck(project);
+                }
+                singleTaperLowerBody = new SingleTaperLowerBody(project);
+                sleeveCap = new SleeveCap(project);
+            } else if (project.getProjType().equals("Double Taper")) {
+                armhole = new Armhole(project);
+                backNeck = new BackNeck(project);
+                doubleTaperLowerBody = new DoubleTaperLowerBody(project);
+                if (roundNeck) {
+                    frontNeck = new FrontNeck(project);
+                } else {
+                    frontNeckVneck = new FrontNeckVneck(project);
+                }
+                sleeveCap = new SleeveCap(project);
+            } else if (project.getProjType().equals("Dropped Shoulder")) {
+                backNeck = new BackNeck(project);
+                if (roundNeck) {
+                    frontNeck = new FrontNeck(project);
+                } else {
+                    frontNeckVneck = new FrontNeckVneck(project);
+                }
             }
-            sleeveCap = new SleeveCap(project);
-        } else if (project.getProjType().equals("Single Taper")) {
-            armhole = new Armhole(project);
-            backNeck = new BackNeck(project);
-            if (roundNeck) {
-                frontNeck = new FrontNeck(project);
-            } else {
-                frontNeckVneck = new FrontNeckVneck(project);
-            }
-            singleTaperLowerBody = new SingleTaperLowerBody(project);
-            sleeveCap = new SleeveCap(project);
-        } else if (project.getProjType().equals("Double Taper")) {
-            armhole = new Armhole(project);
-            backNeck = new BackNeck(project);
-            doubleTaperLowerBody = new DoubleTaperLowerBody(project);
-            if (roundNeck) {
-                frontNeck = new FrontNeck(project);
-            } else {
-                frontNeckVneck = new FrontNeckVneck(project);
-            }
-            sleeveCap = new SleeveCap(project);
-        } else if (project.getProjType().equals("Dropped Shoulder")) {
-            backNeck = new BackNeck(project);
-            if (roundNeck) {
-                frontNeck = new FrontNeck(project);
-            } else {
-                frontNeckVneck = new FrontNeckVneck(project);
-            }
+        } catch (Exception e) {
+            Intent returnIntent = new Intent();
+            //returnIntent.putExtra("result",result);
+            //setResult(Activity.RESULT_OK,returnIntent);
+            setResult(Activity.RESULT_CANCELED, returnIntent);
+            finish();
         }
     }
 }

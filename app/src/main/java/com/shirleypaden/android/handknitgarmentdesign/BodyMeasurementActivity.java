@@ -1,5 +1,6 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
@@ -674,17 +675,20 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             }
         }
         // Make sure the hip height is between 1 and 36 inches
-        if (project.isUnitsImperial() && ((Double.parseDouble(etHipHeight.getText().toString()) < 1d) ||
-                (Double.parseDouble(etHipHeight.getText().toString()) > 36d))) {
-            Toast.makeText(this, "Hip Height must be between 1 and 36 inches.",
-                    Toast.LENGTH_LONG).show();
-            return false;
-        } else if (!project.isUnitsImperial() && ((Double.parseDouble(etHipHeight.getText().toString()) < 2.54) ||
-                (Double.parseDouble(etHipHeight.getText().toString()) > 91.44))) {
-            Toast.makeText(this, "Hip Height must be between 2.54 cm and 91.44 cm.",
-                    Toast.LENGTH_LONG).show();
-            return false;
+        if (ets.contains(etHipHeight)) {
+            if (project.isUnitsImperial() && ((Double.parseDouble(etHipHeight.getText().toString()) < 1d) ||
+                    (Double.parseDouble(etHipHeight.getText().toString()) > 36d))) {
+                Toast.makeText(this, "Hip Height must be between 1 and 36 inches.",
+                        Toast.LENGTH_LONG).show();
+                return false;
+            } else if (!project.isUnitsImperial() && ((Double.parseDouble(etHipHeight.getText().toString()) < 2.54) ||
+                    (Double.parseDouble(etHipHeight.getText().toString()) > 91.44))) {
+                Toast.makeText(this, "Hip Height must be between 2.54 cm and 91.44 cm.",
+                        Toast.LENGTH_LONG).show();
+                return false;
+            }
         }
+
         // Otherwise, return true
         return true;
     }
@@ -894,7 +898,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         bundle.putParcelable("PROJECT", project);
         intent.putExtras(bundle);
         intent.setClass(this, ImageSelectActivity.class);
-        startActivity(intent);
+        startActivityForResult(intent, 1);
     }
 
     private BottomNavigationView.OnNavigationItemSelectedListener mOnNavigationItemSelectedListener
@@ -1169,6 +1173,19 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             tvStsPerInch.setText(R.string.bm_sw_sts_per_cm);
             tvRowsPerInch.setText(R.string.bm_sw_rows_per_cm);
             tvUnits.setText(R.string.label_meas_units_cm);
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == 1) {
+            if(resultCode == Activity.RESULT_OK){
+                //String result = data.getStringExtra("result");
+            }
+            if (resultCode == Activity.RESULT_CANCELED) {
+                Toast.makeText(getApplicationContext(), "There is a problem creating the patterns from your inputs. Please double check your measurements.",
+                        Toast.LENGTH_LONG).show();
+            }
         }
     }
 }
