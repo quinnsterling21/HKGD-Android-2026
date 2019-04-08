@@ -129,7 +129,7 @@ public class SleeveCap extends Sweater {
 
         int totalStitchesToDropInCenterCap = stsInUpperArm - (2 * firstDrop) - stsToBeBoundOffInTopSlope - stsInFinalBindOff;
         int totalRowsToDropOverCenterCap = totalRowsInCenterCap - 2 - rowsToWorkTheFinalBindOffs;
-
+        // TODO - we need to protect against a less than zero totalRowsToDropOverCenterCap, like we do in iOS app
         ArrayList<Integer> centerCapStsDrops = shapingFormulaCenterCap(totalRowsToDropOverCenterCap, totalStitchesToDropInCenterCap);
 
         // **********************************
