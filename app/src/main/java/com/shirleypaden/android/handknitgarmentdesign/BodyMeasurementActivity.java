@@ -1180,11 +1180,14 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         if (requestCode == 1) {
             if(resultCode == Activity.RESULT_OK){
-                //String result = data.getStringExtra("result");
+                boolean showMsg = data.getBooleanExtra("showMsg", false);
+                if (showMsg) {
+                    String errorMsg = data.getStringExtra("errorMsg");
+                    Toast.makeText(getApplicationContext(), errorMsg, Toast.LENGTH_LONG).show();
+                }
             }
             if (resultCode == Activity.RESULT_CANCELED) {
-                Toast.makeText(getApplicationContext(), "There is a problem creating the patterns from your inputs. Please double check your measurements.",
-                        Toast.LENGTH_LONG).show();
+                // We should do nothing here since we don't need to alert the user of a problem.
             }
         }
     }

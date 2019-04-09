@@ -147,6 +147,10 @@ public class ImageSelectActivity extends AppCompatActivity {
         switch (item.getItemId()) {
             // Respond to the action bar's Up/Home button
             case android.R.id.home:
+                Intent returnIntent = new Intent();
+                returnIntent.putExtra("showMsg", false);
+                setResult(Activity.RESULT_OK, returnIntent);
+
                 finish();
                 return true;
         }
@@ -236,9 +240,11 @@ public class ImageSelectActivity extends AppCompatActivity {
             }
         } catch (Exception e) {
             Intent returnIntent = new Intent();
-            //returnIntent.putExtra("result",result);
-            //setResult(Activity.RESULT_OK,returnIntent);
-            setResult(Activity.RESULT_CANCELED, returnIntent);
+            String errorMsg = "There is a problem creating the patterns from your inputs. Please double check your measurements.";
+            returnIntent.putExtra("showMsg", true);
+            returnIntent.putExtra("errorMsg", errorMsg);
+            setResult(Activity.RESULT_OK, returnIntent);
+            //setResult(Activity.RESULT_CANCELED, returnIntent);
             finish();
         }
     }
