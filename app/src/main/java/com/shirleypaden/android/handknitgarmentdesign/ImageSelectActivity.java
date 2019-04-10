@@ -45,11 +45,6 @@ public class ImageSelectActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        Bundle data = getIntent().getExtras();
-        if (data != null) {
-            project = (Project) data.getParcelable("PROJECT");
-        }
-
         btnCap = (Button) findViewById(R.id.btn_sleeve_cap);
         btnArmhole = (Button) findViewById(R.id.btn_armhole);
         btnBackNeck = (Button) findViewById(R.id.btn_back_neck);
@@ -57,6 +52,16 @@ public class ImageSelectActivity extends AppCompatActivity {
         btnDtLowerBody = (Button) findViewById(R.id.btn_dt_lower_body);
         btnStLowerBody = (Button) findViewById(R.id.btn_st_lower_body);
 
+        Bundle data = getIntent().getExtras();
+        if (data != null) {
+            project = (Project) data.getParcelable("PROJECT");
+            addButtonOnClickListeners();
+        } else {
+            goBackToMainActivity();
+        }
+    }
+
+    private void addButtonOnClickListeners() {
         // Add button click listeners
         btnCap.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
@@ -129,17 +134,26 @@ public class ImageSelectActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
-
-        // Show and hide the correct buttons
-        showCorrectButtons();
-        // Generate the boolean arrays for the graphics
-        generateBooleanGraphicArrays();
     }
 
     @Override
     public void onRestart() {
         super.onRestart();
-        goBackToMainActivity();
+        //goBackToMainActivity();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (project == null) {
+            goBackToMainActivity();
+        } else {
+            // Show and hide the correct buttons
+            showCorrectButtons();
+
+            // Generate the boolean arrays for the graphics
+            generateBooleanGraphicArrays();
+        }
     }
 
     @Override
