@@ -31,7 +31,7 @@ public class MeasurementDbHelper extends SQLiteOpenHelper {
     }
 
     public void onCreate(SQLiteDatabase db) {
-        db.execSQL(MeasurementContract.Projects.SQL_CREATE_PROJECTS_V6);
+        db.execSQL(MeasurementContract.Projects.SQL_CREATE_PROJECTS_V7);
     }
 
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {

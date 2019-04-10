@@ -8,7 +8,11 @@ import android.provider.BaseColumns;
 
 public final class MeasurementContract {
     // If you change the database schema, you must increment the database version.
+    /* Also, be sure to update which table creation query is run in MeasurementDbHelper.onCreate,
+       and add update the switch statement in MeasurementDbHelper.onUpgrade
+     */
     public static final int DATABASE_VERSION       = 7;
+
     public static final String DATABASE_NAME       = "Measurements.db";
     private static final String TEXT_TYPE          = " TEXT";
     private static final String BIGINT_TYPE        = " BIGINT";
