@@ -4,79 +4,57 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.view.View;
 
-import com.shirleypaden.android.handknitgarmentdesign.R;
+import java.util.ArrayList;
 
 public class DrawSquare extends View {
-    private int sqSize = 20;
-    private float[] widthArray = new float[4];
-    private int[] colorArray = new int[4];
+    private ArrayList<Integer[]> lines;
+
+    final float normal = 4.0f;
+    final float thick = 8.0f;
+    final int red = Color.RED;
+    final int gray = Color.GRAY;
+    final int black = Color.BLACK;
 
     public DrawSquare(Context context) {
         super(context);
     }
 
-    public DrawSquare(Context context, String[] thickness, String[] color, int sqSize) {
+    public DrawSquare(Context context, ArrayList<Integer[]> lines) {
         super(context);
-        this.sqSize = sqSize;
+        this.lines = lines;
 
-        final float none = 0.0f;
-        final float thin = 4.0f;
-        final float normal = 6.0f;
-        final float thick = 8.0f;
-        final int clear = Color.TRANSPARENT;
-        final int red = Color.RED;
-        final int gray = Color.GRAY;
-        final int black = Color.BLACK;
-
-        for (int i = 0; i < 4; i++) {
-            if (thickness[i].equals("none")) {
-                widthArray[i] = none;
-            } else if (thickness[i].equals("thin")) {
-                widthArray[i] = thin;
-            } else if (thickness[i].equals("thick")) {
-                widthArray[i] = thick;
-            } else {
-                widthArray[i] = normal;
-            }
-
-            if (color[i].equals("clear")) {
-                colorArray[i] = clear;
-            } else if (color[i].equals("red")) {
-                colorArray[i] = red;
-            } else if (color[i].equals("gray")) {
-                colorArray[i] = gray;
-            } else {
-                colorArray[i] = black;
-            }
-        }
-
-        this.setBackgroundColor(getResources().getColor(R.color.sp_background));
+        this.setBackgroundColor(Color.TRANSPARENT);
     }
 
-    // Example 1
-    @Override
     public void onDraw(Canvas canvas) {
-        for (int i = 0; i < 4; i++) {
-            if (widthArray[i] > 0f) {
-                Paint paint = new Paint();
-                paint.setColor(colorArray[i]);
-                paint.setStrokeWidth(widthArray[i]);
-                if (i == 0) {
-                    // Left side
-                    canvas.drawLine(0, 0, 0, sqSize, paint);
-                } else if (i == 1) {
-                    // Top side
-                    canvas.drawLine(0, 0, sqSize, 0, paint);
-                } else if (i == 2) {
-                    // Right side
-                    canvas.drawLine(sqSize, 0, sqSize, sqSize, paint);
-                } else if (i == 3) {
-                    // Bottom side
-                    canvas.drawLine(0, sqSize, sqSize, sqSize, paint);
-                }
+        super.onDraw(canvas);
+
+        for (int i = 0; i < lines.size(); i++) {
+            Path path = new Path();
+            Paint paint = new Paint();
+            paint.setStyle(Paint.Style.STROKE);
+
+            // ArrayList of arrays of type [startX, startY, endX, endY, color, thickness]
+            path.moveTo(lines.get(i)[0], lines.get(i)[1]);
+            path.lineTo(lines.get(i)[2], lines.get(i)[3]);
+
+            if (lines.get(i)[4] == 0) {
+                paint.setColor(black);
+            } else if (lines.get(i)[4] == 1) {
+                paint.setColor(red);
+            } else if (lines.get(i)[4] == 2) {
+                paint.setColor(gray);
             }
+
+            if (lines.get(i)[5] == 0) {
+                paint.setStrokeWidth(normal);
+            } else if (lines.get(i)[5] == 1) {
+                paint.setStrokeWidth(thick);
+            }
+            canvas.drawPath(path, paint);
         }
     }
 }
