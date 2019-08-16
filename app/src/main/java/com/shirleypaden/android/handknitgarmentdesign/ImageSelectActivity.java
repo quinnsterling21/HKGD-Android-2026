@@ -56,6 +56,8 @@ public class ImageSelectActivity extends AppCompatActivity {
         if (data != null) {
             project = (Project) data.getParcelable("PROJECT");
             addButtonOnClickListeners();
+        } else if (project != null) {
+            addButtonOnClickListeners();
         } else {
             goBackToMainActivity();
         }
