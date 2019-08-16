@@ -13,7 +13,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class SingleTaperLowerBody extends Taper {
+public class SingleTaperLowerBody extends Sweater {
     public SingleTaperLowerBody(Project project) {
         // This will help us with the graphic for the Single Taper lower body
         // Swatch

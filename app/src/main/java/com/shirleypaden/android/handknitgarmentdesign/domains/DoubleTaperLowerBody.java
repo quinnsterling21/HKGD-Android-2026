@@ -13,7 +13,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class DoubleTaperLowerBody extends Taper {
+public class DoubleTaperLowerBody extends Sweater {
     public DoubleTaperLowerBody(Project project) {
         // This will help us with the graphic for the Double Taper lower body (the "hourglass" shape)
         // Swatch

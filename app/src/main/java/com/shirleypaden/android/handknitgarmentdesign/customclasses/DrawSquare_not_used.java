@@ -9,7 +9,7 @@ import android.view.View;
 
 import java.util.ArrayList;
 
-public class DrawSquare extends View {
+public class DrawSquare_not_used extends View {
     private ArrayList<Integer[]> lines;
 
     final float normal = 4.0f;
@@ -18,11 +18,11 @@ public class DrawSquare extends View {
     final int gray = Color.GRAY;
     final int black = Color.BLACK;
 
-    public DrawSquare(Context context) {
+    public DrawSquare_not_used(Context context) {
         super(context);
     }
 
-    public DrawSquare(Context context, ArrayList<Integer[]> lines) {
+    public DrawSquare_not_used(Context context, ArrayList<Integer[]> lines) {
         super(context);
         this.lines = lines;
 

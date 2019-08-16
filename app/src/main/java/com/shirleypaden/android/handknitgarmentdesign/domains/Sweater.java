@@ -2,7 +2,6 @@ package com.shirleypaden.android.handknitgarmentdesign.domains;
 
 import android.content.Context;
 import android.graphics.Color;
-import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -32,11 +31,14 @@ public class Sweater extends AppCompatActivity implements Parcelable {
     // Set the number of columns in the middle of the graphic, separating the left and right sides. Must be even!
     public final int numBlankCols = 4;
     // In the double and single taper, we remove a lot of the middle columns. This is the count of those.
-    public int removedMiddleCols;
-    // This is the left inside edge of middle of the single and double taper graphic
-    public int leftSideFinalColumn;
+    public int removedMiddleCols = -1;
+    // This is the left inside edge of middle of the single and double taper graphic and lower body graphic.
+    public int leftSideFinalColumn = -1;
     // This is the value that lets us start the first row number higher up on the graphic, perhaps in row 4
     public int rowStartOffset;
+    public int topRowOfGraphic = -1;
+    // This is a key for us to know if the bottom of the graphic is red (and should have the cast-on text). This is for the tapers and the sleeve.
+    boolean bottomEdgeRed = false;
 
     public Sweater() {
         // Empty constructor
@@ -62,11 +64,12 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         int invertedRowNum;
         int leftMargin;
         int topMargin;
-        String squareCode;
         View square;
         int viewId;
 
         float displayDensity = context.getResources().getDisplayMetrics().density;
+
+        String[][] edges; // {widths, colors}
 
         // Figure out how to center the thick lines.  We don't want a thick line in the center, but offset 5 cols from the center
         int centerColumnOffset = (graphicArray.length / 2) - 5;
@@ -80,66 +83,108 @@ public class Sweater extends AppCompatActivity implements Parcelable {
                 invertedRowNum = rows - row - 1;
                 // Add a NON-blank square since this is part of the graphic
                 if (graphicArray[col][row]) {
-                    squareCode = getSquareCode(graphicArray, col, row, invertedRowNum, centerColumnOffset);
-                    square = getGraphicSquare(squareCode, context, sqSizeInPixels, displayDensity);
+                    // Get edge widths and colors
+                    edges = getSquareEdges(graphicArray, col, row, invertedRowNum, centerColumnOffset);
+
+                    // Get the square view
+                    square = new Square(context, sqSizeInPixels, displayDensity, edges[0], edges[1]);
+
                     viewId = addSquare(square, leftMargin, topMargin, sqSizeInPixels);
+
                     // Add the row number if needed
-                    addRowNumber(context, squareCode, invertedRowNum, col, cols, viewId);
+                    addRowNumber(context, edges[1], invertedRowNum, col, cols, viewId);
                 }
             }
         }
     }
 
-    public String getSquareCode(boolean[][] graphicArray, int col, int row,
-                                         int invertedRowNum, int centerColumnOffset) {
-            String squareLabel = "";
+    public String[][] getSquareEdges(boolean[][] graphicArray, int col, int row,
+                            int invertedRowNum, int centerColumnOffset) {
+        // Initialize default arrays for our colors and thicknesses of each side of our square
+        String[] widths = {"none", "none", "none", "none"};
+        String[] colors = {"clear", "clear", "clear", "clear"};
 
-            // Check left side
-            if ((col - 1) < 0 || !graphicArray[col - 1][row]) {
-                // left edge is red
-                squareLabel += "r";
-            } else if (graphicArray[col - 1][row]) {
-                // left edge is 0 (nothing, i.e. blank)
-                squareLabel += "0";
-            }
+        // Check left side
+        if (leftSideFinalColumn > -1 && col == (leftSideFinalColumn + removedMiddleCols + 1)) {
+            // This is specifically for the left edge of the right half of the taper and of the armhole shaping graphic
+            widths[0] = "thin";
+            colors[0] = "gray";
+        } else if ((col - 1) < 0 || !graphicArray[col - 1][row]) {
+            // left edge is red
+            widths[0] = "normal";
+            colors[0] = "red";
+        } else if (graphicArray[col - 1][row]) {
+            // left edge is 0 (nothing, i.e. blank)
+            widths[0] = "none";
+            colors[0] = "clear";
+        }
 
-            // Check top side
-            if ((row - 1) < 0 || !graphicArray[col][row - 1]) {
-                // top edge is red
-                squareLabel += "r";
-            } else if (graphicArray[col][row - 1]) {
-                // top edge is black
-                squareLabel += "b";
-            }
+        // Check top side
+        if (topRowOfGraphic > -1 && leftSideFinalColumn > -1 && row == topRowOfGraphic) {
+            // Top edge is gray
+            widths[1] = "thin";
+            colors[1] = "gray";
+        } else if ((row - 1) < 0 || !graphicArray[col][row - 1]) {
+            // top edge is red
+            widths[1] = "normal";
+            colors[1] = "red";
+        } else if (graphicArray[col][row - 1]) {
+            // top edge is black
+            widths[1] = "normal";
+            colors[1] = "black";
+        }
 
-            // Check right side
-            if ((col + 1) > (graphicArray.length - 1) || !graphicArray[col + 1][row]) {
-                // right edge is red
-                squareLabel += "r";
-            } else if (graphicArray[col + 1][row]) {
-                // right edge is black
-                squareLabel += "b";
-            }
+        // Check right side
+        if (leftSideFinalColumn > -1 && col == leftSideFinalColumn) {
+            // Right edge is gray. This is specifically for the right edge of the left section of the armhole shaping and taper graphics
+            widths[2] = "thin";
+            colors[2] = "gray";
+        } else if ((col + 1) > (graphicArray.length - 1) || !graphicArray[col + 1][row]) {
+            // right edge is red
+            widths[2] = "normal";
+            colors[2] = "red";
+        } else if (graphicArray[col + 1][row]) {
+            // right edge is black
+            widths[2] = "normal";
+            colors[2] = "black";
+        }
 
-            // Use (col + 1) here since col starts at 0 and we want to consider the first column as 1
-            if (((invertedRowNum + 1) % 10 == 0 && ((col + 1) - centerColumnOffset) % 10 == 0) && (squareLabel.equals("rbb") || squareLabel.equals("0bb"))) {
-                // We need the top of this row to be thick, and the right side to be thick
-                squareLabel += "_tb";
-            } else if ((invertedRowNum + 1) % 10 == 0 && (squareLabel.equals("rbr") || squareLabel.equals("rbb")
-                    || squareLabel.equals("0br") || squareLabel.equals("0bb"))) {
-                // We need the top of this row to be thick
-                squareLabel += "_tt";
-            } else if (((col + 1) - centerColumnOffset) % 10 == 0 && (squareLabel.equals("rrb") || squareLabel.equals("rbb")
-                    || squareLabel.equals("0rb") || squareLabel.equals("0bb"))) {
-                // We need the right side to be thick
-                squareLabel += "_tr";
-            }
+        // Bottom side
+        if (invertedRowNum == 1 && !bottomEdgeRed) {
+            // This is a bottom edge, so let's set it to gray (most graphics)
+            widths[3] = "thin";
+            colors[3] = "gray";
+        } else if (invertedRowNum == 1) {
+            // This is a bottom edge that is red (tapers and sleeve)
+            widths[3] = "normal";
+            colors[3] = "red";
+        } else if (((row + 1) < graphicArray[0].length) && !booleanGraphicArray[col][row + 1]) {
+            // bottom edge is red
+            widths[3] = "normal";
+            colors[3] = "red";
+        }
 
+        // Figure out where we need thick black lines
+        // Use (col + 1) here since col starts at 0 and we want to consider the first column as 1
+        if (((invertedRowNum + 1) % 10 == 0 && ((col + 1) - centerColumnOffset) % 10 == 0) && (colors[1].equals("black") && colors[2].equals("black"))) {
+            // We need the top of this row to be thick, and the right side to be thick
+            widths[1] = "thick";
+            widths[2] = "thick";
+        } else if ((invertedRowNum + 1) % 10 == 0 && (colors[1].equals("black"))) {
+            // We need the top of this row to be thick
+            widths[1] = "thick";
+        } else if (((col + 1) - centerColumnOffset) % 10 == 0 && (colors[2].equals("black"))) {
+            // We need the right side to be thick
+            widths[2] = "thick";
+        }
 
-        return squareLabel;
+        String[][] edges = {widths, colors};
+
+        return edges;
     }
 
-    private View getGraphicSquare(String squareLabel, Context context, int sqSizeInPixels, float displayDensity) {
+    /*private View getGraphicSquare(String[] widths, String[] colors, Context context,
+                                  int sqSizeInPixels, float displayDensity) {
         Square square;
 
         // Create the Paint and set its options
@@ -273,7 +318,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         }
 
         return square;
-    }
+    } */
 
     public int addSquare(View square, int leftMargin, int topMargin, int sqSizeInPixels) {
         RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(
@@ -293,7 +338,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         return viewId;
     }
 
-    private void addRowNumber(Context context, String squareCode, int rowNum, int colNum, int totalCols, int viewId) {
+    private void addRowNumber(Context context, String[] colors, int rowNum, int colNum, int totalCols, int viewId) {
         // Now add the row number containing textview where appropriate
         /* NOTE:
          * Odd numbered row numbers are on the right side, and even row numbers are on the left side
@@ -301,18 +346,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         // Flag to tell if we are on the left half of the graphic image or not
         boolean leftSide = totalCols / 2 > colNum;
         int actualRowNum = rowNum - (rowStartOffset - 2);
-        if ((squareCode.equals("rbb") ||
-                squareCode.equals("r0b") ||
-                squareCode.equals("r0b_tr") ||
-                squareCode.equals("rbb_tt") ||
-                squareCode.equals("rbb_tr") ||
-                squareCode.equals("rbb_tb") ||
-                squareCode.equals("rrb") ||
-                squareCode.equals("rrb_tr") ||
-                squareCode.equals("rbbr") ||
-                squareCode.equals("rbbr_tt") ||
-                squareCode.equals("rbbr_tr") ||
-                squareCode.equals("rbbr_tb")) &&
+        if (colors[0].equals("red") &&
                 leftSide &&
                 actualRowNum % 2 == 0 &&
                 actualRowNum > 0) {
@@ -336,12 +370,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
 
             // Add it to the arraylist so we can add it on later
             rowLabels.add(textView);
-        } else if ((squareCode.equals("0br") ||
-                squareCode.equals("0br_tt") ||
-                squareCode.equals("00r") ||
-                squareCode.equals("0rr") ||
-                squareCode.equals("0brr") ||
-                squareCode.equals("0brr_tt")) &&
+        } else if (colors[2].equals("red") &&
                 !leftSide &&
                 actualRowNum % 2 == 1 &&
                 actualRowNum > 0) {
@@ -883,6 +912,27 @@ public class Sweater extends AppCompatActivity implements Parcelable {
             leftSideFinalColumn = (booleanGraphicArray.length / 2) - (numBlankCols / 2);
         } else {
             leftSideFinalColumn = (booleanGraphicArray.length / 2) - ((numBlankCols / 2) - 1);
+        }
+    }
+
+    public void setTopEdgeOfGraphic(boolean[][] graphicArray) {
+        int cols = graphicArray.length;
+        int rows = graphicArray[0].length;
+
+        int maxHeight = 1000;
+        for (int i = 0; i < cols; i++) {
+            for (int j = 0; j < rows; j++) {
+                // Find the first square that is true
+                if (graphicArray[i][j]) {
+                    if (j < maxHeight) {
+                        maxHeight = j;
+                    }
+                    break;
+                }
+            }
+        }
+        if (maxHeight < 1000) {
+            topRowOfGraphic = maxHeight;
         }
     }
 

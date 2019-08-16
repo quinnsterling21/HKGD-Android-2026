@@ -3,7 +3,6 @@ package com.shirleypaden.android.handknitgarmentdesign.domains;
 import android.content.Context;
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.util.Log;
 
 import java.util.ArrayList;
 
@@ -90,6 +89,12 @@ public class Armhole extends Sweater implements Parcelable {
             combinedGraphicArray[armholeGraphicArrayLeft.length + middleBlankCols.length + i] = armholeGraphicArrayRight[i];
         }
 
+        // Set the top edge of the graphic
+        setTopEdgeOfGraphic(combinedGraphicArray);
+
+        // Set the left edge of graphic
+        leftSideFinalColumn = armholeGraphicArrayLeft.length - 1;
+
         int cols = combinedGraphicArray.length;
         int rows = combinedGraphicArray[0].length;
 
@@ -162,7 +167,7 @@ public class Armhole extends Sweater implements Parcelable {
         }
     }
 
-    @Override
+    /*@Override
     public String getSquareCode(boolean[][] graphicArray, int col, int row,
                                  int invertedRowNum, int centerColumnOffset) {
         String squareLabel = "";
@@ -228,7 +233,7 @@ public class Armhole extends Sweater implements Parcelable {
         }
 
         return squareLabel;
-    }
+    }*/
 
     @Override
     public int describeContents() {

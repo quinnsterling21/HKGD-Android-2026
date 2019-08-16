@@ -1,7 +1,7 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
-public class Taper extends Sweater {
-    @Override
+public class Taper_not_used extends Sweater {
+    /*@Override
     public String getSquareCode(boolean[][] graphicArray, int col, int row,
                                 int invertedRowNum, int centerColumnOffset) {
         String squareLabel = "";
@@ -69,5 +69,5 @@ public class Taper extends Sweater {
         }
 
         return squareLabel;
-    }
+    } */
 }
