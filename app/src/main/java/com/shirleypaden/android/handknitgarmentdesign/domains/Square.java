@@ -37,6 +37,11 @@ public class Square extends View {
         paintBlackThick.setColor(Color.BLACK);
         paintBlackThick.setStyle(Paint.Style.STROKE);
         paintBlackThick.setStrokeWidth(displayDensity * 6);
+        // Thick black line
+        Paint paintNone = new Paint();
+        paintNone.setColor(Color.TRANSPARENT);
+        paintNone.setStyle(Paint.Style.STROKE);
+        paintNone.setStrokeWidth(displayDensity * 1);
 
         for (int i = 0; i < 4; i++) {
             if (widths[i].equals("thick")) {
@@ -48,7 +53,7 @@ public class Square extends View {
             } else if (colors[i].equals("gray")) {
                 paintArray[i] = paintGray;
             } else {
-                paintArray[i] = null;
+                paintArray[i] = paintNone;
             }
         }
 

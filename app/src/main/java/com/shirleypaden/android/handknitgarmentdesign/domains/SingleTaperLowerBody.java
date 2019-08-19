@@ -149,6 +149,8 @@ public class SingleTaperLowerBody extends Sweater {
 
         // Set the left final column
         setLeftSideFinalColumn();
+        // Set the top edge of the graphic
+        setTopEdgeOfGraphic(booleanGraphicArray);
     }
 
     private  boolean[][] dtRemoveMiddleCols(boolean[][] dtFullBodyGraphicArray, int colsToRemove) {
@@ -362,6 +364,8 @@ public class SingleTaperLowerBody extends Sweater {
         out.writeInt(rowStartOffset);
         out.writeInt(removedMiddleCols);
         out.writeInt(leftSideFinalColumn);
+        out.writeInt(topRowOfGraphic);
+        out.writeInt(bottomEdgeRed ? 1 : 0);
     }
 
     // This is used to regenerate the SingleTaperLowerBody object. All Parcelables must have a CREATOR that
@@ -387,5 +391,7 @@ public class SingleTaperLowerBody extends Sweater {
         rowStartOffset = in.readInt();
         removedMiddleCols = in.readInt();
         leftSideFinalColumn = in.readInt();
+        topRowOfGraphic = in.readInt();
+        bottomEdgeRed = in.readInt() == 1;
     }
 }
