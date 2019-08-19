@@ -11,10 +11,10 @@ public class Armhole extends Sweater implements Parcelable {
     int[] topOfGraphic;
 
     public Armhole(Project project) {
-        boolean combinedGraphicArray[][];
-        boolean armholeGraphicArrayRight[][];
-        boolean armholeGraphicArrayLeft[][];
-        boolean middleBlankCols[][];
+        boolean[][] combinedGraphicArray;
+        boolean[][] armholeGraphicArrayRight;
+        boolean[][] armholeGraphicArrayLeft;
+        boolean[][] middleBlankCols;
 
         // How many blank columns do we want for padding on the high/middle side of the graphic?
         int paddingColumns = 4;
@@ -92,9 +92,6 @@ public class Armhole extends Sweater implements Parcelable {
         // Set the top edge of the graphic
         setTopEdgeOfGraphic(combinedGraphicArray);
 
-        // Set the left edge of graphic
-        leftSideFinalColumn = armholeGraphicArrayLeft.length - 1;
-
         int cols = combinedGraphicArray.length;
         int rows = combinedGraphicArray[0].length;
 
@@ -116,6 +113,7 @@ public class Armhole extends Sweater implements Parcelable {
         }
 
         booleanGraphicArray = combinedGraphicArray;
+        setLeftSideFinalColumn();
     }
 
     @Override
@@ -187,7 +185,6 @@ public class Armhole extends Sweater implements Parcelable {
         // Check top side
         if (row == maxHeight) {
             // top edge is empty
-            Log.d("TOP EDGE", "HIT");
             squareLabel += "0";
         } else if ((row - 1) < 0 || !graphicArray[col][row - 1]) {
             // top edge is red
@@ -253,6 +250,9 @@ public class Armhole extends Sweater implements Parcelable {
         out.writeInt(maxHeight);
         out.writeInt(rowStartOffset);
         out.writeIntArray(topOfGraphic);
+        out.writeInt(topRowOfGraphic);
+        out.writeInt(leftSideFinalColumn);
+        out.writeInt(removedMiddleCols);
     }
 
     // This is used to regenerate the Armhole object. All Parcelables must have a CREATOR that
@@ -278,5 +278,8 @@ public class Armhole extends Sweater implements Parcelable {
         maxHeight = in.readInt();
         rowStartOffset = in.readInt();
         topOfGraphic = in.createIntArray();
+        topRowOfGraphic = in.readInt();
+        leftSideFinalColumn = in.readInt();
+        removedMiddleCols = in.readInt();
     }
 }

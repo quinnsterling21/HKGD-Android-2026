@@ -80,7 +80,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
             for (int row = 0; row < rows; row++) {
                 topMargin = row * sqSizeInPixels;
                 // Calculate the row number starting at the bottom of the graphic (invert the number)
-                invertedRowNum = rows - row - 1;
+                invertedRowNum = rows - row;
                 // Add a NON-blank square since this is part of the graphic
                 if (graphicArray[col][row]) {
                     // Get edge widths and colors
@@ -92,7 +92,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
                     viewId = addSquare(square, leftMargin, topMargin, sqSizeInPixels);
 
                     // Add the row number if needed
-                    addRowNumber(context, edges[1], invertedRowNum, col, cols, viewId);
+                    addRowNumber(context, edges[1], invertedRowNum - 1, col, cols, viewId);
                 }
             }
         }
@@ -105,7 +105,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         String[] colors = {"clear", "clear", "clear", "clear"};
 
         // Check left side
-        if (leftSideFinalColumn > -1 && col == (leftSideFinalColumn + removedMiddleCols + 1)) {
+        if (leftSideFinalColumn > -1 && col == (leftSideFinalColumn + numBlankCols)) {
             // This is specifically for the left edge of the right half of the taper and of the armhole shaping graphic
             widths[0] = "thin";
             colors[0] = "gray";
@@ -135,7 +135,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         }
 
         // Check right side
-        if (leftSideFinalColumn > -1 && col == leftSideFinalColumn) {
+        if (leftSideFinalColumn > -1 && col == (leftSideFinalColumn - 1)) {
             // Right edge is gray. This is specifically for the right edge of the left section of the armhole shaping and taper graphics
             widths[2] = "thin";
             colors[2] = "gray";
@@ -166,11 +166,11 @@ public class Sweater extends AppCompatActivity implements Parcelable {
 
         // Figure out where we need thick black lines
         // Use (col + 1) here since col starts at 0 and we want to consider the first column as 1
-        if (((invertedRowNum + 1) % 10 == 0 && ((col + 1) - centerColumnOffset) % 10 == 0) && (colors[1].equals("black") && colors[2].equals("black"))) {
+        if (((invertedRowNum) % 10 == 0 && ((col + 1) - centerColumnOffset) % 10 == 0) && (colors[1].equals("black") && colors[2].equals("black"))) {
             // We need the top of this row to be thick, and the right side to be thick
             widths[1] = "thick";
             widths[2] = "thick";
-        } else if ((invertedRowNum + 1) % 10 == 0 && (colors[1].equals("black"))) {
+        } else if ((invertedRowNum) % 10 == 0 && (colors[1].equals("black"))) {
             // We need the top of this row to be thick
             widths[1] = "thick";
         } else if (((col + 1) - centerColumnOffset) % 10 == 0 && (colors[2].equals("black"))) {
@@ -505,7 +505,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
                 if (booleanGraphicArray[j][i]) {
                     testOutput.append("0 ");
                 } else {
-                    testOutput.append("  ");
+                    testOutput.append("_ ");
                 }
             }
             testOutput.append("\n");

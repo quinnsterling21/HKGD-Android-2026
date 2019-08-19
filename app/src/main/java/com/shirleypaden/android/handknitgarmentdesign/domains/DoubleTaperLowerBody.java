@@ -15,6 +15,8 @@ import java.util.Collections;
 
 public class DoubleTaperLowerBody extends Sweater {
     public DoubleTaperLowerBody(Project project) {
+        bottomEdgeRed = true;
+
         // This will help us with the graphic for the Double Taper lower body (the "hourglass" shape)
         // Swatch
         double rpi = project.getSwRowsPerInch();

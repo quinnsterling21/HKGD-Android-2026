@@ -1,6 +1,6 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
-public class Taper_not_used extends Sweater {
+public class LowerBody extends Sweater {
     /*@Override
     public String getSquareCode(boolean[][] graphicArray, int col, int row,
                                 int invertedRowNum, int centerColumnOffset) {

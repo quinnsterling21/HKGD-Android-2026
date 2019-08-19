@@ -19,9 +19,9 @@ public class Square extends View {
         // Create the Paint and set its options
         // Thin gray line
         Paint paintGray = new Paint();
-        paintGray.setColor(Color.GRAY);
+        paintGray.setColor(Color.LTGRAY);
         paintGray.setStyle(Paint.Style.STROKE);
-        paintGray.setStrokeWidth(displayDensity * 1);
+        paintGray.setStrokeWidth(displayDensity * 2);
         // Normal black line
         Paint paintBlack = new Paint();
         paintBlack.setColor(Color.BLACK);
