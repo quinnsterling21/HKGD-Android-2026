@@ -200,9 +200,9 @@ public class DoubleTaperLowerBody extends Sweater {
         }
 
         // Remove rows on the top and bottom that are all false
-        dtLowerBodyGraphicArray = dtRemoveBlankRows(dtLowerBodyGraphicArray);
+        dtLowerBodyGraphicArray = removeBlankRows(dtLowerBodyGraphicArray, true);
         totalRowsLowerPart = dtLowerBodyGraphicArray[0].length;
-        dtUpperBodyGraphicArray = dtRemoveBlankRows(dtUpperBodyGraphicArray);
+        dtUpperBodyGraphicArray = removeBlankRows(dtUpperBodyGraphicArray, true);
         totalRowsUpperPart = dtUpperBodyGraphicArray[0].length;
 
         // Combine the two arrays into one
@@ -474,7 +474,7 @@ public class DoubleTaperLowerBody extends Sweater {
         }
     }
 
-    private boolean[][] dtRemoveBlankRows(boolean[][] graphicArray) {
+    /*private boolean[][] dtRemoveBlankRows(boolean[][] graphicArray) {
         boolean removeRow;
         ArrayList<Integer> rowsToKeep = new ArrayList<>();
         for (int i = 0; i < graphicArray[0].length; i++) {
@@ -501,9 +501,9 @@ public class DoubleTaperLowerBody extends Sweater {
 
         // Make sure graphics are centered horizontally
         return dtCenterHorizontally(trimmedGraphicArray);
-    }
+    }*/
 
-    private boolean[][] dtCenterHorizontally(boolean[][] graphicArray) {
+    /*private boolean[][] dtCenterHorizontally(boolean[][] graphicArray) {
         boolean emptyCol;
         int emptyColCount = 0;
         boolean[][] shiftedGraphicArray;
@@ -543,7 +543,7 @@ public class DoubleTaperLowerBody extends Sweater {
             shiftedGraphicArray = graphicArray;
         }
         return shiftedGraphicArray;
-    }
+    }*/
 
     @Override
     public void createStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels) {

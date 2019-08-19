@@ -936,6 +936,104 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         }
     }
 
+    public boolean[][] removeBlankRows(boolean[][] graphicArray, boolean centerGraphic) {
+        boolean removeRow;
+        ArrayList<Integer> rowsToKeep = new ArrayList<>();
+        for (int i = 0; i < graphicArray[0].length; i++) {
+            // Look at each row (i in this case represents the row)
+            removeRow = true;
+            for (int j = 0; j < graphicArray.length; j++) {
+                // j in this case represents the column
+                if (graphicArray[j][i]) {
+                    removeRow = false;
+                }
+            }
+            if (!removeRow) {
+                // keep this row
+                rowsToKeep.add(i);
+            }
+        }
+
+        boolean[][] trimmedGraphicArray = new boolean[graphicArray.length][rowsToKeep.size()];
+        for (int p = 0; p < graphicArray.length; p++) {
+            for (int q = 0; q < rowsToKeep.size(); q++) {
+                trimmedGraphicArray[p][q] = graphicArray[p][rowsToKeep.get(q)];
+            }
+        }
+
+        if (centerGraphic) {
+            // Make sure graphics are centered horizontally
+            return centerHorizontally(trimmedGraphicArray);
+        } else {
+            return trimmedGraphicArray;
+        }
+    }
+
+    private boolean[][] centerHorizontally(boolean[][] graphicArray) {
+        boolean emptyCol;
+        int emptyColCount = 0;
+        boolean[][] shiftedGraphicArray;
+
+        // Count the number of columns that have every row equal to false
+        for (int i = 0; i < graphicArray.length; i++) {
+            emptyCol = true;
+            for (int j = 0; j < graphicArray[0].length; j++) {
+                if (graphicArray[i][j]) {
+                    emptyCol = false;
+                }
+            }
+            if (emptyCol) {
+                emptyColCount++;
+            }
+        }
+
+        // Divide the [false columns count] by two using integer math
+        int leadingColCount = emptyColCount / 2;
+
+        // Insert half of the false columns at the front of the columns, and remove this many from the end
+        int newColNum;
+        int totalCols = graphicArray.length;
+        if (leadingColCount > 0) {
+            // Make an array that we use for copying
+            shiftedGraphicArray = new boolean[graphicArray.length][graphicArray[0].length];
+            for (int k = 0; k < totalCols; k++) {
+                newColNum = k + leadingColCount;
+                if (newColNum > (totalCols - 1)) {
+                    newColNum = newColNum - totalCols;
+                }
+                shiftedGraphicArray[newColNum] = graphicArray[k];
+            }
+        } else {
+            shiftedGraphicArray = graphicArray;
+        }
+        return shiftedGraphicArray;
+    }
+
+    public boolean[][] removeMiddleColsTapers(boolean[][] fullBodyGraphicArray, int colsToRemove) {
+        int colsEachSide = (fullBodyGraphicArray.length - colsToRemove) / 2;
+        boolean[][] dtSmallerGraphicArray = new boolean[fullBodyGraphicArray.length - colsToRemove + numBlankCols][fullBodyGraphicArray[0].length];
+
+        // Left columns
+        for (int i = 0; i < colsEachSide; i++) {
+            dtSmallerGraphicArray[i] = fullBodyGraphicArray[i];
+        }
+
+        // Middle blank columns
+        for (int j = 0; j < numBlankCols; j++) {
+            for (int k = 0; k < fullBodyGraphicArray[0].length; k++) {
+                // Fill in the middle columns with blanks
+                dtSmallerGraphicArray[colsEachSide + j][k] = false;
+            }
+        }
+
+        // Right columns
+        for (int m = (colsEachSide + colsToRemove); m < fullBodyGraphicArray.length; m++) {
+            dtSmallerGraphicArray[numBlankCols + m - colsToRemove] = fullBodyGraphicArray[m];
+        }
+
+        return dtSmallerGraphicArray;
+    }
+
     @Override
     public int describeContents() {
         return 0;
