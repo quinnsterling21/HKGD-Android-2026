@@ -1,11 +1,20 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
+import android.content.Context;
+import android.graphics.Color;
+import android.graphics.Typeface;
 import android.os.Parcel;
 import android.os.Parcelable;
 import android.util.Log;
+import android.view.Gravity;
+import android.view.ViewGroup;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
 
 public class LowerBody extends Sweater {
-    int removedCols = 0;
+    public LowerBody() {
+        super();
+    }
 
     public LowerBody(Project project) {
         // We need the bottom of this graphic to be red
@@ -76,22 +85,22 @@ public class LowerBody extends Sweater {
 
             // Remove the 'extra' middle columns
             int colsToRemove = narrowestCols - 6;
-            boolean[][] smallerBodyGraphicArray = removeMiddleColsTapers(totalBodyGraphicArray, colsToRemove);
+            booleanGraphicArray = removeMiddleCols(totalBodyGraphicArray, colsToRemove);
 
-            // Store colsToRemove value
-            removedCols = colsToRemove;
-
-            // Set the top of the graphic
-            setTopEdgeOfGraphic(smallerBodyGraphicArray);
-
-            booleanGraphicArray = smallerBodyGraphicArray;
-
-            // Set the left final column
-            setLeftSideFinalColumn();
+            setGraphicVisualValues(colsToRemove);
         } catch (Exception exception) {
             Log.w("WARNING", "Error in lower body: " + exception);
             // TODO - how do we handle this error? Need to kick back to measurements page with error message.
         }
+    }
+
+    public void setGraphicVisualValues(int colsToRemove) {
+        // Store colsToRemove value so we can display it in the center of the graphic where the columns were removed.
+        removedMiddleCols = colsToRemove;
+        // Set the left final column. This is used to determine the colors of the edges of the squares.
+        setLeftSideFinalColumn();
+        // Set the top edge of the graphic. This is used to determine the colors of the edges of the squares.
+        setTopEdgeOfGraphic(booleanGraphicArray);
     }
 
     @Override
@@ -99,73 +108,6 @@ public class LowerBody extends Sweater {
         // No offset
         this.rowStartOffset = 1;
     }
-
-    /*override func adjustDefaultLabels(project: Project) {
-        // We don't want any shelf labels for this one.
-        columnLabels.removeAll()
-
-        // But we need to add the labels for the middle columns that were removed.
-        addRemovedColLabels()
-
-        let selvSts = Int(project.selvedgeSts)
-
-        // Add a label at the bottom center of the graphic that says "Cast on 98 + 2 selv = 100 sts"
-        // Calculate count of true on bottom of graphic
-        var stsCount = 0
-        let lastRow = totalGraphicRows - 1
-        for i in 0..<totalGraphicCols {
-            if booleanGraphicArray[i][lastRow] {
-                stsCount = stsCount + 1
-            }
-        }
-        let textToDisplay = "Cast on \(stsCount + removedCols - selvSts) + \(selvSts) selv = \(stsCount + removedCols) sts"
-        addCastOnLabel(textToDisplay: textToDisplay)
-    }*/
-
-    /*private func addRemovedColLabels() {
-        // Add shelf label that displays the count of columns that were removed from the graphic
-        var labelFrame: CGRect
-        let topRow = 5
-        let middleRow = totalGraphicRows / 2
-        let bottomRow = totalGraphicRows - 5
-
-        if totalGraphicRows > 20 {
-            // Add a TOP label
-            labelFrame = CGRect(x: CGFloat(leftSideFinalColumnRemovedCols + 1) * graphicSquareSize, y: CGFloat(topRow) * graphicSquareSize, width: CGFloat(numBlankCols) * graphicSquareSize, height: graphicSquareSize * 3)
-            columnLabels.append(getColumnLabel(labelFrame: labelFrame, textToDisplay: "Center \nSts \n- - \(removedCols) - -", numberOfLines: 3))
-
-            // Add a BOTTOM label
-            labelFrame = CGRect(x: CGFloat(leftSideFinalColumnRemovedCols + 1) * graphicSquareSize, y: CGFloat(bottomRow) * graphicSquareSize, width: CGFloat(numBlankCols) * graphicSquareSize, height: graphicSquareSize * 3)
-            columnLabels.append(getColumnLabel(labelFrame: labelFrame, textToDisplay: "Center \nSts \n- - \(removedCols) - -", numberOfLines: 3))
-        }
-
-        // Always add the MIDDLE label
-        labelFrame = CGRect(x: CGFloat(leftSideFinalColumnRemovedCols + 1) * graphicSquareSize, y: CGFloat(middleRow) * graphicSquareSize, width: CGFloat(numBlankCols) * graphicSquareSize, height: graphicSquareSize * 3)
-        columnLabels.append(getColumnLabel(labelFrame: labelFrame, textToDisplay: "Center \nSts \n- - \(removedCols) - -", numberOfLines: 3))
-    }*/
-
-    /*override func getRowLabelFrame(row: Int, col: Int, squareSize: CGFloat) -> CGRect {
-        // Returns the frame for the graphic square we need to create
-        let evenCount = (booleanGraphicArray.count / 2) % 2 == 0
-        let leftSide = col < (booleanGraphicArray.count / 2)
-        var rightSide: Bool
-        if evenCount {
-            rightSide = col >= (booleanGraphicArray.count / 2)
-        } else {
-            rightSide = col > (booleanGraphicArray.count / 2)
-        }
-
-        if leftSide {
-            // If we are on the left half of the graphic, we want the row label to be left of the square it is associated with
-            return CGRect(x: (CGFloat(col) * squareSize) - squareSize, y: CGFloat(row) * squareSize, width: squareSize, height: squareSize)
-        } else if rightSide {
-            // Otherwise the row label should be right of the square is is associated with
-            return CGRect(x: (CGFloat(col) * squareSize) + squareSize, y: CGFloat(row) * squareSize, width: squareSize, height: squareSize)
-        } else {
-            // Default case, add the row number frame right on top of the square it is associated with, just like the other graphics
-            return CGRect(x: CGFloat(col) * squareSize, y: CGFloat(row) * squareSize, width: squareSize, height: squareSize)
-        }
-    }*/
 
     private void lowerBodyNoTaper(boolean[][] graphicArray, int stsWidth, int totalRows) {
         int colNum = 0;
@@ -176,6 +118,105 @@ public class LowerBody extends Sweater {
                 colNum += 1;
             }
         }
+    }
+
+    public  boolean[][] removeMiddleCols(boolean[][] fullBodyGraphicArray, int colsToRemove) {
+        int colsEachSide = (fullBodyGraphicArray.length - colsToRemove) / 2;
+        boolean[][] smallerGraphicArray =
+                new boolean[fullBodyGraphicArray.length - colsToRemove + numBlankCols][fullBodyGraphicArray[0].length];
+
+        // Left columns
+        for (int i = 0; i < colsEachSide; i++) {
+            smallerGraphicArray[i] = fullBodyGraphicArray[i];
+        }
+
+        // Middle blank columns
+        for (int j = 0; j < numBlankCols; j++) {
+            for (int k = 0; k < fullBodyGraphicArray[0].length; k++) {
+                // Fill in the middle columns with blanks
+                smallerGraphicArray[colsEachSide + j][k] = false;
+            }
+        }
+
+        // Right columns
+        for (int m = (colsEachSide + colsToRemove); m < fullBodyGraphicArray.length; m++) {
+            smallerGraphicArray[numBlankCols + m - colsToRemove] = fullBodyGraphicArray[m];
+        }
+
+        return smallerGraphicArray;
+    }
+
+    @Override
+    public void createStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels) {
+        boolean emptyCol;
+        int startCol = 0;
+        int endCol = 0;
+
+        // Find the start and end of the gap
+        for (int i = 0; i < graphicArray.length; i++) {
+            emptyCol = true;
+            for (int j = 0; j < graphicArray[0].length; j++) {
+                // Loop through every row in the column, and if we hit a true then set emptyCol to false and break out
+                if (graphicArray[i][j]) {
+                    emptyCol = false;
+                    break;
+                }
+            }
+            if (emptyCol) {
+                if (startCol == 0) {
+                    startCol = i;
+                    endCol = i;
+                } else {
+                    if (i > endCol) {
+                        endCol = i;
+                    }
+                }
+            }
+        }
+
+        // Add shelf textviews with the width of the missing rows
+        // At the top
+        addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
+                5, graphicArray[0].length, " - " + removedMiddleCols + " - ");
+        // In the middle
+        //addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
+        //        graphicArray[0].length / 2 - 1, graphicArray[0].length, "- - -");
+        addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
+                graphicArray[0].length / 2, graphicArray[0].length, " - " + removedMiddleCols + " - ");
+        // At the bottom
+        addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
+                graphicArray[0].length - 5, graphicArray[0].length, " - " + removedMiddleCols + " - ");
+    }
+
+    public void addShelfTextViewMiddleCols(Context context, int sqSizeInPixels, int leftSquareCount,
+                                           int squaresWide, int rowOfShelf, int totalRows, String tvText) {
+        int leftMargin = leftSquareCount * sqSizeInPixels;
+        int topMargin;
+        if (rowOfShelf > 1) {
+            topMargin = (rowOfShelf - 2) * sqSizeInPixels;
+        } else if (rowOfShelf > 0) {
+            topMargin = (rowOfShelf - 1) * sqSizeInPixels;
+        } else {
+            topMargin = rowOfShelf * sqSizeInPixels;
+        }
+        int bottomMargin = (totalRows - rowOfShelf) * sqSizeInPixels;
+        TextView textView = new TextView(context);
+        RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        );
+        tvparams.setMargins(leftMargin, topMargin, 0, bottomMargin);
+        tvparams.width = squaresWide * sqSizeInPixels;
+        textView.setLayoutParams(tvparams);
+        textView.setTextSize(18);
+        textView.setTextColor(Color.parseColor("#000000"));
+        textView.setGravity(Gravity.CENTER);
+        textView.setPadding(5, 0, 5, 0);
+        textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
+        textView.setLines(1);
+        textView.setText(tvText);
+
+        columnLabels.add(textView);
     }
 
     @Override

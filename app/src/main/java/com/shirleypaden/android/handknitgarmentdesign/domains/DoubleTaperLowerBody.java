@@ -1,19 +1,9 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
-import android.content.Context;
-import android.graphics.Color;
-import android.graphics.Typeface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.view.Gravity;
-import android.view.ViewGroup;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
-
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class DoubleTaperLowerBody extends Sweater {
+public class DoubleTaperLowerBody extends LowerBody {
     public DoubleTaperLowerBody(Project project) {
         bottomEdgeRed = true;
 
@@ -219,40 +209,9 @@ public class DoubleTaperLowerBody extends Sweater {
 
         // Remove the 'extra' middle columns
         int colsToRemove = narrowestCols - 6;
-        booleanGraphicArray = dtRemoveMiddleCols(dtFullBodyGraphicArray, colsToRemove);
+        booleanGraphicArray = removeMiddleCols(dtFullBodyGraphicArray, colsToRemove);
 
-        // Store colsToRemove value
-        removedMiddleCols = colsToRemove;
-
-        // Set the left final column
-        setLeftSideFinalColumn();
-        // Set the top edge of the graphic
-        setTopEdgeOfGraphic(booleanGraphicArray);
-    }
-
-    private  boolean[][] dtRemoveMiddleCols(boolean[][] dtFullBodyGraphicArray, int colsToRemove) {
-        int colsEachSide = (dtFullBodyGraphicArray.length - colsToRemove) / 2;
-        boolean[][] dtSmallerGraphicArray = new boolean[dtFullBodyGraphicArray.length - colsToRemove + numBlankCols][dtFullBodyGraphicArray[0].length];
-
-        // Left columns
-        for (int i = 0; i < colsEachSide; i++) {
-            dtSmallerGraphicArray[i] = dtFullBodyGraphicArray[i];
-        }
-
-        // Middle blank columns
-        for (int j = 0; j < numBlankCols; j++) {
-            for (int k = 0; k < dtFullBodyGraphicArray[0].length; k++) {
-                // Fill in the middle columns with blanks
-                dtSmallerGraphicArray[colsEachSide + j][k] = false;
-            }
-        }
-
-        // Right columns
-        for (int m = colsEachSide + colsToRemove; m < dtFullBodyGraphicArray.length; m++) {
-            dtSmallerGraphicArray[numBlankCols + m - colsToRemove] = dtFullBodyGraphicArray[m];
-        }
-
-        return dtSmallerGraphicArray;
+        setGraphicVisualValues(colsToRemove);
     }
 
     private void dtLowerBodyTaperTopWaistSmaller(int rowsWorkEven, int totalRows, int stsMiddleCols,
@@ -474,85 +433,7 @@ public class DoubleTaperLowerBody extends Sweater {
         }
     }
 
-    @Override
-    public void createStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels) {
-        boolean emptyCol;
-        int startCol = 0;
-        int endCol = 0;
-
-        // Find the start and end of the gap
-        for (int i = 0; i < graphicArray.length; i++) {
-            emptyCol = true;
-            for (int j = 0; j < graphicArray[0].length; j++) {
-                // Loop through every row in the column, and if we hit a true then set emptyCol to false and break out
-                if (graphicArray[i][j]) {
-                    emptyCol = false;
-                    break;
-                }
-            }
-            if (emptyCol) {
-                if (startCol == 0) {
-                    startCol = i;
-                    endCol = i;
-                } else {
-                    if (i > endCol) {
-                        endCol = i;
-                    }
-                }
-            }
-        }
-
-        // Add shelf textviews with the width of the missing rows
-        // At the top
-        addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
-                5, graphicArray[0].length, "- -" + removedMiddleCols + "- -");
-        // In the middle
-        //addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
-        //        graphicArray[0].length / 2 - 1, graphicArray[0].length, "- - -");
-        addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
-                graphicArray[0].length / 2, graphicArray[0].length, "- -" + removedMiddleCols + "- -");
-        // At the bottom
-        addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
-                graphicArray[0].length - 5, graphicArray[0].length, "- -" + removedMiddleCols + "- -");
-    }
-
-    @Override
-    public void setRowStartOffset(boolean[][] graphicArray) {
-        this.rowStartOffset = 1;
-    }
-
-    public void addShelfTextViewMiddleCols(Context context, int sqSizeInPixels, int leftSquareCount,
-                                 int squaresWide, int rowOfShelf, int totalRows, String tvText) {
-        int leftMargin = leftSquareCount * sqSizeInPixels;
-        int topMargin;
-        if (rowOfShelf > 1) {
-            topMargin = (rowOfShelf - 2) * sqSizeInPixels;
-        } else if (rowOfShelf > 0) {
-            topMargin = (rowOfShelf - 1) * sqSizeInPixels;
-        } else {
-            topMargin = rowOfShelf * sqSizeInPixels;
-        }
-        int bottomMargin = (totalRows - rowOfShelf) * sqSizeInPixels;
-        TextView textView = new TextView(context);
-        RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-        );
-        tvparams.setMargins(leftMargin, topMargin, 0, bottomMargin);
-        tvparams.width = squaresWide * sqSizeInPixels;
-        textView.setLayoutParams(tvparams);
-        textView.setTextSize(18);
-        textView.setTextColor(Color.parseColor("#000000"));
-        textView.setGravity(Gravity.CENTER);
-        textView.setPadding(5, 0, 5, 0);
-        textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
-        textView.setLines(1);
-        textView.setText(tvText);
-
-        columnLabels.add(textView);
-    }
-
-    @Override
+    /*@Override
     public int describeContents() {
         return 0;
     }
@@ -599,5 +480,5 @@ public class DoubleTaperLowerBody extends Sweater {
         leftSideFinalColumn = in.readInt();
         topRowOfGraphic = in.readInt();
         bottomEdgeRed = in.readInt() == 1;
-    }
+    } */
 }

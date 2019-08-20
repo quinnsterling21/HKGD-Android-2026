@@ -22,13 +22,11 @@ import android.widget.TextView;
 import com.crashlytics.android.Crashlytics;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Armhole;
 import com.shirleypaden.android.handknitgarmentdesign.domains.BackNeck;
-import com.shirleypaden.android.handknitgarmentdesign.domains.DoubleTaperLowerBody;
 import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeckVneck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.LowerBody;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.ProjectJson;
-import com.shirleypaden.android.handknitgarmentdesign.domains.SingleTaperLowerBody;
 import com.shirleypaden.android.handknitgarmentdesign.domains.SleeveCap;
 
 public class ImageDisplayActivity extends AppCompatActivity
@@ -44,10 +42,10 @@ public class ImageDisplayActivity extends AppCompatActivity
 
     private Armhole armhole;
     private BackNeck backNeck;
-    private DoubleTaperLowerBody doubleTaperLowerBody;
+    private LowerBody doubleTaperLowerBody;
     private FrontNeck frontNeck;
     private FrontNeckVneck frontNeckVneck;
-    private SingleTaperLowerBody singleTaperLowerBody;
+    private LowerBody singleTaperLowerBody;
     private LowerBody lowerBody;
     private SleeveCap sleeveCap;
 

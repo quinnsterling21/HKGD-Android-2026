@@ -1009,31 +1009,6 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         return shiftedGraphicArray;
     }
 
-    public boolean[][] removeMiddleColsTapers(boolean[][] fullBodyGraphicArray, int colsToRemove) {
-        int colsEachSide = (fullBodyGraphicArray.length - colsToRemove) / 2;
-        boolean[][] dtSmallerGraphicArray = new boolean[fullBodyGraphicArray.length - colsToRemove + numBlankCols][fullBodyGraphicArray[0].length];
-
-        // Left columns
-        for (int i = 0; i < colsEachSide; i++) {
-            dtSmallerGraphicArray[i] = fullBodyGraphicArray[i];
-        }
-
-        // Middle blank columns
-        for (int j = 0; j < numBlankCols; j++) {
-            for (int k = 0; k < fullBodyGraphicArray[0].length; k++) {
-                // Fill in the middle columns with blanks
-                dtSmallerGraphicArray[colsEachSide + j][k] = false;
-            }
-        }
-
-        // Right columns
-        for (int m = (colsEachSide + colsToRemove); m < fullBodyGraphicArray.length; m++) {
-            dtSmallerGraphicArray[numBlankCols + m - colsToRemove] = fullBodyGraphicArray[m];
-        }
-
-        return dtSmallerGraphicArray;
-    }
-
     @Override
     public int describeContents() {
         return 0;
