@@ -25,6 +25,7 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.BackNeck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.DoubleTaperLowerBody;
 import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeckVneck;
+import com.shirleypaden.android.handknitgarmentdesign.domains.LowerBody;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.ProjectJson;
 import com.shirleypaden.android.handknitgarmentdesign.domains.SingleTaperLowerBody;
@@ -47,6 +48,7 @@ public class ImageDisplayActivity extends AppCompatActivity
     private FrontNeck frontNeck;
     private FrontNeckVneck frontNeckVneck;
     private SingleTaperLowerBody singleTaperLowerBody;
+    private LowerBody lowerBody;
     private SleeveCap sleeveCap;
 
     @Override
@@ -99,6 +101,7 @@ public class ImageDisplayActivity extends AppCompatActivity
             frontNeckVneck = data.getParcelable("V_NECK_FRONT");
             singleTaperLowerBody = data.getParcelable("STLOWERBODY");
             sleeveCap = data.getParcelable("CAP");
+            lowerBody = data.getParcelable("PLAINLOWERBODY");
         } catch (Exception e) {
             Crashlytics.log("Android ImageDisplayActivity: There was a problem extracting the different Parcelables.");
             Crashlytics.log("Android Project JSON: " + ProjectJson.getProjectJson(project));
@@ -118,6 +121,7 @@ public class ImageDisplayActivity extends AppCompatActivity
                 (frontNeck == null && imageType.equals("NECK_FRONT")) ||
                 (frontNeckVneck == null && imageType.equals("V_NECK_FRONT")) ||
                 (singleTaperLowerBody == null && imageType.equals("STLOWERBODY")) ||
+                (lowerBody == null && imageType.equals("PLAINLOWERBODY")) ||
                 (sleeveCap == null && imageType.equals("CAP"))) {
             Log.d("DISPLAY ISSUE", "Going back to MainActivity 6.");
             goBackToMainActivity();
@@ -229,7 +233,7 @@ public class ImageDisplayActivity extends AppCompatActivity
                 }
                 break;
             case "STLOWERBODY":
-                // Double taper lower body
+                // Single taper lower body
                 singleTaperLowerBody.outputGraphicToLogcat();
                 singleTaperLowerBody.createGraphics(sqSizeInPixels, this);
                 for (View item : singleTaperLowerBody.visibleGraphicSquares) {
@@ -239,6 +243,20 @@ public class ImageDisplayActivity extends AppCompatActivity
                     graphicRelativeLayout.addView(item);
                 }
                 for (TextView item : singleTaperLowerBody.columnLabels) {
+                    graphicRelativeLayout.addView(item);
+                }
+                break;
+            case "PLAINLOWERBODY":
+                // No taper lower body
+                lowerBody.outputGraphicToLogcat();
+                lowerBody.createGraphics(sqSizeInPixels, this);
+                for (View item : lowerBody.visibleGraphicSquares) {
+                    graphicRelativeLayout.addView(item);
+                }
+                for (TextView item : lowerBody.rowLabels) {
+                    graphicRelativeLayout.addView(item);
+                }
+                for (TextView item : lowerBody.columnLabels) {
                     graphicRelativeLayout.addView(item);
                 }
                 break;

@@ -1,5 +1,7 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
+import android.os.Parcel;
+import android.os.Parcelable;
 import android.util.Log;
 
 public class LowerBody extends Sweater {
@@ -59,6 +61,7 @@ public class LowerBody extends Sweater {
         try {
             if (stsBust < 8 || rowsTotalMeasurement < 2) {
                 // TODO - how do we handle this error? Need to kick back to measurements page with error message.
+                Log.w("WARNING", "Error in lower body: (stsBust < 8 || rowsTotalMeasurement < 2)");
             }
 
             // Two section arrays
@@ -78,19 +81,15 @@ public class LowerBody extends Sweater {
             // Store colsToRemove value
             removedCols = colsToRemove;
 
-            // Figure out the left inside edge of middle of the taper graphic
-            if (smallerBodyGraphicArray.length % 2 == 0) {
-                leftSideFinalColumn = (smallerBodyGraphicArray.length / 2) - (numBlankCols / 2) - 1;
-            } else {
-                leftSideFinalColumn = (smallerBodyGraphicArray.length / 2) - ((numBlankCols + 1) / 2);
-            }
-
             // Set the top of the graphic
             setTopEdgeOfGraphic(smallerBodyGraphicArray);
 
             booleanGraphicArray = smallerBodyGraphicArray;
+
+            // Set the left final column
+            setLeftSideFinalColumn();
         } catch (Exception exception) {
-            Log.d("WARNING", "Error in double taper linearStitchDropOrder: " + exception);
+            Log.w("WARNING", "Error in lower body: " + exception);
             // TODO - how do we handle this error? Need to kick back to measurements page with error message.
         }
     }
@@ -98,7 +97,7 @@ public class LowerBody extends Sweater {
     @Override
     public void setRowStartOffset(boolean[][] graphicArray) {
         // No offset
-        rowStartOffset = 0;
+        this.rowStartOffset = 1;
     }
 
     /*override func adjustDefaultLabels(project: Project) {
@@ -177,5 +176,54 @@ public class LowerBody extends Sweater {
                 colNum += 1;
             }
         }
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    // Write object's data to the Parcel
+    @Override
+    public void writeToParcel(Parcel out, int flags) {
+        int numberOfColumns = booleanGraphicArray.length;
+        int numberOfRows = booleanGraphicArray[0].length;
+        out.writeInt(numberOfColumns); // save number of arrays
+        out.writeInt(numberOfRows);
+        for (int i = 0; i < numberOfColumns; i++) {
+            out.writeBooleanArray(booleanGraphicArray[i]);
+        }
+        out.writeInt(rowStartOffset);
+        out.writeInt(removedMiddleCols);
+        out.writeInt(leftSideFinalColumn);
+        out.writeInt(topRowOfGraphic);
+        out.writeInt(bottomEdgeRed ? 1 : 0);
+    }
+
+    // This is used to regenerate the DoubleTaperLowerBody object. All Parcelables must have a CREATOR that
+    // implements these two methods
+    public static final Parcelable.Creator<LowerBody> CREATOR = new Parcelable.Creator<LowerBody>() {
+        public LowerBody createFromParcel(Parcel in) {
+            return new LowerBody(in);
+        }
+
+        public LowerBody[] newArray(int size) {
+            return new LowerBody[size];
+        }
+    };
+
+    // Constructor that takes a Parcel and gives you an object populated with it's values
+    private LowerBody(Parcel in) {
+        int numberOfColumns = in.readInt();
+        int numberOfRows = in.readInt();
+        booleanGraphicArray = new boolean[numberOfColumns][numberOfRows];
+        for (int i = 0; i < numberOfColumns; i++) {
+            booleanGraphicArray[i] = in.createBooleanArray();
+        }
+        rowStartOffset = in.readInt();
+        removedMiddleCols = in.readInt();
+        leftSideFinalColumn = in.readInt();
+        topRowOfGraphic = in.readInt();
+        bottomEdgeRed = in.readInt() == 1;
     }
 }

@@ -945,9 +945,9 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         // one measurement will end up linked to the main for another measurement, leading to
         // validation errors appearing in the app when they shouldn't be.
         classicEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth,
-                etNeckDepth, etUpperArm));
+                etNeckDepth, etUpperArm, etLenWaistToUnderarm, etLenWaistToHip, etHipHeight));
         classicEtListEase = new ArrayList<>(Arrays.asList(null, etChestBustEase, etArmholeDepthEase,
-                null, etUpperArmEase));
+                null, etUpperArmEase, null, null, null));
 
         singleTaperEtListMain = new ArrayList<>(Arrays.asList(etShoulderWidth, etChestBust, etArmholeDepth,
                 etNeckDepth, etUpperArm, etHips, etLenWaistToHip, etLenWaistToUnderarm, etHipHeight));
@@ -959,8 +959,10 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         doubleTaperEtListEase = new ArrayList<>(Arrays.asList(null, etChestBustEase, etArmholeDepthEase,
                 null, etUpperArmEase, etWaistEase, etHipsEase, null, null, null));
 
-        droppedShoulderEtListMain = new ArrayList<>(Arrays.asList(etChestBust, etNeckDepth));
-        droppedShoulderEtListEase = new ArrayList<>(Arrays.asList(etChestBustEase, null));
+        droppedShoulderEtListMain = new ArrayList<>(Arrays.asList(etChestBust, etNeckDepth, etUpperArm,
+                etLenWaistToUnderarm, etLenWaistToHip, etHipHeight));
+        droppedShoulderEtListEase = new ArrayList<>(Arrays.asList(etChestBustEase, null, etUpperArmEase,
+                null, null, null));
 
         swatchEtList = new ArrayList<>(Arrays.asList(etSwStsPerInch, etSwRowsPerInch));
         selvedgeEtList = new ArrayList<>(Arrays.asList(etSWSelvedgeSts));

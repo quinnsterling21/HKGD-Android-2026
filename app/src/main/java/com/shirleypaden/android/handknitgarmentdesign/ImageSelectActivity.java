@@ -14,6 +14,7 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.BackNeck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.DoubleTaperLowerBody;
 import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeckVneck;
+import com.shirleypaden.android.handknitgarmentdesign.domains.LowerBody;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.SingleTaperLowerBody;
 import com.shirleypaden.android.handknitgarmentdesign.domains.SleeveCap;
@@ -27,6 +28,7 @@ public class ImageSelectActivity extends AppCompatActivity {
     private Button btnFrontNeck;
     private Button btnDtLowerBody;
     private Button btnStLowerBody;
+    private Button btnPlainLowerBody;
     private Armhole armhole;
     private BackNeck backNeck;
     private DoubleTaperLowerBody doubleTaperLowerBody;
@@ -34,6 +36,7 @@ public class ImageSelectActivity extends AppCompatActivity {
     private FrontNeckVneck frontNeckVneck;
     private SingleTaperLowerBody singleTaperLowerBody;
     private SleeveCap sleeveCap;
+    private LowerBody lowerBody;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,12 +48,13 @@ public class ImageSelectActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        btnCap = (Button) findViewById(R.id.btn_sleeve_cap);
-        btnArmhole = (Button) findViewById(R.id.btn_armhole);
-        btnBackNeck = (Button) findViewById(R.id.btn_back_neck);
-        btnFrontNeck = (Button) findViewById(R.id.btn_front_neck);
-        btnDtLowerBody = (Button) findViewById(R.id.btn_dt_lower_body);
-        btnStLowerBody = (Button) findViewById(R.id.btn_st_lower_body);
+        btnCap = findViewById(R.id.btn_sleeve_cap);
+        btnArmhole = findViewById(R.id.btn_armhole);
+        btnBackNeck = findViewById(R.id.btn_back_neck);
+        btnFrontNeck = findViewById(R.id.btn_front_neck);
+        btnDtLowerBody = findViewById(R.id.btn_dt_lower_body);
+        btnStLowerBody = findViewById(R.id.btn_st_lower_body);
+        btnPlainLowerBody = findViewById(R.id.btn_plain_lower_body);
 
         Bundle data = getIntent().getExtras();
         if (data != null) {
@@ -136,6 +140,17 @@ public class ImageSelectActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+        btnPlainLowerBody.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Bundle bundle = new Bundle();
+                bundle.putParcelable("PROJECT", project);
+                bundle.putParcelable("PLAINLOWERBODY", lowerBody);
+                Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
+                intent.putExtras(bundle);
+                intent.putExtra(IMAGE_TYPE, "PLAINLOWERBODY");
+                startActivity(intent);
+            }
+        });
     }
 
     @Override
@@ -188,6 +203,7 @@ public class ImageSelectActivity extends AppCompatActivity {
             btnFrontNeck.setVisibility(View.VISIBLE);
             btnDtLowerBody.setVisibility(View.GONE);
             btnStLowerBody.setVisibility(View.GONE);
+            btnPlainLowerBody.setVisibility(View.VISIBLE);
         } else if (project.getProjType().equals("Single Taper")) {
             btnCap.setVisibility(View.VISIBLE);
             btnArmhole.setVisibility(View.VISIBLE);
@@ -195,6 +211,7 @@ public class ImageSelectActivity extends AppCompatActivity {
             btnFrontNeck.setVisibility(View.VISIBLE);
             btnDtLowerBody.setVisibility(View.GONE);
             btnStLowerBody.setVisibility(View.VISIBLE);
+            btnPlainLowerBody.setVisibility(View.GONE);
         } else if (project.getProjType().equals("Double Taper")) {
             btnCap.setVisibility(View.VISIBLE);
             btnArmhole.setVisibility(View.VISIBLE);
@@ -202,6 +219,7 @@ public class ImageSelectActivity extends AppCompatActivity {
             btnFrontNeck.setVisibility(View.VISIBLE);
             btnDtLowerBody.setVisibility(View.VISIBLE);
             btnStLowerBody.setVisibility(View.GONE);
+            btnPlainLowerBody.setVisibility(View.GONE);
         } else if (project.getProjType().equals("Dropped Shoulder")) {
             btnCap.setVisibility(View.GONE);
             btnArmhole.setVisibility(View.GONE);
@@ -209,6 +227,7 @@ public class ImageSelectActivity extends AppCompatActivity {
             btnFrontNeck.setVisibility(View.VISIBLE);
             btnDtLowerBody.setVisibility(View.GONE);
             btnStLowerBody.setVisibility(View.GONE);
+            btnPlainLowerBody.setVisibility(View.VISIBLE);
         }
     }
 
@@ -225,6 +244,7 @@ public class ImageSelectActivity extends AppCompatActivity {
                 } else {
                     frontNeckVneck = new FrontNeckVneck(project);
                 }
+                lowerBody = new LowerBody(project);
                 sleeveCap = new SleeveCap(project);
             } else if (project.getProjType().equals("Single Taper")) {
                 armhole = new Armhole(project);
@@ -253,6 +273,7 @@ public class ImageSelectActivity extends AppCompatActivity {
                 } else {
                     frontNeckVneck = new FrontNeckVneck(project);
                 }
+                lowerBody = new LowerBody(project);
             }
         } catch (Exception e) {
             Intent returnIntent = new Intent();
