@@ -5,7 +5,9 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.support.v4.widget.TextViewCompat;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.widget.RelativeLayout;
@@ -101,6 +103,8 @@ public class LowerBody extends Sweater {
         setLeftSideFinalColumn();
         // Set the top edge of the graphic. This is used to determine the colors of the edges of the squares.
         setTopEdgeOfGraphic(booleanGraphicArray);
+        // Make the row numbers sit outside of the graphic
+        displayOutboard = true;
     }
 
     @Override
@@ -177,15 +181,15 @@ public class LowerBody extends Sweater {
         // Add shelf textviews with the width of the missing rows
         // At the top
         addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
-                5, graphicArray[0].length, " - " + removedMiddleCols + " - ");
+                5, graphicArray[0].length, "" + removedMiddleCols);
         // In the middle
         //addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
         //        graphicArray[0].length / 2 - 1, graphicArray[0].length, "- - -");
         addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
-                graphicArray[0].length / 2, graphicArray[0].length, " - " + removedMiddleCols + " - ");
+                graphicArray[0].length / 2, graphicArray[0].length, "" + removedMiddleCols);
         // At the bottom
         addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
-                graphicArray[0].length - 5, graphicArray[0].length, " - " + removedMiddleCols + " - ");
+                graphicArray[0].length - 5, graphicArray[0].length, "" + removedMiddleCols);
     }
 
     public void addShelfTextViewMiddleCols(Context context, int sqSizeInPixels, int leftSquareCount,
@@ -205,16 +209,21 @@ public class LowerBody extends Sweater {
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
         );
-        tvparams.setMargins(leftMargin, topMargin, 0, bottomMargin);
+        tvparams.setMargins(leftMargin + sqSizeInPixels, topMargin, 0, bottomMargin); // The +sqSizeInPixels here is for the added padding column that we put on the left side of the graphic.
         tvparams.width = squaresWide * sqSizeInPixels;
+        tvparams.height = sqSizeInPixels * 3;
+
+        // This does auto-resizing of font size to fit the textview
+        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(textView, 1, 24, 1, TypedValue.COMPLEX_UNIT_DIP);
+
         textView.setLayoutParams(tvparams);
-        textView.setTextSize(18);
         textView.setTextColor(Color.parseColor("#000000"));
         textView.setGravity(Gravity.CENTER);
         textView.setPadding(5, 0, 5, 0);
         textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
-        textView.setLines(1);
-        textView.setText(tvText);
+        textView.setLines(3);
+        String fullText = "Center\nSts\n- - " + tvText + " - -";
+        textView.setText(fullText);
 
         columnLabels.add(textView);
     }
@@ -239,6 +248,7 @@ public class LowerBody extends Sweater {
         out.writeInt(leftSideFinalColumn);
         out.writeInt(topRowOfGraphic);
         out.writeInt(bottomEdgeRed ? 1 : 0);
+        out.writeInt(displayOutboard ? 1 : 0);
     }
 
     // This is used to regenerate the DoubleTaperLowerBody object. All Parcelables must have a CREATOR that
@@ -266,5 +276,6 @@ public class LowerBody extends Sweater {
         leftSideFinalColumn = in.readInt();
         topRowOfGraphic = in.readInt();
         bottomEdgeRed = in.readInt() == 1;
+        displayOutboard = in.readInt() == 1;
     }
 }
