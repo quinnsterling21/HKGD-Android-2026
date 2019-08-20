@@ -4,6 +4,8 @@
     android:id="@+id/rl_image_display"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:padding="30dp"
+    android:background="@color/transparent"
     tools:context="com.shirleypaden.android.handknitgarmentdesign.ImageDisplayActivity">
 
 </RelativeLayout>
