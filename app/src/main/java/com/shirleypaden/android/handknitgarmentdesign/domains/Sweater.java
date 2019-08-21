@@ -30,6 +30,8 @@ public class Sweater extends AppCompatActivity implements Parcelable {
     public ArrayList<TextView> rowLabels =  new ArrayList<>();
     public ArrayList<TextView> columnLabels = new ArrayList<>();
     public boolean[][] booleanGraphicArray;
+    public int[] topOfGraphic;
+    public int maxHeight = 1000;
 
     // Set the number of columns in the middle of the graphic, separating the left and right sides. Must be even!
     public final int numBlankCols = 4;
@@ -46,6 +48,8 @@ public class Sweater extends AppCompatActivity implements Parcelable {
     boolean displayOutboard = false;
     // This variable is for label displaying the selvedge sts count later after we no longer have the project available
     public int selvSts = 0;
+    // This variable is for label displaying the work even label for the armhole later after we no longer have the project available
+    public int totalArmholeRows = -1;
 
     public Sweater() {
         // Empty constructor
@@ -291,7 +295,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         int rows = graphicArray[0].length;
 
         // This array stores the row at which we have the first true (shown square) for each column
-        int[] topOfGraphic = new int[cols];
+        topOfGraphic = new int[cols];
 
         // Find the top edge of the graphic
         for (int i = 0; i < cols; i++) {
@@ -299,6 +303,9 @@ public class Sweater extends AppCompatActivity implements Parcelable {
                 // Find the first square that is true
                 if (graphicArray[i][j]) {
                     topOfGraphic[i] = j;
+                    if (j < maxHeight) {
+                        maxHeight = j;
+                    }
                     break;
                 }
             }
@@ -316,10 +323,12 @@ public class Sweater extends AppCompatActivity implements Parcelable {
                 endCol = i + 1;
             } else {
                 // The row of the first true for this column has changed, so the current shelf has ended.  We need to add that shelf to the list
-                shelfItem[0] = startCol;
-                shelfItem[1] = endCol;
-                shelfItem[2] = row;
-                listOfShelves.add(shelfItem);
+                if ((removedMiddleCols > -1 && row != 0 && row != maxHeight) || (removedMiddleCols == -1)) {
+                    shelfItem[0] = startCol;
+                    shelfItem[1] = endCol;
+                    shelfItem[2] = row;
+                    listOfShelves.add(shelfItem);
+                }
 
                 // And now start the new 'shelf' array
                 shelfItem = new int[3];
@@ -345,6 +354,49 @@ public class Sweater extends AppCompatActivity implements Parcelable {
                         listOfShelves.get(i)[2], rows, squaresWide);
             }
         }
+
+        // Do any additional items
+        createStitchColumnCountTextviewsAdder(context, sqSizeInPixels);
+    }
+
+    public void createStitchColumnCountTextviewsAdder(Context context, int sqSizeInPixels) {
+        // Stub
+    }
+
+    public void addShelfTextViewMiddleCols(Context context, int sqSizeInPixels, int leftSquareCount,
+                                            int squaresWide, int rowOfShelf, int totalRows, String tvText) {
+        int leftMargin = leftSquareCount * sqSizeInPixels;
+        int topMargin;
+        if (rowOfShelf > 1) {
+            topMargin = (rowOfShelf - 2) * sqSizeInPixels;
+        } else if (rowOfShelf > 0) {
+            topMargin = (rowOfShelf - 1) * sqSizeInPixels;
+        } else {
+            topMargin = rowOfShelf * sqSizeInPixels;
+        }
+        int bottomMargin = (totalRows - rowOfShelf) * sqSizeInPixels;
+        TextView textView = new TextView(context);
+        RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        );
+        tvparams.setMargins(leftMargin + sqSizeInPixels, topMargin, 0, bottomMargin); // The +sqSizeInPixels here is for the added padding column that we put on the left side of the graphic.
+        tvparams.width = squaresWide * sqSizeInPixels;
+        tvparams.height = sqSizeInPixels * 3;
+
+        // This does auto-resizing of font size to fit the textview
+        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(textView, 1, 24, 1, TypedValue.COMPLEX_UNIT_DIP);
+
+        textView.setLayoutParams(tvparams);
+        textView.setTextColor(Color.parseColor("#000000"));
+        textView.setGravity(Gravity.CENTER);
+        textView.setPadding(5, 0, 5, 0);
+        textView.setTypeface(textView.getTypeface(), Typeface.BOLD);
+        textView.setLines(3);
+        String fullText = "Center\nSts\n- - " + tvText + " - -";
+        textView.setText(fullText);
+
+        columnLabels.add(textView);
     }
 
     public void addShelfTextView(Context context, int sqSizeInPixels, int leftSquareCount,
@@ -376,9 +428,8 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         textView.setTextColor(Color.parseColor("#000000"));
         textView.setGravity(Gravity.CENTER);
         textView.setPadding(5, 0, 5, 0);
-        textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
-        //textView.setBackgroundColor(context.getResources().getColor(R.color.blue_semi_transparent));
-        textView.setText(Integer.toString(tvText));
+        textView.setTypeface(textView.getTypeface(), Typeface.BOLD);
+        textView.setText(String.format(Locale.US, "%d", (tvText)));
 
         columnLabels.add(textView);
     }
@@ -413,7 +464,36 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         textView.setTextColor(Color.parseColor("#000000"));
         textView.setGravity(Gravity.CENTER);
         textView.setPadding(5, 0, 5, 0);
-        textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
+        textView.setTypeface(textView.getTypeface(), Typeface.BOLD);
+        textView.setLines(1);
+        textView.setText(textToDisplay);
+
+        columnLabels.add(textView);
+    }
+
+    public void addWorkEvenLabel(Context context, int sqSizeInPixels, int rowsToWorkEven) {
+        int topMargin = sqSizeInPixels; // We have two blank rows at the top already.
+        int leftMargin = sqSizeInPixels; // We pad by sqSizeInPixels on the left because the whole graphic is padded by this much in the RelativeLayout.
+
+        String textToDisplay = "Work even " + rowsToWorkEven + " more rows";
+
+        TextView textView = new TextView(context);
+        RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        );
+        tvparams.setMargins(leftMargin, topMargin, 0, 0);
+        tvparams.width = booleanGraphicArray.length * sqSizeInPixels;
+        tvparams.height = sqSizeInPixels;
+
+        // This does auto-resizing of font size to fit the textview
+        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(textView, 1, 24, 1, TypedValue.COMPLEX_UNIT_DIP);
+
+        textView.setLayoutParams(tvparams);
+        textView.setTextColor(Color.parseColor("#000000"));
+        textView.setGravity(Gravity.CENTER);
+        textView.setPadding(5, 0, 5, 0);
+        textView.setTypeface(textView.getTypeface(), Typeface.BOLD);
         textView.setLines(1);
         textView.setText(textToDisplay);
 
@@ -425,12 +505,13 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         int arrayCols = booleanGraphicArray.length;
 
         StringBuilder testOutput = new StringBuilder();
+        testOutput.append("\n");
         for (int i = 0; i < arrayRows; i++) {
             for (int j = 0; j < arrayCols; j++) {
                 if (booleanGraphicArray[j][i]) {
-                    testOutput.append("0 ");
+                    testOutput.append("0");
                 } else {
-                    testOutput.append("_ ");
+                    testOutput.append("_");
                 }
             }
             testOutput.append("\n");
@@ -932,6 +1013,20 @@ public class Sweater extends AppCompatActivity implements Parcelable {
             shiftedGraphicArray = graphicArray;
         }
         return shiftedGraphicArray;
+    }
+
+    public void setGraphicVisualValues(int colsToRemove, int selvedgeSts) {
+        // Store colsToRemove value so we can display it in the center of the graphic where the columns were removed.
+        removedMiddleCols = colsToRemove;
+        // Set the left final column. This is used to determine the colors of the edges of the squares.
+        setLeftSideFinalColumn();
+        // Set the top edge of the graphic. This is used to determine the colors of the edges of the squares.
+        setTopEdgeOfGraphic(booleanGraphicArray);
+        // Set the selvedge sts for our label
+        selvSts = selvedgeSts;
+
+        // Make the row numbers sit outside of the graphic
+        displayOutboard = false;
     }
 
     @Override

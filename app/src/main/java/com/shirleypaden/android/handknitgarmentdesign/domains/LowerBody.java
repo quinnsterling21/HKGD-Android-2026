@@ -1,17 +1,9 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
 import android.content.Context;
-import android.graphics.Color;
-import android.graphics.Typeface;
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.support.v4.widget.TextViewCompat;
 import android.util.Log;
-import android.util.TypedValue;
-import android.view.Gravity;
-import android.view.ViewGroup;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
 
 public class LowerBody extends Sweater {
     public LowerBody() {
@@ -96,6 +88,7 @@ public class LowerBody extends Sweater {
         }
     }
 
+    @Override
     public void setGraphicVisualValues(int colsToRemove, int selvedgeSts) {
         // Store colsToRemove value so we can display it in the center of the graphic where the columns were removed.
         removedMiddleCols = colsToRemove;
@@ -103,10 +96,11 @@ public class LowerBody extends Sweater {
         setLeftSideFinalColumn();
         // Set the top edge of the graphic. This is used to determine the colors of the edges of the squares.
         setTopEdgeOfGraphic(booleanGraphicArray);
-        // Make the row numbers sit outside of the graphic
-        displayOutboard = true;
         // Set the selvedge sts for our label
         selvSts = selvedgeSts;
+
+        // Make the row numbers sit outside of the graphic
+        displayOutboard = true;
     }
 
     @Override
@@ -181,56 +175,21 @@ public class LowerBody extends Sweater {
         }
 
         // Add shelf textviews with the width of the missing rows
-        // At the top
-        addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
-                5, graphicArray[0].length, "" + removedMiddleCols);
-        // In the middle
-        //addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
-        //        graphicArray[0].length / 2 - 1, graphicArray[0].length, "- - -");
+        if (graphicArray[0].length > 20) {
+            // At the top
+            addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
+                    5, graphicArray[0].length, "" + removedMiddleCols);
+            // At the bottom
+            addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
+                    graphicArray[0].length - 5, graphicArray[0].length, "" + removedMiddleCols);
+        }
+
+        // In the middle (always add)
         addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
                 graphicArray[0].length / 2, graphicArray[0].length, "" + removedMiddleCols);
-        // At the bottom
-        addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
-                graphicArray[0].length - 5, graphicArray[0].length, "" + removedMiddleCols);
 
         // Add the cast on label at the bottom
         addCastOnLabel(context, sqSizeInPixels, graphicArray, graphicArray.length, graphicArray[0].length);
-    }
-
-    private void addShelfTextViewMiddleCols(Context context, int sqSizeInPixels, int leftSquareCount,
-                                           int squaresWide, int rowOfShelf, int totalRows, String tvText) {
-        int leftMargin = leftSquareCount * sqSizeInPixels;
-        int topMargin;
-        if (rowOfShelf > 1) {
-            topMargin = (rowOfShelf - 2) * sqSizeInPixels;
-        } else if (rowOfShelf > 0) {
-            topMargin = (rowOfShelf - 1) * sqSizeInPixels;
-        } else {
-            topMargin = rowOfShelf * sqSizeInPixels;
-        }
-        int bottomMargin = (totalRows - rowOfShelf) * sqSizeInPixels;
-        TextView textView = new TextView(context);
-        RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-        );
-        tvparams.setMargins(leftMargin + sqSizeInPixels, topMargin, 0, bottomMargin); // The +sqSizeInPixels here is for the added padding column that we put on the left side of the graphic.
-        tvparams.width = squaresWide * sqSizeInPixels;
-        tvparams.height = sqSizeInPixels * 3;
-
-        // This does auto-resizing of font size to fit the textview
-        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(textView, 1, 24, 1, TypedValue.COMPLEX_UNIT_DIP);
-
-        textView.setLayoutParams(tvparams);
-        textView.setTextColor(Color.parseColor("#000000"));
-        textView.setGravity(Gravity.CENTER);
-        textView.setPadding(5, 0, 5, 0);
-        textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
-        textView.setLines(3);
-        String fullText = "Center\nSts\n- - " + tvText + " - -";
-        textView.setText(fullText);
-
-        columnLabels.add(textView);
     }
 
     @Override
