@@ -134,7 +134,7 @@ public class SingleTaperLowerBody extends LowerBody {
 
         booleanGraphicArray = removeMiddleCols(booleanGraphicArray, colsToRemove);
 
-        setGraphicVisualValues(colsToRemove);
+        setGraphicVisualValues(colsToRemove, project.getSwSelvedgeSts());
     }
 
     private void stTaper(int rowsLowerWorkEven, int rowsUpperWorkEven, int totalRows, int stsMiddleCols,

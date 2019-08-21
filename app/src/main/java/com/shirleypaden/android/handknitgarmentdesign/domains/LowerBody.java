@@ -89,14 +89,14 @@ public class LowerBody extends Sweater {
             int colsToRemove = narrowestCols - 6;
             booleanGraphicArray = removeMiddleCols(totalBodyGraphicArray, colsToRemove);
 
-            setGraphicVisualValues(colsToRemove);
+            setGraphicVisualValues(colsToRemove, project.getSwSelvedgeSts());
         } catch (Exception exception) {
             Log.w("WARNING", "Error in lower body: " + exception);
             // TODO - how do we handle this error? Need to kick back to measurements page with error message.
         }
     }
 
-    public void setGraphicVisualValues(int colsToRemove) {
+    public void setGraphicVisualValues(int colsToRemove, int selvedgeSts) {
         // Store colsToRemove value so we can display it in the center of the graphic where the columns were removed.
         removedMiddleCols = colsToRemove;
         // Set the left final column. This is used to determine the colors of the edges of the squares.
@@ -105,6 +105,8 @@ public class LowerBody extends Sweater {
         setTopEdgeOfGraphic(booleanGraphicArray);
         // Make the row numbers sit outside of the graphic
         displayOutboard = true;
+        // Set the selvedge sts for our label
+        selvSts = selvedgeSts;
     }
 
     @Override
@@ -190,9 +192,12 @@ public class LowerBody extends Sweater {
         // At the bottom
         addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
                 graphicArray[0].length - 5, graphicArray[0].length, "" + removedMiddleCols);
+
+        // Add the cast on label at the bottom
+        addCastOnLabel(context, sqSizeInPixels, graphicArray, graphicArray.length, graphicArray[0].length);
     }
 
-    public void addShelfTextViewMiddleCols(Context context, int sqSizeInPixels, int leftSquareCount,
+    private void addShelfTextViewMiddleCols(Context context, int sqSizeInPixels, int leftSquareCount,
                                            int squaresWide, int rowOfShelf, int totalRows, String tvText) {
         int leftMargin = leftSquareCount * sqSizeInPixels;
         int topMargin;
@@ -249,6 +254,7 @@ public class LowerBody extends Sweater {
         out.writeInt(topRowOfGraphic);
         out.writeInt(bottomEdgeRed ? 1 : 0);
         out.writeInt(displayOutboard ? 1 : 0);
+        out.writeInt(selvSts);
     }
 
     // This is used to regenerate the DoubleTaperLowerBody object. All Parcelables must have a CREATOR that
@@ -277,5 +283,6 @@ public class LowerBody extends Sweater {
         topRowOfGraphic = in.readInt();
         bottomEdgeRed = in.readInt() == 1;
         displayOutboard = in.readInt() == 1;
+        selvSts = in.readInt();
     }
 }

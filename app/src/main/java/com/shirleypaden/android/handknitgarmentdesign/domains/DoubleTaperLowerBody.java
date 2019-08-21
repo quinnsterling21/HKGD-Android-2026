@@ -211,7 +211,7 @@ public class DoubleTaperLowerBody extends LowerBody {
         int colsToRemove = narrowestCols - 6;
         booleanGraphicArray = removeMiddleCols(dtFullBodyGraphicArray, colsToRemove);
 
-        setGraphicVisualValues(colsToRemove);
+        setGraphicVisualValues(colsToRemove, project.getSwSelvedgeSts());
     }
 
     private void dtLowerBodyTaperTopWaistSmaller(int rowsWorkEven, int totalRows, int stsMiddleCols,

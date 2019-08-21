@@ -44,6 +44,8 @@ public class Sweater extends AppCompatActivity implements Parcelable {
     boolean bottomEdgeRed = false;
     // This tells us if we want to display the row numbers outside of the graphic
     boolean displayOutboard = false;
+    // This variable is for label displaying the selvedge sts count later after we no longer have the project available
+    public int selvSts = 0;
 
     public Sweater() {
         // Empty constructor
@@ -372,6 +374,43 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
         //textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
         textView.setText(Integer.toString(tvText));
+
+        columnLabels.add(textView);
+    }
+
+    public void addCastOnLabel(Context context, int sqSizeInPixels, boolean[][] graphicArray, int totalCols, int totalRows) {
+        int topMargin = sqSizeInPixels * totalRows;
+        int leftMargin = sqSizeInPixels; // We pad by sqSizeInPixels on the left because the whole graphic is padded by this much in the RelativeLayout.
+
+        int stsCount = 0;
+        int lastRow = totalRows - 1;
+        for (int i = 0; i < totalCols; i++) {
+            if (graphicArray[i][lastRow]) {
+                stsCount = stsCount + 1;
+            }
+        }
+        String textToDisplay = "Cast on " + (stsCount + removedMiddleCols - selvSts) + " + " + selvSts
+                + " selv = " + (stsCount + removedMiddleCols) + " sts";
+
+        TextView textView = new TextView(context);
+        RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        );
+        tvparams.setMargins(leftMargin, topMargin, 0, 0);
+        tvparams.width = totalCols * sqSizeInPixels;
+        tvparams.height = sqSizeInPixels;
+
+        // This does auto-resizing of font size to fit the textview
+        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(textView, 1, 24, 1, TypedValue.COMPLEX_UNIT_DIP);
+
+        textView.setLayoutParams(tvparams);
+        textView.setTextColor(Color.parseColor("#000000"));
+        textView.setGravity(Gravity.CENTER);
+        textView.setPadding(5, 0, 5, 0);
+        textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
+        textView.setLines(1);
+        textView.setText(textToDisplay);
 
         columnLabels.add(textView);
     }
