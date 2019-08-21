@@ -349,16 +349,17 @@ public class Sweater extends AppCompatActivity implements Parcelable {
 
     public void addShelfTextView(Context context, int sqSizeInPixels, int leftSquareCount,
                                          int squaresWide, int rowOfShelf, int totalRows, int tvText) {
-        int leftMargin = leftSquareCount * sqSizeInPixels;
+        int leftMargin = (leftSquareCount + 1) * sqSizeInPixels; // The +1 here is to pad by one square on the left side so we can put the row number there if we want.
         int topMargin;
         if (rowOfShelf > 1) {
-            topMargin = (rowOfShelf - 2) * sqSizeInPixels;
-        } else if (rowOfShelf > 0) {
             topMargin = (rowOfShelf - 1) * sqSizeInPixels;
+        } else if (rowOfShelf > 0) {
+            topMargin = (rowOfShelf - 0) * sqSizeInPixels;
         } else {
-            topMargin = rowOfShelf * sqSizeInPixels;
+            topMargin = (rowOfShelf + 1) * sqSizeInPixels;
         }
-        int bottomMargin = (totalRows - rowOfShelf) * sqSizeInPixels;
+        //int bottomMargin = (totalRows - rowOfShelf) * sqSizeInPixels;
+        int bottomMargin = 0;
         TextView textView = new TextView(context);
         RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -366,13 +367,17 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         );
         tvparams.setMargins(leftMargin, topMargin, 0, bottomMargin);
         tvparams.width = squaresWide * sqSizeInPixels;
+        tvparams.height = sqSizeInPixels;
         textView.setLayoutParams(tvparams);
-        textView.setTextSize(18);
+        //textView.setTextSize(18);
+        // This does auto-resizing of font size to fit the textview
+        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(textView, 1, 24, 1,
+                TypedValue.COMPLEX_UNIT_DIP);
         textView.setTextColor(Color.parseColor("#000000"));
         textView.setGravity(Gravity.CENTER);
         textView.setPadding(5, 0, 5, 0);
         textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
-        //textView.setBackground(context.getResources().getDrawable(R.drawable.img_row_num_circle));
+        //textView.setBackgroundColor(context.getResources().getColor(R.color.blue_semi_transparent));
         textView.setText(Integer.toString(tvText));
 
         columnLabels.add(textView);
