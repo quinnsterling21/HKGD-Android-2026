@@ -17,7 +17,7 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeckVneck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.LowerBody;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.SingleTaperLowerBody;
-import com.shirleypaden.android.handknitgarmentdesign.domains.SleeveCap;
+import com.shirleypaden.android.handknitgarmentdesign.domains.Sleeve;
 
 public class ImageSelectActivity extends AppCompatActivity {
     public static final String IMAGE_TYPE = "ImageType";
@@ -35,7 +35,7 @@ public class ImageSelectActivity extends AppCompatActivity {
     private FrontNeck frontNeck;
     private FrontNeckVneck frontNeckVneck;
     private SingleTaperLowerBody singleTaperLowerBody;
-    private SleeveCap sleeveCap;
+    private Sleeve sleeveCap;
     private LowerBody lowerBody;
 
     @Override
@@ -245,7 +245,7 @@ public class ImageSelectActivity extends AppCompatActivity {
                     frontNeckVneck = new FrontNeckVneck(project);
                 }
                 lowerBody = new LowerBody(project);
-                sleeveCap = new SleeveCap(project);
+                sleeveCap = new Sleeve(project);
             } else if (project.getProjType().equals("Single Taper")) {
                 armhole = new Armhole(project);
                 backNeck = new BackNeck(project);
@@ -255,7 +255,7 @@ public class ImageSelectActivity extends AppCompatActivity {
                     frontNeckVneck = new FrontNeckVneck(project);
                 }
                 singleTaperLowerBody = new SingleTaperLowerBody(project);
-                sleeveCap = new SleeveCap(project);
+                sleeveCap = new Sleeve(project);
             } else if (project.getProjType().equals("Double Taper")) {
                 armhole = new Armhole(project);
                 backNeck = new BackNeck(project);
@@ -265,7 +265,7 @@ public class ImageSelectActivity extends AppCompatActivity {
                 } else {
                     frontNeckVneck = new FrontNeckVneck(project);
                 }
-                sleeveCap = new SleeveCap(project);
+                sleeveCap = new Sleeve(project);
             } else if (project.getProjType().equals("Dropped Shoulder")) {
                 backNeck = new BackNeck(project);
                 if (roundNeck) {

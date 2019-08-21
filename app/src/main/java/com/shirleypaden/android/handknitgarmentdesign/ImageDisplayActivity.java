@@ -27,7 +27,7 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeckVneck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.LowerBody;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.ProjectJson;
-import com.shirleypaden.android.handknitgarmentdesign.domains.SleeveCap;
+import com.shirleypaden.android.handknitgarmentdesign.domains.Sleeve;
 
 public class ImageDisplayActivity extends AppCompatActivity
         implements ImageFragment.OnFragmentInteractionListener {
@@ -47,7 +47,7 @@ public class ImageDisplayActivity extends AppCompatActivity
     private FrontNeckVneck frontNeckVneck;
     private LowerBody singleTaperLowerBody;
     private LowerBody lowerBody;
-    private SleeveCap sleeveCap;
+    private Sleeve sleeveCap;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

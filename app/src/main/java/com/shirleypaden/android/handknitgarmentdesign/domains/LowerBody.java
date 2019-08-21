@@ -11,9 +11,6 @@ public class LowerBody extends Sweater {
     }
 
     public LowerBody(Project project) {
-        // We need the bottom of this graphic to be red
-        bottomEdgeRed = true;
-
         boolean cropped = false;
 
         // This will help us with the graphic for the No Taper lower body
@@ -101,6 +98,9 @@ public class LowerBody extends Sweater {
 
         // Make the row numbers sit outside of the graphic
         displayOutboard = true;
+
+        // We need the bottom of the lower body graphics to be red
+        bottomEdgeRed = true;
     }
 
     @Override

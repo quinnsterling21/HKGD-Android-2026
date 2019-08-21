@@ -5,8 +5,6 @@ import java.util.Collections;
 
 public class SingleTaperLowerBody extends LowerBody {
     public SingleTaperLowerBody(Project project) {
-        bottomEdgeRed = true;
-
         // This will help us with the graphic for the Single Taper lower body
         // Swatch
         double rpi = project.getSwRowsPerInch();

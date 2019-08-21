@@ -1029,6 +1029,197 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         displayOutboard = false;
     }
 
+    public boolean[][] centerGraphicArrayInNewArray(boolean[][] arrayToCenter, int newColumnCount) {
+        // This method takes a 2d array and centers it inside of a new larger 2d array.
+        if (arrayToCenter.length >= newColumnCount) {
+            return arrayToCenter;
+        } else {
+            int totalRows = arrayToCenter[0].length;
+            boolean[][] centeredGraphicArray = new boolean[newColumnCount][totalRows];
+            int colsToAdd = newColumnCount - arrayToCenter.length;
+            int colsLeftSide = colsToAdd / 2;
+
+            for (int i = 0; i < arrayToCenter.length; i++) {
+                centeredGraphicArray[i + colsLeftSide] = arrayToCenter[i];
+            }
+            return centeredGraphicArray;
+        }
+    }
+
+    public boolean[][] generateWorkEvenSection(int rows, int cols) {
+        // This method creates a 2d array of "true" values, thus creating a rectangle graphic (used as part of a graphic, like for a work even section).
+        boolean[][] workEven = new boolean[cols][rows];
+        java.util.Arrays.fill(workEven, true);
+
+        return workEven;
+    }
+
+    public boolean[][] generateTaperSection(int rows, int colsAtTop, int colsAtBottom, boolean isSleeve) {
+        // This method generates a linearly tapered 2d array.  It is used for the sleeve and for the single taper graphics.
+        int actualColsAtTop = colsAtTop;
+        int actualColsAtBottom = colsAtBottom;
+
+        boolean invertWhenDone = actualColsAtTop > actualColsAtBottom;
+
+        // sts to drop on each side
+        int stsToDrop = Math.abs(actualColsAtTop - actualColsAtBottom);
+
+        if ((stsToDrop > 2) && !isSleeve) {
+            // Adjust taper section so the taper does not match the work even widths
+            if (actualColsAtTop > actualColsAtBottom) {
+                // We don't need to make the thinner side two stitches thicker because the linear stitch drop order will always end in 1, thus we have a drop at the end.
+                // Make the thicker side two stitches thinner
+                actualColsAtTop -= 2;
+            } else {
+                // We don't need to make the thinner side two stitches thicker because the linear stitch drop order will always end in 1, thus we have a drop at the end.
+                // Make the thicker side two stitches thinner
+                actualColsAtBottom -= 2;
+            }
+            // Remove 4 sts to drop
+            stsToDrop -= 2;
+        }
+
+        // total columns
+        int totalCols = Math.max(actualColsAtTop, actualColsAtBottom);
+
+        // get sts drop order
+        ArrayList<Integer> stsDrops = new ArrayList<>();
+        try {
+            stsDrops = linearStitchDropOrderVneckSleeve(stsToDrop, rows, false);
+        } catch (Exception e) {
+            Log.e("generateTaperSection", "Error with linearStitchDropOrderVneckSleeve: " + e.getMessage());
+        }
+
+        // Figure out how many center columns we have
+        int centerCols;
+        if (invertWhenDone) {
+            centerCols = actualColsAtBottom;
+        } else {
+            centerCols = actualColsAtTop;
+        }
+
+        if (isSleeve) {
+            boolean capIsWider = actualColsAtTop > actualColsAtBottom;
+            boolean lastIsNotZero = false;
+            int lastDrop = 0;
+            if (stsDrops.size() > 0) {
+                lastDrop = stsDrops.get(stsDrops.size() - 1);
+                lastIsNotZero = lastDrop > 0;
+            }
+            if (capIsWider && lastIsNotZero) {
+                // On 6/27/19 we removed the lower work even section, so we need to taper all the way down here, so we drop the middle cols to bring the graphic in a bit
+                // We don't need to do the opposite for if the wrist is wider
+                centerCols -= (2 * lastDrop);
+                totalCols -= (2 * lastDrop);
+            }
+        }
+
+        // Generate the graphic array
+        // First, create the empty array
+        boolean[][] taperGraphicArray = new boolean[totalCols][rows];
+
+        // Next loop through the columns for the left part
+        int hiddenSquares = rows;
+        int colNum = 0;
+        for (int i = 0; i < stsDrops.size(); i++) {
+            hiddenSquares -= 2;
+            for (int j = 0; j < stsDrops.get(i); j++) {
+                graphicArrayColumn(taperGraphicArray, colNum, hiddenSquares, rows);
+                colNum += 1;
+            }
+        }
+
+        // Next loop through the columns for the middle part
+        for (int i = 0; i < centerCols; i++) {
+            graphicArrayColumn(taperGraphicArray, colNum, hiddenSquares, rows);
+            colNum += 1;
+        }
+
+        // Next loop through the columns for the right part
+        Collections.reverse(stsDrops);
+        for (int k = 0; k < stsDrops.size(); k++) {
+            for (int m = 0; m < stsDrops.get(k); m++) {
+                graphicArrayColumn(taperGraphicArray, colNum, hiddenSquares, rows);
+                colNum += 1;
+            }
+            hiddenSquares += 2;
+        }
+
+        // Invert if needed
+        if (invertWhenDone) {
+            taperGraphicArray = invertGraphicArrayOverHoriz(taperGraphicArray);
+        }
+
+        return taperGraphicArray;
+    }
+
+    public ArrayList<Integer> linearStitchDropOrderVneckSleeve(int stitchesToDrop,
+                                                               int rowsToDropOver,
+                                                               boolean distributeZeros) {
+        // Returns an array of the sts drops for each side
+        if (rowsToDropOver <= 0) {
+            Log.e("Sleeve Error 2", "Error starting in Sweater.java, method linearStitchDropOrderVneckSleeve: Divide by zero.");
+            // TODO - need to throw error to kick user back
+        }
+
+        ArrayList<Integer> stitchDrops = new ArrayList<>();
+
+        // We can only drop sts every two rows
+        int totalDropsPerSide = rowsToDropOver / 2;
+
+        // And we drop half of the sts per side
+        int totalStsDroppedPerSide = stitchesToDrop / 2;
+
+        // This is the linear sts per drop
+        double slope = (double) totalStsDroppedPerSide / (double) totalDropsPerSide;
+
+        double stsHolder = 0.0;
+        for (int i = 0; i < totalDropsPerSide; i++) {
+            if (i == (totalDropsPerSide - 1)) {
+                // Figure out how many stitches are in the drops array so far
+                int sumOfStitchDrops = 0;
+                for (int sts : stitchDrops) {
+                    sumOfStitchDrops += sts;
+                }
+                // Add the remaining sts in the last drop
+                int finalSts = Math.max(0, totalStsDroppedPerSide - sumOfStitchDrops);
+                stitchDrops.add(finalSts);
+            } else {
+                stsHolder += slope;
+                if (stsHolder >= 1.0) {
+                    stitchDrops.add((int) stsHolder);
+                    stsHolder -= (double) ((int) stsHolder);
+                } else {
+                    stitchDrops.add(0);
+                }
+            }
+        }
+
+        if (distributeZeros) {
+            // We want to distribute the zeros to the front and back
+            if (slope < 1) {
+                int zerosToMove = (int) (1 / slope / 2);
+                for (int i = 0; i < zerosToMove; i++) {
+                    // Pulls one from the front and adds it to the back
+                    stitchDrops.add(stitchDrops.remove(0));
+                }
+            }
+        }
+
+        return stitchDrops;
+    }
+
+    public boolean[][] invertGraphicArrayOverHoriz(boolean[][] array) {
+        for (int i = 0; i < array.length; i++) {
+            for (int j = 0; j < (array[i].length / 2); j++) {
+                boolean temp = array[i][j];
+                array[i][j] = array[i][array[i].length - j - 1];
+                array[i][array[i].length - j - 1] = temp;
+            }
+        }
+        return array;
+    }
+
     @Override
     public int describeContents() {
         return 0;
