@@ -1,5 +1,6 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
+import android.content.Context;
 import android.os.Parcel;
 import android.os.Parcelable;
 import android.util.Log;
@@ -49,6 +50,9 @@ public class Sleeve extends Sweater {
 
         // Now join both together
         booleanGraphicArray = joinSleeveGraphics(centerCapArray, lowerSleeveArray);
+
+        // Set our default values
+        setGraphicVisualValues(-1, project.getSwSelvedgeSts());
     }
 
     private boolean[][] joinSleeveGraphics(boolean[][] centerCapArray, boolean[][] lowerSleeveArray) {
@@ -540,6 +544,12 @@ public class Sleeve extends Sweater {
         return stsList;
     }
 
+    @Override
+    public void createStitchColumnCountTextviewsAdder(Context context, int sqSizeInPixels) {
+        // Add the cast on label at the bottom
+        addCastOnLabel(context, sqSizeInPixels, booleanGraphicArray, booleanGraphicArray.length, booleanGraphicArray[0].length);
+    }
+
     /*
     override func adjustDefaultLabels(project: Project) {
         let selvSts = Int(project.selvedgeSts)
@@ -632,6 +642,7 @@ public class Sleeve extends Sweater {
         }
         out.writeInt(rowStartOffset);
         out.writeInt(bottomEdgeRed ? 1 : 0);
+        out.writeInt(selvSts);
     }
 
     // This is used to regenerate the SleeveCap object. All Parcelables must have a CREATOR that
@@ -656,5 +667,6 @@ public class Sleeve extends Sweater {
         }
         rowStartOffset = in.readInt();
         bottomEdgeRed = in.readInt() == 1;
+        selvSts = in.readInt();
     }
 }

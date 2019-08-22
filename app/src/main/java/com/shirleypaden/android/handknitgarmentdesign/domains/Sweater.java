@@ -446,8 +446,20 @@ public class Sweater extends AppCompatActivity implements Parcelable {
                 stsCount = stsCount + 1;
             }
         }
-        String textToDisplay = "Cast on " + (stsCount + removedMiddleCols - selvSts) + " + " + selvSts
-                + " selv = " + (stsCount + removedMiddleCols) + " sts";
+
+        // Figure out if we need to add the removed middle columns (for the lower body arrays)
+        int castOnStsMinusSelv;
+        int castOnStsPlusSelv;
+        if (removedMiddleCols > -1) {
+            castOnStsMinusSelv = stsCount + removedMiddleCols - selvSts;
+            castOnStsPlusSelv = stsCount + removedMiddleCols;
+        } else {
+            castOnStsMinusSelv = stsCount - selvSts;
+            castOnStsPlusSelv = stsCount;
+        }
+
+        String textToDisplay = "Cast on " + castOnStsMinusSelv + " + " + selvSts
+                + " selv = " + castOnStsPlusSelv + " sts";
 
         TextView textView = new TextView(context);
         RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
