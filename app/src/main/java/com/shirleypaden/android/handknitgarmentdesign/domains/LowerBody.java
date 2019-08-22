@@ -24,7 +24,7 @@ public class LowerBody extends Sweater {
 
         // Vertical measurements
         double totalHeight = project.getBodyLenWaistToUnderarm() + project.getBodyLenWaistToHip();
-        cropped = project.getCropType() == "Crop";
+        cropped = project.getCropType().equals("Crop");
         // If we have a crop top, the lower work even doesn't exist so set it to zero
         if (!cropped) {
             totalHeight += project.getBodyHipHeight();
