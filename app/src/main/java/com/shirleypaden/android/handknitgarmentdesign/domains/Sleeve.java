@@ -1,9 +1,19 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
 import android.content.Context;
+import android.graphics.Color;
+import android.graphics.Typeface;
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.support.v4.widget.TextViewCompat;
 import android.util.Log;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.ViewGroup;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+
+import com.shirleypaden.android.handknitgarmentdesign.R;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -548,77 +558,58 @@ public class Sleeve extends Sweater {
     public void createStitchColumnCountTextviewsAdder(Context context, int sqSizeInPixels) {
         // Add the cast on label at the bottom
         addCastOnLabel(context, sqSizeInPixels, booleanGraphicArray, booleanGraphicArray.length, booleanGraphicArray[0].length);
+
+        // Add the sleeve cap width label
+        addSleeveCapWidthLabel(context, sqSizeInPixels);
     }
 
-    /*
-    override func adjustDefaultLabels(project: Project) {
-        let selvSts = Int(project.selvedgeSts)
-
-        // Add a label at the bottom center of the graphic that says "Cast on 98 + 2 selv = 100 sts"
-        var stsCount = 0
-        let lastRow = totalGraphicRows - 1
-        for i in 0..<totalGraphicCols {
-            if booleanGraphicArray[i][lastRow] {
-                stsCount = stsCount + 1
-            }
-        }
-        let textToDisplay = "Cast on \(stsCount - selvSts) + \(selvSts) selv = \(stsCount) sts"
-        addCastOnLabel(textToDisplay: textToDisplay)
-
-        addSleeveCapWidthLabel(selvSts: selvSts)
-    }
-    */
-
-    /*
-    func addSleeveCapWidthLabel(selvSts: Int) {
+    private void addSleeveCapWidthLabel(Context context, int sqSizeInPixels) {
         // First make sure there is enough room to add this label
-        if centerCapStsWidth > 15 {
+        if (centerCapStsWidth > 15) {
             // Make sure label is in middle of cap
-            let xStart = 2 + (abs(totalGraphicCols - centerCapStsWidth) / 2)
-            var yStart = centerCapStsHeight
-            if yStart == 0 {
+            int xStart = 2 + (Math.abs(booleanGraphicArray.length - centerCapStsWidth) / 2);
+            int yStart = centerCapStsHeight;
+            if (yStart == 0) {
                 // This is the dropped shoulder, and we want to drop the label down a bit
-                yStart += 3
+                yStart += 3;
             }
-            let colWidth = centerCapStsWidth - 4
+            int colWidth = centerCapStsWidth - 4;
 
-            // Add a label at the bottom center of the graphic that says "Cast on 98 + 2 selv = 100 sts"
-            let viewFrame = CGRect(x: CGFloat(xStart) * graphicSquareSize, y: CGFloat(Double(yStart) - 0.5) * graphicSquareSize, width: CGFloat(colWidth) * graphicSquareSize, height: graphicSquareSize * 2)
-            let textToDisplay = "\(centerCapStsWidth - selvSts) + \(selvSts) selv = \(centerCapStsWidth) sts"
-            columnLabels.append(getSleeveCapWidthLabel(frame: viewFrame, textToDisplay: textToDisplay))
+            // Add a label in the middle of the graphic that says "107 + 2 selv = 109 sts"
+            int leftMargin = xStart * sqSizeInPixels;
+            int topMargin = yStart * sqSizeInPixels - (sqSizeInPixels / 2);
+            int labelWidth = colWidth * sqSizeInPixels;
+            int labelHeight = sqSizeInPixels * 2;
+            String textToDisplay = (centerCapStsWidth - selvSts) + " + " + selvSts + " selv = " + centerCapStsWidth + " sts";
+            columnLabels.add(getSleeveCapWidthLabel(context, leftMargin, topMargin,
+                    labelWidth, labelHeight, textToDisplay));
         }
     }
-    */
 
-    /*
-    private func getSleeveCapWidthLabel(frame: CGRect, textToDisplay: String) -> UIView {
-        let view = UIView(frame: frame)
-        view.backgroundColor = UIColor.clear
+    private TextView getSleeveCapWidthLabel(Context context, int leftMargin, int topMargin,
+                                            int labelWidth, int labelHeight, String textToDisplay){
+        TextView textView = new TextView(context);
+        RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        );
+        tvparams.setMargins(leftMargin, topMargin, 0, 0);
+        tvparams.width = labelWidth;
+        tvparams.height = labelHeight;
 
-        let labelFrame = CGRect(x: CGFloat(0), y: CGFloat(0), width: CGFloat(0), height: CGFloat(0))
-        let label = UILabel(frame: labelFrame)
-        label.backgroundColor = UIColor(named: "sp_background")
-        label.numberOfLines = 1
-        label.minimumScaleFactor = CGFloat(0.5)
-        label.allowsDefaultTighteningForTruncation = true
-        label.adjustsFontSizeToFitWidth = true
+        // This does auto-resizing of font size to fit the textview
+        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(textView, 1, 24, 1, TypedValue.COMPLEX_UNIT_DIP);
 
-        label.font = UIFont.boldSystemFont(ofSize: 18.0)
-        label.textAlignment = .center
-
-        label.text = "\(textToDisplay)"
-        label.sizeToFit()
-        //label.center = view.center
-        label.center = CGPoint(x: view.bounds.size.width  / 2,
-                y: view.bounds.size.height / 2)
-
-        view.addSubview(label)
-
-        return view
-        //return label
+        textView.setLayoutParams(tvparams);
+        textView.setTextColor(Color.parseColor("#000000"));
+        textView.setGravity(Gravity.CENTER);
+        textView.setPadding(5, 0, 5, 0);
+        textView.setTypeface(textView.getTypeface(), Typeface.BOLD);
+        textView.setLines(1);
+        textView.setBackgroundColor(context.getResources().getColor(R.color.sp_background));
+        textView.setText(textToDisplay);
+        return textView;
     }
-    */
-
 
     @Override
     public void setRowStartOffset(boolean[][] graphicArray) {
@@ -643,6 +634,8 @@ public class Sleeve extends Sweater {
         out.writeInt(rowStartOffset);
         out.writeInt(bottomEdgeRed ? 1 : 0);
         out.writeInt(selvSts);
+        out.writeInt(centerCapStsWidth);
+        out.writeInt(centerCapStsHeight);
     }
 
     // This is used to regenerate the SleeveCap object. All Parcelables must have a CREATOR that
@@ -668,5 +661,7 @@ public class Sleeve extends Sweater {
         rowStartOffset = in.readInt();
         bottomEdgeRed = in.readInt() == 1;
         selvSts = in.readInt();
+        centerCapStsWidth = in.readInt();
+        centerCapStsHeight = in.readInt();
     }
 }
