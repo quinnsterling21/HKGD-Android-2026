@@ -565,8 +565,8 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             currentEtListMain = classicEtListMain;
             currentEtListEase = classicEtListEase;
             setNextFocusItems("Classic");
-            // Hide crop selection radio buttons
-            hideCropRadioGroup(true);
+            // Show crop selection radio buttons
+            hideCropRadioGroup(false);
         } else if (projType.equals("Single Taper")) {
             currentEtListMain = singleTaperEtListMain;
             currentEtListEase = singleTaperEtListEase;
@@ -1141,23 +1141,39 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     }
 
     private void showHipHeight(boolean show) {
+        boolean imperial = project.isUnitsImperial();
         if (show) {
             ((View) etHipHeight.getParent()).setVisibility(View.VISIBLE);
+            if (projType.equals("Single Taper")) {
+                ((View) etHips.getParent()).setVisibility(View.VISIBLE);
+                ((View) etLenWaistToHip.getParent()).setVisibility(View.VISIBLE);
+            }
         } else {
             ((View) etHipHeight.getParent()).setVisibility(View.GONE);
+            if (projType.equals("Single Taper")) {
+                ((View) etHips.getParent()).setVisibility(View.GONE);
+                ((View) etLenWaistToHip.getParent()).setVisibility(View.GONE);
+            }
+
             // Make sure what was entered for hip height before hiding was valid, otherwise reset it
             // Determine if the numbers are between 1 and 36 inches (or the metric equivalent)
             boolean outOfRange;
-            if (project.isUnitsImperial()) {
+            if (imperial) {
                 outOfRange = roundToThou(Double.parseDouble(etHipHeight.getText().toString())) < 1.0 ||
                         roundToThou(Double.parseDouble(etHipHeight.getText().toString())) > 36.0;
+                if (outOfRange) {
+                    // Set it to 3.0 inches, the default, so we don't have validation problems
+                    project.setBodyHipHeight(3.0);
+                }
             } else {
                 outOfRange = roundToThou(Double.parseDouble(etHipHeight.getText().toString())) < 2.54 ||
                         roundToThou(Double.parseDouble(etHipHeight.getText().toString())) > 91.44;
+                if (outOfRange) {
+                    // Set it to 3.0 inches, the default, so we don't have validation problems
+                    project.setBodyHipHeight(7.62);
+                }
             }
             if (outOfRange) {
-                // Set it to 3.0 inches, the default, so we don't have validation problems
-                project.setBodyHipHeight(3.0);
                 // Reset the Hip Height edittext to the new value as well.
                 etHipHeight.setText(Double.toString(roundToThou(project.getBodyHipHeight())));
             }
