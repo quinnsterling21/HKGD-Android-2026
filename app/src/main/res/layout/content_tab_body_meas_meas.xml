@@ -1451,8 +1451,8 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_left"
-                android:labelFor="@id/UpperArm"
-                android:text="@string/label_upperarm"
+                android:labelFor="@id/Wrist"
+                android:text="@string/label_wrist"
                 android:textAlignment="textEnd"
                 android:textSize="@dimen/body_meas_text_size" />
 

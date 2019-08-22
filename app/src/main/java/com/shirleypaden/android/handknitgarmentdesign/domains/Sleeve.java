@@ -566,19 +566,19 @@ public class Sleeve extends Sweater {
     private void addSleeveCapWidthLabel(Context context, int sqSizeInPixels) {
         // First make sure there is enough room to add this label
         if (centerCapStsWidth > 15) {
+            int desiredLabelWidthColumns = 8;
             // Make sure label is in middle of cap
-            int xStart = 2 + (Math.abs(booleanGraphicArray.length - centerCapStsWidth) / 2);
+            int xStart = (centerCapStsWidth / 2) - (desiredLabelWidthColumns / 2) + 1; // +1 here is for the padding column on the left of the graphic
             int yStart = centerCapStsHeight;
             if (yStart == 0) {
                 // This is the dropped shoulder, and we want to drop the label down a bit
                 yStart += 3;
             }
-            int colWidth = centerCapStsWidth - 4;
 
             // Add a label in the middle of the graphic that says "107 + 2 selv = 109 sts"
             int leftMargin = xStart * sqSizeInPixels;
             int topMargin = yStart * sqSizeInPixels - (sqSizeInPixels / 2);
-            int labelWidth = colWidth * sqSizeInPixels;
+            int labelWidth = desiredLabelWidthColumns * sqSizeInPixels;
             int labelHeight = sqSizeInPixels * 2;
             String textToDisplay = (centerCapStsWidth - selvSts) + " + " + selvSts + " selv = " + centerCapStsWidth + " sts";
             columnLabels.add(getSleeveCapWidthLabel(context, leftMargin, topMargin,
