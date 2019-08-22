@@ -568,7 +568,7 @@ public class Sleeve extends Sweater {
         if (centerCapStsWidth > 15) {
             int desiredLabelWidthColumns = 8;
             // Make sure label is in middle of cap
-            int xStart = (centerCapStsWidth / 2) - (desiredLabelWidthColumns / 2) + 1; // +1 here is for the padding column on the left of the graphic
+            int xStart = (booleanGraphicArray.length / 2) - (desiredLabelWidthColumns / 2) + 1; // +1 here is for the padding column on the left of the graphic
             int yStart = centerCapStsHeight;
             if (yStart == 0) {
                 // This is the dropped shoulder, and we want to drop the label down a bit
