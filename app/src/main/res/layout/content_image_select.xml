@@ -20,7 +20,7 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <Button
-            android:id="@+id/btn_sleeve_cap"
+            android:id="@+id/btn_sleeve"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="25dp"
@@ -28,7 +28,7 @@
             android:layout_marginRight="25dp"
             android:layout_marginBottom="5dp"
             android:background="@drawable/button_red"
-            android:text="Sleeve Cap"
+            android:text="Sleeve"
             android:textColor="@color/sp_toolbar" />
 
         <Button

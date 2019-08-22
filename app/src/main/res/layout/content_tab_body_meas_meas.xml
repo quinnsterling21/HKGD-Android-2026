@@ -1138,47 +1138,6 @@
             android:orientation="horizontal">
 
             <TextView
-                android:id="@+id/SleeveLengthLabel"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_margin="@dimen/body_meas_text_margin"
-                android:layout_weight="@integer/body_meas_col_weight_left"
-                android:labelFor="@id/SleeveLength"
-                android:text="@string/label_sleevelength"
-                android:textAlignment="textEnd"
-                android:textSize="@dimen/body_meas_text_size" />
-
-            <EditText
-                android:id="@+id/SleeveLength"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_margin="@dimen/body_meas_text_margin"
-                android:layout_weight="@integer/body_meas_col_weight_mid"
-                android:inputType="number|numberDecimal"
-                android:maxLines="1"
-                android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
-
-            <EditText
-                android:id="@+id/SleeveLengthEase"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_margin="@dimen/body_meas_text_margin"
-                android:layout_weight="@integer/body_meas_col_weight_right"
-                android:inputType="number|numberDecimal|numberSigned"
-                android:maxLines="1"
-                android:textAlignment="center"
-                android:textSize="@dimen/body_meas_text_size" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
                 android:id="@+id/UpperArmLabel"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -1415,18 +1374,18 @@
             android:orientation="horizontal">
 
             <TextView
-                android:id="@+id/NeckToWristLabel"
+                android:id="@+id/HipHeightLabel"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_left"
-                android:labelFor="@id/NeckToWrist"
-                android:text="@string/label_necktowrist"
+                android:labelFor="@id/HipHeight"
+                android:text="@string/label_hipheight"
                 android:textAlignment="textEnd"
                 android:textSize="@dimen/body_meas_text_size" />
 
             <EditText
-                android:id="@+id/NeckToWrist"
+                android:id="@+id/HipHeight"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
@@ -1451,18 +1410,95 @@
             android:orientation="horizontal">
 
             <TextView
-                android:id="@+id/HipHeightLabel"
+                android:id="@+id/SleeveLengthLabel"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"
                 android:layout_weight="@integer/body_meas_col_weight_left"
-                android:labelFor="@id/HipHeight"
-                android:text="@string/label_hipheight"
+                android:labelFor="@id/SleeveLength"
+                android:text="@string/label_sleevelength"
                 android:textAlignment="textEnd"
                 android:textSize="@dimen/body_meas_text_size" />
 
             <EditText
-                android:id="@+id/HipHeight"
+                android:id="@+id/SleeveLength"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:layout_weight="@integer/body_meas_col_weight_mid"
+                android:inputType="number|numberDecimal"
+                android:maxLines="1"
+                android:textAlignment="center"
+                android:textSize="@dimen/body_meas_text_size" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:layout_weight="@integer/body_meas_col_weight_right" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/WristLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:layout_weight="@integer/body_meas_col_weight_left"
+                android:labelFor="@id/UpperArm"
+                android:text="@string/label_upperarm"
+                android:textAlignment="textEnd"
+                android:textSize="@dimen/body_meas_text_size" />
+
+            <EditText
+                android:id="@+id/Wrist"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:layout_weight="@integer/body_meas_col_weight_mid"
+                android:inputType="number|numberDecimal"
+                android:maxLines="1"
+                android:textAlignment="center"
+                android:textSize="@dimen/body_meas_text_size" />
+
+            <EditText
+                android:id="@+id/WristEase"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:layout_weight="@integer/body_meas_col_weight_right"
+                android:inputType="number|numberDecimal|numberSigned"
+                android:maxLines="1"
+                android:textAlignment="center"
+                android:textSize="@dimen/body_meas_text_size" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/NeckToWristLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/body_meas_text_margin"
+                android:layout_weight="@integer/body_meas_col_weight_left"
+                android:labelFor="@id/NeckToWrist"
+                android:text="@string/label_necktowrist"
+                android:textAlignment="textEnd"
+                android:textSize="@dimen/body_meas_text_size" />
+
+            <EditText
+                android:id="@+id/NeckToWrist"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/body_meas_text_margin"

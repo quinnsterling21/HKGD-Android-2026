@@ -22,7 +22,7 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.Sleeve;
 public class ImageSelectActivity extends AppCompatActivity {
     public static final String IMAGE_TYPE = "ImageType";
     private static Project project;
-    private Button btnCap;
+    private Button btnSleeve;
     private Button btnArmhole;
     private Button btnBackNeck;
     private Button btnFrontNeck;
@@ -48,7 +48,7 @@ public class ImageSelectActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        btnCap = findViewById(R.id.btn_sleeve_cap);
+        btnSleeve = findViewById(R.id.btn_sleeve);
         btnArmhole = findViewById(R.id.btn_armhole);
         btnBackNeck = findViewById(R.id.btn_back_neck);
         btnFrontNeck = findViewById(R.id.btn_front_neck);
@@ -69,7 +69,7 @@ public class ImageSelectActivity extends AppCompatActivity {
 
     private void addButtonOnClickListeners() {
         // Add button click listeners
-        btnCap.setOnClickListener(new View.OnClickListener() {
+        btnSleeve.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 Intent intent = new Intent(getBaseContext(), ImageDisplayActivity.class);
                 intent.putExtra(IMAGE_TYPE, "CAP");
@@ -197,7 +197,7 @@ public class ImageSelectActivity extends AppCompatActivity {
 
     private void showCorrectButtons() {
         if (project.getProjType().equals("Classic")) {
-            btnCap.setVisibility(View.VISIBLE);
+            btnSleeve.setVisibility(View.VISIBLE);
             btnArmhole.setVisibility(View.VISIBLE);
             btnBackNeck.setVisibility(View.VISIBLE);
             btnFrontNeck.setVisibility(View.VISIBLE);
@@ -205,7 +205,7 @@ public class ImageSelectActivity extends AppCompatActivity {
             btnStLowerBody.setVisibility(View.GONE);
             btnPlainLowerBody.setVisibility(View.VISIBLE);
         } else if (project.getProjType().equals("Single Taper")) {
-            btnCap.setVisibility(View.VISIBLE);
+            btnSleeve.setVisibility(View.VISIBLE);
             btnArmhole.setVisibility(View.VISIBLE);
             btnBackNeck.setVisibility(View.VISIBLE);
             btnFrontNeck.setVisibility(View.VISIBLE);
@@ -213,7 +213,7 @@ public class ImageSelectActivity extends AppCompatActivity {
             btnStLowerBody.setVisibility(View.VISIBLE);
             btnPlainLowerBody.setVisibility(View.GONE);
         } else if (project.getProjType().equals("Double Taper")) {
-            btnCap.setVisibility(View.VISIBLE);
+            btnSleeve.setVisibility(View.VISIBLE);
             btnArmhole.setVisibility(View.VISIBLE);
             btnBackNeck.setVisibility(View.VISIBLE);
             btnFrontNeck.setVisibility(View.VISIBLE);
@@ -221,7 +221,7 @@ public class ImageSelectActivity extends AppCompatActivity {
             btnStLowerBody.setVisibility(View.GONE);
             btnPlainLowerBody.setVisibility(View.GONE);
         } else if (project.getProjType().equals("Dropped Shoulder")) {
-            btnCap.setVisibility(View.GONE);
+            btnSleeve.setVisibility(View.GONE);
             btnArmhole.setVisibility(View.GONE);
             btnBackNeck.setVisibility(View.VISIBLE);
             btnFrontNeck.setVisibility(View.VISIBLE);

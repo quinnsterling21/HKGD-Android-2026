@@ -612,7 +612,7 @@ public class Sleeve extends Sweater {
 
     @Override
     public void setRowStartOffset(boolean[][] graphicArray) {
-        this.rowStartOffset = 0;
+        this.rowStartOffset = 1;
     }
 
     @Override

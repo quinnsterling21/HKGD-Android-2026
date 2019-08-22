@@ -18,6 +18,7 @@ import android.widget.TextView;
 import com.shirleypaden.android.handknitgarmentdesign.R;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Locale;
 
@@ -1049,7 +1050,9 @@ public class Sweater extends AppCompatActivity implements Parcelable {
     public boolean[][] generateWorkEvenSection(int rows, int cols) {
         // This method creates a 2d array of "true" values, thus creating a rectangle graphic (used as part of a graphic, like for a work even section).
         boolean[][] workEven = new boolean[cols][rows];
-        java.util.Arrays.fill(workEven, true);
+        for (int i = 0; i < cols; i++) {
+            Arrays.fill(workEven[i], true);
+        }
 
         return workEven;
     }
