@@ -10,6 +10,7 @@ import android.support.design.widget.BottomNavigationView;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -301,6 +302,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         TextView circumferenceOfGarment = (TextView) findViewById(R.id.CircumferenceOfGarmentLabel);
         TextView neckToWrist = (TextView) findViewById(R.id.NeckToWristLabel);
         TextView hipHeight = (TextView) findViewById(R.id.HipHeightLabel);
+        TextView wrist = (TextView) findViewById(R.id.WristLabel);
 
         shoulderWidth.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
@@ -458,6 +460,14 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             @Override
             public boolean onLongClick(View v) {
                 Toast.makeText(getApplicationContext(), R.string.body_meas_desc_19,
+                        Toast.LENGTH_LONG).show();
+                return true;
+            }
+        });
+        wrist.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getApplicationContext(), R.string.body_meas_desc_14,
                         Toast.LENGTH_LONG).show();
                 return true;
             }
@@ -637,8 +647,10 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
     private void addValidationMain(List<EditText> etList) {
         // For each EditText that we need filled in for this Project Type, add the validation
         for (EditText et : etList) {
-            et.addTextChangedListener(new BodyMeasurementValidatorMain(et));
-            et.setOnFocusChangeListener(new BodyMeasurementValidatorMain(et));
+            if (((View) et.getParent()).getVisibility() == View.VISIBLE) {
+                et.addTextChangedListener(new BodyMeasurementValidatorMain(et));
+                et.setOnFocusChangeListener(new BodyMeasurementValidatorMain(et));
+            }
         }
     }
 
@@ -692,15 +704,17 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         // Use this method to check the required fields just before saving and moving to image views
         // Check all of the EditTexts in the array that we set up for projType
         for (EditText et : ets) {
-            if (TextUtils.isEmpty(et.getText().toString()) || Double.parseDouble(et.getText().toString()) <= 0d) {
-                // If any of the checks fail, pop up a long toast, and return false
-                Toast.makeText(this, "Please enter valid measurements before proceeding.",
-                        Toast.LENGTH_LONG).show();
-                return false;
+            if (((View) et.getParent()).getVisibility() == View.VISIBLE){
+                if (TextUtils.isEmpty(et.getText().toString()) || Double.parseDouble(et.getText().toString()) <= 0d) {
+                    // If any of the checks fail, pop up a long toast, and return false
+                    Toast.makeText(this, "Please enter valid measurements before proceeding.",
+                            Toast.LENGTH_LONG).show();
+                    return false;
+                }
             }
         }
         // Make sure the hip height is between 1 and 36 inches
-        if (ets.contains(etHipHeight)) {
+        if (ets.contains(etHipHeight) && (((View) etHipHeight.getParent()).getVisibility() == View.VISIBLE)) {
             if (project.isUnitsImperial() && ((Double.parseDouble(etHipHeight.getText().toString()) < 1d) ||
                     (Double.parseDouble(etHipHeight.getText().toString()) > 36d))) {
                 Toast.makeText(this, "Hip Height must be between 1 and 36 inches.",
@@ -723,7 +737,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         // Check all of the EditTexts in the array that we set up for projType
         //for (EditText et : ets) {
         for (int i = 0; i < ets.size(); i++) {
-            if (ets.get(i) != null) {
+            if ((ets.get(i) != null) && (((View) ets.get(i).getParent()).getVisibility() == View.VISIBLE)) {
                 if (TextUtils.isEmpty(ets.get(i).getText().toString())) {
                     // If any of the checks fail, pop up a long toast, and return false
                     Toast.makeText(this, "Please enter valid ease measurements before proceeding.",
@@ -872,44 +886,180 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
 
         // Check that the body measurements are correct
         try {
-            if (!project.setBodyShoulderWidth(roundToThou(Double.parseDouble(etShoulderWidth.getText().toString()))) ||
-                    !project.setBodyChestBust(roundToThou(Double.parseDouble(etChestBust.getText().toString()))) ||
-                    !project.setBodyChestBustEase(roundToThou(Double.parseDouble(etChestBustEase.getText().toString()))) ||
-                    !project.setBodyArmholeDepth(roundToThou(Double.parseDouble(etArmholeDepth.getText().toString()))) ||
-                    !project.setBodyArmholeDepthEase(roundToThou(Double.parseDouble(etArmholeDepthEase.getText().toString()))) ||
-                    !project.setBodyRaglanDepth(roundToThou(Double.parseDouble(etRaglanDepth.getText().toString()))) ||
-                    !project.setBodyRaglanDepthEase(roundToThou(Double.parseDouble(etRaglanDepthEase.getText().toString()))) ||
-                    !project.setBodyWaist(roundToThou(Double.parseDouble(etWaist.getText().toString()))) ||
-                    !project.setBodyWaistEase(roundToThou(Double.parseDouble(etWaistEase.getText().toString()))) ||
-                    !project.setBodyHips(roundToThou(Double.parseDouble(etHips.getText().toString()))) ||
-                    !project.setBodyHipsEase(roundToThou(Double.parseDouble(etHipsEase.getText().toString()))) ||
-                    !project.setBodyNeckWidth(roundToThou(Double.parseDouble(etNeckWidth.getText().toString()))) ||
-                    !project.setBodyNeckWidthEase(roundToThou(Double.parseDouble(etNeckWidthEase.getText().toString()))) ||
-                    !project.setBodyNeckDepth(roundToThou(Double.parseDouble(etNeckDepth.getText().toString()))) ||
-                    !project.setBodyLenAtBack(roundToThou(Double.parseDouble(etLenAtBack.getText().toString()))) ||
-                    !project.setBodyLenAtBackEase(roundToThou(Double.parseDouble(etLenAtBackEase.getText().toString()))) ||
-                    !project.setBodyLenAtFront(roundToThou(Double.parseDouble(etLenAtFront.getText().toString()))) ||
-                    !project.setBodyLenAtFrontEase(roundToThou(Double.parseDouble(etLenAtFrontEase.getText().toString()))) ||
-                    !project.setBodyLenArmholeToLowerFrontEdge(roundToThou(Double.parseDouble(etLenArmholeToLowerFrontEdge.getText().toString()))) ||
-                    !project.setBodyLenArmholeToLowerFrontEdgeEase(roundToThou(Double.parseDouble(etLenArmholeToLowerFrontEdgeEase.getText().toString()))) ||
-                    !project.setBodySleeveLength(roundToThou(Double.parseDouble(etSleeveLength.getText().toString()))) ||
-                    !project.setBodyUpperArm(roundToThou(Double.parseDouble(etUpperArm.getText().toString()))) ||
-                    !project.setBodyUpperArmEase(roundToThou(Double.parseDouble(etUpperArmEase.getText().toString()))) ||
-                    !project.setBodyWristBottom(roundToThou(Double.parseDouble(etWrist.getText().toString()))) ||
-                    !project.setBodyWristBottomEase(roundToThou(Double.parseDouble(etWristEase.getText().toString()))) ||
-                    !project.setBodyLenWaistToUnderarm(roundToThou(Double.parseDouble(etLenWaistToUnderarm.getText().toString()))) ||
-                    !project.setBodyLenShoulderToWaist(roundToThou(Double.parseDouble(etLenShoulderToWaist.getText().toString()))) ||
-                    !project.setBodyLenShoulderToWaistEase(roundToThou(Double.parseDouble(etLenShoulderToWaistEase.getText().toString()))) ||
-                    !project.setBodyLenWaistToHip(roundToThou(Double.parseDouble(etLenWaistToHip.getText().toString()))) ||
-                    !project.setBodyLenWaistToBottomEdgeOfGarment(roundToThou(Double.parseDouble(etLenWaistToBottomEdgeOfGarment.getText().toString()))) ||
-                    !project.setBodyLenWaistToBottomEdgeOfGarmentEase(roundToThou(Double.parseDouble(etLenWaistToBottomEdgeOfGarmentEase.getText().toString()))) ||
-                    !project.setBodyCircumferenceOfGarment(roundToThou(Double.parseDouble(etCircumferenceOfGarment.getText().toString()))) ||
-                    !project.setBodyCircumferenceOfGarmentEase(roundToThou(Double.parseDouble(etCircumferenceOfGarmentEase.getText().toString()))) ||
-                    !project.setBodyNeckToWrist(roundToThou(Double.parseDouble(etNeckToWrist.getText().toString()))) ||
-                    !project.setBodyHipHeight(roundToThou(Double.parseDouble(etHipHeight.getText().toString())))) {
-                Toast.makeText(this, "One or more of your measurements contain an invalid number.",
-                        Toast.LENGTH_LONG).show();
-                return false;
+            if (etShoulderWidth.getText().toString().equals("") || etShoulderWidth.getText() == null) {
+                project.setBodyShoulderWidth(0.0);
+            } else {
+                project.setBodyShoulderWidth(roundToThou(Double.parseDouble(etShoulderWidth.getText().toString())));
+            }
+            if (etChestBust.getText().toString().equals("") || etChestBust.getText() == null) {
+                project.setBodyChestBust(0.0);
+            } else {
+                project.setBodyChestBust(roundToThou(Double.parseDouble(etChestBust.getText().toString())));
+            }
+            if (etChestBustEase.getText().toString().equals("") || etChestBustEase.getText() == null) {
+                project.setBodyChestBustEase(0.0);
+            } else {
+                project.setBodyChestBustEase(roundToThou(Double.parseDouble(etChestBustEase.getText().toString())));
+            }
+            if (etArmholeDepth.getText().toString().equals("") || etArmholeDepth.getText() == null) {
+                project.setBodyArmholeDepth(0.0);
+            } else {
+                project.setBodyArmholeDepth(roundToThou(Double.parseDouble(etArmholeDepth.getText().toString())));
+            }
+            if (etArmholeDepthEase.getText().toString().equals("") || etArmholeDepthEase.getText() == null) {
+                project.setBodyArmholeDepthEase(0.0);
+            } else {
+                project.setBodyArmholeDepthEase(roundToThou(Double.parseDouble(etArmholeDepthEase.getText().toString())));
+            }
+            if (etRaglanDepth.getText().toString().equals("") || etRaglanDepth.getText() == null) {
+                project.setBodyRaglanDepth(0.0);
+            } else {
+                project.setBodyRaglanDepth(roundToThou(Double.parseDouble(etRaglanDepth.getText().toString())));
+            }
+            if (etRaglanDepthEase.getText().toString().equals("") || etRaglanDepthEase.getText() == null) {
+                project.setBodyRaglanDepthEase(0.0);
+            } else {
+                project.setBodyRaglanDepthEase(roundToThou(Double.parseDouble(etRaglanDepthEase.getText().toString())));
+            }
+            if (etWaist.getText().toString().equals("") || etWaist.getText() == null) {
+                project.setBodyWaist(0.0);
+            } else {
+                project.setBodyWaist(roundToThou(Double.parseDouble(etWaist.getText().toString())));
+            }
+            if (etWaistEase.getText().toString().equals("") || etWaistEase.getText() == null) {
+                project.setBodyWaistEase(0.0);
+            } else {
+                project.setBodyWaistEase(roundToThou(Double.parseDouble(etWaistEase.getText().toString())));
+            }
+            if (etHips.getText().toString().equals("") || etHips.getText() == null) {
+                project.setBodyHips(0.0);
+            } else {
+                project.setBodyHips(roundToThou(Double.parseDouble(etHips.getText().toString())));
+            }
+            if (etHipsEase.getText().toString().equals("") || etHipsEase.getText() == null) {
+                project.setBodyHipsEase(0.0);
+            } else {
+                project.setBodyHipsEase(roundToThou(Double.parseDouble(etHipsEase.getText().toString())));
+            }
+            if (etNeckWidth.getText().toString().equals("") || etNeckWidth.getText() == null) {
+                project.setBodyNeckWidth(0.0);
+            } else {
+                project.setBodyNeckWidth(roundToThou(Double.parseDouble(etNeckWidth.getText().toString())));
+            }
+            if (etNeckWidthEase.getText().toString().equals("") || etNeckWidthEase.getText() == null) {
+                project.setBodyNeckWidthEase(0.0);
+            } else {
+                project.setBodyNeckWidthEase(roundToThou(Double.parseDouble(etNeckWidthEase.getText().toString())));
+            }
+            if (etNeckDepth.getText().toString().equals("") || etNeckDepth.getText() == null) {
+                project.setBodyNeckDepth(0.0);
+            } else {
+                project.setBodyNeckDepth(roundToThou(Double.parseDouble(etNeckDepth.getText().toString())));
+            }
+            if (etLenAtBack.getText().toString().equals("") || etLenAtBack.getText() == null) {
+                project.setBodyLenAtBack(0.0);
+            } else {
+                project.setBodyLenAtBack(roundToThou(Double.parseDouble(etLenAtBack.getText().toString())));
+            }
+            if (etLenAtBackEase.getText().toString().equals("") || etLenAtBackEase.getText() == null) {
+                project.setBodyLenAtBackEase(0.0);
+            } else {
+                project.setBodyLenAtBackEase(roundToThou(Double.parseDouble(etLenAtBackEase.getText().toString())));
+            }
+            if (etLenAtFront.getText().toString().equals("") || etLenAtFront.getText() == null) {
+                project.setBodyLenAtFront(0.0);
+            } else {
+                project.setBodyLenAtFront(roundToThou(Double.parseDouble(etLenAtFront.getText().toString())));
+            }
+            if (etLenAtFrontEase.getText().toString().equals("") || etLenAtFrontEase.getText() == null) {
+                project.setBodyLenAtFrontEase(0.0);
+            } else {
+                project.setBodyLenAtFrontEase(roundToThou(Double.parseDouble(etLenAtFrontEase.getText().toString())));
+            }
+            if (etLenArmholeToLowerFrontEdge.getText().toString().equals("") || etLenArmholeToLowerFrontEdge.getText() == null) {
+                project.setBodyLenArmholeToLowerFrontEdge(0.0);
+            } else {
+                project.setBodyLenArmholeToLowerFrontEdge(roundToThou(Double.parseDouble(etLenArmholeToLowerFrontEdge.getText().toString())));
+            }
+            if (etLenArmholeToLowerFrontEdgeEase.getText().toString().equals("") || etLenArmholeToLowerFrontEdgeEase.getText() == null) {
+                project.setBodyLenArmholeToLowerFrontEdgeEase(0.0);
+            } else {
+                project.setBodyLenArmholeToLowerFrontEdgeEase(roundToThou(Double.parseDouble(etLenArmholeToLowerFrontEdgeEase.getText().toString())));
+            }
+            if (etSleeveLength.getText().toString().equals("") || etSleeveLength.getText() == null) {
+                project.setBodySleeveLength(0.0);
+            } else {
+                project.setBodySleeveLength(roundToThou(Double.parseDouble(etSleeveLength.getText().toString())));
+            }
+            if (etUpperArm.getText().toString().equals("") || etUpperArm.getText() == null) {
+                project.setBodyUpperArm(0.0);
+            } else {
+                project.setBodyUpperArm(roundToThou(Double.parseDouble(etUpperArm.getText().toString())));
+            }
+            if (etUpperArmEase.getText().toString().equals("") || etUpperArmEase.getText() == null) {
+                project.setBodyUpperArmEase(0.0);
+            } else {
+                project.setBodyUpperArmEase(roundToThou(Double.parseDouble(etUpperArmEase.getText().toString())));
+            }
+            if (etWrist.getText().toString().equals("") || etWrist.getText() == null) {
+                project.setBodyWristBottom(0.0);
+            } else {
+                project.setBodyWristBottom(roundToThou(Double.parseDouble(etWrist.getText().toString())));
+            }
+            if (etWristEase.getText().toString().equals("") || etWristEase.getText() == null) {
+                project.setBodyWristBottomEase(0.0);
+            } else {
+                project.setBodyWristBottomEase(roundToThou(Double.parseDouble(etWristEase.getText().toString())));
+            }
+            if (etLenWaistToUnderarm.getText().toString().equals("") || etLenWaistToUnderarm.getText() == null) {
+                project.setBodyLenWaistToUnderarm(0.0);
+            } else {
+                project.setBodyLenWaistToUnderarm(roundToThou(Double.parseDouble(etLenWaistToUnderarm.getText().toString())));
+            }
+            if (etLenShoulderToWaist.getText().toString().equals("") || etLenShoulderToWaist.getText() == null) {
+                project.setBodyLenShoulderToWaist(0.0);
+            } else {
+                project.setBodyLenShoulderToWaist(roundToThou(Double.parseDouble(etLenShoulderToWaist.getText().toString())));
+            }
+            if (etLenShoulderToWaistEase.getText().toString().equals("") || etLenShoulderToWaistEase.getText() == null) {
+                project.setBodyLenShoulderToWaistEase(0.0);
+            } else {
+                project.setBodyLenShoulderToWaistEase(roundToThou(Double.parseDouble(etLenShoulderToWaistEase.getText().toString())));
+            }
+            if (etLenWaistToHip.getText().toString().equals("") || etLenWaistToHip.getText() == null) {
+                project.setBodyLenWaistToHip(0.0);
+            } else {
+                project.setBodyLenWaistToHip(roundToThou(Double.parseDouble(etLenWaistToHip.getText().toString())));
+            }
+            if (etLenWaistToBottomEdgeOfGarment.getText().toString().equals("") || etLenWaistToBottomEdgeOfGarment.getText() == null) {
+                project.setBodyLenWaistToBottomEdgeOfGarment(0.0);
+            } else {
+                project.setBodyLenWaistToBottomEdgeOfGarment(roundToThou(Double.parseDouble(etLenWaistToBottomEdgeOfGarment.getText().toString())));
+            }
+            if (etLenWaistToBottomEdgeOfGarmentEase.getText().toString().equals("") || etLenWaistToBottomEdgeOfGarmentEase.getText() == null) {
+                project.setBodyLenWaistToBottomEdgeOfGarmentEase(0.0);
+            } else {
+                project.setBodyLenWaistToBottomEdgeOfGarmentEase(roundToThou(Double.parseDouble(etLenWaistToBottomEdgeOfGarmentEase.getText().toString())));
+            }
+            if (etCircumferenceOfGarment.getText().toString().equals("") || etCircumferenceOfGarment.getText() == null) {
+                project.setBodyCircumferenceOfGarment(0.0);
+            } else {
+                project.setBodyCircumferenceOfGarment(roundToThou(Double.parseDouble(etCircumferenceOfGarment.getText().toString())));
+            }
+            if (etCircumferenceOfGarmentEase.getText().toString().equals("") || etCircumferenceOfGarmentEase.getText() == null) {
+                project.setBodyCircumferenceOfGarmentEase(0.0);
+            } else {
+                project.setBodyCircumferenceOfGarmentEase(roundToThou(Double.parseDouble(etCircumferenceOfGarmentEase.getText().toString())));
+            }
+            if (etNeckToWrist.getText().toString().equals("") || etNeckToWrist.getText() == null) {
+                project.setBodyNeckToWrist(0.0);
+            } else {
+                project.setBodyNeckToWrist(roundToThou(Double.parseDouble(etNeckToWrist.getText().toString())));
+            }
+            if (etHipHeight.getText().toString().equals("") || etHipHeight.getText() == null) {
+                project.setBodyHipHeight(0.0);
+            } else {
+                project.setBodyHipHeight(roundToThou(Double.parseDouble(etHipHeight.getText().toString())));
             }
         } catch (NumberFormatException nfe) {
             Toast.makeText(this, "One or more of your measurements contain an invalid number.",
