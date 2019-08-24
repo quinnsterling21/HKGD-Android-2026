@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Matrix;
+import android.os.AsyncTask;
 import android.os.Bundle;
 import android.support.v4.app.NavUtils;
 import android.support.v4.print.PrintHelper;
@@ -49,6 +50,7 @@ public class ImageDisplayActivity extends AppCompatActivity
     private LowerBody singleTaperLowerBody;
     private LowerBody lowerBody;
     private Sleeve sleeveCap;
+    private Bitmap patternBitmap;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -423,6 +425,25 @@ public class ImageDisplayActivity extends AppCompatActivity
         intent.putExtra("newProject", newProject);
         intent.putExtra("projId", projId);
         startActivity(intent);
+    }
+
+    private class CreateBitmap extends AsyncTask<View, Void, Bitmap> {
+
+        @Override
+        protected Bitmap doInBackground(View... view) {
+            return loadBitmapFromView(view[0]);
+        }
+
+        @Override
+        protected void onPostExecute(Bitmap bitmap) {
+            patternBitmap = bitmap;
+        }
+
+        @Override
+        protected void onPreExecute() {}
+
+        @Override
+        protected void onProgressUpdate(Void... values) {}
     }
 }
 
