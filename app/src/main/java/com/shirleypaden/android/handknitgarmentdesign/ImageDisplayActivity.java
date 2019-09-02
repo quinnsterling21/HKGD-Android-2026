@@ -32,6 +32,8 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.ProjectJson;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Sleeve;
 
+import java.io.ByteArrayOutputStream;
+
 public class ImageDisplayActivity extends AppCompatActivity
         implements ImageFragment.OnFragmentInteractionListener {
     private static Project project;
@@ -374,9 +376,77 @@ public class ImageDisplayActivity extends AppCompatActivity
                     height);
             view.draw(canvas);
 
+            // Compress
+            //ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+            //Bitmap.CompressFormat compressionFormat = Bitmap.CompressFormat.JPEG;
+            //bitmap.compress(compressionFormat, 60, outputStream);
+
             // Now pad our bitmap and return it
             return padBitmap(bitmap, paddingToAdd_x, paddingToAdd_y);
         } catch (OutOfMemoryError e) {
+            return null;
+        }
+    }
+
+    private void loadBitmapFromViewPixelCopy() {
+        /*
+        // Create a bitmap the size of the scene view.
+        final Bitmap bitmap = Bitmap.createBitmap(surfaceView.getWidth(), surfaceView.getHeight(),
+                Bitmap.Config.ARGB_8888);
+
+
+
+        // Create a handler thread to offload the processing of the image.
+        final HandlerThread handlerThread = new HandlerThread("PixelCopier");
+        handlerThread.start();
+        // Make the request to copy.
+        PixelCopy.request(holder.videoView, bitmap, (copyResult) -> {
+            if (copyResult == PixelCopy.SUCCESS) {
+                Log.e(TAG,bitmap.toString());
+                String name = String.valueOf(System.currentTimeMillis() + ".jpg");
+                imageFile = ScreenshotUtils.store(bitmap,name);
+
+            } else {
+                Toast toast = Toast.makeText(getViewActivity(),
+                        "Failed to copyPixels: " + copyResult, Toast.LENGTH_LONG);
+                toast.show();
+            }
+            handlerThread.quitSafely();
+        }, new Handler(handlerThread.getLooper()));
+
+        */
+    }
+
+    public static Bitmap loadBitmapFromViewAlt(View view)  {
+        try {
+            // create bitmap screen capture
+            Bitmap bitmap;
+            view.setDrawingCacheEnabled(true);
+            bitmap = Bitmap.createBitmap(view.getDrawingCache());
+            view.setDrawingCacheEnabled(false);
+
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+
+            Bitmap.CompressFormat compressionFormat;
+            int filename = view.getId();
+            if (filename == -1) {
+                filename = 1010; //something
+            }
+
+            //Little bit of compression. JPG if too big, PNG if all good
+            if (bitmap.getByteCount() > 750000) {
+                compressionFormat = Bitmap.CompressFormat.JPEG;
+                //fileName = String.valueOf(filename) + ".jpg";
+            } else {
+                compressionFormat = Bitmap.CompressFormat.PNG;
+                //fileName = String.valueOf(filename) + ".png";
+            }
+
+            bitmap.compress(compressionFormat, 60, outputStream);
+
+            return bitmap;
+        } catch (Exception e) {
+            //All kinds of exceptions
             return null;
         }
     }
