@@ -338,6 +338,11 @@ public class ImageDisplayActivity extends AppCompatActivity
 
     public void clickPrint(View view) {
         if (view != null) {
+            /*TakeScreenshotKt.getScreenShotFromView(view, this, name -> {
+                Timber.d("$it");
+                return Unit.INSTANCE;
+            }); */
+
             Bitmap bitmap = loadBitmapFromView(view);
             //Log.d("PRINTER", "After padBitmap size is " + bitmap.getByteCount());
             if (bitmap != null) {
