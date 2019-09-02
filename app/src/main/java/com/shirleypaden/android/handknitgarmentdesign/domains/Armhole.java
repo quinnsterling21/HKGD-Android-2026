@@ -3,19 +3,15 @@ package com.shirleypaden.android.handknitgarmentdesign.domains;
 import android.content.Context;
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.util.Log;
 
 import java.util.ArrayList;
 
 public class Armhole extends Sweater implements Parcelable {
-    private int maxHeight = 1000;
-    int[] topOfGraphic;
-
     public Armhole(Project project) {
-        boolean combinedGraphicArray[][];
-        boolean armholeGraphicArrayRight[][];
-        boolean armholeGraphicArrayLeft[][];
-        boolean middleBlankCols[][];
+        boolean[][] combinedGraphicArray;
+        boolean[][] armholeGraphicArrayRight;
+        boolean[][] armholeGraphicArrayLeft;
+        boolean[][] middleBlankCols;
 
         // How many blank columns do we want for padding on the high/middle side of the graphic?
         int paddingColumns = 4;
@@ -90,144 +86,95 @@ public class Armhole extends Sweater implements Parcelable {
             combinedGraphicArray[armholeGraphicArrayLeft.length + middleBlankCols.length + i] = armholeGraphicArrayRight[i];
         }
 
-        int cols = combinedGraphicArray.length;
-        int rows = combinedGraphicArray[0].length;
+        booleanGraphicArray = combinedGraphicArray;
 
-        // This array stores the row at which we have the first true (shown square) for each column
-        topOfGraphic = new int[cols];
+        int stsShown = 0;
+        int totalRows = booleanGraphicArray[0].length;
+        for (int i = 0; i < booleanGraphicArray.length; i++) {
+            // Count the visible squares (sts) along the bottom row
+            if (booleanGraphicArray[i][totalRows - 1]) {
+                stsShown += 1;
+            }
+        }
+        // Start with sts in the bust and figure out what we removed
+        double measBust = (project.getBodyChestBust() + project.getBodyChestBustEase()) / 2.0;
+        double stsBustUnrounded = measBust * project.getSwStsPerInch();
+        int stsBust = 0;
 
-        // Find the top edge of the graphic
-        for (int i = 0; i < cols; i++) {
-            for (int j = 0; j < rows; j++) {
-                // Find the first square that is true
-                if (combinedGraphicArray[i][j]) {
-                    topOfGraphic[i] = j;
-                    if (j < maxHeight) {
-                        maxHeight = j;
+        if (isStitchCountEvenBody(project)) {
+            // Make sure totalStsWide is even
+            stsBust = (int) roundToNearestEven(stsBustUnrounded);
+        } else {
+            // Make sure totalStsWide is odd
+            stsBust = (int) roundToNearestOdd(stsBustUnrounded);
+        }
+        // Add the selvedge sts
+        int selvSts = project.getSwSelvedgeSts();
+        stsBust += selvSts;
+        // Add the label
+        int removedCols = stsBust - stsShown;
+
+        // Store this to be used in work even label later
+        totalArmholeRows = (int) roundToNearestEven((project.getBodyArmholeDepth() + project.getBodyArmholeDepthEase()) * project.getSwRowsPerInch());
+
+        setGraphicVisualValues(removedCols, selvSts);
+    }
+
+    @Override
+    public void createStitchColumnCountTextviewsAdder(Context context, int sqSizeInPixels) {
+        boolean emptyCol;
+        int startCol = 0;
+        int endCol = 0;
+
+        // Find the start and end of the gap
+        for (int i = 0; i < booleanGraphicArray.length; i++) {
+            emptyCol = true;
+            for (int j = 0; j < booleanGraphicArray[0].length; j++) {
+                // Loop through every row in the column, and if we hit a true then set emptyCol to false and break out
+                if (booleanGraphicArray[i][j]) {
+                    emptyCol = false;
+                    break;
+                }
+            }
+            if (emptyCol) {
+                if (startCol == 0) {
+                    startCol = i;
+                    endCol = i;
+                } else {
+                    if (i > endCol) {
+                        endCol = i;
+                    }
+                }
+            }
+        }
+
+        // Add the removed column count in the middle of the gap
+        addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
+                (booleanGraphicArray[0].length + 1) / 2, booleanGraphicArray[0].length, "" + removedMiddleCols);
+
+        /**************************************
+         * Add the work even label at the top *
+         **************************************/
+        // First find where the initial bind off is
+        int maxGraphicDepth = 0;
+        for (int col = 0; col < booleanGraphicArray.length; col++) {
+            for (int row = 0; row < booleanGraphicArray[0].length; row++) {
+                if (booleanGraphicArray[col][row]) {
+                    if (row > maxGraphicDepth) {
+                        maxGraphicDepth = row;
                     }
                     break;
                 }
             }
         }
+        // We subtract 2 from the max depth here because we always have two non-visible rows at the top of the graphic for padding.
+        maxGraphicDepth -= 2;
 
-        booleanGraphicArray = combinedGraphicArray;
-    }
+        // Finally subtract the number of rows that we have in the graphic for the armhole shaping.
+        int rowsToShowInLabel = totalArmholeRows - maxGraphicDepth;
 
-    @Override
-    public void createStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels) {
-        int rows = graphicArray[0].length;
-
-        int startCol = 0;
-        int endCol = 1;
-        int row = topOfGraphic[0];
-        ArrayList<int[]> listOfShelves = new ArrayList<>();
-        int[] shelfItem = new int[3];
-
-        for (int i = 1; i < topOfGraphic.length; i++) {
-            if (topOfGraphic[i] == topOfGraphic[i-1]) {
-                // Update the last column to the current column
-                endCol = i + 1;
-            } else {
-                // The row of the first true for this column has changed, so the current shelf has ended.  We need to add that shelf to the list
-                if ((row != 0) && (row != maxHeight)) {
-                    shelfItem[0] = startCol;
-                    shelfItem[1] = endCol;
-                    shelfItem[2] = row;
-                    listOfShelves.add(shelfItem);
-                }
-
-                // And now start the new 'shelf' array
-                shelfItem = new int[3];
-                startCol = i;
-                endCol = i + 1;
-                row = topOfGraphic[i];
-            }
-        }
-        // Add the last array
-        shelfItem[0] = startCol;
-        shelfItem[1] = endCol;
-        shelfItem[2] = row;
-        listOfShelves.add(shelfItem);
-
-        // Put textviews where we have at least 1 columns wide
-        int squaresWide;
-        for (int i = 0; i < listOfShelves.size(); i++) {
-            squaresWide = listOfShelves.get(i)[1] - listOfShelves.get(i)[0];
-            // Set minimum column squares wide to show the column count textview
-            if (squaresWide > 0) {
-                // Add shelf textview with the width
-                addShelfTextView(context, sqSizeInPixels, listOfShelves.get(i)[0], squaresWide,
-                        listOfShelves.get(i)[2], rows, squaresWide);
-            }
-        }
-    }
-
-    @Override
-    public String getSquareCode(boolean[][] graphicArray, int col, int row,
-                                 int invertedRowNum, int centerColumnOffset) {
-        String squareLabel = "";
-
-        // Check left side
-        if (col == ((graphicArray.length + numBlankCols) / 2)) {
-            // This is the column that is on the left side of the right-hand armhole graphic, so we want it to start with a 0
-            squareLabel += "0";
-        } else if ((col - 1) < 0 || !graphicArray[col - 1][row]) {
-            // left edge is red
-            squareLabel += "r";
-        } else if (graphicArray[col - 1][row]) {
-            // left edge is 0 (nothing, i.e. blank)
-            squareLabel += "0";
-        }
-
-        // Check top side
-        if (row == maxHeight) {
-            // top edge is empty
-            Log.d("TOP EDGE", "HIT");
-            squareLabel += "0";
-        } else if ((row - 1) < 0 || !graphicArray[col][row - 1]) {
-            // top edge is red
-            squareLabel += "r";
-        } else if (graphicArray[col][row - 1]) {
-            // top edge is black
-            squareLabel += "b";
-        }
-
-        // Check right side
-        if (col == ((graphicArray.length - numBlankCols) / 2) - 1) {
-            // This is the column that is on the right side of the left-hand armhole graphic, so we want it to end with a 0
-            squareLabel += "0";
-        } else if ((col + 1) > (graphicArray.length - 1) || !graphicArray[col + 1][row]) {
-            // right edge is red
-            squareLabel += "r";
-        } else if (graphicArray[col + 1][row]) {
-            // right edge is black
-            squareLabel += "b";
-        }
-
-        // Use (col + 1) here since col starts at 0 and we want to consider the first column as 1
-        if (((invertedRowNum + 1) % 10 == 0 && ((col + 1) - centerColumnOffset) % 10 == 0) && (squareLabel.equals("rbb") || squareLabel.equals("0bb"))) {
-            // We need the top of this row to be thick, and the right side to be thick
-            squareLabel += "_tb";
-        } else if ((invertedRowNum + 1) % 10 == 0 &&
-                (squareLabel.equals("rbr") ||
-                        squareLabel.equals("rbb") ||
-                        squareLabel.equals("0br") ||
-                        squareLabel.equals("0bb") ||
-                        squareLabel.equals("0b0"))) {
-            // We need the top of this row to be thick
-            squareLabel += "_tt";
-        } else if (((col + 1) - centerColumnOffset) % 10 == 0 &&
-                (squareLabel.equals("rrb") ||
-                        squareLabel.equals("rbb") ||
-                        squareLabel.equals("0rb") ||
-                        squareLabel.equals("0bb") ||
-                        squareLabel.equals("00b") ||
-                        squareLabel.equals("r0b"))) {
-            // We need the right side to be thick
-            squareLabel += "_tr";
-        }
-
-        return squareLabel;
+        // Add the label
+        addWorkEvenLabel(context, sqSizeInPixels, rowsToShowInLabel);
     }
 
     @Override
@@ -248,6 +195,10 @@ public class Armhole extends Sweater implements Parcelable {
         out.writeInt(maxHeight);
         out.writeInt(rowStartOffset);
         out.writeIntArray(topOfGraphic);
+        out.writeInt(topRowOfGraphic);
+        out.writeInt(leftSideFinalColumn);
+        out.writeInt(removedMiddleCols);
+        out.writeInt(totalArmholeRows);
     }
 
     // This is used to regenerate the Armhole object. All Parcelables must have a CREATOR that
@@ -273,5 +224,9 @@ public class Armhole extends Sweater implements Parcelable {
         maxHeight = in.readInt();
         rowStartOffset = in.readInt();
         topOfGraphic = in.createIntArray();
+        topRowOfGraphic = in.readInt();
+        leftSideFinalColumn = in.readInt();
+        removedMiddleCols = in.readInt();
+        totalArmholeRows = in.readInt();
     }
 }

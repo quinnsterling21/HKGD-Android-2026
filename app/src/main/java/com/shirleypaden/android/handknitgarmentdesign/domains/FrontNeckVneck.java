@@ -85,40 +85,7 @@ public class FrontNeckVneck extends FrontNeck {
 
     @Override
     public ArrayList<Integer> stitchDropOrderFrontNeck(int usableNeckDepthRows, int leftRightSides) {
-        ArrayList<Integer> stitchDrops = new ArrayList<>();
-
-        // We can only drop sts every two rows
-        int totalDropsPerSide = usableNeckDepthRows / 2;
-
-        // And we drop half of the sts per side
-        int totalStsDroppedPerSide = leftRightSides / 2;
-
-        // This is the linear sts per drop
-        double slope = (double) totalStsDroppedPerSide / (double) totalDropsPerSide;
-
-        double stsHolder = 0;
-        for (int i = 0; i < totalDropsPerSide; i++) {
-            if (i == (totalDropsPerSide - 1)) {
-                // Figure out how many stitches are in the drops array so far
-                int sumOfStitchDrops = 0;
-                for (int sts : stitchDrops) {
-                    sumOfStitchDrops += sts;
-                }
-                // Add the remaining sts in the last drop
-                int finalSts = Math.max(0, totalStsDroppedPerSide - sumOfStitchDrops);
-                stitchDrops.add(finalSts);
-            } else {
-                stsHolder += slope;
-                if (stsHolder >= 1.0) {
-                    stitchDrops.add((int) stsHolder);
-                    stsHolder -= (int) stsHolder;
-                } else {
-                    stitchDrops.add(0);
-                }
-            }
-        }
-
-        return stitchDrops;
+        return linearStitchDropOrderVneckSleeve(leftRightSides, usableNeckDepthRows, false);
     }
 
     @Override

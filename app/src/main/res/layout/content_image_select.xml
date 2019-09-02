@@ -8,77 +8,100 @@
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
     tools:context="com.shirleypaden.android.handknitgarmentdesign.ImageSelectActivity"
     tools:showIn="@layout/activity_image_select">
+
     <LinearLayout
-        android:layout_width="match_parent"
+        android:id="@+id/image_select_linear_layout"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:orientation="vertical"
         android:paddingTop="10dp"
-        android:orientation="vertical">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
         <Button
-            android:id="@+id/btn_sleeve_cap"
+            android:id="@+id/btn_sleeve"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/button_red"
-            android:textColor="@color/sp_toolbar"
-            android:layout_marginTop="5dp"
             android:layout_marginLeft="25dp"
+            android:layout_marginTop="5dp"
             android:layout_marginRight="25dp"
             android:layout_marginBottom="5dp"
-            android:text="Sleeve Cap" />
+            android:background="@drawable/button_red"
+            android:text="Sleeve"
+            android:textColor="@color/sp_toolbar" />
+
         <Button
             android:id="@+id/btn_armhole"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/button_red"
-            android:textColor="@color/sp_toolbar"
-            android:layout_marginTop="5dp"
             android:layout_marginLeft="25dp"
+            android:layout_marginTop="5dp"
             android:layout_marginRight="25dp"
             android:layout_marginBottom="5dp"
-            android:text="Armhole" />
+            android:background="@drawable/button_red"
+            android:text="Armhole"
+            android:textColor="@color/sp_toolbar" />
+
         <Button
             android:id="@+id/btn_back_neck"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/button_red"
-            android:textColor="@color/sp_toolbar"
-            android:layout_marginTop="5dp"
             android:layout_marginLeft="25dp"
+            android:layout_marginTop="5dp"
             android:layout_marginRight="25dp"
             android:layout_marginBottom="5dp"
-            android:text="Back Neck" />
+            android:background="@drawable/button_red"
+            android:text="Back Neck"
+            android:textColor="@color/sp_toolbar" />
+
         <Button
             android:id="@+id/btn_front_neck"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/button_red"
-            android:textColor="@color/sp_toolbar"
-            android:layout_marginTop="5dp"
             android:layout_marginLeft="25dp"
+            android:layout_marginTop="5dp"
             android:layout_marginRight="25dp"
             android:layout_marginBottom="5dp"
-            android:text="Front Neck" />
+            android:background="@drawable/button_red"
+            android:text="Front Neck"
+            android:textColor="@color/sp_toolbar" />
+
         <Button
             android:id="@+id/btn_dt_lower_body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/button_red"
-            android:textColor="@color/sp_toolbar"
-            android:layout_marginTop="5dp"
             android:layout_marginLeft="25dp"
+            android:layout_marginTop="5dp"
             android:layout_marginRight="25dp"
             android:layout_marginBottom="5dp"
-            android:text="Lower Body" />
+            android:background="@drawable/button_red"
+            android:text="Lower Body"
+            android:textColor="@color/sp_toolbar" />
+
         <Button
             android:id="@+id/btn_st_lower_body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/button_red"
-            android:textColor="@color/sp_toolbar"
-            android:layout_marginTop="5dp"
             android:layout_marginLeft="25dp"
+            android:layout_marginTop="5dp"
             android:layout_marginRight="25dp"
             android:layout_marginBottom="5dp"
-            android:text="Lower Body" />
+            android:background="@drawable/button_red"
+            android:text="Lower Body"
+            android:textColor="@color/sp_toolbar" />
+
+        <Button
+            android:id="@+id/btn_plain_lower_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="25dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginRight="25dp"
+            android:layout_marginBottom="5dp"
+            android:background="@drawable/button_red"
+            android:text="Lower Body"
+            android:textColor="@color/sp_toolbar" />
     </LinearLayout>
 
 </android.support.constraint.ConstraintLayout>

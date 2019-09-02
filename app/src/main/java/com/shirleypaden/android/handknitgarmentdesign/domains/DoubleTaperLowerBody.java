@@ -1,19 +1,9 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
-import android.content.Context;
-import android.graphics.Color;
-import android.graphics.Typeface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.view.Gravity;
-import android.view.ViewGroup;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
-
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class DoubleTaperLowerBody extends Taper {
+public class DoubleTaperLowerBody extends LowerBody {
     public DoubleTaperLowerBody(Project project) {
         // This will help us with the graphic for the Double Taper lower body (the "hourglass" shape)
         // Swatch
@@ -198,9 +188,9 @@ public class DoubleTaperLowerBody extends Taper {
         }
 
         // Remove rows on the top and bottom that are all false
-        dtLowerBodyGraphicArray = dtRemoveBlankRows(dtLowerBodyGraphicArray);
+        dtLowerBodyGraphicArray = removeBlankRows(dtLowerBodyGraphicArray, true);
         totalRowsLowerPart = dtLowerBodyGraphicArray[0].length;
-        dtUpperBodyGraphicArray = dtRemoveBlankRows(dtUpperBodyGraphicArray);
+        dtUpperBodyGraphicArray = removeBlankRows(dtUpperBodyGraphicArray, true);
         totalRowsUpperPart = dtUpperBodyGraphicArray[0].length;
 
         // Combine the two arrays into one
@@ -217,38 +207,9 @@ public class DoubleTaperLowerBody extends Taper {
 
         // Remove the 'extra' middle columns
         int colsToRemove = narrowestCols - 6;
-        booleanGraphicArray = dtRemoveMiddleCols(dtFullBodyGraphicArray, colsToRemove);
+        booleanGraphicArray = removeMiddleCols(dtFullBodyGraphicArray, colsToRemove);
 
-        // Store colsToRemove value
-        removedMiddleCols = colsToRemove;
-
-        // Set the left final column
-        setLeftSideFinalColumn();
-    }
-
-    private  boolean[][] dtRemoveMiddleCols(boolean[][] dtFullBodyGraphicArray, int colsToRemove) {
-        int colsEachSide = (dtFullBodyGraphicArray.length - colsToRemove) / 2;
-        boolean[][] dtSmallerGraphicArray = new boolean[dtFullBodyGraphicArray.length - colsToRemove + numBlankCols][dtFullBodyGraphicArray[0].length];
-
-        // Left columns
-        for (int i = 0; i < colsEachSide; i++) {
-            dtSmallerGraphicArray[i] = dtFullBodyGraphicArray[i];
-        }
-
-        // Middle blank columns
-        for (int j = 0; j < numBlankCols; j++) {
-            for (int k = 0; k < dtFullBodyGraphicArray[0].length; k++) {
-                // Fill in the middle columns with blanks
-                dtSmallerGraphicArray[colsEachSide + j][k] = false;
-            }
-        }
-
-        // Right columns
-        for (int m = colsEachSide + colsToRemove; m < dtFullBodyGraphicArray.length; m++) {
-            dtSmallerGraphicArray[numBlankCols + m - colsToRemove] = dtFullBodyGraphicArray[m];
-        }
-
-        return dtSmallerGraphicArray;
+        setGraphicVisualValues(colsToRemove, project.getSwSelvedgeSts());
     }
 
     private void dtLowerBodyTaperTopWaistSmaller(int rowsWorkEven, int totalRows, int stsMiddleCols,
@@ -470,156 +431,7 @@ public class DoubleTaperLowerBody extends Taper {
         }
     }
 
-    private boolean[][] dtRemoveBlankRows(boolean[][] graphicArray) {
-        boolean removeRow;
-        ArrayList<Integer> rowsToKeep = new ArrayList<>();
-        for (int i = 0; i < graphicArray[0].length; i++) {
-            // Look at each row (i in this case represents the row)
-            removeRow = true;
-            for (int j = 0; j < graphicArray.length; j++) {
-                // j in this case represents the column
-                if (graphicArray[j][i]) {
-                    removeRow = false;
-                }
-            }
-            if (!removeRow) {
-                // keep this row
-                rowsToKeep.add(i);
-            }
-        }
-
-        boolean[][] trimmedGraphicArray = new boolean[graphicArray.length][rowsToKeep.size()];
-        for (int p = 0; p < graphicArray.length; p++) {
-            for (int q = 0; q < rowsToKeep.size(); q++) {
-                trimmedGraphicArray[p][q] = graphicArray[p][rowsToKeep.get(q)];
-            }
-        }
-
-        // Make sure graphics are centered horizontally
-        return dtCenterHorizontally(trimmedGraphicArray);
-    }
-
-    private boolean[][] dtCenterHorizontally(boolean[][] graphicArray) {
-        boolean emptyCol;
-        int emptyColCount = 0;
-        boolean[][] shiftedGraphicArray;
-
-        // Count the number of columns that have every row equal to false
-        for (int i = 0; i < graphicArray.length; i++) {
-            emptyCol = true;
-            for (int j = 0; j < graphicArray[0].length; j++) {
-                if (graphicArray[i][j]) {
-                    emptyCol = false;
-                }
-            }
-            if (emptyCol) {
-                emptyColCount++;
-            }
-        }
-
-        // Divide the [false columns count] by two using integer math
-        int leadingColCount = emptyColCount / 2;
-
-        // Insert half of the false columns at the front of the columns, and remove this many from the end
-        int newColNum;
-        int totalCols = graphicArray.length;
-        if (leadingColCount > 0) {
-            // Make an array that we use for copying
-            shiftedGraphicArray = new boolean[graphicArray.length][graphicArray[0].length];
-            for (int k = 0; k < totalCols; k++) {
-                newColNum = k + leadingColCount;
-                if (newColNum > (totalCols - 1)) {
-                    newColNum = newColNum - totalCols;
-                }
-                shiftedGraphicArray[newColNum] = graphicArray[k];
-                //graphicArray[newColNum] = graphicArray[k];
-            }
-            // graphicArray = shiftedGraphicArray;
-        } else {
-            shiftedGraphicArray = graphicArray;
-        }
-        return shiftedGraphicArray;
-    }
-
-    @Override
-    public void createStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels) {
-        boolean emptyCol;
-        int startCol = 0;
-        int endCol = 0;
-
-        // Find the start and end of the gap
-        for (int i = 0; i < graphicArray.length; i++) {
-            emptyCol = true;
-            for (int j = 0; j < graphicArray[0].length; j++) {
-                // Loop through every row in the column, and if we hit a true then set emptyCol to false and break out
-                if (graphicArray[i][j]) {
-                    emptyCol = false;
-                    break;
-                }
-            }
-            if (emptyCol) {
-                if (startCol == 0) {
-                    startCol = i;
-                    endCol = i;
-                } else {
-                    if (i > endCol) {
-                        endCol = i;
-                    }
-                }
-            }
-        }
-
-        // Add shelf textviews with the width of the missing rows
-        // At the top
-        addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
-                5, graphicArray[0].length, "- -" + removedMiddleCols + "- -");
-        // In the middle
-        //addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
-        //        graphicArray[0].length / 2 - 1, graphicArray[0].length, "- - -");
-        addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
-                graphicArray[0].length / 2, graphicArray[0].length, "- -" + removedMiddleCols + "- -");
-        // At the bottom
-        addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
-                graphicArray[0].length - 5, graphicArray[0].length, "- -" + removedMiddleCols + "- -");
-    }
-
-    @Override
-    public void setRowStartOffset(boolean[][] graphicArray) {
-        this.rowStartOffset = 1;
-    }
-
-    public void addShelfTextViewMiddleCols(Context context, int sqSizeInPixels, int leftSquareCount,
-                                 int squaresWide, int rowOfShelf, int totalRows, String tvText) {
-        int leftMargin = leftSquareCount * sqSizeInPixels;
-        int topMargin;
-        if (rowOfShelf > 1) {
-            topMargin = (rowOfShelf - 2) * sqSizeInPixels;
-        } else if (rowOfShelf > 0) {
-            topMargin = (rowOfShelf - 1) * sqSizeInPixels;
-        } else {
-            topMargin = rowOfShelf * sqSizeInPixels;
-        }
-        int bottomMargin = (totalRows - rowOfShelf) * sqSizeInPixels;
-        TextView textView = new TextView(context);
-        RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-        );
-        tvparams.setMargins(leftMargin, topMargin, 0, bottomMargin);
-        tvparams.width = squaresWide * sqSizeInPixels;
-        textView.setLayoutParams(tvparams);
-        textView.setTextSize(18);
-        textView.setTextColor(Color.parseColor("#000000"));
-        textView.setGravity(Gravity.CENTER);
-        textView.setPadding(5, 0, 5, 0);
-        textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
-        textView.setLines(1);
-        textView.setText(tvText);
-
-        columnLabels.add(textView);
-    }
-
-    @Override
+    /*@Override
     public int describeContents() {
         return 0;
     }
@@ -637,6 +449,8 @@ public class DoubleTaperLowerBody extends Taper {
         out.writeInt(rowStartOffset);
         out.writeInt(removedMiddleCols);
         out.writeInt(leftSideFinalColumn);
+        out.writeInt(topRowOfGraphic);
+        out.writeInt(bottomEdgeRed ? 1 : 0);
     }
 
     // This is used to regenerate the DoubleTaperLowerBody object. All Parcelables must have a CREATOR that
@@ -662,5 +476,7 @@ public class DoubleTaperLowerBody extends Taper {
         rowStartOffset = in.readInt();
         removedMiddleCols = in.readInt();
         leftSideFinalColumn = in.readInt();
-    }
+        topRowOfGraphic = in.readInt();
+        bottomEdgeRed = in.readInt() == 1;
+    } */
 }

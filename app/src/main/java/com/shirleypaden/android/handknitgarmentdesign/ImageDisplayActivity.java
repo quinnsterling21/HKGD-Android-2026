@@ -1,8 +1,11 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.os.AsyncTask;
 import android.os.Bundle;
 import android.support.v4.app.NavUtils;
 import android.support.v4.print.PrintHelper;
@@ -22,13 +25,14 @@ import android.widget.TextView;
 import com.crashlytics.android.Crashlytics;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Armhole;
 import com.shirleypaden.android.handknitgarmentdesign.domains.BackNeck;
-import com.shirleypaden.android.handknitgarmentdesign.domains.DoubleTaperLowerBody;
 import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeckVneck;
+import com.shirleypaden.android.handknitgarmentdesign.domains.LowerBody;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.ProjectJson;
-import com.shirleypaden.android.handknitgarmentdesign.domains.SingleTaperLowerBody;
-import com.shirleypaden.android.handknitgarmentdesign.domains.SleeveCap;
+import com.shirleypaden.android.handknitgarmentdesign.domains.Sleeve;
+
+import java.io.ByteArrayOutputStream;
 
 public class ImageDisplayActivity extends AppCompatActivity
         implements ImageFragment.OnFragmentInteractionListener {
@@ -43,11 +47,13 @@ public class ImageDisplayActivity extends AppCompatActivity
 
     private Armhole armhole;
     private BackNeck backNeck;
-    private DoubleTaperLowerBody doubleTaperLowerBody;
+    private LowerBody doubleTaperLowerBody;
     private FrontNeck frontNeck;
     private FrontNeckVneck frontNeckVneck;
-    private SingleTaperLowerBody singleTaperLowerBody;
-    private SleeveCap sleeveCap;
+    private LowerBody singleTaperLowerBody;
+    private LowerBody lowerBody;
+    private Sleeve sleeveCap;
+    private Bitmap patternBitmap;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -99,6 +105,7 @@ public class ImageDisplayActivity extends AppCompatActivity
             frontNeckVneck = data.getParcelable("V_NECK_FRONT");
             singleTaperLowerBody = data.getParcelable("STLOWERBODY");
             sleeveCap = data.getParcelable("CAP");
+            lowerBody = data.getParcelable("PLAINLOWERBODY");
         } catch (Exception e) {
             Crashlytics.log("Android ImageDisplayActivity: There was a problem extracting the different Parcelables.");
             Crashlytics.log("Android Project JSON: " + ProjectJson.getProjectJson(project));
@@ -118,6 +125,7 @@ public class ImageDisplayActivity extends AppCompatActivity
                 (frontNeck == null && imageType.equals("NECK_FRONT")) ||
                 (frontNeckVneck == null && imageType.equals("V_NECK_FRONT")) ||
                 (singleTaperLowerBody == null && imageType.equals("STLOWERBODY")) ||
+                (lowerBody == null && imageType.equals("PLAINLOWERBODY")) ||
                 (sleeveCap == null && imageType.equals("CAP"))) {
             Log.d("DISPLAY ISSUE", "Going back to MainActivity 6.");
             goBackToMainActivity();
@@ -140,6 +148,9 @@ public class ImageDisplayActivity extends AppCompatActivity
 
             showGraphic(graphicRelativeLayout);
         }
+
+        // Create bitmap for printing in the background
+        //new CreateBitmap(this, graphicRelativeLayout).execute();
     }
 
     private void showGraphic(RelativeLayout graphicRelativeLayout) {
@@ -229,7 +240,7 @@ public class ImageDisplayActivity extends AppCompatActivity
                 }
                 break;
             case "STLOWERBODY":
-                // Double taper lower body
+                // Single taper lower body
                 singleTaperLowerBody.outputGraphicToLogcat();
                 singleTaperLowerBody.createGraphics(sqSizeInPixels, this);
                 for (View item : singleTaperLowerBody.visibleGraphicSquares) {
@@ -239,6 +250,20 @@ public class ImageDisplayActivity extends AppCompatActivity
                     graphicRelativeLayout.addView(item);
                 }
                 for (TextView item : singleTaperLowerBody.columnLabels) {
+                    graphicRelativeLayout.addView(item);
+                }
+                break;
+            case "PLAINLOWERBODY":
+                // No taper lower body
+                lowerBody.outputGraphicToLogcat();
+                lowerBody.createGraphics(sqSizeInPixels, this);
+                for (View item : lowerBody.visibleGraphicSquares) {
+                    graphicRelativeLayout.addView(item);
+                }
+                for (TextView item : lowerBody.rowLabels) {
+                    graphicRelativeLayout.addView(item);
+                }
+                for (TextView item : lowerBody.columnLabels) {
                     graphicRelativeLayout.addView(item);
                 }
                 break;
@@ -298,8 +323,7 @@ public class ImageDisplayActivity extends AppCompatActivity
                 NavUtils.navigateUpFromSameTask(this);
                 return true;
             case R.id.action_print:
-                View ll_view = findViewById(R.id.rl_image_display);
-                clickPrint(ll_view);
+                clickPrint(graphicRelativeLayout);
                 return true;
         }
         return super.onOptionsItemSelected(item);
@@ -313,9 +337,9 @@ public class ImageDisplayActivity extends AppCompatActivity
     }
 
     public void clickPrint(View view) {
-        View content = findViewById(R.id.rl_image_display);
-        if (content != null) {
-            Bitmap bitmap = loadBitmapFromView(content);
+        if (view != null) {
+            Bitmap bitmap = loadBitmapFromView(view);
+            //Log.d("PRINTER", "After padBitmap size is " + bitmap.getByteCount());
             if (bitmap != null) {
                 printBitmap(bitmap);
             }
@@ -334,19 +358,28 @@ public class ImageDisplayActivity extends AppCompatActivity
         // This padding gives us approximately 0.5"
         int paddingToAdd_x = 100;
         int paddingToAdd_y = 100;
+
+        int width = (view.getWidth() > 0) ? view.getWidth() : view.getMeasuredWidth() ;
+        int height = (view.getHeight() > 0) ? view.getHeight() : view.getMeasuredHeight();
+
         try {
             Bitmap bitmap = Bitmap.createBitmap(
-                    view.getWidth(),
-                    view.getHeight(),
+                    width,
+                    height,
                     Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(bitmap);
 
             view.layout(
                     0,
                     0,
-                    view.getLayoutParams().width,
-                    view.getLayoutParams().height);
+                    width,
+                    height);
             view.draw(canvas);
+
+            // Compress
+            //ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+            //Bitmap.CompressFormat compressionFormat = Bitmap.CompressFormat.JPEG;
+            //bitmap.compress(compressionFormat, 60, outputStream);
 
             // Now pad our bitmap and return it
             return padBitmap(bitmap, paddingToAdd_x, paddingToAdd_y);
@@ -355,15 +388,79 @@ public class ImageDisplayActivity extends AppCompatActivity
         }
     }
 
+    private void loadBitmapFromViewPixelCopy() {
+        /*
+        // Create a bitmap the size of the scene view.
+        final Bitmap bitmap = Bitmap.createBitmap(surfaceView.getWidth(), surfaceView.getHeight(),
+                Bitmap.Config.ARGB_8888);
+
+
+
+        // Create a handler thread to offload the processing of the image.
+        final HandlerThread handlerThread = new HandlerThread("PixelCopier");
+        handlerThread.start();
+        // Make the request to copy.
+        PixelCopy.request(holder.videoView, bitmap, (copyResult) -> {
+            if (copyResult == PixelCopy.SUCCESS) {
+                Log.e(TAG,bitmap.toString());
+                String name = String.valueOf(System.currentTimeMillis() + ".jpg");
+                imageFile = ScreenshotUtils.store(bitmap,name);
+
+            } else {
+                Toast toast = Toast.makeText(getViewActivity(),
+                        "Failed to copyPixels: " + copyResult, Toast.LENGTH_LONG);
+                toast.show();
+            }
+            handlerThread.quitSafely();
+        }, new Handler(handlerThread.getLooper()));
+
+        */
+    }
+
+    public static Bitmap loadBitmapFromViewAlt(View view)  {
+        try {
+            // create bitmap screen capture
+            Bitmap bitmap;
+            view.setDrawingCacheEnabled(true);
+            bitmap = Bitmap.createBitmap(view.getDrawingCache());
+            view.setDrawingCacheEnabled(false);
+
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+
+            Bitmap.CompressFormat compressionFormat;
+            int filename = view.getId();
+            if (filename == -1) {
+                filename = 1010; //something
+            }
+
+            //Little bit of compression. JPG if too big, PNG if all good
+            if (bitmap.getByteCount() > 750000) {
+                compressionFormat = Bitmap.CompressFormat.JPEG;
+                //fileName = String.valueOf(filename) + ".jpg";
+            } else {
+                compressionFormat = Bitmap.CompressFormat.PNG;
+                //fileName = String.valueOf(filename) + ".png";
+            }
+
+            bitmap.compress(compressionFormat, 60, outputStream);
+
+            return bitmap;
+        } catch (Exception e) {
+            //All kinds of exceptions
+            return null;
+        }
+    }
+
     public Bitmap padBitmap(Bitmap src, int padding_x, int padding_y) {
         Bitmap workingImage = src;
+        //Log.d("PRINTER", "Before padBitmap size is " + src.getByteCount());
         if (src.getByteCount() > 100000000) {
             // If the image is large, we decrease its width and height by half, thus reducing its
             // size in memory to a quarter of where we started.
             workingImage = Bitmap.createScaledBitmap(
                     src,
-                    src.getWidth() / 2,
-                    src.getHeight() / 2,
+                    src.getWidth() / 4,
+                    src.getHeight() / 4,
                     true);
         }
 
@@ -380,11 +477,56 @@ public class ImageDisplayActivity extends AppCompatActivity
         return outputImage;
     }
 
+    public Bitmap getResizedBitmap(Bitmap bm, int newWidth, int newHeight) {
+        int width = bm.getWidth();
+        int height = bm.getHeight();
+        float scaleWidth = ((float) newWidth) / width;
+        float scaleHeight = ((float) newHeight) / height;
+        // CREATE A MATRIX FOR THE MANIPULATION
+        Matrix matrix = new Matrix();
+        // RESIZE THE BIT MAP
+        matrix.postScale(scaleWidth, scaleHeight);
+
+        // "RECREATE" THE NEW BITMAP
+        Bitmap resizedBitmap = Bitmap.createBitmap(
+                bm, 0, 0, width, height, matrix, false);
+        bm.recycle();
+        return resizedBitmap;
+    }
+
     public void goToMeasurementActivity(boolean newProject, Long projId) {
         Intent intent = new Intent(this, BodyMeasurementActivity.class);
         intent.putExtra("newProject", newProject);
         intent.putExtra("projId", projId);
         startActivity(intent);
+    }
+
+    private class CreateBitmap extends AsyncTask<View, Void, Bitmap> {
+        //private Context mContext;
+        //private View rootView;
+
+        public CreateBitmap(Context context, View rootView){
+            //this.mContext=context;
+            //this.rootView=rootView;
+        }
+
+        @Override
+        protected Bitmap doInBackground(View... view) {
+            //return loadBitmapFromView(rootView);
+            return loadBitmapFromView(view[0]);
+        }
+
+        @Override
+        protected void onPostExecute(Bitmap bitmap) {
+            patternBitmap = bitmap;
+            //Toast.makeText(mContext, "Bitmap created.", Toast.LENGTH_LONG).show();
+        }
+
+        @Override
+        protected void onPreExecute() {}
+
+        @Override
+        protected void onProgressUpdate(Void... values) {}
     }
 }
 

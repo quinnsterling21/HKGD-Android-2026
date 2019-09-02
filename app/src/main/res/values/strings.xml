@@ -23,6 +23,7 @@
     <string name="label_lenarmholetolowerfrontedge">Armhole to Bottom</string>
     <string name="label_sleevelength">Sleeve Length</string>
     <string name="label_upperarm">Upper Arm</string>
+    <string name="label_wrist">Wrist</string>
     <string name="label_wristbottom">Wrist (Sleeve Bottom)</string>
     <string name="label_lenwaisttounderarm">Waist to Underarm</string>
     <string name="label_lenshouldertowaist">Shoulder to Waist</string>

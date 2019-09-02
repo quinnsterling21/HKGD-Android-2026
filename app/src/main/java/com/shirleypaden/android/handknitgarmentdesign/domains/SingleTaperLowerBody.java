@@ -1,20 +1,10 @@
 package com.shirleypaden.android.handknitgarmentdesign.domains;
 
-import android.content.Context;
-import android.graphics.Color;
-import android.graphics.Typeface;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.view.Gravity;
-import android.view.ViewGroup;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
-
-import java.util.ArrayList;
-import java.util.Collections;
-
-public class SingleTaperLowerBody extends Taper {
+public class SingleTaperLowerBody extends LowerBody {
     public SingleTaperLowerBody(Project project) {
+        boolean imperial = project.isUnitsImperial();
+        boolean stsEven = isStitchCountEvenBody(project);
+
         // This will help us with the graphic for the Single Taper lower body
         // Swatch
         double rpi = project.getSwRowsPerInch();
@@ -23,367 +13,153 @@ public class SingleTaperLowerBody extends Taper {
 
         // Horizontal measurements
         double measBustTotal = project.getBodyChestBust() + project.getBodyChestBustEase();
+        double measWaistTotal = project.getBodyWaist() + project.getBodyWaistEase();
         double measHipsTotal = project.getBodyHips() + project.getBodyHipsEase();
 
-        boolean imperial = project.isUnitsImperial();
-
         // Vertical measurements
-        // Per Shirley's email on 2/12/18, use 2.5 inches for this measurement
-        double measBustWorkEven = 2.5;
-        if (!imperial) {
-            measBustWorkEven = measBustWorkEven * 2.54;
+        // Per Shirley's email on 2/12/18, use 2.5 inches for the bust work even measurement
+        double measBustWorkEven;
+        if (imperial) {
+            measBustWorkEven = 2.5;
+        } else {
+            measBustWorkEven = 2.5 * 2.54;
         }
+
+        // Per phone conversation with Shirley on 4/11/2019, use 1 inch for the lower work even
+        double measBottomWorkEven;
+        if (imperial) {
+            measBottomWorkEven = 1.0;
+        } else {
+            measBottomWorkEven = 1.0 * 2.54;
+        }
+
         // Per Craftsy class, work even for 3 inches from the bottom, then start decreasing
         // On 10/18/18 Shirley requested that we have the user pick this value (limited to
         // between 1” and 36”).
-        double measHipWorkEven = project.getBodyHipHeight();
-
-        boolean cropped = project.getCropType().equals("Crop");
-        // If we have a crop top, the lower work even doesn't exist so set it to zero
-        if (cropped) {
-            measHipWorkEven = 0.0;
-        }
+        double measHipHeight = project.getBodyHipHeight();
 
         // Per Shirley's email on 2/12/18, this is waist to bust measurement
-        double measWaistToBust = project.getBodyLenWaistToUnderarm() + project.getBodyLenWaistToUnderarmEase();
+        double measWaistToBust = project.getBodyLenWaistToUnderarm();
         double measWaistToHip = project.getBodyLenWaistToHip();
-        // Make sure hip to waist measurement is at least 1.5 inches
-        if (imperial && (measWaistToHip < 1.5)) {
-            measWaistToHip = 1.5;
-        } else if (!imperial && (measWaistToHip < (1.5 * 2.54))) {
-            measWaistToHip = 1.5 * 2.54;
+
+        // If we're cropped, we need to set zero for all of the associated values
+        boolean cropped = project.getCropType().equals("Crop");
+        if (cropped) {
+            measHipHeight = 0.0;
+            measWaistToHip = 0.0;
         }
+
+        // If we have a hip to waist measurement, and we have hip height entered, use the hip height value for the lower work even
+        if (measWaistToHip > 0.0 && !cropped) {
+            // We don't need to do any metric conversion here since the user will enter this value in metric if needed.
+            measBottomWorkEven = measHipHeight;
+        }
+
+        // Figure out the total height ([bust work even] + [waist to underarm - bust work even] + [waist to hip] + [waist work even]
+        double taperHeight = 0.0;
+        double upperWidth = measBustTotal;
+        double lowerWidth = measWaistTotal;
+        if (measWaistToHip > 0.0 && !cropped) {
+            lowerWidth = measHipsTotal;
+        }
+        taperHeight = Math.max(0, measWaistToBust + measWaistToHip - measBustWorkEven - measBottomWorkEven);
 
         // Calculate stitches across each major measurement
-        boolean stsEven = isStitchCountEvenBody(project);
-        int stsBust;
-        int stsHips;
-        if (project.getStsCountAutoManual() == 0) {
-            // Auto, so round to even or odd based on what the front and back neck are doing
-            if (stsEven) {
-                // We are even, so make the rest even
-                stsBust = (int) roundToNearestEven(((measBustTotal / 2.0) * spi) + selvSts);
-                stsHips = (int) roundToNearestEven(((measHipsTotal / 2.0) * spi) + selvSts);
-            } else {
-                // We are odd, so make the rest odd
-                stsBust = (int) roundToNearestOdd(((measBustTotal / 2.0) * spi) + selvSts);
-                stsHips = (int) roundToNearestOdd(((measHipsTotal / 2.0) * spi) + selvSts);
-            }
+        int stsUpper;
+        int stsLower;
+        if (stsEven) {
+            // We already account for whether or not we are in Auto when calculating stsEven
+            // We are even, so make the rest even
+            stsUpper = (int) roundToNearestEven(((upperWidth / 2.0) * spi) + (double) selvSts);
+            stsLower = (int) roundToNearestEven(((lowerWidth / 2.0) * spi) + (double) selvSts);
         } else {
-            // Manual
-            if (isStitchCountEvenBody(project)) {
-                // Make sure sts counts are even
-                stsBust = (int) roundToNearestEven(((measBustTotal / 2.0) * spi) + selvSts);
-                stsHips = (int) roundToNearestEven(((measHipsTotal / 2.0) * spi) + selvSts);
-            } else {
-                // Make sure sts counts are odd
-                stsBust = (int) roundToNearestOdd(((measBustTotal / 2.0) * spi) + selvSts);
-                stsHips = (int) roundToNearestOdd(((measHipsTotal / 2.0) * spi) + selvSts);
-            }
-        }
-
-        // Figure out widest stitch count
-        int totalCols = stsHips;
-        if (stsBust > totalCols) {
-            totalCols = stsBust;
+            // We are odd, so make the rest odd
+            stsUpper = (int) roundToNearestOdd(((upperWidth / 2.0) * spi) + (double) selvSts);
+            stsLower = (int) roundToNearestOdd(((lowerWidth / 2.0) * spi) + (double) selvSts);
         }
 
         // And also figure out our narrowest columns
-        int narrowestCols = stsHips;
-        if (stsBust < narrowestCols) {
-            narrowestCols = stsBust;
+        int narrowestCols = Math.min(stsLower, stsUpper);
+
+        // If narrowestCols is too small, throw error because it will make the graphic break
+        if (narrowestCols < (numBlankCols + 2)) {
+            // TODO - we need to throw an error here
         }
-
-        // Figure out the total rows
-        double hipToUnderarm = measWaistToHip + measWaistToBust;
-        int totalRows = (int) roundToNearestEven(rpi * hipToUnderarm);
-
-        // Calculate rows between the major measurements
-        // Rounding up or down here is according to pg 108 of Knitwear Design Workshop
-        // 9/18/18 - Changed this to be just round to the nearest even instead of the round up/down to the nearest even as per pg 108
-        int rowsBustWorkEven = (int) roundToNearestEven(rpi * measBustWorkEven);
-        int rowsHipWorkEven;
-        if (cropped) {
-            // We need to add one (or two?) rows to the bottom (as the work even) or it will seem
-            // like the first stitch drop disappeared
-            rowsHipWorkEven = 2;
-        } else {
-            rowsHipWorkEven = (int) roundToNearestEven(rpi * measHipWorkEven);
-        }
-        // Whatever is left over goes into the shaping area
-        int rowsShapingArea = totalRows - rowsBustWorkEven - rowsHipWorkEven;
-
-        // Figure out stitch drop input values for lower shaping area
-        int totalStsDroppedPerSide = (Math.abs(stsHips - stsBust) / 2);
 
         // Figure out the stitch drop order
-        ArrayList<Integer> stShapingStsDrops = linearStitchDropOrder(rowsShapingArea,
-                totalStsDroppedPerSide, true);
-
-        // The graphic array
-        booleanGraphicArray = new boolean[totalCols][totalRows];
-
-        // Shaping Area
-        if (stsBust < stsHips) {
-            // This is a reverse single taper, where the hip measurement is wider than the bust
-            stTaper(rowsHipWorkEven, rowsBustWorkEven, totalRows, stsBust, stShapingStsDrops,
-                    booleanGraphicArray, false);
-        } else if (stsBust > stsHips) {
-            // This is a regular single taper
-            stTaper(rowsBustWorkEven, rowsHipWorkEven, totalRows, stsHips, stShapingStsDrops,
-                    booleanGraphicArray, true);
-        } else {
-            // No increase or decrease, just straight up
-            stNoTaper(booleanGraphicArray, stsBust, totalRows);
-        }
+        // Create the graphic array
+        boolean[][] stLowerBodyGraphicArray = generateSingleTaperArray(measBustWorkEven,
+                measBottomWorkEven, taperHeight, stsUpper, stsLower, rpi);
 
         // Remove the 'extra' middle columns
         int colsToRemove = narrowestCols - 6;
 
-        booleanGraphicArray = dtRemoveMiddleCols(booleanGraphicArray, colsToRemove);
+        boolean[][] smallerBodyGraphicArray = removeMiddleCols(stLowerBodyGraphicArray, colsToRemove);
 
-        // Store colsToRemove value
-        removedMiddleCols = colsToRemove;
+        booleanGraphicArray = smallerBodyGraphicArray;
 
-        // Set the left final column
-        setLeftSideFinalColumn();
+        setGraphicVisualValues(colsToRemove, selvSts);
     }
 
-    private  boolean[][] dtRemoveMiddleCols(boolean[][] dtFullBodyGraphicArray, int colsToRemove) {
-        int colsEachSide = (dtFullBodyGraphicArray.length - colsToRemove) / 2;
-        boolean[][] dtSmallerGraphicArray = new boolean[dtFullBodyGraphicArray.length - colsToRemove + numBlankCols][dtFullBodyGraphicArray[0].length];
+    private boolean[][] generateSingleTaperArray(double bustMeasurement, double bottomMeasurement,
+                                                 double taperMeasurement, int stsUpper,
+                                                 int stsLower, double rpi) {
 
-        // Left columns
-        for (int i = 0; i < colsEachSide; i++) {
-            dtSmallerGraphicArray[i] = dtFullBodyGraphicArray[i];
+        // Calculate rows in upper work even section (2.5 inches), and bottom work even section (1 inch), and the taper section
+        int rowsInUpperWorkEven = 0;
+        int rowsInTaperSection = 0;
+        int rowsInLowerWorkEven = 0;
+
+        double totalMeasurement = bustMeasurement + taperMeasurement + bottomMeasurement;
+        int totalMeasuredRows = (int) roundToNearestEven(totalMeasurement * rpi);
+
+        rowsInUpperWorkEven = (int) roundToNearestEven(bustMeasurement * rpi);
+        rowsInLowerWorkEven = (int) roundToNearestEven(bottomMeasurement * rpi);
+        rowsInTaperSection = totalMeasuredRows - rowsInUpperWorkEven - rowsInLowerWorkEven;
+
+        // Check that our taper length is long enough
+        if (rowsInTaperSection <= 0) {
+            // TODO - we need to throw an error here
         }
 
-        // Middle blank columns
-        for (int j = 0; j < numBlankCols; j++) {
-            for (int k = 0; k < dtFullBodyGraphicArray[0].length; k++) {
-                // Fill in the middle columns with blanks
-                dtSmallerGraphicArray[colsEachSide + j][k] = false;
+        // Generate upper work even section
+        boolean[][] upperWorkEvenGraphicArray = generateWorkEvenSection(rowsInUpperWorkEven, stsUpper);
+
+        // Generate bottom work even section
+        boolean[][] lowerWorkEvenGraphicArray = generateWorkEvenSection(rowsInLowerWorkEven, stsLower);
+
+        // Generate taper
+        boolean[][] taperSectionGraphicArray = generateTaperSection(rowsInTaperSection, stsUpper, stsLower, false);
+
+        // Now put all three sections together
+        int totalCols = Math.max(stsUpper, Math.max(taperSectionGraphicArray.length, stsLower));
+        int totalRows = upperWorkEvenGraphicArray[0].length + taperSectionGraphicArray[0].length + lowerWorkEvenGraphicArray[0].length;
+        boolean[][] singleTaperGraphicArray = new boolean[totalCols][totalRows];
+        // Upper
+        int rowCounter = 0;
+        boolean[][] centeredUpperWorkEvenGraphicArray = centerGraphicArrayInNewArray(upperWorkEvenGraphicArray, totalCols);
+        for (int i = 0; i < centeredUpperWorkEvenGraphicArray.length; i++) {
+            for (int j = 0; j < centeredUpperWorkEvenGraphicArray[0].length; j++) {
+                singleTaperGraphicArray[i][j] = centeredUpperWorkEvenGraphicArray[i][j];
+            }
+        }
+        // Taper
+        rowCounter = centeredUpperWorkEvenGraphicArray[0].length;
+        boolean[][] centeredTaperSectionGraphicArray = centerGraphicArrayInNewArray(taperSectionGraphicArray, totalCols);
+        for (int i = 0; i < centeredTaperSectionGraphicArray.length; i++) {
+            for (int j = 0; j < centeredTaperSectionGraphicArray[0].length; j++) {
+                singleTaperGraphicArray[i][rowCounter + j] = centeredTaperSectionGraphicArray[i][j];
+            }
+        }
+        // Lower
+        rowCounter = centeredUpperWorkEvenGraphicArray[0].length + centeredTaperSectionGraphicArray[0].length;
+        boolean[][] centeredLowerWorkEvenGraphicArray = centerGraphicArrayInNewArray(lowerWorkEvenGraphicArray, totalCols);
+        for (int i = 0; i < centeredLowerWorkEvenGraphicArray.length; i++) {
+            for (int j = 0; j < centeredLowerWorkEvenGraphicArray[0].length; j++) {
+                singleTaperGraphicArray[i][rowCounter + j] = centeredLowerWorkEvenGraphicArray[i][j];
             }
         }
 
-        // Right columns
-        for (int m = colsEachSide + colsToRemove; m < dtFullBodyGraphicArray.length; m++) {
-            dtSmallerGraphicArray[numBlankCols + m - colsToRemove] = dtFullBodyGraphicArray[m];
-        }
-
-        return dtSmallerGraphicArray;
-    }
-
-    private void stTaper(int rowsLowerWorkEven, int rowsUpperWorkEven, int totalRows, int stsMiddleCols,
-                         ArrayList<Integer> stsDrops, boolean[][] graphicArray, boolean flip) {
-        // Lower work even and lower shaping area
-        int shownSquares = rowsLowerWorkEven;
-        int colNum = 0;
-        int lastIndex = stsDrops.size();
-
-        if (flip) {
-            Collections.reverse(stsDrops);
-        }
-
-        // Left side
-        // Lower shaping area increases
-        for (int i = 0; i < stsDrops.size(); i++) {
-            for (int j = 0; j < stsDrops.get(i); j++) {
-                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
-                if (colNum < (graphicArray.length - 1)) {
-                    // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
-                    colNum++;
-                }
-            }
-            if (i < lastIndex) {
-                // Each drop happens over 2 rows
-                shownSquares = shownSquares + 2;
-            }
-        }
-
-        // Middle section
-        // Since we are including the waist rows add them here
-        shownSquares = shownSquares + rowsUpperWorkEven;
-
-        for (int i = 0; i < stsMiddleCols; i++) {
-            graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
-            if (colNum < (graphicArray.length - 1)) {
-                // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
-                colNum++;
-            }
-        }
-
-        // Remove the upper work even rows
-        shownSquares = shownSquares - rowsUpperWorkEven;
-
-        // Right section
-        // First reverse the stitch drops
-        Collections.reverse(stsDrops);
-        // Lower shaping area increases
-        for (int i = 0; i < stsDrops.size(); i++) {
-            if (i < lastIndex) {
-                shownSquares = shownSquares - 2;
-            }
-            for (int j = 0; j < stsDrops.get(i); j++) {
-                graphicArrayColumn(graphicArray, colNum, totalRows - shownSquares, totalRows);
-                if (colNum < (graphicArray.length - 1)) {
-                    // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
-                    colNum++;
-                }
-            }
-        }
-
-        if (flip) {
-            flipGraphic(graphicArray);
-        }
-    }
-
-    private void stNoTaper(boolean[][] graphicArray, int stsWidth, int totalRows) {
-        int colNum = 0;
-        for (int i = 0; i < stsWidth; i++) {
-            graphicArrayColumn(graphicArray, colNum, 0, totalRows);
-            if (colNum < (graphicArray.length - 1)) {
-                // Only add column if it fits in graphicArray.  This will help us handle cases where the hips and waist are the same measurement
-                colNum++;
-            }
-        }
-    }
-
-    private void flipGraphic(boolean[][] graphicArray) {
-        int totalCols = graphicArray.length;
-        int totalRows = graphicArray[0].length;
-        boolean[][] tempGraphicArray = graphicArray;
-
-        // Make a fresh array
-        booleanGraphicArray = new boolean[totalCols][totalRows];
-
-        for (int i = 0; i < totalRows; i++) {
-            for (int j = 0; j < totalCols; j++) {
-                booleanGraphicArray[j][i] = tempGraphicArray[j][totalRows - 1 - i];
-            }
-        }
-    }
-
-    @Override
-    public void createStitchColumnCountTextviews(boolean[][] graphicArray, Context context, int sqSizeInPixels) {
-        boolean emptyCol;
-        int startCol = 0;
-        int endCol = 0;
-
-        // Find the start and end of the gap
-        for (int i = 0; i < graphicArray.length; i++) {
-            emptyCol = true;
-            for (int j = 0; j < graphicArray[0].length; j++) {
-                // Loop through every row in the column, and if we hit a true then set emptyCol to false and break out
-                if (graphicArray[i][j] == true) {
-                    emptyCol = false;
-                    break;
-                }
-            }
-            if (emptyCol) {
-                if (startCol == 0) {
-                    startCol = i;
-                    endCol = i;
-                } else {
-                    if (i > endCol) {
-                        endCol = i;
-                    }
-                }
-            }
-        }
-
-        // Add shelf textviews with the width of the missing rows
-        // At the top
-        addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
-                5, graphicArray[0].length, "- -" + removedMiddleCols + "- -");
-        // In the middle
-        //addShelfTextViewMiddleCols(context, relativeLayout, sqSizeInPixels, startCol, endCol - startCol + 1,
-        //        graphicArray[0].length / 2 - 1, graphicArray[0].length, "- - -");
-        addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
-                graphicArray[0].length / 2, graphicArray[0].length, "- -" + removedMiddleCols + "- -");
-        // At the bottom
-        addShelfTextViewMiddleCols(context, sqSizeInPixels, startCol, endCol - startCol + 1,
-                graphicArray[0].length - 5, graphicArray[0].length, "- -" + removedMiddleCols + "- -");
-    }
-
-    @Override
-    public void setRowStartOffset(boolean[][] graphicArray) {
-        this.rowStartOffset = 1;
-    }
-
-    public void addShelfTextViewMiddleCols(Context context, int sqSizeInPixels, int leftSquareCount,
-                                           int squaresWide, int rowOfShelf, int totalRows, String tvText) {
-        int leftMargin = leftSquareCount * sqSizeInPixels;
-        int topMargin;
-        if (rowOfShelf > 1) {
-            topMargin = (rowOfShelf - 2) * sqSizeInPixels;
-        } else if (rowOfShelf > 0) {
-            topMargin = (rowOfShelf - 1) * sqSizeInPixels;
-        } else {
-            topMargin = rowOfShelf * sqSizeInPixels;
-        }
-        int bottomMargin = (totalRows - rowOfShelf) * sqSizeInPixels;
-        TextView textView = new TextView(context);
-        RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-        );
-        tvparams.setMargins(leftMargin, topMargin, 0, bottomMargin);
-        tvparams.width = squaresWide * sqSizeInPixels;
-        textView.setLayoutParams(tvparams);
-        textView.setTextSize(18);
-        textView.setTextColor(Color.parseColor("#000000"));
-        textView.setGravity(Gravity.CENTER);
-        textView.setPadding(5, 0, 5, 0);
-        textView.setTypeface(textView.getTypeface(), Typeface.BOLD_ITALIC);
-        textView.setLines(1);
-        textView.setText(tvText);
-
-        columnLabels.add(textView);
-    }
-
-    @Override
-    public int describeContents() {
-        return 0;
-    }
-
-    // Write object's data to the Parcel
-    @Override
-    public void writeToParcel(Parcel out, int flags) {
-        int numberOfColumns = booleanGraphicArray.length;
-        int numberOfRows = booleanGraphicArray[0].length;
-        out.writeInt(numberOfColumns); // save number of arrays
-        out.writeInt(numberOfRows);
-        for (int i = 0; i < numberOfColumns; i++) {
-            out.writeBooleanArray(booleanGraphicArray[i]);
-        }
-        out.writeInt(rowStartOffset);
-        out.writeInt(removedMiddleCols);
-        out.writeInt(leftSideFinalColumn);
-    }
-
-    // This is used to regenerate the SingleTaperLowerBody object. All Parcelables must have a CREATOR that
-    // implements these two methods
-    public static final Parcelable.Creator<SingleTaperLowerBody> CREATOR = new Parcelable.Creator<SingleTaperLowerBody>() {
-        public SingleTaperLowerBody createFromParcel(Parcel in) {
-            return new SingleTaperLowerBody(in);
-        }
-
-        public SingleTaperLowerBody[] newArray(int size) {
-            return new SingleTaperLowerBody[size];
-        }
-    };
-
-    // Constructor that takes a Parcel and gives you an object populated with it's values
-    private SingleTaperLowerBody(Parcel in) {
-        int numberOfColumns = in.readInt();
-        int numberOfRows = in.readInt();
-        booleanGraphicArray = new boolean[numberOfColumns][numberOfRows];
-        for (int i = 0; i < numberOfColumns; i++) {
-            booleanGraphicArray[i] = in.createBooleanArray();
-        }
-        rowStartOffset = in.readInt();
-        removedMiddleCols = in.readInt();
-        leftSideFinalColumn = in.readInt();
+        return singleTaperGraphicArray;
     }
 }
