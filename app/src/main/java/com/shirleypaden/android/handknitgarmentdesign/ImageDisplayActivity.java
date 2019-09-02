@@ -1,5 +1,6 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -145,6 +146,9 @@ public class ImageDisplayActivity extends AppCompatActivity
 
             showGraphic(graphicRelativeLayout);
         }
+
+        // Create bitmap for printing in the background
+        //new CreateBitmap(this, graphicRelativeLayout).execute();
     }
 
     private void showGraphic(RelativeLayout graphicRelativeLayout) {
@@ -428,15 +432,24 @@ public class ImageDisplayActivity extends AppCompatActivity
     }
 
     private class CreateBitmap extends AsyncTask<View, Void, Bitmap> {
+        //private Context mContext;
+        //private View rootView;
+
+        public CreateBitmap(Context context, View rootView){
+            //this.mContext=context;
+            //this.rootView=rootView;
+        }
 
         @Override
         protected Bitmap doInBackground(View... view) {
+            //return loadBitmapFromView(rootView);
             return loadBitmapFromView(view[0]);
         }
 
         @Override
         protected void onPostExecute(Bitmap bitmap) {
             patternBitmap = bitmap;
+            //Toast.makeText(mContext, "Bitmap created.", Toast.LENGTH_LONG).show();
         }
 
         @Override
