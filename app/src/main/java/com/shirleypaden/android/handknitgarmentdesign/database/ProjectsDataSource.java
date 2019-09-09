@@ -437,7 +437,7 @@ public class ProjectsDataSource {
 
         // TODO - should we add a sort here, to put most recent modified on top?
         Cursor cursor = database.query(MeasurementContract.Projects.TABLE_NAME,
-                allProjectColumns, null, null, null, null, null);
+                allProjectColumns, null, null, null, null, "projCreated DESC");
 
         cursor.moveToFirst();
         while (!cursor.isAfterLast()) {
