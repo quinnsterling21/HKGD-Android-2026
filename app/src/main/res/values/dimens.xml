@@ -13,6 +13,6 @@
     <dimen name="body_meas_text_size_sm">17sp</dimen>
     <dimen name="body_meas_text_size_tiny">15sp</dimen>
     <dimen name="appbar_padding_top">8dp</dimen>
-    <dimen name="image_square_size_half">12dp</dimen>
+    <dimen name="image_square_size_half">16dp</dimen>
     <dimen name="graphic_thick_line">3dp</dimen>
 </resources>
