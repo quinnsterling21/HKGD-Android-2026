@@ -245,8 +245,8 @@ public class Sweater extends AppCompatActivity implements Parcelable {
             TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(textView, 1, 24, 1,
                     TypedValue.COMPLEX_UNIT_DIP);
             textView.setGravity(Gravity.CENTER);
-            textView.setPadding(5, 0, 5, 0);
-            textView.setTypeface(textView.getTypeface(), Typeface.ITALIC);
+            textView.setPadding(0, 0, 0, 0);
+            textView.setTypeface(textView.getTypeface(), Typeface.NORMAL);
             textView.setTextColor(context.getResources().getColor(R.color.black));
             textView.setText(String.format(Locale.US, "%d", actualRowNum));
 
@@ -275,8 +275,8 @@ public class Sweater extends AppCompatActivity implements Parcelable {
             TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(textView, 1, 24, 1,
                     TypedValue.COMPLEX_UNIT_DIP);
             textView.setGravity(Gravity.CENTER);
-            textView.setPadding(5, 0, 5, 0);
-            textView.setTypeface(textView.getTypeface(), Typeface.ITALIC);
+            textView.setPadding(0, 0, 0, 0);
+            textView.setTypeface(textView.getTypeface(), Typeface.NORMAL);
             textView.setTextColor(context.getResources().getColor(R.color.black));
             textView.setText(String.format(Locale.US, "%d", actualRowNum));
 
