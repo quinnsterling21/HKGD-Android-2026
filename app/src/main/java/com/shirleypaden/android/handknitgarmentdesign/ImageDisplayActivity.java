@@ -1,5 +1,6 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -37,6 +38,7 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.ProjectJson;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Sleeve;
 
 import java.io.ByteArrayOutputStream;
+import java.lang.ref.WeakReference;
 
 public class ImageDisplayActivity extends AppCompatActivity
         implements ImageFragment.OnFragmentInteractionListener {
@@ -59,6 +61,8 @@ public class ImageDisplayActivity extends AppCompatActivity
     private LowerBody lowerBody;
     private Sleeve sleeveCap;
     private Bitmap patternBitmap;
+    private int graphicWidth;
+    private int graphicHeight;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -153,10 +157,12 @@ public class ImageDisplayActivity extends AppCompatActivity
             //graphicContainer = R.id.rl_image_display;
 
             showGraphic(graphicRelativeLayout);
-        }
 
-        // Create bitmap for printing in the background
-        //new CreateBitmap(this, graphicRelativeLayout).execute();
+            // Create bitmap for printing in the background
+            if (patternBitmap == null) {
+                new CreateBitmap(this, this, graphicRelativeLayout, graphicWidth, graphicHeight).execute(graphicRelativeLayout);
+            }
+        }
     }
 
     private void showGraphic(RelativeLayout graphicRelativeLayout) {
@@ -308,8 +314,10 @@ public class ImageDisplayActivity extends AppCompatActivity
         int height = size.y;
         //Log.d("SIZE", width + "|" + height);
 
-        params.width = Math.max((int) ((squaresWide + 4) * sqSizeInPixels), width);
-        params.height = Math.max((int) ((squaresTall + 4) * sqSizeInPixels), height);
+        graphicWidth = Math.max((int) ((squaresWide + 4) * sqSizeInPixels), width);
+        graphicHeight = Math.max((int) ((squaresTall + 4) * sqSizeInPixels), height);
+        params.width = graphicWidth;
+        params.height = graphicHeight;
 
         scrollablePatternViewGroup.setLayoutParams(params);
 
@@ -384,13 +392,17 @@ public class ImageDisplayActivity extends AppCompatActivity
 
     public void clickPrint(View view) {
         if (view != null) {
-            Bitmap bitmap = loadBitmapFromView(view);
-            //Log.d("PRINTER", "After padBitmap size is " + bitmap.getByteCount());
-            if (bitmap != null) {
-                printBitmap(bitmap);
+            if (patternBitmap != null) {
+                printBitmap(patternBitmap);
             } else {
-                Toast.makeText(getApplicationContext(), "Unable to print.",
-                        Toast.LENGTH_LONG).show();
+                Bitmap bitmap = loadBitmapFromView(view);
+                //Log.d("PRINTER", "After padBitmap size is " + bitmap.getByteCount());
+                if (bitmap != null) {
+                    printBitmap(bitmap);
+                } else {
+                    Toast.makeText(getApplicationContext(), "Unable to print.",
+                            Toast.LENGTH_LONG).show();
+                }
             }
         }
     }
@@ -550,25 +562,52 @@ public class ImageDisplayActivity extends AppCompatActivity
         startActivity(intent);
     }
 
-    private class CreateBitmap extends AsyncTask<View, Void, Bitmap> {
-        //private Context mContext;
-        //private View rootView;
+    private class CreateBitmap extends AsyncTask<View, Void, Canvas> {
+        private Context mContext;
+        private View rootView;
+        private int width;
+        private int height;
+        private WeakReference<Activity> mActivity;
 
-        public CreateBitmap(Context context, View rootView){
-            //this.mContext=context;
-            //this.rootView=rootView;
+        public CreateBitmap(Activity activity, Context context, View rootView, int width, int height){
+            this.mActivity = new WeakReference<>(activity);
+            this.mContext=context;
+            this.rootView=rootView;
+            this.width = width;
+            this.height = height;
+
+            Log.d("TEST", "width | height | " + width + " | " + height);
+            //Log.d("TEST", "mActivity.getClass() | " + mActivity.get().findViewById(graphicRelativeLayout));
+
+
         }
 
         @Override
-        protected Bitmap doInBackground(View... view) {
+        protected Canvas doInBackground(View... view) {
             //return loadBitmapFromView(rootView);
-            return loadBitmapFromView(view[0]);
+
+            patternBitmap = Bitmap.createBitmap(
+                    width,
+                    height,
+                    Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(patternBitmap);
+
+            return canvas;
         }
 
         @Override
-        protected void onPostExecute(Bitmap bitmap) {
-            patternBitmap = bitmap;
-            //Toast.makeText(mContext, "Bitmap created.", Toast.LENGTH_LONG).show();
+        protected void onPostExecute(Canvas canvas) {
+            rootView.layout(
+                    0,
+                    0,
+                    width,
+                    height);
+            rootView.draw(canvas);
+
+            // Now pad our bitmap and return it
+            patternBitmap = padBitmap(patternBitmap, 100, 100);
+
+            Toast.makeText(mContext, "Bitmap created.", Toast.LENGTH_LONG).show();
         }
 
         @Override
