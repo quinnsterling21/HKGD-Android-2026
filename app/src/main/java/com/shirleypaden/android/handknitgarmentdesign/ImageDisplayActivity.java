@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Matrix;
+import android.graphics.Point;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.support.v4.app.NavUtils;
@@ -12,17 +13,20 @@ import android.support.v4.print.PrintHelper;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.Toolbar;
 import android.util.Log;
+import android.view.Display;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
-import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.HorizontalScrollView;
 import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.crashlytics.android.Crashlytics;
+import com.shirleypaden.android.handknitgarmentdesign.customclasses.ScrollablePatternViewGroup;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Armhole;
 import com.shirleypaden.android.handknitgarmentdesign.domains.BackNeck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeck;
@@ -41,6 +45,7 @@ public class ImageDisplayActivity extends AppCompatActivity
     private int sqSizeInPixels;
     private float mx, my;
     private RelativeLayout graphicRelativeLayout;
+    private ScrollablePatternViewGroup scrollablePatternViewGroup;
 
     private ScrollView vScroll;
     private HorizontalScrollView hScroll;
@@ -60,9 +65,10 @@ public class ImageDisplayActivity extends AppCompatActivity
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_image_display);
 
-        vScroll = findViewById(R.id.vScroll);
-        hScroll = findViewById(R.id.hScroll);
+        //vScroll = findViewById(R.id.vScroll);
+        //hScroll = findViewById(R.id.hScroll);
         graphicRelativeLayout = findViewById(R.id.rl_image_display);
+        scrollablePatternViewGroup = findViewById(R.id.spvg);
 
         Toolbar toolbar = findViewById(R.id.toolbar_activity_image_display);
         setSupportActionBar(toolbar);
@@ -154,10 +160,15 @@ public class ImageDisplayActivity extends AppCompatActivity
     }
 
     private void showGraphic(RelativeLayout graphicRelativeLayout) {
+        int squaresWide = 0;
+        int squaresTall = 0;
+
         switch (imageType) {
             case "CAP":
                 // Cap shaping
-                sleeveCap.outputGraphicToLogcat();
+                squaresWide = sleeveCap.getWidth();
+                squaresTall = sleeveCap.getHeight();
+                //sleeveCap.outputGraphicToLogcat();
                 sleeveCap.createGraphics(sqSizeInPixels, this);
                 for (View item : sleeveCap.visibleGraphicSquares) {
                     graphicRelativeLayout.addView(item);
@@ -171,7 +182,9 @@ public class ImageDisplayActivity extends AppCompatActivity
                 break;
             case "ARMHOLE":
                 // Armhole
-                armhole.outputGraphicToLogcat();
+                squaresWide = armhole.getWidth();
+                squaresTall = armhole.getHeight();
+                //armhole.outputGraphicToLogcat();
                 armhole.createGraphics(sqSizeInPixels, this);
                 for (View item : armhole.visibleGraphicSquares) {
                     graphicRelativeLayout.addView(item);
@@ -185,7 +198,9 @@ public class ImageDisplayActivity extends AppCompatActivity
                 break;
             case "NECK_BACK":
                 // Back neck and shoulders
-                backNeck.outputGraphicToLogcat();
+                squaresWide = backNeck.getWidth();
+                squaresTall = backNeck.getHeight();
+                //backNeck.outputGraphicToLogcat();
                 backNeck.createGraphics(sqSizeInPixels, this);
                 for (View item : backNeck.visibleGraphicSquares) {
                     graphicRelativeLayout.addView(item);
@@ -199,7 +214,9 @@ public class ImageDisplayActivity extends AppCompatActivity
                 break;
             case "NECK_FRONT":
                 // Front neck and shoulders
-                frontNeck.outputGraphicToLogcat();
+                squaresWide = frontNeck.getWidth();
+                squaresTall = frontNeck.getHeight();
+                //frontNeck.outputGraphicToLogcat();
                 frontNeck.createGraphics(sqSizeInPixels, this);
                 for (View item : frontNeck.visibleGraphicSquares) {
                     graphicRelativeLayout.addView(item);
@@ -213,7 +230,9 @@ public class ImageDisplayActivity extends AppCompatActivity
                 break;
             case "V_NECK_FRONT":
                 // Front V-neck and shoulders
-                frontNeckVneck.outputGraphicToLogcat();
+                squaresWide = frontNeckVneck.getWidth();
+                squaresTall = frontNeckVneck.getHeight();
+                //frontNeckVneck.outputGraphicToLogcat();
                 frontNeckVneck.createGraphics(sqSizeInPixels, this);
                 for (View item : frontNeckVneck.visibleGraphicSquares) {
                     graphicRelativeLayout.addView(item);
@@ -227,7 +246,9 @@ public class ImageDisplayActivity extends AppCompatActivity
                 break;
             case "DTLOWERBODY":
                 // Double taper lower body
-                doubleTaperLowerBody.outputGraphicToLogcat();
+                squaresWide = doubleTaperLowerBody.getWidth();
+                squaresTall = doubleTaperLowerBody.getHeight();
+                //doubleTaperLowerBody.outputGraphicToLogcat();
                 doubleTaperLowerBody.createGraphics(sqSizeInPixels, this);
                 for (View item : doubleTaperLowerBody.visibleGraphicSquares) {
                     graphicRelativeLayout.addView(item);
@@ -241,7 +262,9 @@ public class ImageDisplayActivity extends AppCompatActivity
                 break;
             case "STLOWERBODY":
                 // Single taper lower body
-                singleTaperLowerBody.outputGraphicToLogcat();
+                squaresWide = singleTaperLowerBody.getWidth();
+                squaresTall = singleTaperLowerBody.getHeight();
+                //singleTaperLowerBody.outputGraphicToLogcat();
                 singleTaperLowerBody.createGraphics(sqSizeInPixels, this);
                 for (View item : singleTaperLowerBody.visibleGraphicSquares) {
                     graphicRelativeLayout.addView(item);
@@ -255,7 +278,9 @@ public class ImageDisplayActivity extends AppCompatActivity
                 break;
             case "PLAINLOWERBODY":
                 // No taper lower body
-                lowerBody.outputGraphicToLogcat();
+                squaresWide = lowerBody.getWidth();
+                squaresTall = lowerBody.getHeight();
+                //lowerBody.outputGraphicToLogcat();
                 lowerBody.createGraphics(sqSizeInPixels, this);
                 for (View item : lowerBody.visibleGraphicSquares) {
                     graphicRelativeLayout.addView(item);
@@ -270,6 +295,27 @@ public class ImageDisplayActivity extends AppCompatActivity
             default:
                 break;
         }
+
+        // Set the size of the container
+        ViewGroup.LayoutParams params = scrollablePatternViewGroup.getLayoutParams();
+        //params.height = 1000;
+        //params.width = 5000;
+
+        Display display = getWindowManager().getDefaultDisplay();
+        Point size = new Point();
+        display.getSize(size);
+        int width = size.x;
+        int height = size.y;
+        //Log.d("SIZE", width + "|" + height);
+
+        params.width = Math.max((int) ((squaresWide + 4) * sqSizeInPixels), width);
+        params.height = Math.max((int) ((squaresTall + 4) * sqSizeInPixels), height);
+
+        scrollablePatternViewGroup.setLayoutParams(params);
+
+
+        //graphicRelativeLayout.getParent().requestLayout();
+        //graphicRelativeLayout.invalidate();
     }
 
     @Override
@@ -280,7 +326,7 @@ public class ImageDisplayActivity extends AppCompatActivity
         graphicRelativeLayout.removeAllViews();
     }
 
-    @Override
+    /*@Override
     public boolean onTouchEvent(MotionEvent event) {
         float curX, curY;
         // TODO - should we use smoothScrollBy instead of scrollBy?
@@ -306,7 +352,7 @@ public class ImageDisplayActivity extends AppCompatActivity
         }
 
         return true;
-    }
+    } */
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -342,6 +388,9 @@ public class ImageDisplayActivity extends AppCompatActivity
             //Log.d("PRINTER", "After padBitmap size is " + bitmap.getByteCount());
             if (bitmap != null) {
                 printBitmap(bitmap);
+            } else {
+                Toast.makeText(getApplicationContext(), "Unable to print.",
+                        Toast.LENGTH_LONG).show();
             }
         }
     }
