@@ -23,6 +23,7 @@ import android.widget.HorizontalScrollView;
 import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.crashlytics.android.Crashlytics;
 import com.shirleypaden.android.handknitgarmentdesign.customclasses.ScrollablePatternViewGroup;
@@ -307,8 +308,8 @@ public class ImageDisplayActivity extends AppCompatActivity
         int height = size.y;
         //Log.d("SIZE", width + "|" + height);
 
-        params.width = Math.max((int) (1.2 * (squaresWide * sqSizeInPixels)), width);
-        params.height = Math.max((int) (1.2 * (squaresTall * sqSizeInPixels)), height);
+        params.width = Math.max((int) ((squaresWide + 4) * sqSizeInPixels), width);
+        params.height = Math.max((int) ((squaresTall + 4) * sqSizeInPixels), height);
 
         scrollablePatternViewGroup.setLayoutParams(params);
 
@@ -387,6 +388,9 @@ public class ImageDisplayActivity extends AppCompatActivity
             //Log.d("PRINTER", "After padBitmap size is " + bitmap.getByteCount());
             if (bitmap != null) {
                 printBitmap(bitmap);
+            } else {
+                Toast.makeText(getApplicationContext(), "Unable to print.",
+                        Toast.LENGTH_LONG).show();
             }
         }
     }
