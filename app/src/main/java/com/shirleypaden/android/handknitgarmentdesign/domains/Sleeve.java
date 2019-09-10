@@ -13,8 +13,6 @@ import android.view.ViewGroup;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import com.shirleypaden.android.handknitgarmentdesign.R;
-
 import java.util.ArrayList;
 import java.util.Collections;
 
@@ -606,7 +604,6 @@ public class Sleeve extends Sweater {
         textView.setPadding(5, 0, 5, 0);
         textView.setTypeface(textView.getTypeface(), Typeface.BOLD);
         textView.setLines(1);
-        textView.setBackgroundColor(context.getResources().getColor(R.color.sp_background));
         textView.setText(textToDisplay);
         return textView;
     }
