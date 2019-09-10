@@ -168,7 +168,7 @@ public class ImageDisplayActivity extends AppCompatActivity
                 // Cap shaping
                 squaresWide = sleeveCap.getWidth();
                 squaresTall = sleeveCap.getHeight();
-                sleeveCap.outputGraphicToLogcat();
+                //sleeveCap.outputGraphicToLogcat();
                 sleeveCap.createGraphics(sqSizeInPixels, this);
                 for (View item : sleeveCap.visibleGraphicSquares) {
                     graphicRelativeLayout.addView(item);
@@ -184,7 +184,7 @@ public class ImageDisplayActivity extends AppCompatActivity
                 // Armhole
                 squaresWide = armhole.getWidth();
                 squaresTall = armhole.getHeight();
-                armhole.outputGraphicToLogcat();
+                //armhole.outputGraphicToLogcat();
                 armhole.createGraphics(sqSizeInPixels, this);
                 for (View item : armhole.visibleGraphicSquares) {
                     graphicRelativeLayout.addView(item);
@@ -200,7 +200,7 @@ public class ImageDisplayActivity extends AppCompatActivity
                 // Back neck and shoulders
                 squaresWide = backNeck.getWidth();
                 squaresTall = backNeck.getHeight();
-                backNeck.outputGraphicToLogcat();
+                //backNeck.outputGraphicToLogcat();
                 backNeck.createGraphics(sqSizeInPixels, this);
                 for (View item : backNeck.visibleGraphicSquares) {
                     graphicRelativeLayout.addView(item);
@@ -216,7 +216,7 @@ public class ImageDisplayActivity extends AppCompatActivity
                 // Front neck and shoulders
                 squaresWide = frontNeck.getWidth();
                 squaresTall = frontNeck.getHeight();
-                frontNeck.outputGraphicToLogcat();
+                //frontNeck.outputGraphicToLogcat();
                 frontNeck.createGraphics(sqSizeInPixels, this);
                 for (View item : frontNeck.visibleGraphicSquares) {
                     graphicRelativeLayout.addView(item);
@@ -232,7 +232,7 @@ public class ImageDisplayActivity extends AppCompatActivity
                 // Front V-neck and shoulders
                 squaresWide = frontNeckVneck.getWidth();
                 squaresTall = frontNeckVneck.getHeight();
-                frontNeckVneck.outputGraphicToLogcat();
+                //frontNeckVneck.outputGraphicToLogcat();
                 frontNeckVneck.createGraphics(sqSizeInPixels, this);
                 for (View item : frontNeckVneck.visibleGraphicSquares) {
                     graphicRelativeLayout.addView(item);
@@ -248,7 +248,7 @@ public class ImageDisplayActivity extends AppCompatActivity
                 // Double taper lower body
                 squaresWide = doubleTaperLowerBody.getWidth();
                 squaresTall = doubleTaperLowerBody.getHeight();
-                doubleTaperLowerBody.outputGraphicToLogcat();
+                //doubleTaperLowerBody.outputGraphicToLogcat();
                 doubleTaperLowerBody.createGraphics(sqSizeInPixels, this);
                 for (View item : doubleTaperLowerBody.visibleGraphicSquares) {
                     graphicRelativeLayout.addView(item);
@@ -264,7 +264,7 @@ public class ImageDisplayActivity extends AppCompatActivity
                 // Single taper lower body
                 squaresWide = singleTaperLowerBody.getWidth();
                 squaresTall = singleTaperLowerBody.getHeight();
-                singleTaperLowerBody.outputGraphicToLogcat();
+                //singleTaperLowerBody.outputGraphicToLogcat();
                 singleTaperLowerBody.createGraphics(sqSizeInPixels, this);
                 for (View item : singleTaperLowerBody.visibleGraphicSquares) {
                     graphicRelativeLayout.addView(item);
@@ -280,7 +280,7 @@ public class ImageDisplayActivity extends AppCompatActivity
                 // No taper lower body
                 squaresWide = lowerBody.getWidth();
                 squaresTall = lowerBody.getHeight();
-                lowerBody.outputGraphicToLogcat();
+                //lowerBody.outputGraphicToLogcat();
                 lowerBody.createGraphics(sqSizeInPixels, this);
                 for (View item : lowerBody.visibleGraphicSquares) {
                     graphicRelativeLayout.addView(item);

@@ -4,7 +4,6 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Matrix;
 import android.util.AttributeSet;
-import android.util.Log;
 import android.view.MotionEvent;
 import android.view.ScaleGestureDetector;
 import android.view.View;
@@ -61,11 +60,11 @@ public class ScrollablePatternViewGroup extends ViewGroup {
     @Override
     protected void onLayout(boolean changed, int l, int t, int r, int b) {
         int childCount = getChildCount();
-        Log.d("SPVG", "onLayout ChildCount: " + childCount);
+        //Log.d("SPVG", "onLayout ChildCount: " + childCount);
         for (int i = 0; i < childCount; i++) {
             View child = getChildAt(i);
             if (child.getVisibility() != GONE) {
-                Log.d("SPVG", "Child Dimensions: " + child.getMeasuredWidth() + "|" + child.getMeasuredHeight());
+                //Log.d("SPVG", "Child Dimensions: " + child.getMeasuredWidth() + "|" + child.getMeasuredHeight());
                 child.layout(l, t, l+child.getMeasuredWidth(), t + child.getMeasuredHeight());
             }
         }
@@ -76,7 +75,7 @@ public class ScrollablePatternViewGroup extends ViewGroup {
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
 
         int childCount = getChildCount();
-        Log.d("SPVG", "onMeasure ChildCount: " + childCount);
+        //Log.d("SPVG", "onMeasure ChildCount: " + childCount);
         for (int i = 0; i < childCount; i++) {
             View child = getChildAt(i);
             if (child.getVisibility() != GONE) {
