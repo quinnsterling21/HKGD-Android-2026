@@ -2,6 +2,7 @@ package com.shirleypaden.android.handknitgarmentdesign.domains;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.Point;
 import android.graphics.Typeface;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -10,12 +11,12 @@ import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
-import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.shirleypaden.android.handknitgarmentdesign.R;
+import com.shirleypaden.android.handknitgarmentdesign.customclasses.SquareItem;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -27,7 +28,7 @@ import java.util.Locale;
  */
 
 public class Sweater extends AppCompatActivity implements Parcelable {
-    public ArrayList<View> visibleGraphicSquares = new ArrayList<>();
+    public ArrayList<SquareItem> visibleGraphicSquares = new ArrayList<>();
     public ArrayList<TextView> rowLabels =  new ArrayList<>();
     public ArrayList<TextView> columnLabels = new ArrayList<>();
     public boolean[][] booleanGraphicArray;
@@ -76,16 +77,14 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         int invertedRowNum;
         int leftMargin;
         int topMargin;
-        View square;
         int viewId;
-
-        float displayDensity = context.getResources().getDisplayMetrics().density;
 
         String[][] edges; // {widths, colors}
 
         // Figure out how to center the thick lines.  We don't want a thick line in the center, but offset 5 cols from the center
         int centerColumnOffset = (graphicArray.length / 2) - 5;
         centerColumnOffset = centerColumnOffset % 10;
+        SquareItem squareItem;
 
         for (int col = 0; col < cols; col++) {
             leftMargin = (col + 1) * sqSizeInPixels; // The +1 here is to pad by one square on the left side so we can put the row number there if we want.
@@ -98,13 +97,12 @@ public class Sweater extends AppCompatActivity implements Parcelable {
                     // Get edge widths and colors
                     edges = getSquareEdges(graphicArray, col, row, invertedRowNum, centerColumnOffset);
 
-                    // Get the square view
-                    square = new Square(context, sqSizeInPixels, displayDensity, edges[0], edges[1]);
-
-                    viewId = addSquare(square, leftMargin, topMargin, sqSizeInPixels);
+                    // Add the square item
+                    squareItem = new SquareItem(new Point(leftMargin, topMargin), edges[0], edges[1]);
+                    visibleGraphicSquares.add(squareItem);
 
                     // Add the row number if needed
-                    addRowNumber(context, edges[1], invertedRowNum - 1, col, cols, viewId, sqSizeInPixels, leftMargin);
+                    addRowNumber(context, edges[1], invertedRowNum - 1, col, cols, sqSizeInPixels, leftMargin, topMargin);
                 }
             }
         }
@@ -195,26 +193,8 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         return edges;
     }
 
-    public int addSquare(View square, int leftMargin, int topMargin, int sqSizeInPixels) {
-        RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(
-                RelativeLayout.LayoutParams.WRAP_CONTENT,
-                RelativeLayout.LayoutParams.WRAP_CONTENT);
-        layoutParams.setMargins(leftMargin, topMargin, 0, 0);
-        square.setLayoutParams(layoutParams);
-
-        square.getLayoutParams().height = sqSizeInPixels;
-        square.getLayoutParams().width = sqSizeInPixels;
-
-        int viewId = square.generateViewId();
-        square.setId(viewId);
-
-        visibleGraphicSquares.add(square);
-
-        return viewId;
-    }
-
     public void addRowNumber(Context context, String[] colors, int rowNum, int colNum, int totalCols,
-                             int viewId, int sqSizeInPixels, int leftMargin) {
+                             int sqSizeInPixels, int leftMargin, int topMargin) {
         // Now add the row number containing textview where appropriate
         /* NOTE:
          * Odd numbered row numbers are on the right side, and even row numbers are on the left side
@@ -235,9 +215,9 @@ public class Sweater extends AppCompatActivity implements Parcelable {
             if (displayOutboard) {
                 tvparams.leftMargin = leftMargin - sqSizeInPixels;
             } else {
-                tvparams.addRule(RelativeLayout.ALIGN_LEFT, viewId);
+                tvparams.leftMargin = leftMargin;
             }
-            tvparams.addRule(RelativeLayout.ALIGN_BOTTOM, viewId);
+            tvparams.topMargin = topMargin;
             textView.setLayoutParams(tvparams);
             textView.getLayoutParams().width = sqSizeInPixels;
             textView.getLayoutParams().height = sqSizeInPixels;
@@ -265,9 +245,9 @@ public class Sweater extends AppCompatActivity implements Parcelable {
             if (displayOutboard) {
                 tvparams.leftMargin = leftMargin + sqSizeInPixels;
             } else {
-                tvparams.addRule(RelativeLayout.ALIGN_RIGHT, viewId);
+                tvparams.leftMargin = leftMargin;
             }
-            tvparams.addRule(RelativeLayout.ALIGN_BOTTOM, viewId);
+            tvparams.topMargin = topMargin;
             textView.setLayoutParams(tvparams);
             textView.getLayoutParams().width = sqSizeInPixels;
             textView.getLayoutParams().height = sqSizeInPixels;
