@@ -12,6 +12,7 @@ import android.view.ViewGroup;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import androidx.appcompat.widget.AppCompatTextView;
 import androidx.core.widget.TextViewCompat;
 
 import java.util.ArrayList;
@@ -587,7 +588,7 @@ public class Sleeve extends Sweater {
 
     private TextView getSleeveCapWidthLabel(Context context, int leftMargin, int topMargin,
                                             int labelWidth, int labelHeight, String textToDisplay){
-        TextView textView = new TextView(context);
+        AppCompatTextView textView = new AppCompatTextView(context);
         RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
@@ -605,6 +606,7 @@ public class Sleeve extends Sweater {
         textView.setPadding(5, 0, 5, 0);
         textView.setTypeface(textView.getTypeface(), Typeface.BOLD);
         textView.setLines(1);
+        textView.setMaxLines(1);
         textView.setText(textToDisplay);
         textView.setBackgroundColor(Color.WHITE);
         return textView;

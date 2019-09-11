@@ -49,8 +49,8 @@ public class SquaresView extends View {
         paintBlackThick = new Paint();
         paintBlackThick.setColor(Color.BLACK);
         paintBlackThick.setStyle(Paint.Style.STROKE);
-        paintBlackThick.setStrokeWidth(displayDensity * 6);
-        // Thick black line
+        paintBlackThick.setStrokeWidth(displayDensity * 5);
+        // No line
         paintNone = new Paint();
         paintNone.setColor(Color.TRANSPARENT);
         paintNone.setStyle(Paint.Style.STROKE);
