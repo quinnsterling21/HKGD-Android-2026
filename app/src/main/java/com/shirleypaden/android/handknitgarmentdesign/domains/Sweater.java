@@ -98,7 +98,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
                     edges = getSquareEdges(graphicArray, col, row, invertedRowNum, centerColumnOffset);
 
                     // Add the square item
-                    squareItem = new SquareItem(new Point(leftMargin, topMargin), edges[0], edges[1]);
+                    squareItem = new SquareItem(new Point(leftMargin, topMargin), edges[0], edges[1], sqSizeInPixels);
                     visibleGraphicSquares.add(squareItem);
 
                     // Add the row number if needed
@@ -448,7 +448,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         );
         tvparams.setMargins(leftMargin, topMargin, 0, 0);
         tvparams.width = totalCols * sqSizeInPixels;
-        tvparams.height = sqSizeInPixels;
+        tvparams.height = 2 * sqSizeInPixels;
 
         // This does auto-resizing of font size to fit the textview
         TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(textView, 1, 24, 1, TypedValue.COMPLEX_UNIT_DIP);

@@ -5,6 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Point;
+import android.graphics.Rect;
 import android.view.View;
 
 import com.shirleypaden.android.handknitgarmentdesign.customclasses.SquareItem;
@@ -18,6 +19,7 @@ public class SquaresView extends View {
     private Paint paintRed;
     private Paint paintBlackThick;
     private Paint paintNone;
+    private Paint paintFill;
     private int edgeLength;
     private ArrayList<SquareItem> squares;
 
@@ -54,7 +56,13 @@ public class SquaresView extends View {
         paintNone.setStyle(Paint.Style.STROKE);
         paintNone.setStrokeWidth(displayDensity * 1);
 
+        // Fill paint (WHITE)
+        paintFill = new Paint();
+        paintFill.setStyle(Paint.Style.FILL);
+        paintFill.setColor(Color.WHITE);
+
         //this.setBackgroundColor(getResources().getColor(R.color.sp_background));
+        //this.setBackgroundColor(getResources().getColor(R.color.green_semi_transparent));
         this.setBackgroundColor(Color.TRANSPARENT);
     }
 
@@ -62,8 +70,16 @@ public class SquaresView extends View {
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         Point origin;
+        Rect rect;
 
         for (SquareItem square : squares) {
+            // Top left corner of the square
+            origin = square.getOrigin();
+
+            // Make a white square first, and then draw the borders
+            rect = square.getRect();
+            canvas.drawRect(rect, paintFill);
+
             // Figure out the paint to use
             for (int i = 0; i < 4; i++) {
                 if (square.getWidths()[i].equals("thick")) {
@@ -79,8 +95,6 @@ public class SquaresView extends View {
                 }
             }
 
-            // Top left corner of the square
-            origin = square.getOrigin();
             // LEFT
             if (paintArray[0] != null) {
                 canvas.drawLine(origin.x, origin.y, origin.x, origin.y + edgeLength, paintArray[0]);

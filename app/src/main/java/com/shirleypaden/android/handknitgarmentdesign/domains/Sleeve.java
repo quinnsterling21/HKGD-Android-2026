@@ -564,7 +564,7 @@ public class Sleeve extends Sweater {
     private void addSleeveCapWidthLabel(Context context, int sqSizeInPixels) {
         // First make sure there is enough room to add this label
         if (centerCapStsWidth > 15) {
-            int desiredLabelWidthColumns = 8;
+            int desiredLabelWidthColumns = 16;
             // Make sure label is in middle of cap
             int xStart = (booleanGraphicArray.length / 2) - (desiredLabelWidthColumns / 2) + 1; // +1 here is for the padding column on the left of the graphic
             int yStart = centerCapStsHeight;
@@ -605,6 +605,7 @@ public class Sleeve extends Sweater {
         textView.setTypeface(textView.getTypeface(), Typeface.BOLD);
         textView.setLines(1);
         textView.setText(textToDisplay);
+        textView.setBackgroundColor(Color.WHITE);
         return textView;
     }
 

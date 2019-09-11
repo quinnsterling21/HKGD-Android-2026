@@ -71,6 +71,10 @@ public class ImageDisplayActivity extends AppCompatActivity
         graphicRelativeLayout = findViewById(R.id.rl_image_display);
         scrollablePatternViewGroup = findViewById(R.id.spvg);
 
+        // Add proper padding to the graphicRelativeLayout
+        graphicRelativeLayout.setPadding(0, 0, 0, 0);
+        //graphicRelativeLayout.setBackgroundColor(Color.BLUE);
+
         Toolbar toolbar = findViewById(R.id.toolbar_activity_image_display);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
@@ -350,10 +354,9 @@ public class ImageDisplayActivity extends AppCompatActivity
         //Log.d("SIZE", width + "|" + height);
 
         params.width = Math.max((int) ((squaresWide + 4) * sqSizeInPixels), width);
-        params.height = Math.max((int) ((squaresTall + 4) * sqSizeInPixels), height);
+        params.height = Math.max((int) ((squaresTall + 8) * sqSizeInPixels), height);
 
         scrollablePatternViewGroup.setLayoutParams(params);
-
 
         //graphicRelativeLayout.getParent().requestLayout();
         //graphicRelativeLayout.invalidate();
@@ -451,6 +454,7 @@ public class ImageDisplayActivity extends AppCompatActivity
 
         int width = (view.getWidth() > 0) ? view.getWidth() : view.getMeasuredWidth() ;
         int height = (view.getHeight() > 0) ? view.getHeight() : view.getMeasuredHeight();
+        //Log.d("TEST", "width | height | " + width + " | " + height);
 
         try {
             Bitmap bitmap = Bitmap.createBitmap(
