@@ -5,7 +5,6 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.support.v4.widget.TextViewCompat;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -13,7 +12,8 @@ import android.view.ViewGroup;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import com.shirleypaden.android.handknitgarmentdesign.R;
+import androidx.appcompat.widget.AppCompatTextView;
+import androidx.core.widget.TextViewCompat;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -566,7 +566,7 @@ public class Sleeve extends Sweater {
     private void addSleeveCapWidthLabel(Context context, int sqSizeInPixels) {
         // First make sure there is enough room to add this label
         if (centerCapStsWidth > 15) {
-            int desiredLabelWidthColumns = 8;
+            int desiredLabelWidthColumns = 16;
             // Make sure label is in middle of cap
             int xStart = (booleanGraphicArray.length / 2) - (desiredLabelWidthColumns / 2) + 1; // +1 here is for the padding column on the left of the graphic
             int yStart = centerCapStsHeight;
@@ -588,7 +588,7 @@ public class Sleeve extends Sweater {
 
     private TextView getSleeveCapWidthLabel(Context context, int leftMargin, int topMargin,
                                             int labelWidth, int labelHeight, String textToDisplay){
-        TextView textView = new TextView(context);
+        AppCompatTextView textView = new AppCompatTextView(context);
         RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
@@ -606,8 +606,9 @@ public class Sleeve extends Sweater {
         textView.setPadding(5, 0, 5, 0);
         textView.setTypeface(textView.getTypeface(), Typeface.BOLD);
         textView.setLines(1);
-        textView.setBackgroundColor(context.getResources().getColor(R.color.sp_background));
+        textView.setMaxLines(1);
         textView.setText(textToDisplay);
+        textView.setBackgroundColor(Color.WHITE);
         return textView;
     }
 

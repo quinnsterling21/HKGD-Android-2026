@@ -2,20 +2,23 @@ package com.shirleypaden.android.handknitgarmentdesign.domains;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.Point;
 import android.graphics.Typeface;
 import android.os.Parcel;
 import android.os.Parcelable;
-import android.support.v4.widget.TextViewCompat;
-import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
-import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.AppCompatTextView;
+import androidx.core.widget.TextViewCompat;
+
 import com.shirleypaden.android.handknitgarmentdesign.R;
+import com.shirleypaden.android.handknitgarmentdesign.customclasses.SquareItem;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -27,7 +30,7 @@ import java.util.Locale;
  */
 
 public class Sweater extends AppCompatActivity implements Parcelable {
-    public ArrayList<View> visibleGraphicSquares = new ArrayList<>();
+    public ArrayList<SquareItem> visibleGraphicSquares = new ArrayList<>();
     public ArrayList<TextView> rowLabels =  new ArrayList<>();
     public ArrayList<TextView> columnLabels = new ArrayList<>();
     public boolean[][] booleanGraphicArray;
@@ -76,16 +79,14 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         int invertedRowNum;
         int leftMargin;
         int topMargin;
-        View square;
         int viewId;
-
-        float displayDensity = context.getResources().getDisplayMetrics().density;
 
         String[][] edges; // {widths, colors}
 
         // Figure out how to center the thick lines.  We don't want a thick line in the center, but offset 5 cols from the center
         int centerColumnOffset = (graphicArray.length / 2) - 5;
         centerColumnOffset = centerColumnOffset % 10;
+        SquareItem squareItem;
 
         for (int col = 0; col < cols; col++) {
             leftMargin = (col + 1) * sqSizeInPixels; // The +1 here is to pad by one square on the left side so we can put the row number there if we want.
@@ -98,13 +99,12 @@ public class Sweater extends AppCompatActivity implements Parcelable {
                     // Get edge widths and colors
                     edges = getSquareEdges(graphicArray, col, row, invertedRowNum, centerColumnOffset);
 
-                    // Get the square view
-                    square = new Square(context, sqSizeInPixels, displayDensity, edges[0], edges[1]);
-
-                    viewId = addSquare(square, leftMargin, topMargin, sqSizeInPixels);
+                    // Add the square item
+                    squareItem = new SquareItem(new Point(leftMargin, topMargin), edges[0], edges[1], sqSizeInPixels);
+                    visibleGraphicSquares.add(squareItem);
 
                     // Add the row number if needed
-                    addRowNumber(context, edges[1], invertedRowNum - 1, col, cols, viewId, sqSizeInPixels, leftMargin);
+                    addRowNumber(context, edges[1], invertedRowNum - 1, col, cols, sqSizeInPixels, leftMargin, topMargin);
                 }
             }
         }
@@ -195,26 +195,8 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         return edges;
     }
 
-    public int addSquare(View square, int leftMargin, int topMargin, int sqSizeInPixels) {
-        RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(
-                RelativeLayout.LayoutParams.WRAP_CONTENT,
-                RelativeLayout.LayoutParams.WRAP_CONTENT);
-        layoutParams.setMargins(leftMargin, topMargin, 0, 0);
-        square.setLayoutParams(layoutParams);
-
-        square.getLayoutParams().height = sqSizeInPixels;
-        square.getLayoutParams().width = sqSizeInPixels;
-
-        int viewId = square.generateViewId();
-        square.setId(viewId);
-
-        visibleGraphicSquares.add(square);
-
-        return viewId;
-    }
-
     public void addRowNumber(Context context, String[] colors, int rowNum, int colNum, int totalCols,
-                             int viewId, int sqSizeInPixels, int leftMargin) {
+                             int sqSizeInPixels, int leftMargin, int topMargin) {
         // Now add the row number containing textview where appropriate
         /* NOTE:
          * Odd numbered row numbers are on the right side, and even row numbers are on the left side
@@ -227,7 +209,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
                 actualRowNum % 2 == 0 &&
                 actualRowNum > 0) {
             // We have a square that we want the number to align its left edge to (a left side row number to display)
-            TextView textView = new TextView(context);
+            AppCompatTextView textView = new AppCompatTextView(context);
             RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT
@@ -235,17 +217,19 @@ public class Sweater extends AppCompatActivity implements Parcelable {
             if (displayOutboard) {
                 tvparams.leftMargin = leftMargin - sqSizeInPixels;
             } else {
-                tvparams.addRule(RelativeLayout.ALIGN_LEFT, viewId);
+                tvparams.leftMargin = leftMargin;
             }
-            tvparams.addRule(RelativeLayout.ALIGN_BOTTOM, viewId);
+            tvparams.topMargin = topMargin;
             textView.setLayoutParams(tvparams);
             textView.getLayoutParams().width = sqSizeInPixels;
             textView.getLayoutParams().height = sqSizeInPixels;
             // This does auto-resizing of font size to fit the textview
             TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(textView, 1, 24, 1,
                     TypedValue.COMPLEX_UNIT_DIP);
+            textView.setLines(1);
+            textView.setMaxLines(1);
             textView.setGravity(Gravity.CENTER);
-            textView.setPadding(0, 0, 0, 0);
+            textView.setPadding(1, 1, 1, 1);
             textView.setTypeface(textView.getTypeface(), Typeface.NORMAL);
             textView.setTextColor(context.getResources().getColor(R.color.black));
             textView.setText(String.format(Locale.US, "%d", actualRowNum));
@@ -257,7 +241,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
                 actualRowNum % 2 == 1 &&
                 actualRowNum > 0) {
             // We have a square that we want the number to align its right edge to (a right side row number)
-            TextView textView = new TextView(context);
+            AppCompatTextView textView = new AppCompatTextView(context);
             RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT
@@ -265,17 +249,19 @@ public class Sweater extends AppCompatActivity implements Parcelable {
             if (displayOutboard) {
                 tvparams.leftMargin = leftMargin + sqSizeInPixels;
             } else {
-                tvparams.addRule(RelativeLayout.ALIGN_RIGHT, viewId);
+                tvparams.leftMargin = leftMargin;
             }
-            tvparams.addRule(RelativeLayout.ALIGN_BOTTOM, viewId);
+            tvparams.topMargin = topMargin;
             textView.setLayoutParams(tvparams);
             textView.getLayoutParams().width = sqSizeInPixels;
             textView.getLayoutParams().height = sqSizeInPixels;
             // This does auto-resizing of font size to fit the textview
             TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(textView, 1, 24, 1,
                     TypedValue.COMPLEX_UNIT_DIP);
+            textView.setLines(1);
+            textView.setMaxLines(1);
             textView.setGravity(Gravity.CENTER);
-            textView.setPadding(0, 0, 0, 0);
+            textView.setPadding(1, 1, 1, 1);
             textView.setTypeface(textView.getTypeface(), Typeface.NORMAL);
             textView.setTextColor(context.getResources().getColor(R.color.black));
             textView.setText(String.format(Locale.US, "%d", actualRowNum));
@@ -376,7 +362,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
             topMargin = rowOfShelf * sqSizeInPixels;
         }
         int bottomMargin = (totalRows - rowOfShelf) * sqSizeInPixels;
-        TextView textView = new TextView(context);
+        AppCompatTextView textView = new AppCompatTextView(context);
         RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
@@ -394,6 +380,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         textView.setPadding(5, 0, 5, 0);
         textView.setTypeface(textView.getTypeface(), Typeface.BOLD);
         textView.setLines(3);
+        textView.setMaxLines(3);
         String fullText = "Center\nSts\n- - " + tvText + " - -";
         textView.setText(fullText);
 
@@ -413,7 +400,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         }
         //int bottomMargin = (totalRows - rowOfShelf) * sqSizeInPixels;
         int bottomMargin = 0;
-        TextView textView = new TextView(context);
+        AppCompatTextView textView = new AppCompatTextView(context);
         RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
@@ -426,6 +413,8 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         // This does auto-resizing of font size to fit the textview
         TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(textView, 1, 24, 1,
                 TypedValue.COMPLEX_UNIT_DIP);
+        textView.setLines(1);
+        textView.setMaxLines(1);
         textView.setTextColor(Color.parseColor("#000000"));
         textView.setGravity(Gravity.CENTER);
         textView.setPadding(5, 0, 5, 0);
@@ -461,14 +450,14 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         String textToDisplay = "Cast on " + castOnStsMinusSelv + " + " + selvSts
                 + " selv = " + castOnStsPlusSelv + " sts";
 
-        TextView textView = new TextView(context);
+        AppCompatTextView textView = new AppCompatTextView(context);
         RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
         );
         tvparams.setMargins(leftMargin, topMargin, 0, 0);
         tvparams.width = totalCols * sqSizeInPixels;
-        tvparams.height = sqSizeInPixels;
+        tvparams.height = 2 * sqSizeInPixels;
 
         // This does auto-resizing of font size to fit the textview
         TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(textView, 1, 24, 1, TypedValue.COMPLEX_UNIT_DIP);
@@ -479,6 +468,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         textView.setPadding(5, 0, 5, 0);
         textView.setTypeface(textView.getTypeface(), Typeface.BOLD);
         textView.setLines(1);
+        textView.setMaxLines(1);
         textView.setText(textToDisplay);
 
         columnLabels.add(textView);
@@ -490,7 +480,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
 
         String textToDisplay = "Work even " + rowsToWorkEven + " more rows";
 
-        TextView textView = new TextView(context);
+        AppCompatTextView textView = new AppCompatTextView(context);
         RelativeLayout.LayoutParams tvparams = new RelativeLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
@@ -508,6 +498,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         textView.setPadding(5, 0, 5, 0);
         textView.setTypeface(textView.getTypeface(), Typeface.BOLD);
         textView.setLines(1);
+        textView.setMaxLines(1);
         textView.setText(textToDisplay);
 
         columnLabels.add(textView);

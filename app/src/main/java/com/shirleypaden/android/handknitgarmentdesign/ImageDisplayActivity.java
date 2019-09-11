@@ -8,10 +8,6 @@ import android.graphics.Matrix;
 import android.graphics.Point;
 import android.os.AsyncTask;
 import android.os.Bundle;
-import android.support.v4.app.NavUtils;
-import android.support.v4.print.PrintHelper;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.Toolbar;
 import android.util.Log;
 import android.view.Display;
 import android.view.Menu;
@@ -25,6 +21,11 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.app.NavUtils;
+import androidx.print.PrintHelper;
+
 import com.crashlytics.android.Crashlytics;
 import com.shirleypaden.android.handknitgarmentdesign.customclasses.ScrollablePatternViewGroup;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Armhole;
@@ -35,6 +36,7 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.LowerBody;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
 import com.shirleypaden.android.handknitgarmentdesign.domains.ProjectJson;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Sleeve;
+import com.shirleypaden.android.handknitgarmentdesign.domains.SquaresView;
 
 import java.io.ByteArrayOutputStream;
 
@@ -69,6 +71,10 @@ public class ImageDisplayActivity extends AppCompatActivity
         //hScroll = findViewById(R.id.hScroll);
         graphicRelativeLayout = findViewById(R.id.rl_image_display);
         scrollablePatternViewGroup = findViewById(R.id.spvg);
+
+        // Add proper padding to the graphicRelativeLayout
+        graphicRelativeLayout.setPadding(0, 0, 0, 0);
+        //graphicRelativeLayout.setBackgroundColor(Color.BLUE);
 
         Toolbar toolbar = findViewById(R.id.toolbar_activity_image_display);
         setSupportActionBar(toolbar);
@@ -162,6 +168,14 @@ public class ImageDisplayActivity extends AppCompatActivity
     private void showGraphic(RelativeLayout graphicRelativeLayout) {
         int squaresWide = 0;
         int squaresTall = 0;
+        float displayDensity = this.getResources().getDisplayMetrics().density;
+        View squaresView;
+
+        // Set up our LayoutParams
+        RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(
+                RelativeLayout.LayoutParams.WRAP_CONTENT,
+                RelativeLayout.LayoutParams.WRAP_CONTENT);
+        layoutParams.setMargins(0, 0, 0, 0);
 
         switch (imageType) {
             case "CAP":
@@ -170,9 +184,13 @@ public class ImageDisplayActivity extends AppCompatActivity
                 squaresTall = sleeveCap.getHeight();
                 //sleeveCap.outputGraphicToLogcat();
                 sleeveCap.createGraphics(sqSizeInPixels, this);
-                for (View item : sleeveCap.visibleGraphicSquares) {
-                    graphicRelativeLayout.addView(item);
-                }
+
+                // This is a single View with all of the squares
+                squaresView = new SquaresView(this, sqSizeInPixels, displayDensity, sleeveCap.visibleGraphicSquares);
+                squaresView.setLayoutParams(layoutParams);
+                graphicRelativeLayout.addView(squaresView);
+
+                // Now add all of the labels
                 for (TextView item : sleeveCap.rowLabels) {
                     graphicRelativeLayout.addView(item);
                 }
@@ -186,9 +204,13 @@ public class ImageDisplayActivity extends AppCompatActivity
                 squaresTall = armhole.getHeight();
                 //armhole.outputGraphicToLogcat();
                 armhole.createGraphics(sqSizeInPixels, this);
-                for (View item : armhole.visibleGraphicSquares) {
-                    graphicRelativeLayout.addView(item);
-                }
+
+                // This is a single View with all of the squares
+                squaresView = new SquaresView(this, sqSizeInPixels, displayDensity, armhole.visibleGraphicSquares);
+                squaresView.setLayoutParams(layoutParams);
+                graphicRelativeLayout.addView(squaresView);
+
+                // Now add all of the labels
                 for (TextView item : armhole.rowLabels) {
                     graphicRelativeLayout.addView(item);
                 }
@@ -202,9 +224,13 @@ public class ImageDisplayActivity extends AppCompatActivity
                 squaresTall = backNeck.getHeight();
                 //backNeck.outputGraphicToLogcat();
                 backNeck.createGraphics(sqSizeInPixels, this);
-                for (View item : backNeck.visibleGraphicSquares) {
-                    graphicRelativeLayout.addView(item);
-                }
+
+                // This is a single View with all of the squares
+                squaresView = new SquaresView(this, sqSizeInPixels, displayDensity, backNeck.visibleGraphicSquares);
+                squaresView.setLayoutParams(layoutParams);
+                graphicRelativeLayout.addView(squaresView);
+
+                // Now add all of the labels
                 for (TextView item : backNeck.rowLabels) {
                     graphicRelativeLayout.addView(item);
                 }
@@ -218,9 +244,13 @@ public class ImageDisplayActivity extends AppCompatActivity
                 squaresTall = frontNeck.getHeight();
                 //frontNeck.outputGraphicToLogcat();
                 frontNeck.createGraphics(sqSizeInPixels, this);
-                for (View item : frontNeck.visibleGraphicSquares) {
-                    graphicRelativeLayout.addView(item);
-                }
+
+                // This is a single View with all of the squares
+                squaresView = new SquaresView(this, sqSizeInPixels, displayDensity, frontNeck.visibleGraphicSquares);
+                squaresView.setLayoutParams(layoutParams);
+                graphicRelativeLayout.addView(squaresView);
+
+                // Now add all of the labels
                 for (TextView item : frontNeck.rowLabels) {
                     graphicRelativeLayout.addView(item);
                 }
@@ -234,9 +264,13 @@ public class ImageDisplayActivity extends AppCompatActivity
                 squaresTall = frontNeckVneck.getHeight();
                 //frontNeckVneck.outputGraphicToLogcat();
                 frontNeckVneck.createGraphics(sqSizeInPixels, this);
-                for (View item : frontNeckVneck.visibleGraphicSquares) {
-                    graphicRelativeLayout.addView(item);
-                }
+
+                // This is a single View with all of the squares
+                squaresView = new SquaresView(this, sqSizeInPixels, displayDensity, frontNeckVneck.visibleGraphicSquares);
+                squaresView.setLayoutParams(layoutParams);
+                graphicRelativeLayout.addView(squaresView);
+
+                // Now add all of the labels
                 for (TextView item : frontNeckVneck.rowLabels) {
                     graphicRelativeLayout.addView(item);
                 }
@@ -250,9 +284,13 @@ public class ImageDisplayActivity extends AppCompatActivity
                 squaresTall = doubleTaperLowerBody.getHeight();
                 //doubleTaperLowerBody.outputGraphicToLogcat();
                 doubleTaperLowerBody.createGraphics(sqSizeInPixels, this);
-                for (View item : doubleTaperLowerBody.visibleGraphicSquares) {
-                    graphicRelativeLayout.addView(item);
-                }
+
+                // This is a single View with all of the squares
+                squaresView = new SquaresView(this, sqSizeInPixels, displayDensity, doubleTaperLowerBody.visibleGraphicSquares);
+                squaresView.setLayoutParams(layoutParams);
+                graphicRelativeLayout.addView(squaresView);
+
+                // Now add all of the labels
                 for (TextView item : doubleTaperLowerBody.rowLabels) {
                     graphicRelativeLayout.addView(item);
                 }
@@ -266,9 +304,13 @@ public class ImageDisplayActivity extends AppCompatActivity
                 squaresTall = singleTaperLowerBody.getHeight();
                 //singleTaperLowerBody.outputGraphicToLogcat();
                 singleTaperLowerBody.createGraphics(sqSizeInPixels, this);
-                for (View item : singleTaperLowerBody.visibleGraphicSquares) {
-                    graphicRelativeLayout.addView(item);
-                }
+
+                // This is a single View with all of the squares
+                squaresView = new SquaresView(this, sqSizeInPixels, displayDensity, singleTaperLowerBody.visibleGraphicSquares);
+                squaresView.setLayoutParams(layoutParams);
+                graphicRelativeLayout.addView(squaresView);
+
+                // Now add all of the labels
                 for (TextView item : singleTaperLowerBody.rowLabels) {
                     graphicRelativeLayout.addView(item);
                 }
@@ -282,9 +324,13 @@ public class ImageDisplayActivity extends AppCompatActivity
                 squaresTall = lowerBody.getHeight();
                 //lowerBody.outputGraphicToLogcat();
                 lowerBody.createGraphics(sqSizeInPixels, this);
-                for (View item : lowerBody.visibleGraphicSquares) {
-                    graphicRelativeLayout.addView(item);
-                }
+
+                // This is a single View with all of the squares
+                squaresView = new SquaresView(this, sqSizeInPixels, displayDensity, lowerBody.visibleGraphicSquares);
+                squaresView.setLayoutParams(layoutParams);
+                graphicRelativeLayout.addView(squaresView);
+
+                // Now add all of the labels
                 for (TextView item : lowerBody.rowLabels) {
                     graphicRelativeLayout.addView(item);
                 }
@@ -309,10 +355,9 @@ public class ImageDisplayActivity extends AppCompatActivity
         //Log.d("SIZE", width + "|" + height);
 
         params.width = Math.max((int) ((squaresWide + 4) * sqSizeInPixels), width);
-        params.height = Math.max((int) ((squaresTall + 4) * sqSizeInPixels), height);
+        params.height = Math.max((int) ((squaresTall + 8) * sqSizeInPixels), height);
 
         scrollablePatternViewGroup.setLayoutParams(params);
-
 
         //graphicRelativeLayout.getParent().requestLayout();
         //graphicRelativeLayout.invalidate();
@@ -410,6 +455,7 @@ public class ImageDisplayActivity extends AppCompatActivity
 
         int width = (view.getWidth() > 0) ? view.getWidth() : view.getMeasuredWidth() ;
         int height = (view.getHeight() > 0) ? view.getHeight() : view.getMeasuredHeight();
+        //Log.d("TEST", "width | height | " + width + " | " + height);
 
         try {
             Bitmap bitmap = Bitmap.createBitmap(
