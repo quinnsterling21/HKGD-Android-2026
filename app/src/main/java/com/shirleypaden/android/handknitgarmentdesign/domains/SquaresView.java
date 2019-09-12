@@ -17,7 +17,8 @@ public class SquaresView extends View {
     private Paint paintGray;
     private Paint paintBlack;
     private Paint paintRed;
-    private Paint paintBlackThick;
+    private Paint paintBlackThickTop;
+    private Paint paintBlackThickRight;
     private Paint paintNone;
     private Paint paintFill;
     private int edgeLength;
@@ -28,6 +29,7 @@ public class SquaresView extends View {
         super(context);
         this.edgeLength = edgeLength;
         this.squares = squareItems;
+        int blackThickness = 3;
 
         // Create the Paint and set its options
         // Thin gray line
@@ -45,11 +47,19 @@ public class SquaresView extends View {
         paintRed.setColor(Color.RED);
         paintRed.setStyle(Paint.Style.STROKE);
         paintRed.setStrokeWidth(displayDensity * 2);
-        // Thick black line
-        paintBlackThick = new Paint();
-        paintBlackThick.setColor(Color.BLACK);
-        paintBlackThick.setStyle(Paint.Style.STROKE);
-        paintBlackThick.setStrokeWidth(displayDensity * 4);
+        // Thick black line for the top
+        paintBlackThickTop = new Paint();
+        paintBlackThickTop.setColor(Color.BLACK);
+        paintBlackThickTop.setStyle(Paint.Style.STROKE);
+        paintBlackThickTop.setStrokeWidth(displayDensity * blackThickness);
+        /* Thick black line for the right. We need a double thick line here because since we create
+            each square from top to bottom column by column moving from left to right, each thick
+            line on the right side has half of its thickness overwritten by the white fill from the
+            square to the right of it. We combat this by doubling the thickness of the right side. */
+        paintBlackThickRight = new Paint();
+        paintBlackThickRight.setColor(Color.BLACK);
+        paintBlackThickRight.setStyle(Paint.Style.STROKE);
+        paintBlackThickRight.setStrokeWidth(displayDensity * blackThickness * 2);
         // No line
         paintNone = new Paint();
         paintNone.setColor(Color.TRANSPARENT);
@@ -83,7 +93,11 @@ public class SquaresView extends View {
             // Figure out the paint to use
             for (int i = 0; i < 4; i++) {
                 if (square.getWidths()[i].equals("thick")) {
-                    paintArray[i] = paintBlackThick;
+                    if (i == 2) {
+                        paintArray[i] = paintBlackThickRight;
+                    } else {
+                        paintArray[i] = paintBlackThickTop;
+                    }
                 } else if (square.getColors()[i].equals("black")) {
                     paintArray[i] = paintBlack;
                 } else if (square.getColors()[i].equals("red")) {
@@ -91,7 +105,7 @@ public class SquaresView extends View {
                 } else if (square.getColors()[i].equals("gray")) {
                     paintArray[i] = paintGray;
                 } else {
-                    paintArray[i] = paintNone;
+                    paintArray[i] = null;
                 }
             }
 
