@@ -26,7 +26,6 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.app.NavUtils;
 import androidx.print.PrintHelper;
 
-import com.crashlytics.android.Crashlytics;
 import com.shirleypaden.android.handknitgarmentdesign.customclasses.ScrollablePatternViewGroup;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Armhole;
 import com.shirleypaden.android.handknitgarmentdesign.domains.BackNeck;
@@ -34,11 +33,12 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.FrontNeckVneck;
 import com.shirleypaden.android.handknitgarmentdesign.domains.LowerBody;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
-import com.shirleypaden.android.handknitgarmentdesign.domains.ProjectJson;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Sleeve;
 import com.shirleypaden.android.handknitgarmentdesign.domains.SquaresView;
 
 import java.io.ByteArrayOutputStream;
+
+//import com.crashlytics.android.Crashlytics;
 
 public class ImageDisplayActivity extends AppCompatActivity
         implements ImageFragment.OnFragmentInteractionListener {
@@ -119,8 +119,8 @@ public class ImageDisplayActivity extends AppCompatActivity
             sleeveCap = data.getParcelable("CAP");
             lowerBody = data.getParcelable("PLAINLOWERBODY");
         } catch (Exception e) {
-            Crashlytics.log("Android ImageDisplayActivity: There was a problem extracting the different Parcelables.");
-            Crashlytics.log("Android Project JSON: " + ProjectJson.getProjectJson(project));
+            //Crashlytics.log("Android ImageDisplayActivity: There was a problem extracting the different Parcelables.");
+            //Crashlytics.log("Android Project JSON: " + ProjectJson.getProjectJson(project));
             Log.d("DISPLAY ISSUE", "Going back to MainActivity 5.");
             goBackToMainActivity();
         }

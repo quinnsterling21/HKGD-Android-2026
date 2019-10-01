@@ -24,7 +24,6 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
-import com.crashlytics.android.Crashlytics;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.shirleypaden.android.handknitgarmentdesign.customclasses.BodyMeasurementValidatorEase;
 import com.shirleypaden.android.handknitgarmentdesign.customclasses.BodyMeasurementValidatorHipHeight;
@@ -33,12 +32,13 @@ import com.shirleypaden.android.handknitgarmentdesign.customclasses.BodyMeasurem
 import com.shirleypaden.android.handknitgarmentdesign.customclasses.BodyMeasurementValidatorSwatch;
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
 import com.shirleypaden.android.handknitgarmentdesign.domains.Project;
-import com.shirleypaden.android.handknitgarmentdesign.domains.ProjectJson;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+
+//import com.crashlytics.android.Crashlytics;
 
 public class BodyMeasurementActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
     private ProjectsDataSource projectsDataSource;
@@ -693,7 +693,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             if (getEditTextValues()) {
                 project = projectsDataSource.updateOrInsertProject(project);
                 // Send json to crashlytics
-                Crashlytics.log("Android Project JSON: " + ProjectJson.getProjectJson(project));
+                //Crashlytics.log("Android Project JSON: " + ProjectJson.getProjectJson(project));
 
                 gotoImageSelectActivity(project);
             }
