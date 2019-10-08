@@ -518,7 +518,17 @@ public class Sleeve extends Sweater {
                 // The divisor represents the rows to drop over
                 // The dividend represents the stitches to drop over those rows
                 // Use the linear sts drop algorithm
-                stsList = linearStitchDropOrder(divisor - 2, dividend, false);
+                // Also, we must divide the dividend (sts) by 2 because we are mirroring/doubling the array after this
+                stsList = linearStitchDropOrder(divisor - 2, dividend / 2, false);
+                // In this case we need to double and mirror the above since the other sections of
+                // this if else are producing an array that includes the drops for both sides of the
+                // sleeve cap, and later on we are assuming this array is the drops for both sides
+                int arraySize = stsList.size();
+                ArrayList<Integer> mirrorStsList = new ArrayList<>(arraySize);
+                for (int i = 0; i < arraySize; i++) {
+                    mirrorStsList.add(stsList.get(arraySize - 1 - i));
+                }
+                stsList.addAll(mirrorStsList);
             }
         }
         return stsList;
