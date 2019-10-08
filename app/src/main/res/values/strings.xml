@@ -156,4 +156,5 @@
     <string name="body_meas_desc_21">
         "<b>Neck-to-Wrist:</b> This is for Drop Shoulder garments.  Measure from the center neck at Back (1” below the neck bone), across the top of the shoulder and down the outside of the arm over a slightly bent elbow to the wrist."
     </string>
+    <string name="default_font" translatable="false">sans-serif-medium</string>
 </resources>
