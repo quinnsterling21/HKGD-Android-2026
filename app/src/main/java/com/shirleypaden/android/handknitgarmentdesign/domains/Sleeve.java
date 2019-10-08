@@ -433,8 +433,8 @@ public class Sleeve extends Sweater {
         int stsCounter = 0;
         int safetyCounter = 0;
 
+        // Make sure we have rows to drop over, otherwise return an empty arraylist
         if (divisor > 0) {
-            // Make sure we have rows to drop over, otherwise return an empty arraylist
             if (remainder != 0 && quotient != 0) {
                 int expandedRemainder = divisor - remainder;
                 int expandedQuotient = quotient + 1;
@@ -515,40 +515,10 @@ public class Sleeve extends Sweater {
                 }
             } else {
                 // We encounter this case whenever the totalStitchesToDropInCenterCap is less than the totalRowsToDropOverCenterCap
-                /* First we need to figure out how many "extra" rows we will have by simply
-                 * subtracting the stitches to drop from the rows to drop over. This will tell us how
-                 * many zeros we will have to add to our arraylist. */
-                int extraRows = divisor - dividend;
-                // Divide the arraylist length by the number of zeros we need to put in so we know where to put them.
-                int arrayListSectionLength = Math.round((float) remainder / extraRows);
-
-                // Counters
-                int countOfOne = 0;
-                int countOfZero = 0;
-                boolean insertZero;
-
-                for (int i = 0; i < divisor; i++) {
-                    /* Since the quotient will always be 0 in this case, the expanded quotient will always be 1.
-                     * This means that we bind off 1 stitch [remainder] times, and insert zeros where they are
-                     * needed so we get enough rows. */
-                    // First test if it is time to add a zero.
-
-                    if (arrayListSectionLength == 0) {
-                        insertZero = false;
-                    } else {
-                        insertZero = (i + 1) % arrayListSectionLength == 0;
-                    }
-
-                    if (insertZero && countOfZero < extraRows) {
-                        stsList.add(0);
-                        countOfZero += 1;
-                    } else if (countOfOne < remainder) {
-                        stsList.add(1);
-                        countOfOne += 1;
-                    } else {
-                        stsList.add(0);
-                    }
-                }
+                // The divisor represents the rows to drop over
+                // The dividend represents the stitches to drop over those rows
+                // Use the linear sts drop algorithm
+                stsList = linearStitchDropOrder(divisor - 2, dividend, false);
             }
         }
         return stsList;
