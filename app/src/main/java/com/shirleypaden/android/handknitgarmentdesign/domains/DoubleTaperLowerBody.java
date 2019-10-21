@@ -148,9 +148,9 @@ public class DoubleTaperLowerBody extends LowerBody {
 
         // Figure out the stitch drop order
         ArrayList<Integer> dtLowerShapingStsDrops = linearStitchDropOrder(rowsToDropOverLowerShaping,
-                stitchesToDropLowerShaping, true);
+                stitchesToDropLowerShaping, true, false);
         ArrayList<Integer> dtUpperShapingStsDrops = linearStitchDropOrder(rowsToDropOverUpperShaping,
-                stitchesToDropUpperShaping, false);
+                stitchesToDropUpperShaping, false, false);
 
         // Add back the initially dropped stitch and 2 rows from above, if needed
         if (stitchesToDropLowerShaping != 0) {

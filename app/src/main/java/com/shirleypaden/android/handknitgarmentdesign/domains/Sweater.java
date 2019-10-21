@@ -23,7 +23,9 @@ import com.shirleypaden.android.handknitgarmentdesign.customclasses.SquareItem;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.Locale;
+import java.util.Set;
 
 /**
  * Created by johnkennedy on 3/2/17.
@@ -865,7 +867,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
     }
 
     public ArrayList<Integer> linearStitchDropOrder(int rowsToDropOver, int stsToDrop,
-                                                    boolean distributeZeroes) {
+                                                    boolean distributeZeroes, boolean evenOutDistribution) {
         ArrayList<Integer> stitchDrops = new ArrayList<>();
 
         // We can only drop sts every two rows
@@ -910,6 +912,29 @@ public class Sweater extends AppCompatActivity implements Parcelable {
             for (int j = 0; j < (initialZeroCount / 2); j++) {
                 stitchDrops.remove(0);
                 stitchDrops.add(0);
+            }
+        }
+
+        if (evenOutDistribution) {
+            // We want the ones and zeros distributed evenly
+            // First make sure we only have two distinct values here
+            Set<Integer> uniqueValues = new HashSet<Integer>(stitchDrops);
+            if (uniqueValues.size() == 2) {
+                int countOfOnesAtEnd = 0;
+                for (int i = 0; i < stitchDrops.size(); i++) {
+                    if (stitchDrops.get(stitchDrops.size() - 1 - i) == 1) {
+                        countOfOnesAtEnd += 1;
+                    } else {
+                        break;
+                    }
+                }
+                if (stitchDrops.get(0) == 0 && stitchDrops.get(stitchDrops.size() - 1) == 1) {
+                    // Put half of the ones at the front
+                    for (int j = 0; j < (countOfOnesAtEnd / 2); j++) {
+                        stitchDrops.add(0, 1);
+                        stitchDrops.remove(stitchDrops.size() - 1);
+                    }
+                }
             }
         }
 
