@@ -38,8 +38,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
-//import com.crashlytics.android.Crashlytics;
-
 public class BodyMeasurementActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
     private ProjectsDataSource projectsDataSource;
     boolean newProject;
@@ -692,8 +690,6 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         if (finalValidateMeasurementsMain(currentEtListMain) && finalValidateMeasurementsEase(currentEtListEase)) {
             if (getEditTextValues()) {
                 project = projectsDataSource.updateOrInsertProject(project);
-                // Send json to crashlytics
-                //Crashlytics.log("Android Project JSON: " + ProjectJson.getProjectJson(project));
 
                 gotoImageSelectActivity(project);
             }
