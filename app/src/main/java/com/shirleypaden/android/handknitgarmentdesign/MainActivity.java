@@ -1,5 +1,6 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.net.Uri;
@@ -26,6 +27,7 @@ public class MainActivity extends AppCompatActivity
 
     private ProjectsDataSource projectsDataSource;
 
+    @SuppressLint("SourceLockedOrientationActivity")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -156,6 +158,11 @@ public class MainActivity extends AppCompatActivity
             // Go to the book activity
             Intent intent = new Intent(this, BookActivity.class);
             startActivity(intent);
+        } else if (id == R.id.nav_help) {
+            // Open the browser to the help PDF on Shirley's website
+            // TODO - fill in correct URL
+            Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("http://www.shirleypaden.com/"));
+            startActivity(browserIntent);
         } else if (id == R.id.nav_website) {
             // Open the browser to Shirley's website
             Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("http://www.shirleypaden.com/"));
