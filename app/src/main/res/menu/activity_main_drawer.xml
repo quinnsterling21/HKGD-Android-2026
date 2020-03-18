@@ -9,6 +9,10 @@
         android:icon="@drawable/ic_book_black_24dp"
         android:title="Book" />
     <item
+        android:id="@+id/nav_help"
+        android:icon="@drawable/ic_web_black_24dp"
+        android:title="Quick Start Guide" />
+    <item
         android:id="@+id/nav_website"
         android:icon="@drawable/ic_web_black_24dp"
         android:title="Go to Shirley's website" />

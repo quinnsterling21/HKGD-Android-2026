@@ -1,5 +1,6 @@
 package com.shirleypaden.android.handknitgarmentdesign;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.net.Uri;
@@ -19,15 +20,14 @@ import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
 import com.google.android.material.navigation.NavigationView;
-//import com.google.firebase.analytics.FirebaseAnalytics;
 import com.shirleypaden.android.handknitgarmentdesign.database.ProjectsDataSource;
 
 public class MainActivity extends AppCompatActivity
         implements NavigationView.OnNavigationItemSelectedListener {
 
     private ProjectsDataSource projectsDataSource;
-    //private FirebaseAnalytics mFirebaseAnalytics;
 
+    @SuppressLint("SourceLockedOrientationActivity")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -80,12 +80,6 @@ public class MainActivity extends AppCompatActivity
 
         NavigationView navigationView = (NavigationView) findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
-
-        // Obtain the FirebaseAnalytics instance.
-        //mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
-
-        // Test Firebase Crashlytics
-        //Crashlytics.log("Main activity loaded");
     }
 
     @Override
@@ -164,6 +158,10 @@ public class MainActivity extends AppCompatActivity
             // Go to the book activity
             Intent intent = new Intent(this, BookActivity.class);
             startActivity(intent);
+        } else if (id == R.id.nav_help) {
+            // Open the browser to the help PDF on Shirley's website
+            Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.shirleypaden.com/app-1"));
+            startActivity(browserIntent);
         } else if (id == R.id.nav_website) {
             // Open the browser to Shirley's website
             Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("http://www.shirleypaden.com/"));

@@ -38,8 +38,6 @@ import com.shirleypaden.android.handknitgarmentdesign.domains.SquaresView;
 
 import java.io.ByteArrayOutputStream;
 
-//import com.crashlytics.android.Crashlytics;
-
 public class ImageDisplayActivity extends AppCompatActivity
         implements ImageFragment.OnFragmentInteractionListener {
     private static Project project;
@@ -119,8 +117,6 @@ public class ImageDisplayActivity extends AppCompatActivity
             sleeveCap = data.getParcelable("CAP");
             lowerBody = data.getParcelable("PLAINLOWERBODY");
         } catch (Exception e) {
-            //Crashlytics.log("Android ImageDisplayActivity: There was a problem extracting the different Parcelables.");
-            //Crashlytics.log("Android Project JSON: " + ProjectJson.getProjectJson(project));
             Log.d("DISPLAY ISSUE", "Going back to MainActivity 5.");
             goBackToMainActivity();
         }
