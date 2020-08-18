@@ -396,7 +396,7 @@ public class Sweater extends AppCompatActivity implements Parcelable {
         if (rowOfShelf > 1) {
             topMargin = (rowOfShelf - 1) * sqSizeInPixels;
         } else if (rowOfShelf > 0) {
-            topMargin = (rowOfShelf - 0) * sqSizeInPixels;
+            topMargin = (rowOfShelf - 1) * sqSizeInPixels;
         } else {
             topMargin = (rowOfShelf + 1) * sqSizeInPixels;
         }

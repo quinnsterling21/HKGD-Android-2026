@@ -29,7 +29,7 @@ public class Sleeve extends Sweater {
         boolean imperial = project.isUnitsImperial();
 
         boolean[][] centerCapArray;
-        if (project.getProjType() == "Dropped Shoulder") {
+        if (project.getProjType().equals("Dropped Shoulder")) {
             // We don't have a sleeve cap with the dropped shoulder, so we just need to calculate the width of what would have been the sleeve cap array and then make an empty array of that width
             double upperArmMeas = project.getBodyUpperArm() + project.getBodyUpperArmEase();
             if (project.getStsCountAutoManual() == 0) {
@@ -99,7 +99,7 @@ public class Sleeve extends Sweater {
         boolean even = centerCapStsWidth % 2 == 0;
 
         double sleeveLength;
-        if (project.getProjType() == "Dropped Shoulder") {
+        if (project.getProjType().equals("Dropped Shoulder")) {
             // From page 95 of KDW: "the sleeve length is determined by subtracting half of the planned garment width at the bust from the center-neck-to-wrist measurement." Since bust is a circumference measurement, and therefore the width is half of that, and we need half of that number, take the bust and divide by 4.
             sleeveLength = project.getBodyNeckToWrist() - ((project.getBodyChestBust() + project.getBodyChestBustEase()) / 4);
         } else {
@@ -158,7 +158,7 @@ public class Sleeve extends Sweater {
             slopeOfDrops = ((double) stsDropEachSide) / (((double) rowsInTaperSection) / 2.0);
         }
 
-        if (project.getProjType() != "Dropped Shoulder") {
+        if (!project.getProjType().equals("Dropped Shoulder")) {
             // Dropped shoulder does not have a cap, so we need to leave an even number of rows if we are doing the dropped shoulder.  If we are not, we need to make sure the upper work even section is odd (because there is one row on the bottom of the sleeve cap already, thus making it even)
             rowsInUpperWorkEven -= 1;
         }

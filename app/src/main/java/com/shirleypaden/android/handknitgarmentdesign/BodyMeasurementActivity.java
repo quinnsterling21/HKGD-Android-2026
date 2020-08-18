@@ -592,7 +592,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
             currentEtListEase = droppedShoulderEtListEase;
             setNextFocusItems("Dropped Shoulder");
             // Hide crop selection radio buttons
-            hideCropRadioGroup(true);
+            hideCropRadioGroup(false);
         }
         addValidationMain(currentEtListMain);
         addValidationEase(currentEtListEase, currentEtListMain);
@@ -1335,7 +1335,7 @@ public class BodyMeasurementActivity extends AppCompatActivity implements Adapte
         String spinnerText = spinner.getSelectedItem().toString();
         if (spinnerText.equals("Dropped Shoulder")) {
             oddEvenBodyHolder.setVisibility(View.VISIBLE);
-            oddEvenSleeveHolder.setVisibility(View.GONE);
+            oddEvenSleeveHolder.setVisibility(View.VISIBLE);
         } else {
             oddEvenBodyHolder.setVisibility(View.VISIBLE);
             oddEvenSleeveHolder.setVisibility(View.VISIBLE);

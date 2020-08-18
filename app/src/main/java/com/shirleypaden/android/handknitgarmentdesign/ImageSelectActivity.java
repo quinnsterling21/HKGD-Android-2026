@@ -222,7 +222,7 @@ public class ImageSelectActivity extends AppCompatActivity {
             btnStLowerBody.setVisibility(View.GONE);
             btnPlainLowerBody.setVisibility(View.GONE);
         } else if (project.getProjType().equals("Dropped Shoulder")) {
-            btnSleeve.setVisibility(View.GONE);
+            btnSleeve.setVisibility(View.VISIBLE);
             btnArmhole.setVisibility(View.GONE);
             btnBackNeck.setVisibility(View.VISIBLE);
             btnFrontNeck.setVisibility(View.VISIBLE);
@@ -275,6 +275,7 @@ public class ImageSelectActivity extends AppCompatActivity {
                     frontNeckVneck = new FrontNeckVneck(project);
                 }
                 lowerBody = new LowerBody(project);
+                sleeveCap = new Sleeve(project);
             }
         } catch (Exception e) {
             Intent returnIntent = new Intent();
